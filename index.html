@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.18 · VLSI 전적 맞춤</title>
+<title>에픽세븐 실레나 밴픽 v4.19 · VLSI 전적 맞춤</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1161,7 +1161,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.18</span></b><span id="subTitle">VLSI 맞춤 · 최신 실전</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.19</span></b><span id="subTitle">VLSI 맞춤 · 최신 실전</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -1904,6 +1904,8 @@ function targetReason(code, mine, foe){
   const foeArr = foe || enemiesState();
   const harsOn = (foeArr.indexOf('c1153') >= 0) && code !== 'c1153';   // v4.13 : 하르세티가 턴 순서를 고정
   const mineAo = mine.some(function(c){ return skSkill(c,'ao'); });
+  /* v4.19 : 인왕서기 — 아룬카만 단일 대상이 된다. 그녀를 봉인·처치하지 않으면 나머지를 점사할 수 없다. */
+  if(hasCond(code,'target_lock')) return '인왕서기 — 그녀만 단일 지정 가능, 봉인·처치로 나머지를 엽니다';
   if(skHas(code,'rv') && skHas(code,'ai')) return '부활+불사 해제 요원 — 먼저 끊어야 조합이 유지';
   if(skHas(code,'rv')) return '부활 요원 — 먼저 끊어 되살림 차단';
   if(skHas(code,'ai')) return '불사 해제 요원 — 내 불사 카드의 카운터';
@@ -1931,6 +1933,9 @@ function targetRank(mine, foe){
 function targetScore(code, mine){
   const h=H[code]; if(!h) return 0;
   let s = 0;
+  /* v4.19 : 인왕서기 보유자는 그 판의 점사 1순위 — 그녀가 살아 있으면 나머지는 단일 지정이 막힌다
+     (v4.19 이전 : 1순위 보이세 점사 + 금기 '단일 불가'가 동시에 나와 브리핑이 모순되었다). */
+  if(hasCond(code,'target_lock')) s += 16;
   /* v4.13 : 하르세티는 살아 있는 동안 양 팀 턴 순서를 자기 속도에 묶는다 — 최우선 정리 대상 */
   if(code === 'c1153') s += 14;
   try{ const b=scoreBan(code); if(b) s += b.sc*0.35; }catch(e){}
@@ -2761,6 +2766,46 @@ function fireStatus(){
           guaranteed:guaranteed, deficit:Math.max(0, 2-guaranteed),
           worst:worst, deficitWorst:Math.max(0, 2-worst), final:final};
 }
+/* ── v4.19 : 메인 딜러 / 벽 파훼 기믹 / 상대 기믹 벽 ────────────────────────
+   전투 #92552529 : 상대 `조장 아룬카`(인왕서기 — 나를 제외한 아군 단일 지정 불가)
+   + `보검의 군주 이세리아`(엘브리스의 보검 100% — 아군 피격 시 반격)·`살로메`·`마피네`
+   조합에서, 단일 점사는 아룬카가 막고 광역은 반격을 맞는 '벽'이 섰다.
+   그런 판은 1:1 승률이나 소표본 덱 점수가 아니라
+   (1) 실제로 벽을 뚫는 기믹(봉인·비반격·강화해제·고정피해·관통)을 가진 메인 딜러와
+   (2) 최종 밴 1명이 들어와도 파훼 메인 딜러가 2명 남는 조합으로 판단한다. */
+function mainFire(code){
+  const h = H[code]; if(!h) return false;
+  const r = h.role || '';
+  return r.indexOf('누커') >= 0 || r.indexOf('딜러') >= 0;   // 브루저·탱·힐·서포터는 메인 딜러가 아니다
+}
+/* 이 카드가 상대 벽을 뚫는 기믹 — 없으면 ''
+   v4.19 : 소멸은 '부활' 상대에게만 의미가 있다(인왕서기·반격은 못 깨다) — 상대를 넘겨 판정. */
+function bypassOf(code, foe){
+  const h = H[code]; if(!h) return '';
+  if(findSlot(code,'봉인') || hasCond(code,'seal')) return '봉인';          // 인왕서기 같은 패시브 자체를 끄는 유일한 수단
+  if(findSlot(code,'비반격') || hasCond(code,'uncounterable')) return '비반격';  // 광역·다단히트를 반격당하지 않음
+  if(findSlot(code,'강화해제')) return '강화해제';                        // 보호막·버프(아룬카 보호막) 먼저 벗기기
+  if(findSlot(code,'고정피해') || (h.tag||[]).indexOf('고정피해')>=0) return '고정피해';
+  if(findSlot(code,'관통') || (h.tag||[]).indexOf('관통')>=0 || hasCond(code,'def_pen')) return '관통';
+  const rev = (foe||[]).some(function(c){ return H[c] && (tagHas(H[c],'부활') || hasCond(c,'revive')); });
+  if(rev && findSlot(code,'소멸')) return '소멸';                        // 부활 봉쇄는 부활 상대에게만
+  return '';
+}
+/* 상대 기믹 벽 판정 — 단일 지정 불가 + 반격·반응 벽 */
+function gimmickWall(foe){
+  const f = (foe||[]).filter(function(c){ return !!H[c]; });
+  if(f.length < 3) return null;
+  const lock = f.filter(function(c){ return hasCond(c,'target_lock'); })[0] || null;
+  const cnt = f.filter(function(c){
+    if(hasCond(c,'counter') || hasCond(c,'self_counter') || hasCond(c,'reflect')) return true;
+    if((H[c].tag||[]).indexOf('반격')>=0) return true;
+    const k = fKit(c); if(k && /반격/.test(k.g||'')) return true;
+    const t = topArt(c);
+    return !!(t && t.a && t.a.cat === 'counter' && (t.pct||0) >= 25);
+  });
+  if(!lock && cnt.length < 2) return null;
+  return {lock:lock, counter:cnt, heavy:(!!lock && cnt.length>=2)};
+}
 /* 3픽(밴가드)에 세울 내 에이스 — 내 전적 + 메타 */
 function aceInfo(code){
   const h = H[code]; if(!h) return null;
@@ -3021,7 +3066,7 @@ function caseDraft(){
   }
   const list = [];
   for(const k in HM){ const ov=HM[k]; if(ov >= sel || (sel>1 && ov === sel-1)) list.push({m:+k, ov:ov}); }
-  const weakW = (SN < 8) ? 0.30 : 0;
+  const weakW = (SN < 8) ? 0.42 : 0;            // v4.19 : 소표본이면 한 단계 넓은 모집단을 조금 섞는다
   const mineSet = {}; mine.forEach(function(c){ mineSet[c]=1; });
   const allMine = mine.length >= 2;
   const cntw = {}, raw = {}, cntAll = {};
@@ -3049,16 +3094,21 @@ function caseDraft(){
     }
   }
   if(!WT) return null;
-  const K0 = 4;                                 // 스무딩 강도(사전 표본)
+  /* v4.19 : 소표본 완화 — 일치 판수가 적으면 전체 픽 점유율(사전분포) 쪽으로 강하게 당긴다.
+     예전에는 K0=4 고정이라 '4판 중 2회(50%)' 같은 우연 승리가 점유율 27%·리프트 3.0 으로 튀어
+     소표본 특정 픽(카웨릭)이 1위로 쏠렸다(전투 #92552529 5픽 n=4).
+     → 내 픽 동반 가중으로 WT가 커져도 표본 수는 판 단위(SN)로 세는 베이즈 사후평균을 쓴다. */
+  const K0 = 4 + 15*Math.max(0, 1 - SN/16);      // SN 4 → 15.3 · SN 8 → 11.5 · SN 16+ → 4
   const WSH = MDB.WSH || {};
   const share = {}, lift = {}, shareAll = {};
   const useAll = WTA >= 3;                      // 내 픽 전원 동반 판이 3판 이상일 때만
   Object.keys(WSH).forEach(function(c){
     const b0 = WSH[c] || 0;
-    const p = ((cntw[c]||0) + K0*b0) / (WT + K0);
+    const obs = (cntw[c]||0) / WT;               // 가중 점유율(판당)
+    const p = (obs*SN + K0*b0) / (SN + K0);
     share[c] = p;
     lift[c] = b0 > 0.004 ? Math.max(0.2, Math.min(3.0, p/b0)) : 1.0;
-    if(useAll) shareAll[c] = ((cntAll[c]||0) + K0*b0) / (WTA + K0);
+    if(useAll) shareAll[c] = (((cntAll[c]||0)/(WTA||1))*SN + K0*b0) / (SN + K0);
   });
   const order = Object.keys(raw).sort(function(a,b){ return raw[b]-raw[a]; });
   /* 근거 스트립은 '지금 고를 수 있는 카드'만 — 내 픽·프리밴은 제외 */
@@ -3066,7 +3116,7 @@ function caseDraft(){
   (S.myPre||[]).concat(S.oppPre||[]).forEach(function(c){ if(c) hide[c]=1; });
   mine.forEach(function(c){ hide[c]=1; });
   const topPick = order.filter(function(c){ return !hide[c] && H[c]; }).slice(0,4);
-  const conf = Math.min(1, 0.45 + SN/24) * (relaxed ? 0.8 : 1);
+  const conf = Math.min(1, 0.28 + SN/16) * (relaxed ? 0.85 : 1);   // v4.19 : SN 4 → 0.53 · SN 12+ → 1
   CASE = {n:SN, w:WT, wAll:WTA, cnt:cntw, cntRaw:raw, share:share, lift:lift,
           shareAll:useAll ? shareAll : null, lvl:sel, conf:conf, weak:weakW,
           relaxed:relaxed, pbDrop:pbDrop, pre:pre.slice(), mine:mine.slice(), top:topPick,
@@ -3084,10 +3134,15 @@ function caseScoreOf(code, cs){
   const freq = Math.pow(Math.min(1, p/0.40), 0.75);          // 점유율: 그 상대를 이긴 덱의 40%를 만점 기준
   const lf   = Math.max(0, Math.min(1, (lf0-0.75)/1.45));     // 리프트 0.75 → 0, 2.2 이상 → 1
   const tiny = Math.min(1, p/0.06);                          // 1~2판짜리 저빈도 픽의 리프트 과대평가 억제
-  let v = 30*cs.conf*(0.62*freq + 0.38*lf*tiny);
+  /* v4.19 : 고른 판수(SN)와 그 카드의 등장 횟수가 적으면 근거 자체를 깎는다 —
+     '4판 중 1~2판'으로 추천 1위가 되지 않게(전투 #92552529 5픽). */
+  const nDamp = Math.min(1, 0.40 + cs.n/14);                 // n=4 → 0.69 · n=9 → 1
+  const obsN = (cs.cntRaw[code]||0);
+  const obsDamp = (cs.n >= 12 || obsN >= 3) ? 1 : (0.62 + 0.12*obsN);   // 1판 0.74 · 2판 0.86
+  let v = 30*cs.conf*nDamp*obsDamp*(0.62*freq + 0.38*lf*tiny);
   if(!(cs.cntRaw[code]||0) && (cs.cnt[code]||0) < 0.6 && cs.n >= 6){
     /* 유사 상대를 이긴 덱에 한 번도 없는 카드 — 이 상대에게는 이긴 조합이 아니다 */
-    v = -(3.0 + Math.min(5.0, cs.n/8))*cs.conf;
+    v = -(3.0 + Math.min(5.0, cs.n/8))*cs.conf*nDamp;
   } else if(p > 0 && p < 0.035){
     v = Math.min(v, 4.0*cs.conf) - 2.0;                      // 1~2판만 나온 카드
   }
@@ -3667,6 +3722,7 @@ function scorePick(code, opts){
       why.push({w:10.0, hot:1, case:1,
         t:'<b>실전 이긴 덱</b> — <b>'+fn+'</b> 상대를 이긴 '+cs.n+'판 중 <b>'+(cs.cntRaw[code]||0)+'회</b> 선택('
           + Math.round(100*(cs.cntRaw[code]||0)/Math.max(1,cs.n)) + '%)'+lfTxt
+          + (cs.n < 6 ? ' <b>· 표본 '+cs.n+'판 — 참고</b>' : '')
           + (cs.mine.length ? ' · 내 픽 동반 가중' : '')});
     } else if(caseV <= -2.5){
       why.push({w:9.0, warn:1, case:1,
@@ -3791,6 +3847,50 @@ function scorePick(code, opts){
   if(foe && foe.length){
     const artB=artPick(code, foe);
     if(artB && artB.v){ add('art', Math.min(2.2, artB.v)); why.push({w:3.8, hot:1, art:1, t:artB.msg}); }
+  }
+  /* ── v4.19 : 상대 기믹 벽 — 단일 지정 불가(아룬카 인왕서기) + 반격 벽 ──
+     이 판에서 필요한 건 '1:1 승률이 좋은 카드'가 아니라 '실제로 벽을 뚫는 메인 딜러'다.
+     봉인(패시브 차단)·바반격(반격 면역)·강화해제(보호막)·고정피해·관통 보유 딜러를 올리고,
+     파훼 기믹이 없는 딜러는 광역 반격을 맞으므로 내린다.
+     4~5픽에서는 '최종 밴 1명이 들어와도 파훼 메인 딜러가 2명 남는가'까지 본다. */
+  const WALL = foe.length ? gimmickWall(foe) : null;
+  if(WALL && st && st.t==='pick' && st.s==='my' && st.i>=2){
+    const bp = bypassOf(code, foe);
+    const isMain = mainFire(code);
+    const isFireCard = !!fireOf(h);
+    const late = st.i >= 3;
+    const picks = (S.my||[]).filter(Boolean);
+    const mainN = picks.filter(function(c){ return mainFire(c); }).length;
+    const wpN = picks.filter(function(c){ return mainFire(c) && !!bypassOf(c, foe); }).length;
+    const needMain = mainN < 2;                // 최종 밴 1명을 빼고도 메인 딜러 2명이 남는가
+    const needW = wpN < 3;                     // 그 2명이 벽을 뚫는 딜러인가
+    if(isMain && bp){
+      const v = (WALL.lock ? 3.2 : 2.2) + (late ? 1.4 : 0.4) + (needMain ? 2.6 : 0) + (needW ? 1.2 : 0);
+      add('wall', v);
+      why.push({w:6.0+v, hot:1, wall:1,
+        t:'<b>기믹 벽 파훼 메인 딜러</b> — '+(WALL.lock ? '인왕서기(단일 지정 불가)·' : '')
+          + '반격 벽 앞에서 <b>'+bp+'</b> 기믹으로 딜이 들어갑니다'
+          + (late&&needMain ? ' · 밴 1명 뒤에도 메인 딜러 '+(mainN+1)+'명 유지' : '')});
+    } else if(isMain){
+      add('wall', -((WALL.lock ? 3.4 : 2.4) + (late ? 1.4 : 0) + (needMain ? 1.6 : 0)));
+      why.push({w:3.6, warn:1, wall:1,
+        t:'파훼 기믹 없음 — '+(WALL.lock ? '아룬카가 살아 있는 동안 단일 점사가 막히고 ' : '')
+          + '광역은 반격을 맞습니다(봉인·비반격·강화해제·관통 필요)'});
+    } else if(isFireCard){
+      /* 브루저·서포터 화력으로는 이 벽을 뚫지 못한다 — 지금은 메인 딜러가 필요 */
+      if(needMain){
+        add('wall', -2.8);
+        why.push({w:3.4, warn:1, wall:1,
+          t:'지금 필요한 건 <b>메인 딜러</b>입니다 — '+(WALL.lock ? '아룬카·' : '')+'반격 벽 앞에서 브루저·서포터 화력으로는 밴 뒤 딜이 남지 않습니다'});
+      } else if(bp && needW){
+        add('wall', 1.2);
+        why.push({w:3.0, hot:1, wall:1, t:'<b>'+bp+'</b>로 '+(WALL.lock ? '아룬카 인왕서기' : '반격 벽')+'을 끄는 카드'});
+      }
+    } else if(bp && WALL.lock && needW){
+      add('wall', 1.0);
+      why.push({w:2.8, hot:1, wall:1,
+        t:'<b>'+bp+'</b>로 아룬카 인왕서기(단일 지정 차단)를 끄는 카드 — 딜러의 점사 길을 엽니다'});
+    }
   }
   // ── 4:4 화력(딜러/브루저) 확보 ──
   //  v4.13 : 4~5픽은 '최종 밴 1명이 딜러에 들어와도 남는 화력(worst)' 기준.
@@ -3920,7 +4020,7 @@ function scorePick(code, opts){
     let light = 0, hard = 0;
     Object.keys(P).forEach(function(k){
       const v = P[k]; if(!v || k==='case') return;
-      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars'){
+      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall'){
         hard += (v < 0) ? v : v*0.55;                 // 밸런스·안티 시너지 감점은 그대로
         return;
       }
@@ -6022,7 +6122,7 @@ function killTag(code){
   /* ① 이 판의 특수 조건 — 붙는 이유가 명확한 것부터 */
   if(code==='c2181') return '성역 전';
   if(code==='c1153') return '속도고정';
-  if(hasCond(code,'target_lock')) return '광역 필요';
+  if(hasCond(code,'target_lock')) return '인왕서기';        // v4.19 : '광역 필요'가 아니라 '아룬카만 단일 가능'
   if(hasCond(code,'revive_block')) return '부활봉쇄';
   if(hasCond(code,'share_ignore')||hasCond(code,'ignore_share2')) return '분배무시';
   if(hasCond(code,'dmg_share')) return '분배';
@@ -6136,8 +6236,13 @@ function briefTaboo(p, mine, foe){
   const cf = function(k){ return foe.some(function(c){ return hasCond(c,k); }); };
   const firstFoe = function(k){ return foe.filter(function(c){ return hasCond(c,k); })[0]; };
   if(cf('target_lock')){
+    /* v4.19 : '광역으로만' 권하면 아래 반격 주의와 충돌한다 — 아룬카 자체를 끄는 순서로 정리 */
     const c = firstFoe('target_lock');
-    return nmOf(c)+' 인왕서기 — 나를 제외한 아군이 단일 대상 지정 불가, 광역으로만';
+    const cntN = (foe||[]).filter(function(x){ return H[x] && (hasCond(x,'counter') || (H[x].tag||[]).indexOf('반격')>=0); }).length;
+    const seal = (mine||[]).some(function(x){ return findSlot(x,'봉인') || hasCond(x,'seal'); });
+    return nmOf(c)+' 인왕서기 — 나머지 단일 지정 불가 → '
+      + (seal ? '봉인·처치 먼저' : '처치 먼저(봉인 없음)')
+      + (cntN ? ' · 광역은 반격' : ' · 광역으로만');
   }
   if(cf('revive_block') && mine.some(function(c){ return tagHas(H[c],'부활') || hasCond(c,'revive'); }))
     return nmOf(firstFoe('revive_block'))+' 부활·불사 봉쇄 — 되살리기 금지';
@@ -6247,6 +6352,12 @@ function briefFrom(p){
   const axF = myAxisRisk();
   const fireBits = [];
   if(fs.final < 2) fireBits.push('확실한 화력 '+fs.final+'명');
+  /* v4.19 : 상대 기믹 벽(인왕서기·반격)이 있으면 '벽을 뚫는 메인 딜러' 수로 본다 */
+  const WALLb = gimmickWall(foe);
+  if(WALLb){
+    const wf = myFinal4().filter(function(c){ return mainFire(c) && !!bypassOf(c, foe); }).length;
+    if(wf < 2) fireBits.push((WALLb.lock ? '벽 파훼 딜러 ' : '반격 파훼 딜러 ')+wf+'명');
+  }
   if(axF.careN === 0) fireBits.push('케어(회복·해제) 0명');
   const fire = fireBits.length ? (fireBits.join(' · ') + ' — 최종 밴에 한 축이 묶이면 말립니다') : '';
   return {place:place, opener:opener, soul:soul, kill:kill, taboo:taboo, fire:fire, anti:anti,
@@ -7466,11 +7577,11 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
     scorePreban:scorePreban, scoreOppPre:scoreOppPre, preSplitFor:preSplitFor, preBanPct:preBanPct, prePairN:prePairN, recentPickPct:recentPickPct, recentWin:recentWin, recentBanPct:recentBanPct,
     scoreBan:scoreBan, banThreat:banThreat, banToRec:banToRec, tagEdges:tagEdges, muWR:muWR, banTargets:banTargets, roleOf:roleOf, get EXTRA(){return EXTRA;},
     pStat:pStat, get FIT(){return FIT;}, setFit:function(v){ FIT.on=!!v; try{localStorage.setItem('e7rta.fit', FIT.on?'1':'0');}catch(e){} renderFit(); renderAll(); },
-    playerBadge:playerBadge, deckThreat:deckThreat, fireOf:fireOf, fireStatus:fireStatus, fireCount:fireCount, aceInfo:aceInfo, myCore:myCore, scorePick:scorePick, caseDraft:caseDraft, get MDB(){return MDB;}, get player(){return playerStats;}, get SKP(){return SKP;}, skHas:skHas, skSkill:skSkill, skSkillLabel:skSkillLabel, elDiff:elDiff, skillClash:skillClash, elementClash:elementClash, targetRank:targetRank, skPassive:skPassive, skF:skF, targetReason:targetReason, turnPlan:turnPlan, get fitOn(){return fitOn();}, roleModel:roleModel, rmCombo:rmCombo, rmTriple:rmTriple, rmPrebanN:rmPrebanN, rmModels:rmModels, DEFAULT_UNOWNED:DEFAULT_UNOWNED, applyDefaultUnowned:applyDefaultUnowned, get missing(){return S.missing;}, patch:patOf, get PATD(){return PATD;}, setTab:setTab, get tab(){return TAB;}, teamEstimate:teamEstimate, renderMobCheck:renderMobCheck, renderMobBar:renderMobBar, mobTurn:mobTurn,
+    playerBadge:playerBadge, deckThreat:deckThreat, fireOf:fireOf, fireStatus:fireStatus, fireCount:fireCount, aceInfo:aceInfo, myCore:myCore, scorePick:scorePick, caseDraft:caseDraft, caseScoreOf:caseScoreOf, bypassOf:bypassOf, mainFire:mainFire, gimmickWall:gimmickWall, get MDB(){return MDB;}, get player(){return playerStats;}, get SKP(){return SKP;}, skHas:skHas, skSkill:skSkill, skSkillLabel:skSkillLabel, elDiff:elDiff, skillClash:skillClash, elementClash:elementClash, targetRank:targetRank, skPassive:skPassive, skF:skF, targetReason:targetReason, turnPlan:turnPlan, get fitOn(){return fitOn();}, roleModel:roleModel, rmCombo:rmCombo, rmTriple:rmTriple, rmPrebanN:rmPrebanN, rmModels:rmModels, DEFAULT_UNOWNED:DEFAULT_UNOWNED, applyDefaultUnowned:applyDefaultUnowned, get missing(){return S.missing;}, patch:patOf, get PATD(){return PATD;}, setTab:setTab, get tab(){return TAB;}, teamEstimate:teamEstimate, renderMobCheck:renderMobCheck, renderMobBar:renderMobBar, mobTurn:mobTurn,
     openHist:openHist, exitHist:exitHist, histApply:histApply, histRecs:computeRecsAt, renderHist:renderHist, stateBeforeStep:stateBeforeStep,
     get histView(){return HISTVIEW;}, formationPlan:formationPlan, placeLine:placeLine, formationFit:formationFit, condPick:condPick, skillHasAny:skillHasAny, fPref:fPref, fKit:fKit, condOf:condOf, hasCond:hasCond, condLine:condLine, condRowHTML:condRowHTML, get FORM(){return FORM;}};
 })();
 </script>
 </body>
 </html>
-<!-- build: v4.18 2026-11-29 (영웅 선택창 빨간 ✕ 제거 · 상대 차례엔 미보유 흐림도 없음 / v4.17: 프리밴 환경 제외 + 내 조합·상대 조합 동시 고려 / 개전 소울 판정 / 4:4 예상 승률 50% 보정) -->
+<!-- build: v4.19 2026-11-29 (소표본 caseDraft 신뢰도 감쇠(K0·판 단위 사후평균) / 상대 기믹 벽(인왕서기+반격) 대응 점수·2딜러 유지 / 브리핑 점사·금기 모순 제거 / v4.18: 영웅 선택창 빨간 ✕ 제거 · 상대 차례 미보유 흐림 없음 / v4.17: 프리밴 환경 제외 + 내·상대 조합 동시 고려 / 개전 소울 판정 / 4:4 예상 승률 50% 보정) -->
