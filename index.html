@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.20 · VLSI 전적 맞춤</title>
+<title>에픽세븐 실레나 밴픽 v4.21 · VLSI 전적 맞춤</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1161,7 +1161,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.20</span></b><span id="subTitle">VLSI 맞춤 · 최신 실전</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.21</span></b><span id="subTitle">VLSI 맞춤 · 최신 실전</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -1304,7 +1304,8 @@ button{font-family:inherit}
         · <b>이 판의 프리밴 환경</b>: 내 프리밴·상대 프리밴 영웅이 승리 팀이나 패배 팀에 있는 과거 판은 <b>빼고</b> 셉니다. 프리밴된 영웅이 활약한 판의 덱은 지금 만들 수 없기 때문입니다(프리밴을 지킨 표본이 3판 미만일 때만 최소 폴백, 신뢰도 감점).<br>
         · <b>내 조합 + 상대 조합 동시</b>: <b>내가 이미 뽑은 픽까지 같이 쓴 승리 덱</b>은 1명당 가중(+0.9, 내 픽 전원이면 +1.2)하고, 내 픽 전원이 승리 팀에 있는 판의 점유율을 따로 섞습니다. 내 픽이 패배 팀에 섞인 판은 감점합니다.<br>
         · 1:1 매치업·카운터·속성/스킬 상성·3픽 밴가드 가치는 <b>동점·표본 부족을 가르는 보조 지표</b>로만 쓰이고, 상대를 이긴 덱에 한 번도 없는 카드는 경고와 함께 순위가 내려갑니다. 딜러/케어 확보처럼 조합을 버리는 선택은 예외로 그대로 감점합니다.</dd>
-        <dt>4:4 예상 승률 (v4.17)</dt><dd>예전 식은 1:1 매치업 평균에서 50%를 기준선으로 빼서, 랭커 표본 평균이 58%인 데이터에서 <b>어떤 조합이든 50% 위</b>로 나왔습니다(전투 #92547414: 실제 16쌍 중 11쌍이 50% 미만인데 52.0%). 지금은 세 지표를 함께 씁니다 — <b>① 랭커 평균(약 58%)을 뺀 상호 매치업 ② 19,438판 실제 팀 맞대결(내 영웅 팀 vs 상대 영웅 팀) ③ 조합 동반 승률(같은 팀으로 함께 뽑혔을 때의 실전 승률)</b>. 세 지표 모두 기준선이 50%라 유불리가 50% 중심으로 잡힙니다.</dd>
+        <dt>4:4 실전 보정 승률 (v4.21)</dt><dd>모델 예상치(est)는 50% 중심 지표라 그대로 보면 항상 50% 위로 나왔습니다. 실제 VLSI 68판(11-08~11-16)에서 모델 평균 49.5% vs 실제 44.1%로 <b>+5.4p 낙관</b>이었고, 최근 업로드 15패도 14판이 51~56%로 표시됐습니다. 그래서 화면 숫자는 <b>내 실적 기준선(44.1%) + 모델 에지×0.9</b>로 보정해 보여 줍니다. 모델 원값은 밴 정렬·비교에만 씁니다.</dd>
+<dt>4:4 예상 승률 (v4.17)</dt><dd>예전 식은 1:1 매치업 평균에서 50%를 기준선으로 빼서, 랭커 표본 평균이 58%인 데이터에서 <b>어떤 조합이든 50% 위</b>로 나왔습니다(전투 #92547414: 실제 16쌍 중 11쌍이 50% 미만인데 52.0%). 지금은 세 지표를 함께 씁니다 — <b>① 랭커 평균(약 58%)을 뺀 상호 매치업 ② 19,438판 실제 팀 맞대결(내 영웅 팀 vs 상대 영웅 팀) ③ 조합 동반 승률(같은 팀으로 함께 뽑혔을 때의 실전 승률)</b>. 세 지표 모두 기준선이 50%라 유불리가 50% 중심으로 잡힙니다.</dd>
         <dt>소울번 안내 (v4.17)</dt><dd>개전 소울 공급원(<b>타그헬의 고서를 낀 마도사</b> 또는 <b>레테의 첫 소울번 무료</b>)이 없으면 1턴 소울번은 불가능합니다. 그때는 1턴 소울번을 권하지 않고 <b>‘개전 소울 없음 — 2턴(20소울은 3턴)’</b>처럼 실제 타이밍을 알려 줍니다. 하르세티처럼 마도사여도 심연의 왕관을 끼는 카드는 공급원으로 세지 않습니다.</dd>
         <dt>기믹 태그</dt><dd>공식 영웅 스킬 설명(epic7db)에서 뽑은 태그. 추천 이유의 상성 판단에 사용합니다.</dd>
       </dl>
@@ -2660,6 +2661,45 @@ function mySlotsLeft(){ return S.my.filter(x=>!x).length; }
    · 프리밴은 '내 주력 덱을 실제로 잡는 카운터' + 랭커 프리밴을 결합
    · 3픽(밴가드) = 내 에이스 보호 / 4·5픽 = 1픽 밴 대비 딜러 확보 */
 const PSS = (playerStats && playerStats.heroes) ? playerStats.heroes : {};
+/* ════════════════════════════════════════════════════════════════════
+   v4.21 : 실전 보정 승률 — "항상 50% 위인데 진다"의 마지막 조각
+   근거: VLSI 실제 전적 68판(2026-11-08~11-16, work/vlsi_battles.json 재집계)
+     · 모델 4:4 예상 승률 평균 49.5% vs 실제 승률 44.1% → +5.4p 낙관
+     · 구간별로도 실제가 4~15p 낮다 (모델 52~54% 구간 → 실제 44%)
+     · 최근 업로드 15패: 14판이 51.5~55.9%로 표시됐고 전부 패배
+   → 화면의 확률은 내 실적 기준선(base)에 모델 에지(est-50)의 0.9배를 얹어 보여 준다.
+     모델값(est)은 밴 정렬·비교용으로 그대로 두고, 사람이 읽는 숫자만 보정한다. */
+const CAL = {base: (playerStats && playerStats.wr) ? playerStats.wr : 50, slope: 0.90,
+             n: 68, modelAvg: 49.53, actAvg: 44.1};
+function calEstimate(est){
+  if(est==null) return {p:null, base:CAL.base, edge:null};
+  const p = Math.max(18, Math.min(78, CAL.base + (est-50)*CAL.slope));
+  return {p:p, base:CAL.base, edge:p-est};
+}
+function calLabel(p){
+  if(p==null) return '';
+  if(p>=53) return '우위';
+  if(p>=49) return '근소 우위';
+  if(p>=45) return '반반 이하';
+  if(p>=40) return '불리';
+  return '매우 불리';
+}
+/* v4.21 : 내가 진 38판에서 그 카드가 낸 것 — [판수, 평균 피해, MVP 수]
+   (적 팀 기준 · 2026-11-08~11-16 68판 실측. 표본 5판 이상만) */
+const ECARRY = {c2007:[11,26087,4], c1073:[5,20558,4], c2185:[9,20087,4], c1168:[8,16428,1],
+                c2001:[7,14843,1], c1192:[8,14723,2], c1172:[5,13872,4], c5033:[5,12789,1],
+                c1133:[6,12245,1]};
+function ecarryIdx(code){
+  const e = ECARRY[code]; if(!e) return 0;
+  return (0.08*e[1]/1000 + 0.25*e[2]) * Math.min(1, e[0]/8);
+}
+const MYREC = {c2124:[35,15], c2007:[28,13], c2053:[27,12], c1073:[23,10], c2131:[28,11],
+               c1183:[27,14], c2185:[26,10], c5147:[20,9], c1172:[18,10], c2079:[19,9],
+               c1153:[14,8], c6005:[16,10], c1176:[12,5], c1133:[12,5], c5112:[9,3]};
+function myRec(code){
+  const r = MYREC[code]; if(!r || r[0] < 8) return null;
+  return {n:r[0], w:r[1], wr:100*r[1]/r[0]};
+}
 /* v4.5.4 : 기본값 OFF (사용자 지시).
    v4.5.3 이하는 기본이 ON이어서 저장값 '1'이 '기본값'인지 '직접 켠 값'인지 구분되지 않는다.
    그래서 v4.5.4 첫 실행에서 1회만 OFF로 맞추고(마이그레이션 표시), 그 뒤 사용자가 헤더의
@@ -4411,8 +4451,8 @@ function banMini(rows, side){
   return '<div class="mini2" data-banmini="'+side+'">'+rows.map(function(r,i){
     const h=H[r.code];
     const tag = side==='my'
-      ? '<b>'+pc(r.est)+'%</b>'
-      : '<b class="dn">'+pc(r.est)+'%</b>';
+      ? '<b>'+pc(calEstimate(r.est).p)+'%</b>'
+      : '<b class="dn">'+pc(calEstimate(r.est).p)+'%</b>';
     const tip = esc(h.name)+' — '+(side==='opp'?'잘리면 내 승률(위협 +'+fmt(r.threat||0)+')':'밴 뒤 내 승률(위협 +'+fmt(r.threat||0)+')')+' · 참고용 목록입니다';
     return '<div class="row" title="'+tip+'"><i>'+(i+1)+'</i>'
       + '<img src="'+IMG(h.code)+'" alt="" onerror="this.style.visibility=\'hidden\'">'
@@ -4425,10 +4465,12 @@ function banCardHTML(r, side, histCode){
   const hist = typeof histCode==='string';             // v4.11 : 복기 모드
   const isSel = hist && histCode===r.code;
   const cls = 'bc'+one+(side==='opp'?' opp':'')+(isSel?' sel':'');
+  /* v4.21 : 화면 숫자는 실전 보정값(모델 원값은 정렬에만 쓴다) */
+  const showEst = function(v){ return calEstimate(v).p; };
   const main = side==='my'
-    ? '<span class="sc">'+pc(r.est)+'%<small>밴 뒤 내 승률</small></span>'
-    : '<span class="sc">'+pc(r.est)+'%<small>잘리면 내 승률</small></span>';
-  const dlt = (r.delta>=0? '+':'')+pc(r.delta)+'p';
+    ? '<span class="sc">'+pc(showEst(r.est))+'%<small>밴 뒤 내 승률</small></span>'
+    : '<span class="sc">'+pc(showEst(r.est))+'%<small>잘리면 내 승률</small></span>';
+  const dlt = (r.delta>=0? '+':'')+pc(r.delta*CAL.slope)+'p';
   /* v4.6.1 : 순위가 예상 승률만으로 정해지지 않으므로 배지도 위협을 함께 본다 */
   const tv = 0.35*(r.threat||0);
   const risk = side==='opp'
@@ -4699,6 +4741,11 @@ function banThreat(side, code){
     if(T.skl){ p.skl=Math.min(2.6, T.skl*0.7); b+=p.skl; }                     // v4.7 : 내 픽 스킬·패시브 무력화
     const arT=artThreat(code);                                              // v4.8 : 상대 주력 아티팩트 변수
     if(arT.v){ p.art=Math.min(1.2, arT.v); b+=p.art; }
+    /* v4.21 : 실전 캐리 — 내가 진 38판에서 실제로 나를 죽인 카드(평균 피해·MVP).
+       카운터 지표가 없어도 화력을 내는 카드(빌트레드·카웨릭·리안나·리나크·라스·하루)를
+       밴 후보 위로 올린다. 최대 +1.8. */
+    const cryV = ecarryIdx(code);
+    if(cryV>0){ p.carry=Math.min(1.8, cryV*1.4); b+=p.carry; }
     p.muWith=T.muWith||null;
   } else {
     const h=H[code], foes=enemiesState();
@@ -5151,7 +5198,11 @@ function recCard(r, idx, rec){
 function teamEstimate(){
   const mine = sortedSet(S.my.filter(c=>c && c!==S.oppBan));
   const foe  = sortedSet(S.opp.filter(c=>c && c!==S.myBan));
-  return setEstimate(mine, foe);
+  const e = setEstimate(mine, foe);
+  /* v4.21 : 화면·브리핑에 쓰는 '실전 보정' 확률을 함께 담는다(est는 모델 원값 그대로) */
+  const c = calEstimate(e.est);
+  e.cal = c.p; e.calBase = c.base; e.calEdge = c.p - e.est; e.calLabel = calLabel(c.p);
+  return e;
 }
 /* ---------------- v4.5.3 : 4:4 배치 · 쌀 운영 방향 ----------------
    밴픽이 끝난 4:4에서 "누가 앞 · 누가 뒤 · 누구부터 끊을지"를 태그·직업 데이터로 한 장에 정리한다. */
@@ -6513,7 +6564,23 @@ function briefFrom(p){
   }
   if(axF.careN === 0) fireBits.push('케어(회복·해제) 0명');
   const fire = fireBits.length ? (fireBits.join(' · ') + ' — 최종 밴에 한 축이 묶이면 말립니다') : '';
-  return {place:place, opener:opener, soul:soul, kill:kill, taboo:taboo, fire:fire, anti:anti,
+  /* ⑦ v4.21 : 실전 위험 — 상대 캐리(내 패배에서 실제 화력) + 내 실제 출전 성적이 낮은 카드 */
+  let risk = '';
+  const car = foe.filter(function(c){ return ECARRY[c] && ECARRY[c][0] >= 5; })
+                 .sort(function(a,b){ return ecarryIdx(b)-ecarryIdx(a); });
+  if(car.length >= 2){
+    risk = '적 캐리 '+car.slice(0,2).map(function(c){
+        return nmOf(c)+'('+ECARRY[c][0]+'판·'+(ECARRY[c][1]/10000).toFixed(1)+'만)'; }).join('·')
+      + ' — 점사·밴 우선';
+  } else if(car.length === 1){
+    risk = '적 캐리 '+nmOf(car[0])+'('+ECARRY[car[0]][0]+'판·'+(ECARRY[car[0]][1]/10000).toFixed(1)+'만) — 먼저 끊기';
+  } else {
+    const low = mine.map(function(c){ return {c:c, r:myRec(c)}; })
+                    .filter(function(x){ return x.r && x.r.wr <= 40; })
+                    .sort(function(a,b){ return a.r.wr-b.r.wr; })[0];
+    if(low) risk = '내 저조 '+nmOf(low.c)+' '+low.r.n+'판 '+low.r.w+'승('+pc(low.r.wr)+'%) — 우선순위 낮춤';
+  }
+  return {place:place, opener:opener, soul:soul, kill:kill, taboo:taboo, fire:fire, anti:anti, risk:risk,
           notos:(foe.indexOf('c2181')>=0), lethe:(mine.indexOf('c5149')>=0)};
 }
 function briefHTML(p){
@@ -6529,6 +6596,7 @@ function briefHTML(p){
     + row('소울번', b.soul)
     + row('킬 순서', b.kill)
     + row('주의·금기', b.taboo, 'warn')
+    + (b.risk ? row('실전 위험', b.risk, 'warn') : '')
     + (b.fire ? row('화력', b.fire, 'warn') : '')
     + '</div>';
 }
@@ -6703,10 +6771,10 @@ function summaryHTML(){
   return '<div style="padding:9px;display:grid;gap:8px">'
     + battlePlanHTML()
     + '<div class="mv">'
-    +   '<div class="mvHead">4:4 예상 <b class="'+(t.est<50?'low':'')+'">'+pc(t.est)+'%</b><span>내 팀 승률</span></div>'
-    +   '<div class="mvBar"><i style="width:'+t.est+'%"></i></div>'
-    +   (t.muAvg!=null? '<div class="mvNote">상호 매치업 '+pc(t.muAvg)+'% (랭커 평균 '+pc(t.muBase)+'% 보정)'
-          +(t.h2h!=null? ' · 실전 맞대결 '+pc(t.h2h)+'%':'')+'</div>' : '<div class="mvNote">표본이 충분한 매치업이 없습니다</div>')
+    +   '<div class="mvHead">4:4 실전 보정 <b class="'+(t.cal<48?'low':'')+'">'+pc(t.cal)+'%</b><span>내 팀 승률 · '+t.calLabel+'</span></div>'
+    +   '<div class="mvBar"><i style="width:'+t.cal+'%"></i></div>'
+    +   '<div class="mvNote">모델 '+pc(t.est)+'% → 내 68판 '+pc(t.calBase)+'% 기준 '+(t.calEdge>=0?'+':'')+pc(t.calEdge)+'p'
+    +     ' · 상호 매치업 '+pc(t.muAvg||0)+'%(랭커 평균 '+pc(t.muBase)+'% 보정)'+(t.h2h!=null? ' · 실전 맞대결 '+pc(t.h2h)+'%':'')+'</div>'
     +   (t.best? '<div class="mvRow good">▲ '+nm(t.best.a)+' vs '+nm(t.best.b)+' '+pc(t.best.wr)+'% <small>('+t.best.n+'판)</small></div>' : '')
     +   (t.worst && t.worst.wr<50? '<div class="mvRow bad">▼ '+nm(t.worst.a)+' vs '+nm(t.worst.b)+' '+pc(t.worst.wr)+'% <small>('+t.worst.n+'판)</small></div>' : '')
     +   '<div class="mvNote">내 조합 동반 승률 '+(t.mySyn!=null?pc(t.mySyn)+'%':'—')+' · 상대 '+(t.opSyn!=null?pc(t.opSyn)+'%':'—')+'</div>'
@@ -7479,11 +7547,10 @@ function renderMobCheck(){
   let html='<div class="mobTurnRow"><span class="pb warn">'+esc(tn[0])+'</span>'+(tn[1]?'<span class="sub">'+esc(tn[1])+'</span>':'')
     + '<span class="sub" style="margin-left:auto">내 '+mine.length+'/5 · 상대 '+foe.length+'/5</span></div>';
   html+='<div class="mv">'
-    + '<div class="mvHead"><b class="'+(t.est<50?'low':'')+'">'+pc(t.est)+'%</b><span>4:4 예상 승률 (내 팀)</span></div>'
-    + '<div class="mvBar"><i style="width:'+Math.max(0,Math.min(100,t.est))+'%"></i></div>'
-    + '<div class="mvNote">'+(t.muAvg!=null ? ('상호 매치업 '+pc(t.muAvg)+'% (랭커 평균 '+pc(t.muBase)+'% 보정)')
-        : '영웅을 더 고를수록 정확해집니다')
-    + (t.h2h!=null ? ' · 실전 맞대결 '+pc(t.h2h)+'%' : '')
+    + '<div class="mvHead"><b class="'+(t.cal<48?'low':'')+'">'+pc(t.cal)+'%</b><span>4:4 실전 보정 승률 · '+t.calLabel+'</span></div>'
+    + '<div class="mvBar"><i style="width:'+Math.max(0,Math.min(100,t.cal))+'%"></i></div>'
+    + '<div class="mvNote">모델 '+pc(t.est)+'% → <b>내 68판 '+pc(t.calBase)+'% 기준 '+(t.calEdge>=0?'+':'')+pc(t.calEdge)+'p</b>'
+    + ' · 상호 매치업 '+pc(t.muAvg||0)+'% / 실전 맞대결 '+pc(t.h2h||0)+'%'
     + ' · 동반 승률 내 '+(t.mySyn!=null?pc(t.mySyn)+'%':'—')+' / 상대 '+(t.opSyn!=null?pc(t.opSyn)+'%':'—')+'</div>'
     + (t.best?'<div class="mvRow good">▲ '+esc(H[t.best.a].name)+' vs '+esc(H[t.best.b].name)+' '+pc(t.best.wr)+'% <small>('+t.best.n+'판)</small></div>':'')
     + (t.worst&&t.worst.wr<50?'<div class="mvRow bad">▼ '+esc(H[t.worst.a].name)+' vs '+esc(H[t.worst.b].name)+' '+pc(t.worst.wr)+'% <small>('+t.worst.n+'판)</small></div>':'')
@@ -7749,4 +7816,4 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 </script>
 </body>
 </html>
-<!-- build: v4.20 2026-11-29 (v4.20: 4:4 예상 승률 조합 동반 착시 교정(50% 수축·±6p 클램프) + 상대 다중 속덱 압박 감점 / 지오 확정 선턴(행게 +20%) 반영 — 리디카 선턴 오판·킬순서 라벨(게이지증가=행게 오독) 수정 / 다중 속덱 상대 3~5픽 정화·면역·반격·봉인 가산 / v4.19: 소표본 caseDraft 감쇠·기믹 벽 대응 / v4.18: ✕ 제거 / v4.17: 프리밴 제외·개전 소울·50% 보정)-->
+<!-- build: v4.21 2026-11-29 (v4.21: 68판 실측 기반 실전 보정 승률(모델 +5.4p 낙관 교정) + 적 캐리(내 패배 피해·MVP) 밴 가중·브리핑 '실전 위험' 줄 / v4.20: 4:4 예상 승률 조합 동반 착시 교정(50% 수축·±6p 클램프) + 상대 다중 속덱 압박 감점 / 지오 확정 선턴(행게 +20%) 반영 — 리디카 선턴 오판·킬순서 라벨(게이지증가=행게 오독) 수정 / 다중 속덱 상대 3~5픽 정화·면역·반격·봉인 가산 / v4.19: 소표본 caseDraft 감쇠·기믹 벽 대응 / v4.18: ✕ 제거 / v4.17: 프리밴 제외·개전 소울·50% 보정)-->
