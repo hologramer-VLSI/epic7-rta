@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.17 · VLSI 전적 맞춤</title>
+<title>에픽세븐 실레나 밴픽 v4.18 · VLSI 전적 맞춤</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -271,7 +271,6 @@ button{font-family:inherit}
 .tile.picked{opacity:.35}
 .tile.gone{opacity:.5}
 .tile.blocked{opacity:.42;cursor:not-allowed}
-.tile.gone::after{content:"✕";position:absolute;right:2px;top:1px;font-size:9px;font-weight:900;color:#ff8095;text-shadow:0 0 4px #000}
 .tile.used{outline:1px solid rgba(255,212,92,.7)}
 .tile .star{position:absolute;left:2px;top:1px;font-size:7px;color:#ffd75e}
 .pickFoot{padding:0 9px 9px;font-size:10px;color:var(--dim);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
@@ -539,8 +538,6 @@ button{font-family:inherit}
 .rc .ava .job-ico{position:absolute;right:1px;bottom:1px;width:13px;height:13px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
 .tile .el-ico{position:absolute;left:2px;top:2px;width:14px;height:14px;filter:drop-shadow(0 1px 2px #000)}
 .tile .job-ico{position:absolute;right:2px;top:2px;width:13px;height:13px;filter:drop-shadow(0 1px 2px #000)}
-.tile.gone::after{content:"✕";position:absolute;right:2px;bottom:2px;top:auto;font-size:10px;font-weight:900;color:#ff8095}
-.tile.gone .job-ico{right:2px;top:20px}
 .chips button{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 6px}
 .chips button .ico{width:14px;height:14px}
 .chips button.on .ico{filter:brightness(1.15)}
@@ -1164,7 +1161,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.17</span></b><span id="subTitle">VLSI 맞춤 · 최신 실전</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.18</span></b><span id="subTitle">VLSI 맞춤 · 최신 실전</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -1268,7 +1265,7 @@ button{font-family:inherit}
           <div class="chips" id="elChips"></div>
           <div class="chips" id="jobChips"></div>
           <div class="grid" id="heroGrid"></div>
-          <div class="pickFoot"><span id="gridCount"></span><span id="gridNote">✕ = 내가 없는 영웅</span></div>
+          <div class="pickFoot"><span id="gridCount"></span><span id="gridNote">흐린 칸은 이미 뽑혀 선택 불가</span></div>
         </div>
       </section>
     </aside>
@@ -6489,7 +6486,8 @@ function renderGrid(){
   const a = activeStep();
   const oppTurn = !!(a && a.s==='opp');
   $('heroGrid').innerHTML = arr.map(function(h){
-    const gone=isMissing(h.code);
+    // 상대 차례에는 내 미보유 여부로 흐리게 표시하지 않는다 (v4.18)
+    const gone=!oppTurn && isMissing(h.code);
     let cls='tile'; if(gone) cls+=' gone'; if(blocked[h.code]) cls+=' blocked';
     return '<button class="'+cls+'" data-hero="'+h.code+'" title="'+esc(h.name)+' · '+elName(h.el)+' '+jobName(h.job)+' · '+statLine(h)+(h.noteFull?' · '+esc(String(h.noteFull).slice(0,140)):'')+(gone?' (내가 없는 영웅)':'')+(blocked[h.code]?' (지금은 선택 불가)':'')+'">'
       + '<span class="ini">'+esc(h.name.slice(0,1))+'</span>'
@@ -6498,7 +6496,7 @@ function renderGrid(){
       + '<span class="cap">'+esc(h.name)+'</span></button>';
   }).join('');
   $('gridCount').textContent = arr.length+' / '+LIST.length+'명';
-  $('gridNote').textContent = oppTurn ? '누르면 상대 기록 · 흐린 칸은 선택 불가' : '✕ = 내가 없는 영웅 · 흐림 = 선택 불가';
+  $('gridNote').textContent = oppTurn ? '누르면 상대 기록 · 흐린 칸은 선택 불가' : '흐린 칸은 이미 뽑혀 선택 불가';
   $('pickHint').textContent = oppTurn ? '누르면 상대 밴픽 기록' : '누르면 지금 칸에 들어감';
 }
 
@@ -7475,4 +7473,4 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 </script>
 </body>
 </html>
-<!-- build: v4.17 2026-11-29 (프리밴 환경 제외 + 내 조합·상대 조합 동시 고려 / 개전 소울 판정 / 4:4 예상 승률 50% 보정) -->
+<!-- build: v4.18 2026-11-29 (영웅 선택창 빨간 ✕ 제거 · 상대 차례엔 미보유 흐림도 없음 / v4.17: 프리밴 환경 제외 + 내 조합·상대 조합 동시 고려 / 개전 소울 판정 / 4:4 예상 승률 50% 보정) -->
