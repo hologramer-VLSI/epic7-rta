@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.19 · VLSI 전적 맞춤</title>
+<title>에픽세븐 실레나 밴픽 v4.20 · VLSI 전적 맞춤</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1161,7 +1161,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.19</span></b><span id="subTitle">VLSI 맞춤 · 최신 실전</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.20</span></b><span id="subTitle">VLSI 맞춤 · 최신 실전</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -1915,12 +1915,16 @@ function targetReason(code, mine, foe){
   if(skHas(code,'im')) return '불사 보유 — 불사 켜지기 전에 봉인/강화해제';
   if(skHas(code,'hl') || roleOf(h)==='힐')
     return harsOn ? '힐·서포트 — 고정피해·행게로 버티는 축, 먼저 끊기' : '힐·서포트 — 회복 차단';
-  if(skHas(code,'cu') || roleOf(h)==='오프너'){
+  /* v4.20 : 'cu'(게이지증가)는 소울 게이지이지 행게가 아니다 — 이 조건 때문에 브루저·누커인
+     후계자 태유까지 '속도 오프너'로 찍혀 킬 순서 이유가 전부 같은 문장이 됐다(#92554006).
+     선턴은 확정 선턴 패시브·순수 오프너·오프너 역할로만 판정한다. */
+  if(isPureOpener(code) || roleOf(h)==='오프너'){
     if(harsOn) return roleOf(h)==='힐'
       ? '행게 지원 — 하르세티 상한 아래에서도 턴을 앞당겨 줌'
       : '행게·딜 축 — 하르세티가 묶은 순서에서 턴을 벌어줌';
-    return '속도 오프너 — 선턴 먼저 차단';
+    return code==='c1133' ? '속도 오프너(행게 +20% 확정 선턴) — 선턴 먼저 차단' : '속도 오프너 — 선턴 먼저 차단';
   }
+  if(tagHas(h,'반격') || hasRowLabel(code,'보호막')) return '반격·보호막 벽 — 관통·봉인으로 먼저';
   if(roleOf(h)==='딜러') return '핵심 딜러 — 최우선 점사';
   const rw = recentWin(h);
   if(rw!=null && rw>=52) return '최근 실전 승률 '+pc(rw)+'% — 상대 조합의 축, 먼저 제거';
@@ -3656,6 +3660,30 @@ function scorePick(code, opts){
     }
   }
 
+  /* ── v4.20 : 상대 다중 속덱(선턴 압박 2명 이상) — 3~5픽에서 턴 탈취·반격·면역·정화 확보 ──
+     느린 눕덱으로 속덱을 받을 때 필요한 카드가 후반 픽에서 딜러·메타 카드에 밀리지 않게 한다. */
+  if(REACT && foe.length >= 2 && idx >= 2){
+    const tsp = speedProfile(foe);
+    if(tsp.threats.length >= 2){
+      const need = tsp.threats.length >= 3 ? 1 : 0.7;
+      let hit = 0, lab = '';
+      if(findSlot(code,'약화해제')){ hit += 1.0; lab = lab || '정화(약화해제)'; }
+      if(anyTag(h,['면역','행게면역'])){ hit += 0.9; lab = lab || '면역'; }
+      if(tagHas(h,'반격')){ hit += 0.9; lab = lab || '반격'; }
+      if(findSlot(code,'봉인') || findSlot(code,'쿨밀기')){ hit += 1.0; lab = lab || '오프너 봉인·쿨밀기'; }
+      if(tagHas(h,'피해분배') || tagHas(h,'보호막')){ hit += 1.0; lab = lab || '받아내기(분배·보호막)'; }
+      if(isPureOpener(code) || effSpd(code) >= 120){ hit += 0.8; lab = lab || '턴 탈취'; }
+      if(hit){
+        const v = Math.min(5.5, 2.0*hit) * need;
+        add('tempo', v);
+        why.push({w:4.4+v, hot:1, tempo:1,
+          t:'상대 선턴 압박 <b>'+tsp.threats.length+'명</b>('+tsp.threats.slice(0,3).map(nmOf).join('·')
+            +') — <b>'+lab+'</b>로 턴을 끊고 버팁니다'});
+      } else if(roleOf(h)==='딜러' && effSpd(code) < 110 && !isDurableFront(code)){
+        add('tempo', -1.4*need);        // 대응도 없이 느린 유리몸은 후반 픽에서 먼저 세우지 않는다
+      }
+    }
+  }
   /* ── v4.13 : 아군 안티 시너지 (피아 구분 없는 필드 효과) ── */
   const asg = antiSynergy(code, mine);
   if(asg){
@@ -4608,14 +4636,40 @@ function setEstimate(mineArr, foeArr){
   const h2h = h2hAvg(mine, foe);
   const mySyn = myCo ? myCo.wr : synOf(mine);
   const opSyn = opCo ? opCo.wr : synOf(foe);
+  /* v4.20 : 조합 동반 승률 착시 교정 — 50% 쪽 수축 + 50% 대비 편차 클램프
+     #92554006 : 상대 속덱(카웨릭·지오·리디카·후계자 태유)은 쌍 표본이 흩어져 opSyn 39.3%가 나왔고,
+     (mySyn 50.4 - opSyn 39.3) = +11.1p가 승률에 3.8p 그대로 더해져 58.1%로 부풀었다.
+     → 쌍이 6개 다 모이고 표본이 두꺼울 때만 온전히 반영하고, 한쪽 편차는 ±6p로 자른다. */
+  const coRel = function(c){
+    if(!c) return 0;
+    const pairRel = Math.min(1, (c.pairs||0)/6);          // 4명 조합 = 6쌍
+    const nRel    = Math.min(1, (c.n||0)/300);            // 가중 표본
+    return Math.sqrt(Math.max(0.05, pairRel)) * (0.4 + 0.6*nRel);
+  };
+  const coDev = function(c){
+    if(!c) return null;
+    const d = Math.max(-6, Math.min(6, c.wr - 50));
+    return d * (0.40 + 0.60*coRel(c));
+  };
+  let coAdj = 0;
+  if(myCo && opCo){
+    const dm=coDev(myCo), dp=coDev(opCo);
+    if(dm!=null && dp!=null) coAdj = Math.max(-2.2, Math.min(2.2, (dm - dp) * 0.24));
+  }
   let est = 50;
-  if(muAvg != null) est += (muAvg - MUBASE) * 0.62;
+  if(muAvg != null) est += (muAvg - MUBASE) * 0.62 * Math.min(1, sn/300);
   if(h2h) est += (h2h.wr - 50) * 0.62 * Math.min(1, h2h.n/200);
-  if(myCo && opCo) est += (myCo.wr - opCo.wr) * 0.34 * Math.min(1, Math.min(myCo.n, opCo.n)/200);
+  est += coAdj;
+  /* v4.20 : 상대 다중 속덱 압박 — 선턴·속도 제어가 내 팀보다 많고 받아치기가 모자라면 감점 */
+  const spdPen = speedPenalty(mine, foe);
+  est += spdPen;
   est = Math.max(30, Math.min(70, est));
   return {est:est, muAvg:muAvg, muBase:MUBASE, sn:sn,
           h2h:(h2h? h2h.wr : null), h2hN:(h2h? h2h.n : 0),
           mySyn:mySyn, opSyn:opSyn, myCoN:(myCo? myCo.n : 0), opCoN:(opCo? opCo.n : 0),
+          coAdj:coAdj, spdPen:spdPen, coRelMy:(myCo?coRel(myCo):0), coRelOp:(opCo?coRel(opCo):0),
+          spdThreatsFoe:speedProfile(foe).threats.length, spdThreatsMine:speedProfile(mine).threats.length,
+          spdAntiMine:speedProfile(mine).anti.length,
           best:best, worst:worst, mine:mine, foe:foe};
 }
 /* 최종 밴 후보: 3픽(밴가드)만 제외한 나머지 4명 */
@@ -5576,11 +5630,78 @@ function elPair(m, f){ return elKo(H[m].el)+'→'+elKo(H[f].el); }
    '선턴 딜러'처럼 중속 딜러를 오프너로 세지 않는다(사용자 지적: 카웨릭은 선턴 보장이 없음). */
 function isPureOpener(code){
   const h=H[code]; if(!h) return false;
+  /* v4.20 : 지오(c1133)는 전투 시작 행게 +20% 패시브 — 기본 속도와 무관하게 실질 선턴이다.
+     (v4.19까지는 카웨릭처럼 '선턴 딜러' 역할을 중속으로 눌러 두는 규칙에 걸려 지오가 빠졌고,
+      그 자리를 가장 빠른 리디카가 '상대 선턴'으로 대신 차지했다 — #92554006) */
+  if(code==='c1133') return true;
   const role=String(h.role||'');
   if(role.indexOf('오프너')>=0) return true;
   if(tagHas(h,'speed')) return true;
   if(tagHas(h,'opener') && spdOf(code)>=115) return true;
   return false;
+}
+/* ════════════════════════════════════════════════════════════════════
+   v4.20 : 선턴·속도 압박 프로필 (setEstimate · battlePlan · scorePick 공용)
+   - 실제 선턴은 기본 속도만으로 정해지지 않는다.
+     · 지오(c1133) : 전투 시작 행게 +20% → 확정 선턴
+     · 하르세티(c1153) : 속도 상한 90% → 턴 순서 고정
+   - 속도 압박 카드(speedThreat): 확정 선턴 + 역할 '선턴/오프너' + 태그 opener/speed
+       + 실효 속도 118 이상 + 1~3스에 행게증가·쿨밀기·침묵 보유
+   - 받아치기(antiSpeed): 선턴 경합(고속·오프너) · 오프너 무력화(봉인·쿨밀기·침묵)
+       · 정화(약화해제·해제) · 받아내기(반격·피해분배·보호막·면역)
+   ════════════════════════════════════════════════════════════════════ */
+function hasRowLabel(code, lab){
+  for(let i=1;i<=3;i++){ if(slotK(code,i).indexOf(lab)>=0) return i; }
+  return 0;
+}
+function speedThreat(code){
+  const h=H[code]; if(!h) return 0;
+  const r=String(h.role||'');
+  let v=0;
+  if(code==='c1133') v+=2;                                   // 확정 선턴(행게 +20%)
+  if(code==='c1153') v+=2;                                   // 턴 순서 고정
+  if(r.indexOf('선턴')>=0) v+=1;
+  if(r.indexOf('오프너')>=0) v+=1;
+  if(tagHas(h,'opener')) v+=1;
+  if(tagHas(h,'speed')) v+=1;
+  if(effSpd(code)>=118) v+=1;
+  if(hasRowLabel(code,'행게증가') || hasRowLabel(code,'쿨밀기') || hasRowLabel(code,'침묵')) v+=1;
+  /* v4.20 : 베로니카(c1150) — 전투 시작 행게증가 패시브로 1턴을 앞당긴다(불사 해제 겸) */
+  if(hasCond(code,'turn_start') && hasCond(code,'cr_up')) v+=1;
+  return v;
+}
+function turnScore(code){
+  return effSpd(code) + (code==='c1133' ? 26 : 0) + (code==='c1153' ? 20 : 0);
+}
+function antiSpeed(code){
+  const h=H[code]; if(!h) return 0;
+  let v=0;
+  if(isPureOpener(code) || code==='c1153' || effSpd(code)>=118) v+=1;      // 선턴 경합
+  if(findSlot(code,'봉인') || findSlot(code,'쿨밀기') || findSlot(code,'침묵')) v+=1;  // 오프너 무력화
+  if(findSlot(code,'약화해제') || findSlot(code,'해제')) v+=1;              // 정화
+  if(tagHas(h,'반격') || tagHas(h,'피해분배') || tagHas(h,'보호막') || anyTag(h,['면역','행게면역'])) v+=1;
+  return v;
+}
+function speedProfile(team){
+  const t=(team||[]).filter(function(c){ return c && H[c]; });
+  const threats=t.filter(function(c){ return speedThreat(c)>=2; })
+                  .sort(function(a,b){ return turnScore(b)-turnScore(a); });
+  const firsts=t.filter(function(c){ return c==='c1133' || c==='c1153'; });
+  const anti=t.filter(function(c){ return antiSpeed(c)>=2; });
+  const top=t.slice().sort(function(a,b){ return turnScore(b)-turnScore(a); })[0]||null;
+  return {n:t.length, threats:threats, firsts:firsts, anti:anti, top:top};
+}
+/* 상대 속도 압박 - 내 대응 = 감점. 상대에게 확정 선턴이 있고 내 최고 속도가 그보다 느리면 한 번 더. */
+function speedPenalty(mine, foe){
+  const F=speedProfile(foe), M=speedProfile(mine);
+  const gap=F.threats.length - M.threats.length;
+  if(gap<=0) return 0;
+  const uncovered=Math.max(0, gap - Math.floor(M.anti.length/2));
+  if(!uncovered && !F.firsts.length) return 0;
+  let pen = -0.85 * (gap>=3?1.5:1) * Math.min(2, uncovered);
+  if(F.firsts.length && M.top && turnScore(F.firsts[0]) > turnScore(M.top)) pen -= 0.5;
+  pen = Math.max(-2.6, Math.min(0, pen));
+  return Math.round(pen*100)/100;
 }
 const ATK_DEBUFF = ['쿨밀기','봉인','강화해제','약화해제','행게감소','침묵','기절','도발','회복불가','방어력감소'];
 function slotIsAtkDebuff(code, i){
@@ -5764,17 +5885,20 @@ function actionOn(mine, targets, actor){
 function openerPlan(mine, foe, route, frontCode){
   /* v4.13 : 기본 속도 + 속도셋 착용률 + 선턴 패시브로 양 팀 8명을 실제로 비교 */
   const score0 = function(c){ return effSpd(c) + spdBonus(c); };
-  const byMe=mine.filter(function(c){ return H[c]; }).sort(function(a,b){ return score0(b)-score0(a); });
-  const byFoe=foe.filter(function(c){ return H[c]; }).sort(function(a,b){ return score0(b)-score0(a); });
+  /* v4.20 : 선턴은 기본 속도 순서가 아니다 — 지오(행게 +20%)·하르세티(상한 90%)는 확정 선턴이고,
+     리디카(120)처럼 빠르기만 한 딜러를 '상대 선턴'으로 부르지 않는다(#92554006 오판). */
+  const turn0 = function(c){ return turnScore(c); };
+  const byMe=mine.filter(function(c){ return H[c]; }).sort(function(a,b){ return turn0(b)-turn0(a); });
+  const byFoe=foe.filter(function(c){ return H[c]; }).sort(function(a,b){ return turn0(b)-turn0(a); });
   const me=byMe[0], op=byFoe[0];
-  const myOpn=(mine.filter(isPureOpener).sort(function(a,b){ return spdOf(b)-spdOf(a); }))[0]||null;
-  const foeOpn=(foe.filter(isPureOpener).sort(function(a,b){ return spdOf(b)-spdOf(a); }))[0]||op;
-  const sp=me?Math.round(score0(me)):0, osp=op?Math.round(score0(op)):0, fsp=foeOpn?Math.round(score0(foeOpn)):0;
+  const myOpn=(mine.filter(isPureOpener).sort(function(a,b){ return turn0(b)-turn0(a); }))[0]||null;
+  const foeOpn=(foe.filter(isPureOpener).sort(function(a,b){ return turn0(b)-turn0(a); }))[0]||op;
+  const sp=me?Math.round(score0(me)):0, osp=op?Math.round(score0(op)):0, fsp=foeOpn?Math.round(turn0(foeOpn)):0;
   const lines=[];
   const targets=route.concat(foe.filter(function(c){ return !route.some(function(r){ return r.code===c; }); })
     .map(function(c){ return {code:c, name:nmOf(c)}; }));
   /* 선턴 판정 — 내 순수 오프너가 없으면 중속 딜러의 선턴을 가정하지 않는다 */
-  const lead = myOpn ? score0(myOpn) >= fsp : (sp >= fsp + 3);
+  const lead = myOpn ? turn0(myOpn) >= fsp : (sp >= fsp + 3);
   const act = actionOn(mine, targets, me);
   if(lead){
     if(sp && fsp) lines.push('선턴 <b>'+esc(nmOf(me))+'</b>('+sp+') — 상대 최고속 '+esc(nmOf(op))+'('+osp+')보다 '+(sp-osp>0? (sp-osp)+' 빠름':'같음, 장비 속도로 갈립니다'));
@@ -5785,9 +5909,16 @@ function openerPlan(mine, foe, route, frontCode){
       lines.push('역속성 상대뿐이라 1턴 디버프·쿨밀기는 빗나갑니다 — 버프·회복으로 준비하고 2턴에 화력');
     }
   } else {
-    const cmp = fsp>sp ? ('내 최고속 '+esc(nmOf(me))+'('+sp+')보다 '+(fsp-sp)+' 빠릅니다')
-                       : ('내 최고속 '+esc(nmOf(me))+'('+sp+')와 비슷해 선턴 보장이 없습니다');
-    lines.push('선턴 열세 — 상대 오프너 '+esc(nmOf(foeOpn))+'('+fsp+')가 '+cmp+' (순수 오프너 대비 열세, 중속 딜러 선턴 가정 금지)');
+    const fbName = (foeOpn==='c1133') ? '전투 시작 행게 +20% — 확정 선턴'
+                 : (foeOpn==='c1153') ? '속도 상한 90% — 턴 순서 고정' : '';
+    if(fbName){
+      lines.push('선턴 열세 — 상대 <b>'+esc(nmOf(foeOpn))+'</b>('+fbName+')가 내 최고속 '
+        + esc(nmOf(me))+'('+sp+')보다 먼저 움직입니다 — 받아낸 뒤 후속 턴에 끊는 순서로');
+    } else {
+      const cmp = fsp>sp ? ('내 최고속 '+esc(nmOf(me))+'('+sp+')보다 '+(fsp-sp)+' 빠릅니다')
+                         : ('내 최고속 '+esc(nmOf(me))+'('+sp+')와 비슷해 선턴 보장이 없습니다');
+      lines.push('선턴 열세 — 상대 오프너 '+esc(nmOf(foeOpn))+'('+fsp+')가 '+cmp+' (순수 오프너 대비 열세, 중속 딜러 선턴 가정 금지)');
+    }
     const gv={피해분배:'피해분배로 첫 턴 피해를 나눠 받기', 보호막:'보호막으로 첫 턴 피해 흘리기',
               회복:'회복으로 첫 턴 버티기', 피해감소:'피해감소로 첫 턴 흘리기', 불사:'불사로 첫 턴 버티기'};
     let guard=pickSlot(mine,['피해분배','보호막','회복','피해감소','불사'],true), gPas=false;
@@ -6235,6 +6366,10 @@ function briefTaboo(p, mine, foe){
   /* v4.12 : 392명 조건 DB — 위치·발동 조건이 이 판의 금기를 바꾸는 경우 먼저 */
   const cf = function(k){ return foe.some(function(c){ return hasCond(c,k); }); };
   const firstFoe = function(k){ return foe.filter(function(c){ return hasCond(c,k); })[0]; };
+  /* v4.20 : 다중 속덱 판정은 여기서 한 번만 — 아래 금기 분기들이 같은 값을 재사용한다 */
+  const spdFoe = (foe||[]).filter(function(c){ return speedThreat(c)>=2; });
+  const spdSil = spdFoe.filter(function(c){ return findSlot(c,'침묵') || findSlot(c,'쿨밀기'); })[0];
+  const spdFB  = spdFoe.filter(function(c){ return c==='c1133' || c==='c1153'; })[0];
   if(cf('target_lock')){
     /* v4.19 : '광역으로만' 권하면 아래 반격 주의와 충돌한다 — 아룬카 자체를 끄는 순서로 정리 */
     const c = firstFoe('target_lock');
@@ -6267,11 +6402,21 @@ function briefTaboo(p, mine, foe){
   const ao = pickSlot(mine,['광역']);
   if(a1.length && ao) return '광역기 금지 — '+nmOf(a1[0])+' 패시브';
   const ai = foe.filter(function(c){ return foeLabs(c)['불사해제']; });
-  if(ai.length && mine.some(function(c){ return skHas(c,'im'); })) return '불사 금지 — '+nmOf(ai[0])+' 해제';
+  if(ai.length && mine.some(function(c){ return skHas(c,'im'); }))
+    return '불사 금지 — '+nmOf(ai[0])+' 해제'
+      + (spdFoe.length>=2 && spdSil ? ' · '+nmOf(spdSil)+' 침묵·쿨밀기 대비' : '');
   const cnt = foe.filter(function(c){ return foeLabs(c)['반격']; });
   if(cnt.length && !pickSlot(mine,['비반격'])) return nmOf(cnt[0])+' 반격 — 광역·다단히트 자제';
   const na = foe.filter(function(c){ return foeLabs(c)['반응:비타격 반응']; });
   if(na.length && pickSlot(mine,['비타격'])) return '비타격 금지 — '+nmOf(na[0])+' 패시브';
+  /* v4.20 : 상대 다중 속덱 — 확정 선턴과 선턴 침묵·쿨밀기를 금기로 짚는다(#92554006).
+     더 강한 금기(인왕서기·노토스·광역·불사·역속성)가 없을 때만 쓴다. */
+  if(spdFoe.length >= 2){
+    const bits = [];
+    if(spdFB) bits.push(nmOf(spdFB)+(spdFB==='c1133' ? ' 확정 선턴(행게 +20%)' : ' 턴 고정'));
+    if(spdSil) bits.push(nmOf(spdSil)+' 침묵·쿨밀기 대비 — 정화·면역 먼저');
+    if(bits.length) return bits.join(' · ');
+  }
   const t1 = p.targets && p.targets[0];
   if(t1 && mine.length && mine.every(function(c){ return elBad(c, t1.code); })) return '내 딜러 역속성 — 50% 빗나감';
   const syn = p.guide && p.guide.synergy;
@@ -6326,8 +6471,16 @@ function briefFrom(p){
   let soul = briefSoul(mine, foe, t1);
   /* ③ 킬 순서 */
   let kill = '';
+  /* v4.20 : 상대 선턴 압박이 2명 이상이면 2순위에 '핵심 딜러'를 넣는다 —
+     오프너만 두 명 나열하면 후계자 태유 같은 실제 화력이 킬 순서에서 빠진다(#92554006). */
+  let t2k = t2;
+  if(speedProfile(foe).threats.length >= 2){
+    const dmg = foe.filter(function(c){ return c!==t1 && H[c] && roleOf(H[c])==='딜러'; })
+                   .sort(function(a,b){ return targetScore(b, mine)-targetScore(a, mine); })[0];
+    if(dmg) t2k = dmg;
+  }
   if(t1) kill = '1 '+nmOf(t1)+'('+killTag(t1)+')';
-  if(t2) kill += ' → 2 '+nmOf(t2)+'('+killTag(t2)+')';
+  if(t2k) kill += ' → 2 '+nmOf(t2k)+'('+killTag(t2k)+')';
   if(!kill) kill = '상대 딜러부터';
   /* ③-b v4.13 : 아군 안티 시너지 — 내 팀 안에서 꺼진 축 */
   let anti = '';
@@ -6400,10 +6553,16 @@ function battlePlan(){
     if(tagHas(th,'control')) return '디버퍼·CC, 먼저 제거';
     return '상대 조합 축, 먼저 제거';
   })();
-  const myOp=mine.filter(function(c){ return tagHas(H[c],'opener')||tagHas(H[c],'speed'); }).length;
-  const opOp=foe.filter(function(c){ return tagHas(H[c],'opener')||tagHas(H[c],'speed'); }).length;
-  const speed = myOp>opOp ? '오프너 우위, 선턴 잡고 시작'
-              : (myOp<opOp ? '속도 열세, 버티며 반각 노리기' : '속도 반반, 상대 오프너 견제');
+  /* v4.20 : 태그 개수가 아니라 실제 선턴(확정 선턴 패시브·실효 속도)으로 판정 —
+     태그만 세면 상대가 오프너 태그 2명일 때 내 124 디에네가 있어도 '속도 열세'로 찍혔다. */
+  const myFB=mine.filter(function(c){ return c==='c1133'||c==='c1153'; })[0];
+  const foeFB=foe.filter(function(c){ return c==='c1133'||c==='c1153'; })[0];
+  const myMax=mine.reduce(function(m,c){ return Math.max(m, effSpd(c)); }, 0);
+  const foeMax=foe.reduce(function(m,c){ return Math.max(m, effSpd(c)); }, 0);
+  const speed = foeFB && !myFB ? '상대 확정 선턴 '+H[foeFB].name+', 받아내고 반각 노리기'
+              : (myFB && !foeFB ? '내 확정 선턴 '+H[myFB].name+', 먼저 눌러 시작'
+              : (myMax >= foeMax + 3 ? '오프너 우위, 선턴 잡고 시작'
+              : (myMax + 3 <= foeMax ? '속도 열세, 버티며 반각 노리기' : '속도 반반, 상대 오프너 견제')));
   const WARN=[['부활','부활 차단'],['회복불가','회복 불가 주의'],['반격','반격 주의'],['추가공격','추가타 주의'],
               ['불사','불사 벗기기'],['기절','기절 CC'],['수면','수면 CC'],['침불','침불'],['침묵','침묵 주의'],
               ['관통','관통 딜'],['소멸','소멸 주의'],['고정피해','고정피해 주의'],
@@ -7577,11 +7736,11 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
     scorePreban:scorePreban, scoreOppPre:scoreOppPre, preSplitFor:preSplitFor, preBanPct:preBanPct, prePairN:prePairN, recentPickPct:recentPickPct, recentWin:recentWin, recentBanPct:recentBanPct,
     scoreBan:scoreBan, banThreat:banThreat, banToRec:banToRec, tagEdges:tagEdges, muWR:muWR, banTargets:banTargets, roleOf:roleOf, get EXTRA(){return EXTRA;},
     pStat:pStat, get FIT(){return FIT;}, setFit:function(v){ FIT.on=!!v; try{localStorage.setItem('e7rta.fit', FIT.on?'1':'0');}catch(e){} renderFit(); renderAll(); },
-    playerBadge:playerBadge, deckThreat:deckThreat, fireOf:fireOf, fireStatus:fireStatus, fireCount:fireCount, aceInfo:aceInfo, myCore:myCore, scorePick:scorePick, caseDraft:caseDraft, caseScoreOf:caseScoreOf, bypassOf:bypassOf, mainFire:mainFire, gimmickWall:gimmickWall, get MDB(){return MDB;}, get player(){return playerStats;}, get SKP(){return SKP;}, skHas:skHas, skSkill:skSkill, skSkillLabel:skSkillLabel, elDiff:elDiff, skillClash:skillClash, elementClash:elementClash, targetRank:targetRank, skPassive:skPassive, skF:skF, targetReason:targetReason, turnPlan:turnPlan, get fitOn(){return fitOn();}, roleModel:roleModel, rmCombo:rmCombo, rmTriple:rmTriple, rmPrebanN:rmPrebanN, rmModels:rmModels, DEFAULT_UNOWNED:DEFAULT_UNOWNED, applyDefaultUnowned:applyDefaultUnowned, get missing(){return S.missing;}, patch:patOf, get PATD(){return PATD;}, setTab:setTab, get tab(){return TAB;}, teamEstimate:teamEstimate, renderMobCheck:renderMobCheck, renderMobBar:renderMobBar, mobTurn:mobTurn,
+    playerBadge:playerBadge, speedThreat:speedThreat, antiSpeed:antiSpeed, speedProfile:speedProfile, speedPenalty:speedPenalty, isPureOpener:isPureOpener, effSpd:effSpd, deckThreat:deckThreat, fireOf:fireOf, fireStatus:fireStatus, fireCount:fireCount, aceInfo:aceInfo, myCore:myCore, scorePick:scorePick, caseDraft:caseDraft, caseScoreOf:caseScoreOf, bypassOf:bypassOf, mainFire:mainFire, gimmickWall:gimmickWall, get MDB(){return MDB;}, get player(){return playerStats;}, get SKP(){return SKP;}, skHas:skHas, skSkill:skSkill, skSkillLabel:skSkillLabel, elDiff:elDiff, skillClash:skillClash, elementClash:elementClash, targetRank:targetRank, skPassive:skPassive, skF:skF, targetReason:targetReason, turnPlan:turnPlan, get fitOn(){return fitOn();}, roleModel:roleModel, rmCombo:rmCombo, rmTriple:rmTriple, rmPrebanN:rmPrebanN, rmModels:rmModels, DEFAULT_UNOWNED:DEFAULT_UNOWNED, applyDefaultUnowned:applyDefaultUnowned, get missing(){return S.missing;}, patch:patOf, get PATD(){return PATD;}, setTab:setTab, get tab(){return TAB;}, teamEstimate:teamEstimate, renderMobCheck:renderMobCheck, renderMobBar:renderMobBar, mobTurn:mobTurn,
     openHist:openHist, exitHist:exitHist, histApply:histApply, histRecs:computeRecsAt, renderHist:renderHist, stateBeforeStep:stateBeforeStep,
     get histView(){return HISTVIEW;}, formationPlan:formationPlan, placeLine:placeLine, formationFit:formationFit, condPick:condPick, skillHasAny:skillHasAny, fPref:fPref, fKit:fKit, condOf:condOf, hasCond:hasCond, condLine:condLine, condRowHTML:condRowHTML, get FORM(){return FORM;}};
 })();
 </script>
 </body>
 </html>
-<!-- build: v4.19 2026-11-29 (소표본 caseDraft 신뢰도 감쇠(K0·판 단위 사후평균) / 상대 기믹 벽(인왕서기+반격) 대응 점수·2딜러 유지 / 브리핑 점사·금기 모순 제거 / v4.18: 영웅 선택창 빨간 ✕ 제거 · 상대 차례 미보유 흐림 없음 / v4.17: 프리밴 환경 제외 + 내·상대 조합 동시 고려 / 개전 소울 판정 / 4:4 예상 승률 50% 보정) -->
+<!-- build: v4.20 2026-11-29 (v4.20: 4:4 예상 승률 조합 동반 착시 교정(50% 수축·±6p 클램프) + 상대 다중 속덱 압박 감점 / 지오 확정 선턴(행게 +20%) 반영 — 리디카 선턴 오판·킬순서 라벨(게이지증가=행게 오독) 수정 / 다중 속덱 상대 3~5픽 정화·면역·반격·봉인 가산 / v4.19: 소표본 caseDraft 감쇠·기믹 벽 대응 / v4.18: ✕ 제거 / v4.17: 프리밴 제외·개전 소울·50% 보정)-->
