@@ -8093,7 +8093,13 @@ function skCite(code, pats){
 }
 function foeWhat(c, dim){
   const f = skif(c);
-  if(dim==='spd') return '행게' + (f.crUp?('+'+f.crUp+'%'+(f.crUpTeam?'(아군)':'(자신)')):'') + (f.spdUp?('·속도+'+f.spdUp+'%'):'') + (f.crDown?('·행게-'+f.crDown+'%'):'');
+  if(dim==='spd'){
+    const q=[];
+    if(f.crDown) q.push('행게 -'+f.crDown+'%');
+    if(f.crUp && f.crUpTeam) q.push('아군 행게 +'+f.crUp+'%');
+    if(f.spdUp) q.push('속도 +'+f.spdUp+'%');
+    return q.length ? q.join('·') : '속도 압박';
+  }
   if(dim==='ctrl') return (f.stun?'기절':(f.sleep?'수면':(f.provoke?'도발':(f.silence?'침묵':(f.fear?'공포':'제어')))));
   if(dim==='stall') return (f.revive?'부활':(f.dmgShare?'피해분배':(f.immortal?'불사':(f.heal?'회복':'눕'))));
   if(dim==='pasv') return (f.counter?'반격':(f.extraTurn?'추가턴':'패시브'));
