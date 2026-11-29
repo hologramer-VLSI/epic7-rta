@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.23 · 19,438판 승리 덱 · 수치·스킬</title>
+<title>에픽세븐 실레나 밴픽 v4.24 · 19,438판 승리 덱 · 선픽 프리밴·최종 밴 취약</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1219,7 +1219,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.23</span></b><span id="subTitle">전체 19,438판 · 이긴 덱 기준</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.24</span></b><span id="subTitle">전체 19,438판 · 이긴 덱 기준</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -1363,7 +1363,7 @@ button{font-family:inherit}
         · <b>내 조합 + 상대 조합 동시</b>: <b>내가 이미 뽑은 픽까지 같이 쓴 승리 덱</b>은 1명당 가중(+0.9, 내 픽 전원이면 +1.2)하고, 내 픽 전원이 승리 팀에 있는 판의 점유율을 따로 섞습니다. 내 픽이 패배 팀에 섞인 판은 감점합니다.<br>
         · 1:1 매치업·카운터·속성/스킬 상성·3픽 밴가드 가치는 <b>동점·표본 부족을 가르는 보조 지표</b>로만 쓰이고, 상대를 이긴 덱에 한 번도 없는 카드는 경고와 함께 순위가 내려갑니다. 딜러/케어 확보처럼 조합을 버리는 선택은 예외로 그대로 감점합니다.</dd>
         <dt>4:4 실전 확률 (v4.22)</dt><dd>개인 68판 보정을 걷어내고 <b>전체 19,438판 실전 전적</b>만으로 확률을 냅니다. 19,438판을 짝수 판(학습)/홀수 판(평가)으로 나눠, 평가 절반 9,719판×양방향 <b>19,438행</b>에서 모델 예상치와 실제 승패를 비교해 캘리브레이션했습니다 — 구간표 est 47→실제 39.3%, 49→46.4%, 51→51.9%, 53→60.7%, 55→66.5%, 로지스틱 기울기 <b>0.1455</b>, Brier <b>0.2431</b>(보정 전 0.2467 · 50% 고정 0.2500). 랭커 인플레는 모델 안에서 이미 제거했고(상호 매치업 랭커 평균 차감), 저표본 조합은 50%로 수축합니다. 모델 원값은 밴 정렬·비교에만 씁니다.</dd>
-        <dt>프리밴·최종 밴·브리핑 기준 (v4.22)</dt><dd><b>프리밴</b>은 ① 내 선픽/후픽 기준 랭커 프리밴율 ② <b>그 카드가 뽑히면 그 팀이 이긴 비율</b>(19,438판 픽 승률) ③ <b>승리 팀 등장 lift</b>(승리 팀/패배 팀 점유 비율) ④ 프리밴 짝꿍 조합으로 정합니다. <b>최종 밴</b>은 상대 확정 조합에서 그 카드를 뺐을 때 <b>조합 동반 승률이 떨어지는 폭</b>(Δ%p)을 위협 점수에 더해 1순위를 정하고, 브리핑 <b>실전 위험</b> 줄이 같은 수치로 '상대 핵심 기여' 카드를 알려 줍니다. 내 개인 전적은 <b>👤 내 전적 맞춤</b>을 켰을 때만 더해집니다.</dd>
+        <dt>프리밴 기준 (v4.24)</dt><dd>프리밴은 <b>내 선픽/후픽 기준 랭커 프리밴율</b>이 1차 기준입니다. 선픽이면 선픽 랭커가 실제로 자르는 카드(<b>리안나 루시엘라 36.6% · 하르세티 30.3% · 천칭의 주인 29.7% · 노토스 29.7%</b>)가 위로 오고, 전체 픽 승률·최근 픽률 같은 보조 신호는 <b>합계 2.0점</b>까지만 더해져 순위를 뒤집지 못합니다. 반대로 <b>상대(반대 선후픽)가 먼저 자르는 카드</b>는 내 프리밴 칸이 중복이라 내려갑니다(선픽에서 후픽 랭커 프리밴 <b>리제트 84.7%</b>). 짝꿍 조합(두 장을 같이 자른 랭커 기록)은 별도로 더합니다.</dd><dt>최종 밴 취약 (v4.24)</dt><dd>최종 밴은 <b>3픽(밴가드)만 면제</b>됩니다. 상대 3픽이 <b>신월의 루나</b> 같은 선턴 오프너인데 내 4·5픽에서 그 오프너를 막는 <b>선턴 카드가 하나뿐</b>이면, 상대가 최종 밴으로 그 한 장을 지워 오프너를 풉니다. 그래서 4·5픽의 <b>단독 선턴 카운터</b>는 <b>⚠ 최종 밴 취약</b>으로 감점하고 이유에 경고를 띄웁니다(1~2픽·3픽 밴가드 자리에는 걸지 않음).</dd><dt>최종 밴·브리핑 기준 (v4.22)</dt><dd><b>최종 밴</b>은 상대 확정 조합에서 그 카드를 뺐을 때 <b>조합 동반 승률이 떨어지는 폭</b>(Δ%p)을 위협 점수에 더해 1순위를 정하고, 브리핑 <b>실전 위험</b> 줄이 같은 수치로 '상대 핵심 기여' 카드를 알려 줍니다. 내 개인 전적은 <b>👤 내 전적 맞춤</b>을 켰을 때만 더해집니다.</dd>
         <dt>3~5픽 완성 승률 (v4.22)</dt><dd>상대 픽이 있는 3~5픽에서는 '이 상대를 이긴 덱의 픽 빈도'에 더해, <b>이 카드까지 채운 내 팀이 지금 상대 픽을 이기는 실전 승률</b>(19,438판 팀 맞대결 + 조합 동반 승률)을 축으로 씁니다. 후반 픽에서 조합 완성도를 직접 보기 때문에, 이긴 덱 근거와 조합 완성도가 함께 높은 카드가 올라옵니다.</dd>
 <dt>4:4 예상 승률 (v4.17)</dt><dd>예전 식은 1:1 매치업 평균에서 50%를 기준선으로 빼서, 랭커 표본 평균이 58%인 데이터에서 <b>어떤 조합이든 50% 위</b>로 나왔습니다(전투 #92547414: 실제 16쌍 중 11쌍이 50% 미만인데 52.0%). 지금은 세 지표를 함께 씁니다 — <b>① 랭커 평균(약 58%)을 뺀 상호 매치업 ② 19,438판 실제 팀 맞대결(내 영웅 팀 vs 상대 영웅 팀) ③ 조합 동반 승률(같은 팀으로 함께 뽑혔을 때의 실전 승률)</b>. 세 지표 모두 기준선이 50%라 유불리가 50% 중심으로 잡힙니다.</dd>
         <dt>소울번 안내 (v4.17)</dt><dd>개전 소울 공급원(<b>타그헬의 고서를 낀 마도사</b> 또는 <b>레테의 첫 소울번 무료</b>)이 없으면 1턴 소울번은 불가능합니다. 그때는 1턴 소울번을 권하지 않고 <b>‘개전 소울 없음 — 2턴(20소울은 3턴)’</b>처럼 실제 타이밍을 알려 줍니다. 하르세티처럼 마도사여도 심연의 왕관을 끼는 카드는 공급원으로 세지 않습니다.</dd>
@@ -4199,6 +4199,26 @@ function scorePick(code, opts){
       }
     }
   }
+  /* ── v4.24 : 4·5픽 단독 선턴 카운터 — 상대 최종 밴이 지우면 오프너가 풀린다 ──
+     상대 3픽(밴가드)이나 이미 뽑힌 상대 오프너를 막는 카드가 '선턴을 잡는 이 카드' 하나뿐이면,
+     4·5픽은 최종 밴 면제가 아니라 상대가 이 한 장을 지우고 오프너를 살린다.
+     내 3픽(밴가드)·다른 픽이 이미 선턴을 잡고 있으면(동반 위협) 감점하지 않는다. */
+  if(st && st.t==='pick' && st.s==='my' && st.i>=3 && foe.length && turnAnchor(code) >= TURN_SOLO){
+    const foes = foe.filter(function(c){ return c !== S.oppBan; });
+    const oi = oppOpenerInfo(foes);
+    const mates = mine.filter(function(c){ return c && c !== code; });
+    const mateTurn = mates.some(function(c){ return turnAnchor(c) >= TURN_SOLO; });
+    if(oi.any && !mateTurn){
+      const g = oi.guard;
+      const nm = g ? H[g].name : (oi.list[0] ? H[oi.list[0]].name : '상대 오프너');
+      const pen = 4.2 + (g ? 1.2 : 0);
+      add('banrisk', -pen);
+      why.push({w:7.6, warn:1, banrisk:1,
+        t:'<b>최종 밴 위험</b> — 상대 '+(g?'3픽 밴가드 ':'')+'<b>'+esc(nm)+'</b>를 막는 선턴 카드가 내 팀에 이 카드뿐입니다. '
+          + '4·5픽은 <b>밴 면제가 아니라</b> 상대가 최종 밴으로 지우면 오프너가 그대로 풀립니다 — '
+          + '정화·봉인·피해분배처럼 밴 뒤에도 남는 대응을 함께 확보하세요'});
+    }
+  }
   // ── v4.3 : 3픽(밴가드) — 내 에이스 딜러 보호 ──
   let isAce = false;
   if(st && st.t==='pick' && st.s==='my' && st.i===2){
@@ -4277,7 +4297,7 @@ function scorePick(code, opts){
     let light = 0, hard = 0;
     Object.keys(P).forEach(function(k){
       const v = P[k]; if(!v || k==='case') return;
-      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall'){
+      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall' || k==='banrisk'){
         hard += (v < 0) ? v : v*0.55;                 // 밸런스·안티 시너지 감점은 그대로
         return;
       }
@@ -4326,10 +4346,18 @@ function scorePreban(code, opts){
      (선픽은 리안나·하르세티·노토스 / 후픽은 리제트가 압도적이라 순위가 크게 달라진다) */
   const split = preSplitFor('my');
   const sn = preSplitName(split);
+  const firstMode = (split === 'first');    // 내가 선픽인가
   const pr = preBanPct(h, split);           // 랭커가 실제로 프리밴한 비율(%) — 내 선후픽 기준
-  /* v4.5.4 : 분리 집계 프리밴율이 1차 기준. 60%에서 포화시켜 선픽(최고 36.6%)과
-     후픽(리제트 84.7%)의 격차를 그대로 순위에 반영한다. */
-  let sc = 6.0*Math.min(1, pr/60);
+  /* ── v4.24 : 프리밴의 1차 축은 '내 선후픽 기준 랭커 프리밴율(pr)' ──
+     v4.5.4는 선픽(최고 36.6%)·후픽(리제트 84.7%)을 같은 60% 포화선에 넣어 선픽 상위권이 눌렸고,
+     v4.22의 전체 픽 승률(tv, 최대 +4.4)이 그 위에 그대로 더해져 선픽에서도 후픽용 카드가 1위로 올라왔다.
+     (사용자 #15016 "프리밴도 선픽인데 저렇게 프리밴 하는게 맞아?" — 선픽 1순위 리안나 36.6%가 5위,
+      후픽용 리제트(선픽 18.5% · 후픽 84.7%)가 1위로 떠 있었다.)
+     → 포화선을 선픽 42%(최고 36.6%)·후픽 60%로 나눠 선픽 상위권 간격을 점수 간격으로 살리고,
+       전체 메타 보조 신호는 선픽에서 합계 2.0점으로 묶어 프리밴율 순위를 뒤집지 못하게 한다. */
+  const SAT = firstMode ? 42 : 60;
+  let sc = 9.0*Math.min(1, pr/SAT);
+  let aux = 0;                              // 메타 보조 신호 합(선픽에서는 상한 적용)
   const why=[];
   const rp=recentPickPct(h), rw=recentWin(h), rb=recentBanPct(h);
 
@@ -4351,9 +4379,9 @@ function scorePreban(code, opts){
   if(h.tag.length) why.push({w:1.0, t:'기믹 <b>'+h.tag.slice(0,3).join('·')+'</b>'+(h.note?' — '+h.note:'')});
   if(!why.length) why.push({w:1, t:statLine(h)});
 
-  sc += 1.0*Math.min(1, rp/20);
-  if(rw!=null) sc += 1.2*winAdj(rw);
-  sc += 0.5*normBan(h.ban,h.pick);
+  aux += 1.0*Math.min(1, rp/20);
+  if(rw!=null) aux += 1.2*winAdj(rw);
+  aux += 0.5*normBan(h.ban,h.pick);
   // ── v4.3 : 내 주력 덱을 실제로 잡는 카운터 (내 전적 맞춤) ──
   //    두 신호(주력 덱 위협 + 롤모델 프리밴)가 겹쳐도 합계 5.5점까지만 — 메타 신호를 덮지 않게
   /* v4.22 : 개인 전적(내 주력 덱·롤모델)은 '내 전적 맞춤'을 켰을 때만 — 기본은 전체 19,438판만 */
@@ -4369,7 +4397,8 @@ function scorePreban(code, opts){
     why.push({w:4.8, hot:1, fit:1, t:'<b>내 주력 덱 위협</b> — <b>'+esc(dt.best.name)+'</b> '+dt.best.t
       + (dt.cnt>1? ' · 내 주력 '+dt.cnt+'명을 동시에 잡는 카드' : '')});
   }
-  if(fitB>0) sc += Math.min(5.5, fitB);
+  /* 개인 전적(내 전적 맞춤 ON)은 사용자가 직접 켠 축이라 위 상한 밖에서 더한다 */
+  const fitPart = Math.min(5.5, fitB);
   /* ── v4.22 : 전체 19,438판 '상대가 가져가면 이기는 카드' ──
      ㉠ 그 카드가 뽑힌 팀의 실제 승률(픽 승률) ㉡ 승리 팀 등장 lift ㉢ 메타 픽·밴률(위에서 반영) */
   const pwf = pickWin(code), lft = winLift(code);
@@ -4377,7 +4406,7 @@ function scorePreban(code, opts){
   if(pwf) tv += 2.6*Math.max(-0.6, Math.min(1, (pwf.wr-52)/6))*Math.min(1, pwf.n/600);
   if(lft) tv += 1.8*Math.max(-0.4, Math.min(1, (lft.lift-1.03)/0.10));
   if(tv > 0.25){
-    sc += Math.min(4.4, tv);
+    aux += Math.min(4.4, tv);
     why.push({w:4.3, hot:1, m:1, tot:1,
       t:'전체 19,438판 — 이 카드가 뽑히면 그 팀 승률 <b>'+pc(pwf?pwf.wr:50)+'%</b>'
         + (pwf? ' ('+pwf.n.toLocaleString()+'판)' : '')
@@ -4392,9 +4421,23 @@ function scorePreban(code, opts){
     const ebWr = eb[1]/eb[0];
     const nb = 3.2 * Math.min(1, eb[0]/10) * Math.max(0, Math.min(1, (0.42 - ebWr)/0.17));
     if(nb > 0.2){
-      sc += nb;
+      fitB += nb;
       why.push({w:4.4, hot:1, beat:1, t:'<b>역대 내 전적</b> '+eb[0]+'판 '+eb[1]+'승('+pc(100*ebWr)+'%) — 상대 팀에 이 카드가 있으면 가장 많이 졌습니다'});
     }
+  }
+  /* ── v4.24 : 보조 신호 상한 + 상대가 어차피 자르는 카드 ── */
+  sc += firstMode ? Math.min(2.0, aux) : aux;
+  if(fitB>0) sc += Math.min(5.5, fitB);
+  /* 반대 선후픽 팀이 먼저 잘라 주는 카드는 내 프리밴 칸이 중복이다.
+     프리밴은 동시에 고르므로, 상대(후픽)가 리제트를 84.7% 자르면 내가 그 칸을 쓸 이유가 없다.
+     선픽 모드에서 후픽 랭커 프리밴이 40%를 넘는 카드에만 걸린다(현재 리제트 84.7% · 천칭 37.2%는 미해당). */
+  const oSplit = preSplitFor('opp');
+  const opr = preBanPct(h, oSplit);
+  if(opr >= 40){
+    const dup = Math.min(3.2, 0.6 + 3.0*Math.min(1, (opr-40)/40));
+    sc -= dup;
+    why.push({w:5.2, hot:1, m:1, dup:1,
+      t:'상대('+preSplitName(oSplit)+')가 <b>'+pc(Math.min(100,opr))+'%</b>로 먼저 자르는 카드 — 상대가 잘라 주니 내 프리밴 칸은 중복입니다'});
   }
   const pn = partner ? prePairN(partner, code, split) : 0;   // v4.5.4 : 같은 선후픽 팀의 짝꿍 조합
   if(pn > 0){
@@ -5409,6 +5452,7 @@ function recCard(r, idx, rec){
           /* v4.23 : 데이터에 없는 조합 — 수치·스킬 기준으로 판단 중임을 표시 */
           if(r.thin>=0.60) tg.push('<span class="pb skthin">📐 유사 판 부족 → 스킬·수치 기준</span>');
           if(r.needFire) tg.push('<span class="pb warn">🔥 딜러 확보 필수</span>');
+          if(r.parts && r.parts.banrisk <= -3) tg.push('<span class="pb bad">⚠ 최종 밴 취약</span>');
           if(r.ace && !isGuard) tg.push('<span class="pb ace">🛡️ 밴가드 보호</span>');   // 3픽은 위의 밴가드 태그로 충분
           if(r.rm) tg.push('<span class="pb rm">🏅 롤모델 시너지</span>');
           if(r.caseM>=2) tg.push('<span class="pb case">🏆 실전 유사 덱 '+r.caseM+'회</span>');
@@ -5990,6 +6034,30 @@ function slotIsAtkDebuff(code, i){
   const k=slotK(code,i);
   for(let j=0;j<ATK_DEBUFF.length;j++){ if(k.indexOf(ATK_DEBUFF[j])>=0) return true; }
   return false;
+}
+/* ══ v4.24 : 4·5픽 선턴 카운터의 '최종 밴 취약성' ════════════════════════
+   최종 밴은 3픽(밴가드)만 면제된다. 상대 3픽이 신월의 루나처럼 선턴을 잡는 오프너일 때,
+   4·5픽에서 그 오프너를 막는 카드가 '선턴을 잡는 카드' 하나뿐이면
+   상대는 최종 밴으로 그 한 장을 지워 오프너를 그대로 풀어 버린다
+   (#92564068 — 상대 3픽 신월의 루나 → 내 4픽 지오가 최종 밴. 사용자 #15016).
+   · turnAnchor(code) : 턴 순서를 실제로 잡는 정도(확정 선턴 +2 · 턴 고정 +2 · 실효 속도 145+ +1)
+   · oppOpenerInfo(foe) : 상대 오프너(속도 압박)와 그중 3픽 밴가드 여부
+   · 1~2픽이나 3픽(밴가드) 자리에는 걸지 않는다 — 3픽은 밴 면제, 1~2픽은 초반 설계 자리다. */
+const TURN_SOLO = 4;
+function turnAnchor(code){
+  if(!H[code]) return 0;
+  let v = speedThreat(code);
+  if(code==='c1133' || code==='c1153') v += 2;   // 확정 선턴(행게 +20%) · 턴 순서 고정
+  if(effSpd(code) >= 145) v += 1;                // 실효 속도 최상위
+  return v;
+}
+function oppOpenerInfo(foe){
+  const list = (foe||[]).filter(function(c){
+    return H[c] && c!=='undefined' && (speedThreat(c) >= 3 || isPureOpener(c));
+  }).sort(function(a,b){ return turnScore(b)-turnScore(a); });
+  const guard = (foe && foe[2]) ? foe[2] : null;
+  const guardOpener = !!(guard && H[guard] && (speedThreat(guard) >= 2 || isPureOpener(guard)));
+  return {list:list, guard: guardOpener ? guard : null, any: list.length > 0 || guardOpener};
 }
 /* 상대 카드의 '가장 위험한 스킬' 순서 — 위험도 높은 효과부터 */
 const DANGER = ['불사해제','소멸','부활','불사','봉인','쿨밀기','강화해제','광역','관통','회복',
@@ -8368,4 +8436,4 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 </script>
 </body>
 </html>
-<!-- build: v4.22 2026-11-29 (v4.22: 개인 68판 의존 제거 — 프리밴·1~5픽·최종 밴·4:4 승률을 전체 19,438판 승리 덱 기준으로 개편, 19,438판 홀드아웃 캘리브레이션 승률·상대 핵심 기여 밴/브리핑·3~5픽 완성 승률 축 / 이전 v4.21: v4.21: 68판 실측 기반 실전 보정 승률(모델 +5.4p 낙관 교정) + 적 캐리(내 패배 피해·MVP) 밴 가중·브리핑 '실전 위험' 줄 / v4.20: 4:4 예상 승률 조합 동반 착시 교정(50% 수축·±6p 클램프) + 상대 다중 속덱 압박 감점 / 지오 확정 선턴(행게 +20%) 반영 — 리디카 선턴 오판·킬순서 라벨(게이지증가=행게 오독) 수정 / 다중 속덱 상대 3~5픽 정화·면역·반격·봉인 가산 / v4.19: 소표본 caseDraft 감쇠·기믹 벽 대응 / v4.18: ✕ 제거 / v4.17: 프리밴 제외·개전 소울·50% 보정)-->
+<!-- build: v4.24 2026-11-29 (v4.24: 선픽 프리밴을 선픽 랭커 프리밴율 중심으로 교정(보조 신호 상한 2.0 · 상대가 어차피 자르는 카드는 중복 감점) + 4·5픽 단독 선턴 카운터의 최종 밴 취약 감점·경고. 이전 v4.22: 개인 68판 의존 제거 — 프리밴·1~5픽·최종 밴·4:4 승률을 전체 19,438판 승리 덱 기준으로 개편, 19,438판 홀드아웃 캘리브레이션 승률·상대 핵심 기여 밴/브리핑·3~5픽 완성 승률 축 / 이전 v4.21: v4.21: 68판 실측 기반 실전 보정 승률(모델 +5.4p 낙관 교정) + 적 캐리(내 패배 피해·MVP) 밴 가중·브리핑 '실전 위험' 줄 / v4.20: 4:4 예상 승률 조합 동반 착시 교정(50% 수축·±6p 클램프) + 상대 다중 속덱 압박 감점 / 지오 확정 선턴(행게 +20%) 반영 — 리디카 선턴 오판·킬순서 라벨(게이지증가=행게 오독) 수정 / 다중 속덱 상대 3~5픽 정화·면역·반격·봉인 가산 / v4.19: 소표본 caseDraft 감쇠·기믹 벽 대응 / v4.18: ✕ 제거 / v4.17: 프리밴 제외·개전 소울·50% 보정)-->
