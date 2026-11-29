@@ -4633,8 +4633,10 @@ function scoreBan(code, opts){
     const vs = (RCN && RCN.ctr && RCN.ctr.c5002 && e.code === 'c5002') ? RCN.ctr.c5002 : null;
     let extra = '';
     if(vs && vs.length){
-      const top = vs.slice(0,3).map(function(x){ const q=H[x[0]]; return (q?q.name:x[0])+' <b>'+pc(x[2])+'%</b>('+x[1]+'판)'; });
-      extra = '<br>· 실전 카운터 — '+top.join(' · ');
+      /* 승률 높은 순(50% 이상, 25판 이상) — 델타가 큰 소표본 카드가 '카운터'로 보이지 않게 */
+      const top = vs.filter(function(x){ return x[2] >= 52; }).sort(function(a,b){ return b[2]-a[2]; }).slice(0,3)
+        .map(function(x){ const q=H[x[0]]; return (q?q.name:x[0])+' <b>'+(+x[2]).toFixed(1)+'%</b>('+x[1]+'판)'; });
+      if(top.length) extra = '<br>· 실전 카운터 — '+top.join(' · ');
     }
     why.push({w:4.2, hot:1, m:1, t:'최근 실전 <b>'+eRc.pun+'판</b> — 픽률 <b>'+pc(100*eRc.pun/eRc.n)+'%</b> · 승률 <b>'+pc(eRc.wr)+'%</b>'
       +(eRc.fpn ? ' · 선픽 '+pc(100*eRc.fpw/eRc.fpn)+'%' : '')+extra});
