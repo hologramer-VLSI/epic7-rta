@@ -4327,7 +4327,7 @@ function scorePick(code, opts){
             pShr = Math.min(1.5, at('피해분배', 35)), pCtr = Math.min(1.5, at('반격', 35)), pBar = Math.min(1.5, at('보호막', 45)),
             pStl = Math.min(1.5, at('은신', 40)), pStun = Math.min(1.5, at('기절', 35)), pVamp = Math.min(1.5, at('흡혈', 35)),
             pHeal = Math.min(1.5, at('회복', 40)), pPen = Math.min(1, at('관통', 40)), pShrIg = Math.min(1.5, at('분배무시', 40)),
-            pScar = Math.min(1.5, at('상처', 40)), pCd = Math.min(1.5, at('쿨타임', 40));
+            pScar = Math.min(1.5, at('상처', 40)), pCd = Math.min(1.5, at('쿨타임', 40)), pShrRed = Math.min(1.5, at('분배감소', 40));
       /* v4.29 : 개전은 쿨밀기의 헛카운터가 아니다 — 개전이 S3의 시작 쿨(최대)을 0으로 되돌려
          1턴부터 3스가 준비되므로, 쿨타임 증가가 그 준비된 3스를 1턴에 못 쓰게 미는 유효 카운터다. */
       if(pOp && myCdUp){
@@ -4363,6 +4363,7 @@ function scorePick(code, opts){
       if(pShrIg && tagHas(h2,'피해분배')) addEq(-0.4*pShrIg*rel, nm+' <b>피해분배 무시</b> — 내 분배 탱커가 피해를 나눠 받지 못합니다');
       if(pScar && (roleOf(h)==='힐' || tagHas(h2,'회복'))) addEq(-0.35*pScar*rel, nm+' <b>상처 세팅</b> — 내 회복량·최대 생명력을 깎습니다');
       if(pCd && myCdUp && !cdImmuneKey(e)) addEq(-0.3*pCd*rel, nm+' <b>쿨감 세팅</b> — 내 쿨밀기 효율이 떨어집니다');
+      if(pShrRed && myShareIgnore) addEq(-0.35*pShrRed*rel, nm+' <b>피해분배 감소</b> 세팅 — 내 분배무시 효율이 떨어집니다');
     });
     const eqW = 0.05 + 1.35*cThin;
     const eqAdd = Math.max(-3.4, Math.min(3.4, eqRaw*eqW));
