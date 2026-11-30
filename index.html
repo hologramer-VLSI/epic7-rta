@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.26 · 19,438판+최근 8,787판 · 392명 스킬 전수 감사·신캐 실전 카운터</title>
+<title>에픽세븐 실레나 밴픽 v4.27 · 19,438판+최근 8,787판 · 392명 · 4·5픽 최종조합·기록 동기화</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1211,6 +1211,31 @@ button{font-family:inherit}
   .planBox .pbDeep>summary{font-size:9.5px}
 }
 
+/* ---------- v4.27 : 기록 동기화 ---------- */
+.chip.log{cursor:pointer;border-style:solid}
+.chip.log .lb{font-size:9px;color:#7fe0b0;margin-left:2px}
+#logOv .modal{max-width:540px}
+#logOv .logRow{display:grid;gap:4px}
+#logOv .logRow label{font-size:10.5px;font-weight:800;color:#9fb4d6}
+#logOv .logRow input{height:32px;border-radius:9px;border:1px solid #26395c;background:#0a1322;color:var(--txt);padding:0 10px;font-size:12px;font-family:inherit;outline:none}
+#logOv .logRow input:focus{border-color:#3f6ab0;box-shadow:0 0 0 3px rgba(47,107,255,.15)}
+#logOv .logTog{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11px;color:#c3d3ea}
+#logOv .logBtns{display:flex;gap:6px;flex-wrap:wrap}
+#logOv .logMsg{font-size:10.8px;line-height:1.5;color:#9fb4d6;min-height:15px;word-break:break-all}
+#logOv .logMsg.err{color:#ff8095}
+#logOv .logMsg.ok{color:#3ee08a}
+#logOv .logList{display:grid;gap:5px;max-height:32vh;overflow:auto}
+#logOv .logItem{display:flex;gap:8px;align-items:center;padding:6px 8px;border:1px solid #223252;border-radius:10px;background:#0d1728;cursor:pointer}
+#logOv .logItem:hover{border-color:#3f6ab0}
+#logOv .logItem b{font-size:11.5px;color:#e9effc}
+#logOv .logItem .sub{font-size:10px}
+#logOv .logHelp summary{cursor:pointer;font-size:11px;color:#9fb4d6}
+#logOv .logHelp ol{margin:6px 0 0 16px;padding:0;font-size:10.5px;line-height:1.75;color:#b9cbe6}
+@media (max-width:560px){
+  #logOv .modal{max-height:92vh}
+  #logOv .logList{max-height:28vh}
+  .chip.log .lg,.chip.log .sm{display:none}
+}
 </style>
 </head>
 <body data-tab="board">
@@ -1219,11 +1244,12 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.26</span></b><span id="subTitle">전체 19,438판 + 최근 8,787판(11/26~28) · 이긴 덱 기준</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.27</span></b><span id="subTitle">전체 19,438판 + 최근 8,787판(11/26~28) · 이긴 덱 기준</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
     <button class="chip" id="syncChip" title="공식 데이터 실시간 동기화 상태 — 눌러서 지금 최신화" style="cursor:pointer;border-style:solid">동기화 확인 중…</button>
+    <button class="chip log" id="btnLog" title="내 밴픽 기록 — 나와 피클만 보는 비공개 저장소">🔐 기록<span class="lb" id="logBadge"></span></button>
     <button class="btn fit off" id="btnFit" title="내 계정(VLSI) 실제 승률을 추천에 반영 — 기본 OFF, 눌러서 켜고 끄기"><span class="lg">👤 내 전적 맞춤 (VLSI)</span><span class="sm">👤 VLSI</span><span class="xs">👤</span><span class="st" id="fitSt">OFF</span></button>
     <div class="topAct">
     <button class="btn" id="btnOwn" aria-label="내 영웅함"><span class="lg">👥 내 영웅함 387/392</span><span class="sm">👥 387/392</span><span class="xs">👥</span></button>
@@ -1347,6 +1373,41 @@ button{font-family:inherit}
   </div>
 </div>
 
+
+<!-- ===== v4.27 : 🔐 기록 동기화 (비공개 저장소 전용) ===== -->
+<div class="overlay" id="logOv">
+  <div class="modal logModal">
+    <h3>🔐 기록 동기화 <span class="sub" style="font-weight:600">— 나와 피클만 보는 비공개 저장소</span></h3>
+    <div class="body">
+      <div class="logRow"><label>내 비공개 저장소</label>
+        <input id="logRepo" type="text" placeholder="hologramer-VLSI/epic7-rta-logs" autocomplete="off" spellcheck="false"></div>
+      <div class="logRow"><label>GitHub 토큰 (Fine-grained · Contents: Read and write)</label>
+        <input id="logPat" type="password" placeholder="github_pat_…" autocomplete="new-password" spellcheck="false"></div>
+      <div class="logTog"><label><input type="checkbox" id="logAuto" checked> 밴픽이 끝나면 자동 저장</label></div>
+      <div class="logBtns">
+        <button class="btn" id="logTest">연결 테스트</button>
+        <button class="btn pri" id="logNow">지금 이 판 저장</button>
+        <button class="btn" id="logRefresh">목록 새로고침</button>
+        <button class="btn ghost" id="logForget">토큰 지우기</button>
+      </div>
+      <div class="logMsg" id="logMsg">토큰은 이 브라우저(localStorage)에만 저장됩니다 — HTML·레포·기록 파일에 남지 않습니다.</div>
+      <div class="logList" id="logList"><div class="sub" style="font-size:10.5px">저장된 기록을 보려면 연결 테스트를 먼저 하세요.</div></div>
+      <details class="logHelp"><summary>처음 한 번만 — 비공개 저장소·토큰 만들기</summary>
+        <ol>
+          <li>GitHub → <b>New repository</b> → 이름 <b>epic7-rta-logs</b> → <b>Private</b> 선택 → Create repository.</li>
+          <li>오른쪽 위 프로필 → <b>Settings</b> → <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → Generate new token.</li>
+          <li>Repository access: <b>Only select repositories</b> → <b>epic7-rta-logs</b>만 선택.</li>
+          <li>Permissions → Repository permissions → <b>Contents: Read and write</b> (Metadata는 자동 Read).</li>
+          <li>만든 토큰을 위 칸에 붙여넣고 <b>연결 테스트</b> → <b>지금 이 판 저장</b>. 이후엔 밴픽이 끝나면 자동으로 올라갑니다.</li>
+        </ol>
+        <div class="sub" style="font-size:10.5px">공개 저장소(<b>epic7-rta</b>)에는 아무것도 올리지 않습니다 — 이 앱은 위에 적은 비공개 저장소에만 씁니다.</div>
+      </details>
+    </div>
+    <div class="foot"><span class="sub" style="margin-right:auto;font-size:10.5px">불러온 기록은 보드에 그대로 복기됩니다.</span>
+      <button class="btn pri" id="logClose">닫기</button></div>
+  </div>
+</div>
+
 <!-- ===== info modal ===== -->
 <div class="overlay" id="infoOv">
   <div class="modal">
@@ -1370,6 +1431,7 @@ button{font-family:inherit}
         <dt>소울번 안내 (v4.17)</dt><dd>개전 소울 공급원(<b>타그헬의 고서를 낀 마도사</b> 또는 <b>레테의 첫 소울번 무료</b>)이 없으면 1턴 소울번은 불가능합니다. 그때는 1턴 소울번을 권하지 않고 <b>‘개전 소울 없음 — 2턴(20소울은 3턴)’</b>처럼 실제 타이밍을 알려 줍니다. 하르세티처럼 마도사여도 심연의 왕관을 끼는 카드는 공급원으로 세지 않습니다.</dd>
         <dt>수치·스킬 보기 (v4.23)</dt><dd>추천 카드와 보드 영웅의 <b>📊 수치·스킬</b>을 누르면 <b>실전 수치</b>(전체 19,438판 픽률·승률·밴률, 지금 이 자리의 판수·승률, 대표 세트·아티팩트, 현재 상대 픽과의 1:1 승률·판수)와 <b>1·2·3스킬 원문</b>(쿨타임·소울 획득·소울번 비용과 효과)을 그 자리에서 펼쳐 봅니다.<br>
         <b>희소/미출현 상대 조합</b>일 때 — 그 조합을 이긴 실전 표본이 <b>8판 미만</b>이거나 프리밴 때문에 표본을 풀어야 했거나 상대 전원이 겹치는 판이 없으면 — 카드에 <b>📐 유사 판 부족</b> 배지가 붙고, <b>스킬·수치 상성</b> 축의 가중이 자동으로 커집니다. 상대 조합의 <b>행게·속도 압박, 제어(기절·수면·도발·침묵), 눕덱(회복·분배·부활), 반격·추가타 패시브, 관통·폭딜, 광역, 버프 의존, 쿨밀, 소멸</b>을 스킬 원문 수치로 계산해, 내 카드가 <b>행게 감소·정화·면역·해제·소멸·봉인·반격·분배</b> 등으로 받아치는 정도를 점수화하고 추천 이유에 그 수치를 그대로 적습니다.</dd>
+        <dt>4·5픽 최종 조합 · 기록 동기화 (v4.27)</dt><dd><b>화면 확률</b>은 캘리브레이션 0.6 + 실전 팀 맞대결 0.25 + 내 조합 동반 0.15로 계산합니다(최근 8,787판·기본 19,438판 표본에서 Brier 0.2640→0.2519). 한 지표만 튀어 승률이 늘 50% 위로 보이던 문제를 줄였습니다. <b>4·5픽</b>은 카드 하나의 점수가 아니라 <b>5명을 채운 뒤 상대 최종 밴(위협 1순위)까지 견딘 4:4 예상 승률</b>로 다시 줄을 세웁니다. 전투 #92608453에서 앱 1순위(보검의 군주 이세리아)와 최종 조합 승률(기원의 라스가 +2.2p)이 서로 다른 답을 냈던 불일치를 없앴습니다. 또 <b>비타격 반응</b> 감점을 패시브까지 세던 것을 <b>액티브 비타격 스킬</b>만으로 정확히 세고 폭을 줄였습니다 — 19,438+8,787판에서 이 구도는 56.8%로, 셀린형 반응은 만능 열세가 아닙니다. 상단 <b>🔐 기록</b>은 내가 고른 판을 <b>비공개 저장소</b>에만 올려 피클과 나만 봅니다(토큰은 이 브라우저에만 저장).</dd>
         <dt>신캐 실전·전 영웅 스킬 감사 (v4.26)</dt><dd>392명 스킬 원문을 <b>49종 메커니즘</b>으로 전수 재감사해 <b>누락 0건</b>으로 보완했습니다(v4.25까지 210명·309건 누락 — 협공, 피해 감소, 무적, 반사, 망각·혼란, 수치 없는 방어력 관통, '회복불가' 붙여쓰기, '쿨타임이 N턴 감소' 등). 또 <b>최근 실전 8,787판</b>(11/26~28, 랭커 100명)을 새 레이어로 추가해 기본 19,438판에 한 판도 없던 신캐 <b>바니걸 메이드 세실리아</b>(<b>897판 · 승률 51.4% · 픽률 73.7%</b>)의 실전 카운터를 반영합니다. 상대에 세실리아가 있으면 <b>⚔️ 실전 카운터</b> 줄에 최근 구간에서 실제로 이긴 카드와 승률이 뜨고, 그 카드의 픽 점수에 가산이 붙습니다.</dd><dt>명중 무관 추가피해·1:1 캐리 (v4.25)</dt><dd><b>명중 여부와 관계없는 추가피해</b>(회피·역속성으로 막히지 않는 고정딜)와 <b>최대 생명력·투지 비례 추가피해 + 쿨타임 초기화 + 투지 회복</b>을 392명 스킬 원문에서 전수 추출했습니다. 실전 표본이 없는 신캐(<b>바니걸 메이드 세실리아</b>처럼 픽률 0·태그 1개)도 이 두 축으로 위협을 계산해, <b>최종 밴 위협 점수·내 픽 추천(스킬 상성)·3초 브리핑(킬 순서·주의·실전 위험)</b>에 반영합니다. 대응은 <b>봉인·상처·회복 불가·쿨타임 최대 증가·자원(투지) 획득 차단</b>, 마무리는 <b>고화력 단기 점사</b>입니다. 1:1로 남기면 회복·쿨초기화로 역전되므로 브리핑이 '먼저 끊기'를 지시합니다.</dd>
         <dt>기믹 태그</dt><dd>공식 영웅 스킬 설명에서 뽑은 태그. 추천 이유의 상성 판단에 사용합니다. v4.23부터 스킬 원문은 게임 한국어 원문(e7rtabot 경유)을 내장했습니다.</dd>
       </dl>
@@ -4158,7 +4220,11 @@ function scorePick(code, opts){
         else if(skSkill(code,'sn')){ skSum += 2.2; if(!goodMsg) goodMsg='상대 <b>'+esc(E.name)+'</b>의 광역 피격 패시브를 피하는 <b>단일 딜</b>'; }
         if(skSkill(code,'sl')) skSum += 1.4;
       }
-      if(skHas(e,'nn') && skHas(code,'na')){ skSum -= 2.6; if(!hitMsg) hitMsg='상대 <b>'+esc(E.name)+'</b>가 비타격 스킬에 반응 — <b>비타격</b> 의존 카드 감점'; }
+      /* v4.27 : 병합 플래그(패시브 포함) 대신 '액티브 비타격'만 센다.
+         19,438+8,787판에서 '내 비타격 액티브 vs 상대 비타격 반응' 구도는 56.8%(865판)로
+         오히려 우위였다 — 셀린형 반응은 만능 감점이 아니다(전투 #92608453 검증). */
+      if(skHas(e,'nn') && skSkill(code,'na')){ skSum -= 1.2;
+        if(!hitMsg) hitMsg='상대 <b>'+esc(E.name)+'</b>'+josa(E.name,'이','가').slice(E.name.length)+' 비공격 스킬에 반응 — 내 <b>'+skSkillLabel(code,'na')+'</b> 비타격 사용 때만 발동(패시브는 해당 없음)'; }
       if(skHas(e,'ai') && skHas(code,'im')){ skSum -= 4.0; if(!hitMsg) hitMsg='상대 <b>'+esc(E.name)+'</b>가 불사를 해제(효저 무시) — <b>불사</b> 의존 카드 위험'; }
       if(skHas(e,'ar') && (skHas(code,'rv')||skHas(code,'im'))){ skSum -= 2.8; if(!hitMsg) hitMsg='상대 <b>'+esc(E.name)+'</b>가 부활/불사를 차단(소멸·부활불가) — 부활 의존 위험'; }
       if((skHas(e,'im')||skHas(e,'rv')) && (skHas(code,'ai')||skHas(code,'ar'))){
@@ -4587,8 +4653,8 @@ function scoreBan(code, opts){
       if(!sklMsg) sklMsg='내 <b>'+esc(M.name)+'</b> 불사를 상대가 해제(효저 무시)'; }
     if(skHas(code,'ar') && skHas(m,'rv')){ skl += 2.8;
       if(!sklMsg) sklMsg='내 <b>'+esc(M.name)+'</b> 부활을 상대가 소멸/부활불가로 차단'; }
-    if(skHas(code,'nn') && skHas(m,'na')){ skl += 1.2;
-      if(!sklMsg) sklMsg='내 <b>'+esc(M.name)+'</b> 비타격 스킬에 상대가 반응'; }
+    if(skHas(code,'nn') && skSkill(m,'na')){ skl += 0.8;
+      if(!sklMsg) sklMsg='내 <b>'+esc(M.name)+'</b> '+skSkillLabel(m,'na')+' 비타격에 상대가 반응'; }
   });
   if(skl){ T.skl=Math.min(5, skl); sc += T.skl; if(sklMsg) why.push({w:3.8, hot:1, sk:1, t:sklMsg}); }
   let muHit=null, muBest=0;
@@ -4843,6 +4909,8 @@ function computeRecs(){
     arr = banCandidates(step.s).map(banToRec);
   } else if(kind==='pick'){
     arr = candidates({step:step}).map(h=>scorePick(h.code,{step:step}));
+    /* v4.27 : 4·5픽은 '이 카드 하나'가 아니라 '5명 완성 + 상대 최종 밴을 견딘 4:4'로 줄을 세운다 */
+    if(step && step.i >= 3) arr = blendFinalEst(arr, step);
   } else if(kind==='oppPick'){
     arr = candidates({step:step, ignoreMissing:true}).map(h=>scoreOppPick(h.code, step));
   }
@@ -4851,17 +4919,69 @@ function computeRecs(){
           prePartner:(kind==='pre' ? myPrePartner(step) : null)};
 }
 
+
+/* ─────────────────────────────────────────────────────────────────────
+   v4.27 : 4·5픽 '최종 조합' 가중 — 전투 #92608453(2026-11-30)
+   앱 1순위(보검의 군주 이세리아 24.4)와 최종 4:4 예상(이세리아 51.9 vs
+   기원의 라스 54.1)이 서로 다른 답을 냈다. 사용자는 '앱 1순위'를 따르는
+   흐름이므로, 픽 점수와 완성 조합의 승률이 어긋나면 추천 자체가 손해가 된다.
+   → 4·5픽에서만 상위 후보 14명을 '내 5명 완성 → 상대 최종 밴(위협 1순위)
+     적용 → 4:4 est'로 다시 계산해, 후보 평균 대비 기여만큼 점수에 더한다.
+   특정 판·영웅 하드코딩 없음 — 모든 판의 모든 후보에 같은 식을 쓴다.
+   ───────────────────────────────────────────────────────────────────── */
+const _FE_CACHE = {};
+function finalEstOf(code, step){
+  try{
+    if(!step || step.t!=='pick' || step.s!=='my' || step.i < 3) return null;
+    const mine = S.my.map(function(c,i){ return i===step.i ? code : (c || null); }).filter(Boolean);
+    const foe = S.opp.filter(Boolean);
+    if(mine.length < 3 || foe.length < 3) return null;
+    const key = mine.join(',')+'|'+foe.join(',');
+    if(_FE_CACHE[key] !== undefined) return _FE_CACHE[key];
+    /* 양 팀이 5명을 채운 '최종 조합'의 4:4 예상 — 밴은 밴 패널에서 따로 본다 */
+    const v = setEstimate(mine, foe).est;
+    _FE_CACHE[key] = v;
+    return v;
+  }catch(e){ return null; }
+}
+function blendFinalEst(arr, step){
+  const pool = arr.slice().sort(function(a,b){ return b.sc-a.sc; }).slice(0, 14);
+  const vals = [];
+  pool.forEach(function(r){ r._fe = finalEstOf(r.code, step); if(r._fe != null) vals.push(r._fe); });
+  if(vals.length < 5) return arr;
+  const mean = vals.reduce(function(a,b){ return a+b; }, 0) / vals.length;
+  pool.forEach(function(r){
+    if(r._fe == null) return;
+    const d = Math.max(-3.5, Math.min(3.5, (r._fe - mean) * 1.4));
+    if(Math.abs(d) < 0.05) return;
+    r.sc += d; r._fdelta = d;
+    if(Math.abs(d) >= 0.6){
+      const n5 = S.my.filter(Boolean).length + (S.my[step.i] ? 0 : 1);
+      r.why = (r.why || []).concat([{w: Math.abs(d)+1.4, fe:1,
+        t:'최종 조합 — 이 카드까지 '+n5+'명을 채우면 예상 <b>'+pc(calRaw(r._fe))+'%</b>'
+          + (d>0?' · 조합에 <b>+</b>':' · 조합에 −')}]);
+    }
+  });
+  arr.sort(function(a,b){ return b.sc-a.sc; });
+  return arr;
+}
+
 function banMini(rows, side){
   return '<div class="mini2" data-banmini="'+side+'">'+rows.map(function(r,i){
     const h=H[r.code];
     const tag = side==='my'
-      ? '<b>'+pc(calEstimate(r.est).p)+'%</b>'
-      : '<b class="dn">'+pc(calEstimate(r.est).p)+'%</b>';
+      ? '<b>'+pc(banShowPct(r))+'%</b>'
+      : '<b class="dn">'+pc(banShowPct(r))+'%</b>';
     const tip = esc(h.name)+' — '+(side==='opp'?'잘리면 내 승률(위협 +'+fmt(r.threat||0)+')':'밴 뒤 내 승률(위협 +'+fmt(r.threat||0)+')')+' · 참고용 목록입니다';
     return '<div class="row" title="'+tip+'"><i>'+(i+1)+'</i>'
       + '<img src="'+IMG(h.code)+'" alt="" onerror="this.style.visibility=\'hidden\'">'
       + '<span>'+esc(h.name)+'</span>'+tag+'</div>';
   }).join('')+'</div>';
+}
+function banShowPct(r){
+  const x = (r && r.ban) ? r.ban : null;
+  const e2 = x ? x.est2 : null;
+  return calDisplay(r.est, e2 ? e2.h2h : null, e2 ? e2.mySyn : null).p;
 }
 function banCardHTML(r, side, histCode){
   const h=H[r.code];
@@ -4870,10 +4990,10 @@ function banCardHTML(r, side, histCode){
   const isSel = hist && histCode===r.code;
   const cls = 'bc'+one+(side==='opp'?' opp':'')+(isSel?' sel':'');
   /* v4.21 : 화면 숫자는 실전 보정값(모델 원값은 정렬에만 쓴다) */
-  const showEst = function(v){ return calEstimate(v).p; };
+  const showEst = function(){ return banShowPct(r); };
   const main = side==='my'
-    ? '<span class="sc">'+pc(showEst(r.est))+'%<small>밴 뒤 내 승률</small></span>'
-    : '<span class="sc">'+pc(showEst(r.est))+'%<small>잘리면 내 승률</small></span>';
+    ? '<span class="sc">'+pc(showEst())+'%<small>밴 뒤 내 승률</small></span>'
+    : '<span class="sc">'+pc(showEst())+'%<small>잘리면 내 승률</small></span>';
   const dlt = (r.delta>=0? '+':'')+pc(r.delta)+'p';
   /* v4.6.1 : 순위가 예상 승률만으로 정해지지 않으므로 배지도 위협을 함께 본다 */
   const tv = 0.35*(r.threat||0);
@@ -5639,12 +5759,28 @@ function recCard(r, idx, rec){
     + acts
     + '</div>';
 }
+/* v4.27 : 화면 확률 = 캘리브레이션 0.6 + 실전 팀 맞대결 0.25 + 내 조합 동반 0.15
+   기존(캘리브레이션 단독)은 최근 8,787판·기본 19,438판 표본에서 Brier 0.2640/0.2668,
+   이 결합은 0.2519/0.2523 — 같은 데이터에서 더 정확하고, 한 지표만 튀어 '늘 50% 위'로
+   보이던 문제를 줄인다(전투 #92608453: 64.5% → 59.7%). */
+function calDisplay(est, h2h, syn){
+  const base = calRaw(est);
+  const hasH = (h2h != null && isFinite(h2h)), hasS = (syn != null && isFinite(syn));
+  let p;
+  if(!hasH && !hasS) p = 50 + 0.8*(base-50);
+  else {
+    const h = hasH ? h2h : (hasS ? syn : base);
+    const s = hasS ? syn : (hasH ? h2h : base);
+    p = 0.6*base + 0.25*h + 0.15*s;
+  }
+  return {p: Math.max(2, Math.min(98, p)), base: base};
+}
 function teamEstimate(){
   const mine = sortedSet(S.my.filter(c=>c && c!==S.oppBan));
   const foe  = sortedSet(S.opp.filter(c=>c && c!==S.myBan));
   const e = setEstimate(mine, foe);
   /* v4.22 : 화면·브리핑에 쓰는 '19,438판 실전 캘리브레이션' 확률(est는 모델 원값 그대로) */
-  const c = calEstimate(e.est, (e.sn||0) + (e.h2hN||0));
+  const c = calDisplay(e.est, e.h2h, e.mySyn);
   e.cal = c.p; e.calBase = c.base; e.calEdge = c.p - e.est; e.calLabel = calLabel(c.p);
   e.calN = CAL.n; e.calConf = c.conf; e.calBrier = CAL.brier;
   return e;
@@ -5977,7 +6113,7 @@ function condPick(code, mine, foe){
     if(hasCond(e,'no_counter') && tagHas(h,'반격'))
       down(-2.4, nmE(e)+'가 <b>반격을 봉쇄</b>합니다 — 반격 세팅이 약해집니다');
     if(hasCond(e,'foe_nonattack_react') && hasNonAttack(code))
-      down(-2.2, nmE(e)+'는 <b>비공격 스킬에 반응</b>합니다 — 이 카드의 비공격 스킬이 먹이');
+      down(-1.2, nmE(e)+josa(nmE(e),'은','는').slice(nmE(e).length)+' <b>비공격 스킬에 반응</b>합니다 — 액티브 비공격 '+skSkill(code,'na')+'스만 해당(패시브 무관)');
     if(hasCond(e,'crit_never') && hasCond(code,'crit_trigger'))
       down(-1.6, nmE(e)+'는 <b>치명타가 나오지 않게</b> 세팅 — 치명타 연계가 약해집니다');
     /* v4.13 : 하르세티 속도 90% 상한 — 속도 선턴은 무력, 반격·불사·CR·고정피해로 푼다 */
@@ -8103,6 +8239,7 @@ function renderAll(){
   $('iData').textContent = LIST.length+'명 영웅 · 실제 매치 '+MS.matches.toLocaleString()+'판('+MS.players+'명 랭커, '+MS.dateMin+'~'+MS.dateMax+')'
     + (MS.recent? ' · 최근 3주 '+MS.recent.toLocaleString()+'판 우선 반영' : '')
     + (MS.droppedText? ' · 오래된 시즌 '+MS.droppedText+' 제외' : '');
+  try{ logAutoMaybe(); }catch(e){}
 }
 
 /* ---------------- events ---------------- */
@@ -8812,6 +8949,274 @@ window.addEventListener('resize', function(){ syncCompact(); });
 window.addEventListener('orientationchange', function(){ setTimeout(function(){ syncCompact(); },120); });
 if(MQ_COMPACT.addEventListener) MQ_COMPACT.addEventListener('change', syncCompact);
 setTimeout(measureMob, 400);
+
+/* ════════════════ v4.27 : 🔐 비공격 드래프트 기록 동기화 ════════════════
+   사용자 요청(2026-11-29): "깃허브 링크에서 내가 고른 걸 너(피클)와 나만 볼 수 있게.
+     매번 사진을 주기보다 고른 걸 피클도 볼 수 있어서 보완해 달라고 하면 바로 이해."
+   · hologramer-VLSI/epic7-rta 는 Public → 여기에는 아무것도 올리지 않는다.
+   · 사용자가 만든 '비공개' 저장소 + Fine-grained PAT(Contents: Read and write)만 쓴다.
+   · 토큰은 이 브라우저 localStorage에만 저장 — HTML·레포·기록 JSON에 절대 넣지 않는다.
+   · 기록 JSON에는 픽·밴·추천만 들어가고 계정 정보는 없다. */
+const LOGKEY = {repo:'e7rta.log.repo', pat:'e7rta.log.pat', auto:'e7rta.log.auto'};
+const LOG_DEFAULT_REPO = 'hologramer-VLSI/epic7-rta-logs';
+let LOG_LAST_SIG = '';
+let LOG_LIST = [];
+
+function logCfg(){
+  let repo='', pat='', auto=null;
+  try{ repo = localStorage.getItem(LOGKEY.repo)||''; pat = localStorage.getItem(LOGKEY.pat)||''; auto = localStorage.getItem(LOGKEY.auto); }catch(e){}
+  return {repo: repo || LOG_DEFAULT_REPO, custom: !!repo, pat: pat, auto: auto !== '0'};
+}
+function logSaveCfg(repo, pat, auto){
+  try{
+    if(repo != null) localStorage.setItem(LOGKEY.repo, repo);
+    if(pat != null) localStorage.setItem(LOGKEY.pat, pat);
+    localStorage.setItem(LOGKEY.auto, auto ? '1' : '0');
+  }catch(e){}
+}
+function logMsg(t, cls){ const el=$('logMsg'); if(!el) return; el.textContent = t||''; el.className = 'logMsg'+(cls?' '+cls:''); }
+function updateLogBadge(n){
+  const b = $('logBadge'); if(!b) return;
+  const cfg = logCfg();
+  if(!cfg.pat){ b.textContent=''; return; }
+  b.textContent = (typeof n==='number' && n>0) ? String(n) : 'ON';
+}
+function logRepoParts(str){
+  const s = String(str||'').trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,'');
+  const p = s.split('/');
+  if(p.length<2 || !p[0] || !p[1]) return null;
+  return {owner:p[0], repo:p[1], full:p[0]+'/'+p[1]};
+}
+function b64enc(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin=''; for(let i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function b64dec(b64){
+  const bin = atob(String(b64||'').replace(/\s/g,''));
+  const bytes = new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function logFileName(d){
+  const p = n => String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+'.json';
+}
+function logHeaders(pat){ return {'Accept':'application/vnd.github+json','Authorization':'Bearer '+pat,'X-GitHub-Api-Version':'2022-11-28'}; }
+async function ghApi(method, path, pat, body){
+  const opt = {method: method, headers: logHeaders(pat)};
+  if(body){ opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+  const res = await fetch('https://api.github.com'+path, opt);
+  let j = null; try{ j = await res.json(); }catch(e){}
+  if(!res.ok){
+    const err = new Error(((j && j.message) ? j.message : ('HTTP '+res.status)) + ' ('+res.status+')');
+    err.status = res.status; throw err;
+  }
+  return j;
+}
+/* ── 저장할 기록 ── (사진 대신 이 JSON 하나로 피클이 복기한다) */
+function logPayload(){
+  const nm = c => (c && H[c]) ? H[c].name : null;
+  const out = {
+    version: 'v4.27',
+    savedAt: new Date().toISOString(),
+    mode: S.first==='me' ? '선픽' : '후픽',
+    vlsiPersonal: !!fitOn(),
+    myPre: S.myPre.filter(Boolean).map(c=>({code:c, name:nm(c)})),
+    opPre: S.oppPre.filter(Boolean).map(c=>({code:c, name:nm(c)})),
+    myPicks: S.my.map(c=>c?{code:c, name:nm(c)}:null),
+    opPicks: S.opp.map(c=>c?{code:c, name:nm(c)}:null),
+    myFinalBan: S.myBan ? {code:S.myBan, name:nm(S.myBan)} : null,
+    opFinalBan: S.oppBan ? {code:S.oppBan, name:nm(S.oppBan)} : null,
+    estWinRate: null, estModel: null, h2h: null, compSyn: null,
+    final4: {mine: myFinal4().map(nm), foe: oppFinal4().map(nm)},
+    topRecsByStep: []
+  };
+  try{
+    const t = teamEstimate();
+    if(t){ out.estWinRate = t.cal!=null ? Math.round(t.cal*10)/10 : null;
+           out.estModel = t.est!=null ? Math.round(t.est*10)/10 : null;
+           out.h2h = t.h2h!=null ? Math.round(t.h2h*10)/10 : null;
+           out.compSyn = t.mySyn!=null ? Math.round(t.mySyn*10)/10 : null; }
+  }catch(e){}
+  for(let i=0;i<5;i++){
+    const row = {step:i+1, chosenCode:S.my[i]||null, chosen:nm(S.my[i]), top:[]};
+    try{
+      const rec = computeRecsAt({t:'pick', s:'my', i:i});
+      if(rec && rec.arr) row.top = rec.arr.slice(0,5).map(function(x,j){
+        return {rank:j+1, code:x.code, name:nm(x.code), sc:Math.round(x.sc*10)/10};
+      });
+    }catch(e){}
+    out.topRecsByStep.push(row);
+  }
+  return out;
+}
+/* ── 업로드 / 테스트 / 목록 / 불러오기 ── */
+async function uploadDraft(manual){
+  const cfg = logCfg(), rp = logRepoParts(cfg.repo);
+  if(!rp){ if(manual) logMsg('저장소를 owner/repo 형식으로 넣어 주세요.', 'err'); return false; }
+  if(!cfg.pat){ if(manual) logMsg('GitHub 토큰을 먼저 넣어 주세요.'); return false; }
+  if(!S.my.filter(Boolean).length){ if(manual) logMsg('아직 고른 카드가 없습니다.'); return false; }
+  const name = logFileName(new Date());
+  try{
+    if(manual) logMsg('저장 중…');
+    await ghApi('PUT', '/repos/'+rp.full+'/contents/drafts/'+name, cfg.pat,
+      {message:'draft '+name, content: b64enc(JSON.stringify(logPayload(), null, 1))});
+    logMsg('저장 완료 — drafts/'+name, 'ok');
+    updateLogBadge(LOG_LIST.length+1);
+    if($('logOv') && $('logOv').classList.contains('show')) logList();
+    return true;
+  }catch(e){
+    logMsg('저장 실패 — '+e.message
+      + (e.status===403 ? ' · 토큰 권한(Contents: Read and write)과 저장소 선택을 확인하세요' : '')
+      + (e.status===404 ? ' · 저장소 이름·토큰 권한(Contents)을 확인하세요' : ''), 'err');
+    return false;
+  }
+}
+async function logTest(){
+  const cfg = logCfg(), rp = logRepoParts(cfg.repo);
+  if(!rp){ logMsg('저장소를 owner/repo 형식으로 넣어 주세요.', 'err'); return false; }
+  if(!cfg.pat){ logMsg('GitHub 토큰을 먼저 넣어 주세요.'); return false; }
+  try{
+    logMsg('연결 확인 중…');
+    const info = await ghApi('GET', '/repos/'+rp.full, cfg.pat);
+    if(!info.private){
+      logMsg('연결됐지만 이 저장소는 공개입니다 — 내 기록이 공개되므로 비공개 저장소를 쓰세요.', 'err');
+      return false;
+    }
+    let folder = '아직 drafts 폴더 없음(첫 저장 때 자동 생성)';
+    try{ const arr = await ghApi('GET', '/repos/'+rp.full+'/contents/drafts', cfg.pat);
+         folder = Array.isArray(arr) ? ('저장된 기록 '+arr.filter(function(x){ return /\.json$/.test(x.name||''); }).length+'개') : folder; }catch(e){ if(e.status!==404) throw e; }
+    logMsg('연결 OK — '+rp.full+' (비공개) · '+folder, 'ok');
+    updateLogBadge();
+    logList();
+    return true;
+  }catch(e){
+    logMsg('연결 실패 — '+e.message
+      + (e.status===401 ? ' · 토큰이 만료됐거나 잘못됐습니다' : '')
+      + (e.status===404 ? ' · 저장소 이름 또는 토큰의 저장소 선택을 확인하세요' : ''), 'err');
+    return false;
+  }
+}
+async function logList(){
+  const cfg = logCfg(), rp = logRepoParts(cfg.repo);
+  const box = $('logList'); if(!box) return;
+  if(!rp || !cfg.pat){ box.innerHTML = '<div class="sub" style="font-size:10.5px">저장소·토큰을 넣고 연결 테스트를 하세요.</div>'; return; }
+  try{
+    const arr = await ghApi('GET', '/repos/'+rp.full+'/contents/drafts', cfg.pat);
+    LOG_LIST = (Array.isArray(arr) ? arr : []).filter(x=>x && /\.json$/.test(x.name||''));
+    LOG_LIST.sort((a,b)=> (b.name||'').localeCompare(a.name||''));
+    updateLogBadge(LOG_LIST.length);
+    if(!LOG_LIST.length){ box.innerHTML = '<div class="sub" style="font-size:10.5px">아직 저장된 기록이 없습니다.</div>'; return; }
+    box.innerHTML = LOG_LIST.slice(0,30).map(function(f,i){
+      const nm = (f.name||'').replace('.json','');
+      return '<div class="logItem" data-logopen="'+i+'"><b>'+esc(nm)+'</b><span class="sub">'+(f.size? Math.round(f.size/102.4)/10+'KB':'')+'</span></div>';
+    }).join('');
+  }catch(e){
+    box.innerHTML = '<div class="sub" style="font-size:10.5px">목록을 못 읽었습니다 — '+esc(e.message)+'</div>';
+  }
+}
+async function logLoad(idx){
+  const cfg = logCfg(), rp = logRepoParts(cfg.repo);
+  const f = LOG_LIST[idx]; if(!rp || !cfg.pat || !f) return;
+  try{
+    logMsg('불러오는 중…', '');
+    const j = await ghApi('GET', '/repos/'+rp.full+'/contents/drafts/'+encodeURIComponent(f.name), cfg.pat);
+    const data = JSON.parse(b64dec(j.content||''));
+    const okLoad = applyRecord(data);
+    if(okLoad){ logMsg('불러왔습니다 — '+f.name, 'ok'); closeLog(); }
+    else logMsg('기록 형식을 읽을 수 없습니다.', 'err');
+  }catch(e){ logMsg('불러오기 실패 — '+e.message, 'err'); }
+}
+/* 코드·이름 어느 쪽으로 저장돼도 보드에 올린다 */
+function logCodeOf(x){
+  if(!x) return null;
+  if(typeof x === 'string') return H[x] ? x : null;
+  if(x.code && H[x.code]) return x.code;
+  if(x.name){ const hh = LIST.filter(function(y){ return y.name===x.name; })[0]; return hh ? hh.code : null; }
+  return null;
+}
+function logPad(arr, n){
+  const out = new Array(n).fill(null);
+  (arr||[]).slice(0,n).forEach(function(x,i){ out[i] = logCodeOf(x); });
+  return out;
+}
+function applyRecord(d){
+  if(!d || typeof d !== 'object') return false;
+  const myPre = logPad(d.myPre, 2), opPre = logPad(d.opPre, 2);
+  const my = logPad(d.myPicks, 5), opp = logPad(d.opPicks, 5);
+  const used = {};
+  myPre.concat(opPre).forEach(function(c){ if(c) used[c]=1; });
+  [my,opp].forEach(function(t){ for(let i=0;i<5;i++){ const c=t[i]; if(!c) continue; if(used[c]) t[i]=null; else used[c]=1; } });
+  let myBan = logCodeOf(d.myFinalBan), opBan = logCodeOf(d.opFinalBan);
+  if(myBan && (opp.indexOf(myBan)<0 || opp.indexOf(myBan)===2)) myBan = null;
+  if(opBan && (my.indexOf(opBan)<0 || my.indexOf(opBan)===2)) opBan = null;
+  S.first = d.mode==='선픽' ? 'me' : 'opp';
+  S.myPre = myPre; S.oppPre = opPre; S.my = my; S.opp = opp;
+  S.myBan = myBan; S.oppBan = opBan; S.noOppBan = false;
+  ACTIVE = null; HISTVIEW = null;
+  try{ FIT.on = !!d.vlsiPersonal; localStorage.setItem('e7rta.fit', FIT.on?'1':'0'); renderFit(); }catch(e){}
+  try{ save(); }catch(e){}
+  LOG_LAST_SIG = '';
+  renderAll();
+  return !!my.some(Boolean);
+}
+/* 밴픽이 끝나면 자동 저장 — 같은 조합은 한 번만 */
+function logAutoMaybe(){
+  try{
+    if(!S.myBan || !S.oppBan) return;
+    const sig = [S.first, S.myPre.join(','), S.oppPre.join(','), S.my.join(','), S.opp.join(','), S.myBan, S.oppBan].join('|');
+    if(sig === LOG_LAST_SIG) return;
+    LOG_LAST_SIG = sig;
+    const cfg = logCfg();
+    if(!cfg.auto || !cfg.pat) return;
+    uploadDraft(false);
+  }catch(e){}
+}
+/* ── 모달 열기/닫기 ── */
+function openLog(){
+  const cfg = logCfg();
+  const r = $('logRepo'); if(r) r.value = cfg.repo;
+  const p = $('logPat'); if(p) p.value = cfg.pat;
+  const a = $('logAuto'); if(a) a.checked = cfg.auto;
+  const ov = $('logOv'); if(ov) ov.classList.add('show');
+  logMsg(cfg.pat ? '저장된 토큰으로 연결할 수 있습니다.' : '토큰은 이 브라우저(localStorage)에만 저장됩니다 — HTML·레포·기록 파일에 남지 않습니다.');
+  if(cfg.pat) logList();
+}
+function closeLog(){ const ov = $('logOv'); if(ov) ov.classList.remove('show'); }
+(function(){
+  const b = $('btnLog'); if(b) b.addEventListener('click', openLog);
+  const c = $('logClose'); if(c) c.addEventListener('click', closeLog);
+  const ov = $('logOv'); if(ov) ov.addEventListener('click', function(e){ if(e.target===ov) closeLog(); });
+  const sv = $('logSave'); if(sv) sv.addEventListener('click', function(){
+    logSaveCfg($('logRepo').value.trim(), $('logPat').value, $('logAuto').checked);
+    logMsg('저장했습니다.', 'ok'); updateLogBadge();
+  });
+  const t = $('logTest'); if(t) t.addEventListener('click', function(){
+    logSaveCfg($('logRepo').value.trim(), $('logPat').value, $('logAuto').checked); logTest();
+  });
+  const now = $('logNow'); if(now) now.addEventListener('click', function(){
+    logSaveCfg($('logRepo').value.trim(), $('logPat').value, $('logAuto').checked); uploadDraft(true);
+  });
+  const rf = $('logRefresh'); if(rf) rf.addEventListener('click', function(){
+    logSaveCfg($('logRepo').value.trim(), $('logPat').value, $('logAuto').checked); logList();
+  });
+  const fg = $('logForget'); if(fg) fg.addEventListener('click', function(){
+    try{ localStorage.removeItem(LOGKEY.pat); }catch(e){}
+    const p = $('logPat'); if(p) p.value='';
+    updateLogBadge(); logMsg('토큰을 지웠습니다 — 자동 저장도 멈춥니다.');
+  });
+  const ls = $('logList'); if(ls) ls.addEventListener('click', function(e){
+    const it = e.target.closest('[data-logopen]');
+    if(it) logLoad(+it.getAttribute('data-logopen'));
+  });
+  const ro = $('logRepo'), pa = $('logPat'), au = $('logAuto');
+  [ro,pa].forEach(function(el){ if(el) el.addEventListener('change', function(){
+    logSaveCfg(ro.value.trim(), pa.value, au.checked); updateLogBadge(); }); });
+  if(au) au.addEventListener('change', function(){ logSaveCfg(ro.value.trim(), pa.value, au.checked); });
+  updateLogBadge();
+})();
+
 window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot, pickOrderFit:pickOrderFit, myMode:myMode, oppMode:oppMode, prebanEffect:prebanEffect, prebanCtx:prebanCtx, oppPlan:oppPlan, oppNext:oppNext, oppThreats:oppThreats, myDoublePos:myDoublePos, dpPartnerBest:dpPartnerBest, slotRank:slotRank, get recs(){return RECS;}, H:H, LIST:LIST, get total(){return LIST.length;}, applyCode:applyCode, renderAll:renderAll, get step(){return activeStep();}, clearSlot:clearSlot, setActive:setActive, get hist(){return HIST.length;}, skillMatch:skillMatch, skillThreat:skillThreat, ski:ski, skif:skif, fixedScore:fixedScore, carryScore:carryScore, carryBits:carryBits, carryAnswer:carryAnswer, lateCarryOf:lateCarryOf, mechTags:mechTags, burstPoint:burstPoint, caseThinness:caseThinness, banCandidates:banCandidates, setEstimate:setEstimate, get MS(){return MS;},
     saveDraft:saveDraft, loadDraft:loadDraft, clearDraft:clearDraft, get DKEY(){return DKEY;}, stageBadge:stageBadge, stepNav:stepNav, get compact(){return COMPACT;}, syncCompact:syncCompact, battlePlan:battlePlan, battlePlanHTML:battlePlanHTML, briefFrom:briefFrom, briefHTML:briefHTML, soulOf:soulOf, keyWord:keyWord, killTag:killTag, get SOULB(){return SOULB;}, get CTR_FIX(){return CTR_FIX;}, save:save, get FULL(){return FULL;}, applyFullData:applyFullData, syncHeroMeta:syncHeroMeta, get STATS_FIX(){return STATS_FIX;}, hasGimmick:hasGimmick, ctrW:ctrW, guidePlan:guidePlan, artPick:artPick, artThreat:artThreat, topArt:topArt, ART:ART, SKKO:SKKO, spdOf:spdOf, slotOf:slotOf, slotK:slotK, findSlot:findSlot, myFinal4:myFinal4, oppFinal4:oppFinal4, focusActiveSlot:focusActiveSlot, slotLabel:slotLabel,
     scorePreban:scorePreban, scoreOppPre:scoreOppPre, preSplitFor:preSplitFor, preBanPct:preBanPct, prePairN:prePairN, recentPickPct:recentPickPct, recentWin:recentWin, recentBanPct:recentBanPct,
@@ -8821,7 +9226,11 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
     calRaw:calRaw, calEstimate:calEstimate, get CAL(){return CAL;}, get caseInfo(){return CASE;},
     playerBadge:playerBadge, speedThreat:speedThreat, antiSpeed:antiSpeed, speedProfile:speedProfile, speedPenalty:speedPenalty, isPureOpener:isPureOpener, effSpd:effSpd, deckThreat:deckThreat, fireOf:fireOf, fireStatus:fireStatus, fireCount:fireCount, aceInfo:aceInfo, myCore:myCore, scorePick:scorePick, caseDraft:caseDraft, caseScoreOf:caseScoreOf, bypassOf:bypassOf, mainFire:mainFire, gimmickWall:gimmickWall, get MDB(){return MDB;}, get RMDB(){return RMDB;}, get RCN(){return RCN;}, get player(){return playerStats;}, get SKP(){return SKP;}, skHas:skHas, skSkill:skSkill, skSkillLabel:skSkillLabel, elDiff:elDiff, skillClash:skillClash, elementClash:elementClash, targetRank:targetRank, skPassive:skPassive, skF:skF, targetReason:targetReason, turnPlan:turnPlan, get fitOn(){return fitOn();}, roleModel:roleModel, rmCombo:rmCombo, rmTriple:rmTriple, rmPrebanN:rmPrebanN, rmModels:rmModels, DEFAULT_UNOWNED:DEFAULT_UNOWNED, applyDefaultUnowned:applyDefaultUnowned, get missing(){return S.missing;}, patch:patOf, get PATD(){return PATD;}, setTab:setTab, get tab(){return TAB;}, teamEstimate:teamEstimate, renderMobCheck:renderMobCheck, renderMobBar:renderMobBar, mobTurn:mobTurn,
     openHist:openHist, exitHist:exitHist, histApply:histApply, histRecs:computeRecsAt, renderHist:renderHist, stateBeforeStep:stateBeforeStep,
-    get histView(){return HISTVIEW;}, formationPlan:formationPlan, placeLine:placeLine, formationFit:formationFit, condPick:condPick, skillHasAny:skillHasAny, fPref:fPref, fKit:fKit, condOf:condOf, hasCond:hasCond, condLine:condLine, condRowHTML:condRowHTML, get FORM(){return FORM;}};
+    get histView(){return HISTVIEW;}, formationPlan:formationPlan, placeLine:placeLine, formationFit:formationFit, condPick:condPick, skillHasAny:skillHasAny, fPref:fPref, fKit:fKit, condOf:condOf, hasCond:hasCond, condLine:condLine, condRowHTML:condRowHTML, get FORM(){return FORM;},
+    logCfg:logCfg, logSaveCfg:logSaveCfg, logPayload:logPayload, applyRecord:applyRecord,
+    uploadDraft:uploadDraft, logTest:logTest, logList:logList, logLoad:logLoad, openLog:openLog, closeLog:closeLog,
+    logFileName:logFileName, logRepoParts:logRepoParts, logCodeOf:logCodeOf, get LOG_LIST(){return LOG_LIST;},
+    calDisplay:calDisplay, banShowPct:banShowPct, blendFinalEst:blendFinalEst};
 })();
 </script>
 </body>
