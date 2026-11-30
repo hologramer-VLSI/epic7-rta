@@ -2662,6 +2662,14 @@ function eqCardRows(code){
 }
 /* 랭커 실제 세팅: 세트 2종 + 아티팩트 */
 function setNames(code){
+  /* v4.28 : 새 착용 데이터(equip-data, 274명)를 먼저 — 없으면 예전 MATCH.sets(40판 이상)로 */
+  const b0 = (typeof EQB !== 'undefined') ? EQB[code] : null;
+  if(b0 && b0.eq && b0.eq.length){
+    const e0 = b0.eq[0];
+    return {eq:eqComboTxt(e0[0]), eq2:(b0.eq[1]?eqComboTxt(b0.eq[1][0]):''),
+            art:(b0.ar && b0.ar[0]) ? eqArtKo(b0.ar[0][0]) : '',
+            n:b0.n, eqn:e0[1], arn:(b0.ar && b0.ar[0]) ? b0.ar[0][1] : 0};
+  }
   const s=MATCH && MATCH.sets && MATCH.sets[code]; if(!s) return null;
   const nm=k=>(MATCH.setn||{})[k]||k;
   const an=k=>(MATCH.artn||{})[k]||k;
