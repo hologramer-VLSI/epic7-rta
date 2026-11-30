@@ -1231,6 +1231,15 @@ button{font-family:inherit}
 #logOv .logItem .sub{font-size:10px}
 #logOv .logHelp summary{cursor:pointer;font-size:11px;color:#9fb4d6}
 #logOv .logHelp ol{margin:6px 0 0 16px;padding:0;font-size:10.5px;line-height:1.75;color:#b9cbe6}
+@media (max-width:920px){
+  /* 모바일에서도 기록 버튼은 남긴다(헤더 chip은 기본 숨김) — 분할 화면에서 바로 열 수 있게 */
+  .chip.log{display:inline-flex!important;height:24px;padding:0 6px;font-size:11px;margin-left:2px}
+}
+@media (max-width:420px){
+  .chip.log{font-size:0;padding:0 5px}
+  .chip.log::before{content:'🔐';font-size:12px}
+  .chip.log .lb{font-size:9px}
+}
 @media (max-width:560px){
   #logOv .modal{max-height:92vh}
   #logOv .logList{max-height:28vh}
