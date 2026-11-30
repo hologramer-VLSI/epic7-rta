@@ -4280,18 +4280,20 @@ function scorePick(code, opts){
       if(e === 'c2181') return;
       const b = EQB[e]; if(!b || !b.fx) return;
       const X = b.fx, nm = nmOf(e), opR = (X['쿨초기화']||0), revR = (X['부활']||0);
+      /* 표본 신뢰도 — 비밴 픽이 적은 카드(타마린느 6판·라이아 19판)는 채용률을 그대로 믿지 않는다 */
+      const sRel = Math.max(0.35, Math.min(1, (b.n||0)/60));
       if(opR >= 35 && myCdG && !cdImmuneKey(e)){
         gOpenFoes.push(e);
-        add('counter', 2.4*gW*(opR >= 80 ? 1 : 0.75));
+        add('counter', 2.4*gW*sRel*(opR >= 80 ? 1 : 0.75));
         why.push({w:5.2, hot:1, ctr:1, t:'<b>'+esc(nm)+'</b> 개전 <b>'+Math.round(opR)+'%</b> — 3스가 1턴부터 준비되므로 <b>내 쿨밀기로 그 3스를 밀어 첫 전개를 늦춥니다</b>'});
         if(!teamCd){
-          add('counter', 2.0*gW);
+          add('counter', 2.0*gW*sRel);
           why.push({w:4.2, hot:1, ctr:1, t:'내 조합에 아직 쿨밀기 카드가 없습니다 — <b>'+esc(nm)+'</b> 개전 3스를 밀 1~2장 확보'});
         }
       }
       if(revR >= 40 && myNrG){
         gRevFoes.push(e);
-        add('counter', 2.0*gW);
+        add('counter', 2.0*gW*sRel);
         why.push({w:4.8, hot:1, ctr:1, t:'<b>'+esc(nm)+'</b> 신성한 희생 <b>'+Math.round(revR)+'%</b>(1회 부활) — <b>내 소멸·부활차단으로 부활을 끊습니다</b>'});
       }
     });
