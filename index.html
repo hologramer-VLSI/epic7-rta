@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.31 · 19,438판+최근 8,787판 · 392명 · 공식 하드 카운터 감점 교정</title>
+<title>에픽세븐 실레나 밴픽 v4.32 · 19,438+8,787판(28,225) · 392명 · 조합 상성·노출 카운터·승률 교정</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1253,7 +1253,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.31</span></b><span id="subTitle">전체 19,438판 + 최근 8,787판(11/26~28) · 이긴 덱 기준</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.32</span></b><span id="subTitle">전체 19,438+8,787판(28,225) · 이긴 덱 기준 · 조합 상성</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -1444,6 +1444,11 @@ button{font-family:inherit}
         <dt>장비·아티팩트 전수 공부 (v4.28)</dt><dd>장비 세트 <b>24종</b>(2·4세트 효과 원문)과 아티팩트 <b>294종</b> 효과 원문, 392명의 <b>실전 주력 세트·아티팩트</b>(실전 21,005판 비밴 착용 기준)를 공부했습니다. 카드의 <b>📊 수치·스킬</b>을 열면 그 영웅의 주력 세트 조합·아티팩트와 <b>효과 원문</b>이 함께 나옵니다. 추천은 <b>실전 데이터가 1순위</b>이고, 이 상대를 이긴 덱·카운터 표본이 얇을 때만(<b>thin</b>) 세트·아티팩트 효과로 판단을 보탭니다 — 노토스처럼 <b>개전 4세트</b>(전투 시작 쿨타임 초기화 99.9%)를 쓰는 카드는 <b>3스가 1턴부터 준비</b>되므로 <b>쿨밀기로 그 3스를 미는 것이 유효 카운터</b>이고, <b>신성한 희생</b>(1회 부활 92.2%)에는 <b>소멸·부활차단</b>이 카운터입니다. 이유에 실제 세팅을 적습니다. 3초 브리핑에는 상대 세팅에서 조심할 것만 <b>세팅</b> 줄로 짧게 띄웁니다.</dd><dt>신캐 실전·전 영웅 스킬 감사 (v4.26)</dt><dd>392명 스킬 원문을 <b>49종 메커니즘</b>으로 전수 재감사해 <b>누락 0건</b>으로 보완했습니다(v4.25까지 210명·309건 누락 — 협공, 피해 감소, 무적, 반사, 망각·혼란, 수치 없는 방어력 관통, '회복불가' 붙여쓰기, '쿨타임이 N턴 감소' 등). 또 <b>최근 실전 8,787판</b>(11/26~28, 랭커 100명)을 새 레이어로 추가해 기본 19,438판에 한 판도 없던 신캐 <b>바니걸 메이드 세실리아</b>(<b>897판 · 승률 51.4% · 픽률 73.7%</b>)의 실전 카운터를 반영합니다. 상대에 세실리아가 있으면 <b>⚔️ 실전 카운터</b> 줄에 최근 구간에서 실제로 이긴 카드와 승률이 뜨고, 그 카드의 픽 점수에 가산이 붙습니다.</dd><dt>명중 무관 추가피해·1:1 캐리 (v4.25)</dt><dd><b>명중 여부와 관계없는 추가피해</b>(회피·역속성으로 막히지 않는 고정딜)와 <b>최대 생명력·투지 비례 추가피해 + 쿨타임 초기화 + 투지 회복</b>을 392명 스킬 원문에서 전수 추출했습니다. 실전 표본이 없는 신캐(<b>바니걸 메이드 세실리아</b>처럼 픽률 0·태그 1개)도 이 두 축으로 위협을 계산해, <b>최종 밴 위협 점수·내 픽 추천(스킬 상성)·3초 브리핑(킬 순서·주의·실전 위험)</b>에 반영합니다. 대응은 <b>봉인·상처·회복 불가·쿨타임 최대 증가·자원(투지) 획득 차단</b>, 마무리는 <b>고화력 단기 점사</b>입니다. 1:1로 남기면 회복·쿨초기화로 역전되므로 브리핑이 '먼저 끊기'를 지시합니다.</dd>
         <dt>개전·쿨밀·소멸 정정 (v4.29)</dt><dd>v4.28이 <b>개전 4세트</b>(전투 시작 스킬 쿨타임 초기화)를 "첫 3스는 잠글 수 없다"로 반대로 해석한 것을 정정했습니다. 개전은 S3의 시작 쿨(최대)을 0으로 되돌려 <b>1턴부터 3스가 준비</b>되므로 <b>쿨타임 증가(쿨밀기)가 그 3스를 미는 실제 카운터</b>입니다 — 리디카 3스·카웨릭 2스 가중을 원래대로(4.0/3.6) 복구했습니다. 같은 구조(<b>첫 전투 시작 시 쿨타임 최대</b> + 개전)를 쓰는 카드를 전수 확인해 <b>노토스 99.9% · 어둠의 코르부스 99.9 · 메이린 99.3 · 헤카테 98.0 · 페른 51.4 · 타마린느 50.0 · 라이아 36.8</b>(실전 채용률) 모두에 같은 규칙을 적용했습니다(<b>사자왕 체르미아</b>는 같은 S3 구조이나 개전 미채용). <b>신성한 희생</b>(1회 부활) 상대에는 <b>소멸·부활차단</b>이 카운터이고(노토스 92.2 · 모르트 68.6 · 에스텔 53.8 · 율하 49.2%), 세트·아티 축에 빠져 있던 <b>회복·관통·피해분배무시·상처·쿨감</b> 상호작용도 함께 채웠습니다. 실전 표본이 충분한 구도에서는 여전히 <b>이 상대를 이긴 실전 덱</b>이 1순위입니다.</dd>
         <dt>불사 해제·분배 무시 상성과 천칭 전열 (v4.30)</dt><dd><b>2026-12-01 실레나 패배</b>에서 나온 두 구멍을 고쳤습니다. ① <b>이바나(적 전체 불사 해제·효저 무시)</b>가 상대 <b>3픽(밴가드)</b>인데도 4픽 1순위로 <b>어둠의 목자 디에네</b>가 떴습니다 — 디에네는 <b>불사 중 효저 200%·확정 치명</b>이 몸통이라 턴 시작 불사 해제에 그대로 무너집니다. 이제 392명 전수를 <b>불사 의존도</b>(스킬 프로필·기믹·발동 조건·원문 언급)로 판정해, 상대에 <b>불사 해제</b> 카드가 있으면 불사 의존 카드를 감점하고 <b>추천 이유에 경고</b>를 답니다. 그 카드가 <b>3픽(밴가드)</b>면 최종 밴으로 못 지우므로 가장 무겁게(단독 −8~−10점) 적용합니다. ② <b>천칭의 주인</b>은 v4.29까지 전열 가산이 +3뿐이라 탱커가 한 명만 있어도 중앙·후열로 밀렸습니다. S2 <b>공정의 천칭</b>이 전열 아군에게 <b>제물</b>(피해 분배 70%·불사 1회·사망 시 아군 전체 50% 회복)을 주므로 <b>본인 전열(제물) 배치를 최우선</b>으로 가중하고, <b>조장 아룬카(인왕서기)</b>처럼 전열이 아니면 패시브가 죽는 영웅이 있으면 그쪽이 전열입니다. 상대에 <b>분배 무시</b>(이바나 S3·프리다 S3…)·<b>불사 해제</b>가 있으면 3초 브리핑에 <b>경고</b> 줄로 제물·불사가 반쯤 무력해진다는 점을 짚습니다. 같은 태그 감사에서 <b>분배 무시 15명</b>·<b>불사 해제 3명</b>을 전수 채웠습니다.</dd>
+        <dt>조합 상성·노출 카운터·승률 교정 (v4.32)</dt><dd><b>2026-12-04 01:47·02:12 실레나 패배</b>에서 나온 세 구멍을 근본부터 고쳤습니다.<br>
+        <b>① 상대가 앞으로 낼 카운터 각(노출 리스크) + 조합 단위 상성</b> — 상대 픽이 남아 있을 때, 내 조합(이 카드 포함)이 드러낸 축(빛·암속 2명 이상, 부활·불사 의존, 오프너 다수)을 받아치는 카드가 <b>아직 풀에 살아 있으면</b> 실제 픽률·상대 다음 픽 예상으로 <b>기대 노출</b>을 계산해 감점하고 <b>⚠ 상대 카운터 각</b>을 띄웁니다. 조합 단위 상성은 28,225판 실측으로 계수를 잡았습니다 — 상대 <b>헤카테</b>(전장 부활·불사 봉쇄) 앞에서 내 <b>부활 의존</b> 0명 55.8%(627판) → 1명 52.9%(1,223) → 2명 47.3%(110), 상대 <b>방관자 화영</b>(광속 추가피해·처치 시 소멸) 앞에서 내 <b>빛속</b> 0명 58.9% → 1명 56.3% → 2명 48.9%, 상대 <b>하르세티</b>(속도 상한) 앞에서 내 <b>오프너</b> 0명 55.3% → 1명 48.7% → 2명 45.3%. 이 감점은 <b>추천 점수·4:4 예상 승률·최종 밴</b>에 모두 들어가고 이유에 그대로 적습니다. 반면 <b>상대 분배무시 × 내 분배 의존</b>(0/1/2명 = 52.2/50.8/51.3%)과 <b>내 딜러 부재</b>(딜러0·탱힐3 = 50.4%)는 실측 근거가 없어 <b>넣지 않았습니다</b>.<br>
+        <b>② 예상 승률 과장(70.8%) 교정</b> — 모델 59.6에 로지스틱 0.1455를 그대로 외삽해 80.2%를 만들던 부분이 원인이었습니다. 계수 구간(모델 ±6) 밖은 기울기를 <b>1.8p/포인트</b>로 꺾고 <b>상한 72%</b>로 조입니다. 또 MU 표가 실전 맞대결(h2h)로 교정되면서 두 항이 <b>같은 신호를 두 번 더하던 것</b>을 정리해, h2h 표본이 두꺼우면 MU 항은 25%만 남깁니다. 그 판 최종 4:4는 <b>70.8% → 60.9%</b>로 내려가고, 조합 상성 <b>-3.7p</b>(헤카테 부활 봉쇄 · 화영 빛속 2명)가 이유로 표시됩니다.<br>
+        <b>③ MU 부풀림 vs 실제 맞대결</b> — MU 표는 랭커 표본 평균이 58%로 부푸는 구조라 <b>리안나 루시엘라 vs 조향사 비브리스가 56.0%</b>로 나왔지만 실제 <b>2,314판 맞대결은 46.6%</b>였습니다(단일 표 1,610판 46.9%). 이제 점수·밴·승률의 1:1 값은 <b>실제 팀 맞대결</b>이 120판 이상이면 그 값을 그대로 쓰고, 얇으면 (MU − 랭커 평균 + 50)과 섞습니다. 전수 검증(1,400쌍)에서 MU 원값 평균오차 <b>8.02%p → 2.89%p</b>. 그 결과 01:47 판 2픽은 <b>슈니엘(33.3) · 보건교사 율하(31.4) · 에스텔(29.1)</b>이 1~3순위, <b>리안나 루시엘라(18.7)는 7순위</b>로 내려갑니다(리루는 조향사의 공식 하드 카운터 <b>대상</b>입니다).<br>
+        <b>④ 조합 범위 28,225판</b> — 기본 <b>19,438판</b>(11/23 이전 수집)과 최근 <b>8,787판</b>(11/26~28)은 기간이 겹치지 않고 동일 판 <b>0건</b>(16글자 판 문자열 전수 대조)이라, 두 표를 <b>조회 시점에 합산</b>합니다. 맞대결·동반 승률·'이 상대를 이긴 덱' 모두 두 표에서 찾고, <b>추천 조합 근거는 두 표 모두 승리 팀(W)에서만</b> 셉니다. 외부 검증(19,438판 홀수 판)에서 Brier <b>0.2437 → 0.2416</b>으로 좋아졌습니다. 표본이 두꺼운(상대를 이긴 40판 이상 + 그 판들에서 6회 이상 채택) <b>'이긴 조합'은 최대 +22%</b> 더 무겁게 반영하고, 상대의 <b>공식 하드 카운터가 나를 지목</b>한 카드는 '이긴 덱 빈도' 근거를 줄입니다(인기 카드 빈도를 카운터로 오독하던 문제).</dd>
         <dt>공식 하드 카운터 감점 교정 (v4.31)</dt><dd><b>2026-12-04 01:47 실레나 패배</b>에서 나온 구멍입니다. 공식 지표(<b>hard_heroes</b>)가 지목한 <b>하드 카운터 3명</b>이 392명 DB 1~4순위 <b>뒤(병합 5~7번째)</b>로 밀려 있어, 상대가 그 카드를 뽑아도 감점이 <b>-5.5가 아니라 -2.31~-2.75</b>밖에 안 들어갔습니다 — 조향사 비브리스가 리안나 루시엘라의 공식 하드 카운터인데도 <b>2픽 1위</b>로 남았습니다. 이제 <b>공식 하드 카운터는 병합 순위와 무관하게 1순위(가중 1.0)</b>으로 계산합니다(정방향 = 상대가 어려워하는 카운터 +6.5, 역방향 = 내가 약한 상성 -5.5). 392명 전수 감사 결과 <b>공식 카운터 1,167건 중 1,111건(95%)</b>이 이렇게 약화돼 있었고, 이번에 전부 교정했습니다(위치 분포: 5번째 382 · 6번째 345 · 7번째 198건). 양방향 상호 카운터 <b>25쌍</b>(슈니엘↔조향사 비브리스, 헤카테↔리안나 루시엘라 등)은 정·역방향이 함께 1.0이 되어 <b>거의 상쇄</b>되므로, 서로 카운터인 구도는 여전히 <b>실전 이긴 덱·매치업 승률</b>이 결론을 냅니다.</dd>
         <dt>기믹 태그</dt><dd>공식 영웅 스킬 설명에서 뽑은 태그. 추천 이유의 상성 판단에 사용합니다. v4.23부터 스킬 원문은 게임 한국어 원문(e7rtabot 경유)을 내장했습니다.</dd>
       </dl>
@@ -1822,6 +1827,185 @@ function immDep(code){
   if(hasCond(code,'immortal')) d += 0.2;
   if(strip) d -= 0.2;                           // 불사를 끊으면서 쓰는 카드는 서로 상쇄
   return Math.max(0.3, Math.min(1.7, Math.round(d*10)/10));
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   v4.32 : 조합 단위 치명 상성 (전수 판정 + 28,225판 실측 계수)
+   2026-12-04 02:12 패배 : 상대가 하르세티·헤카테·방관자 화영을 확정했는데도
+   내 4·5픽이 부활 의존(기원의 라스)·빛속 2명(라스·루나)을 그대로 쌓았고,
+   최종 밴도 에스텔을 잘라 정작 조합을 막는 카드를 남겼습니다.
+   → 1:1 쌍 평균이 못 잡는 '조합 단위' 구멍을 스킬 원문에서 전수 판정해 직접 감점합니다.
+
+   실측(19,438판 + 최근 8,787판 = 28,225판, 양방향):
+   ① 전역 부활·불사 봉쇄(헤카테 c1178) 상대 — 내 부활 의존 0명 55.8%(627) →
+      1명 52.9%(1,223) → 2명 47.3%(110). 부활 의존 1명당 -1.1, 2명이면 추가 -1.6.
+   ② 속성 지정 추가피해(방관자 화영 c2128 → 광속) — 상대 화영일 때 내 빛속
+      0명 58.9%(141) → 1명 56.3%(286) → 2명 48.9%(180). 2명부터 -2.6.
+   ③ 속도 상한(하르세티) — 내 오프너 0명 55.3%(2,103) → 1명 48.7% → 2명 45.3%(364).
+      1명당 -0.6, 2명부터 추가 -1.0 (카드 단위 hars 감점과 중복되지 않게 작게).
+   ④ 점검했지만 넣지 않은 축(실측 근거 없음) : 상대 분배무시 × 내 분배 의존
+      (0/1/2명 = 52.2/50.8/51.3% — 차이 없음), 내 딜러 부재(딜러0·탱힐3 = 50.4%,
+      오히려 딜러3·탱힐0 = 47.1%) → 근거 없는 감점은 만들지 않습니다.
+   ════════════════════════════════════════════════════════════════════ */
+/* 부활 계열 명명 버프 — 원문에 '부활'이라는 단어 없이 부활 효과를 거는 것들 */
+const REV_NAMED = {'신성한 약속':0.9};
+function revDep(code){
+  const h = H[code]; if(!h) return 0;
+  const t = immPhrase(code); let d = 0;
+  if(skHas(code,'rv')) d += 0.6;
+  if(hasCond(code,'revive')) d += 0.3;
+  Object.keys(REV_NAMED).forEach(function(k){ if(t.indexOf(k) >= 0) d += REV_NAMED[k]; });
+  if(/(사망|죽으면|죽을\s*때|치명타를?\s*받으면)[^.]{0,40}부활/.test(t)) d += 0.6;
+  if(/부활\s*(효과|시키|하여|하고)/.test(t) && !/부활할\s*수\s*없|부활\s*불가/.test(t)) d += 0.15;
+  return Math.max(0, Math.min(1.5, Math.round(d*10)/10));
+}
+/* 상대가 전장 전체의 부활·불사를 막는가 — 2.0(부활+불사 모두) / 1.4(부활만) / 1.0(부활차단 스킬) */
+function globalReviveBlock(code){
+  const t = immPhrase(code);
+  if(/모든\s*영웅은?\s*부활할\s*수\s*없고\s*불사\s*효과(?:를|가)?\s*받을\s*수\s*없/.test(t)) return 2.0;
+  if(/부활할\s*수\s*없/.test(t)) return 1.4;
+  if(skHas(code,'ar')) return 1.0;
+  return 0;
+}
+/* '대상이 X속성이라면 피해량이 증가' — 내 어느 속성이 몇 명인지로 조합 감점 */
+function elemBonusOf(code){
+  const t = immPhrase(code);
+  const m = t.match(/대상이\s*(광|암|화염|냉기|자연)\s*속성이라면\s*피해량이\s*증가/);
+  if(!m) return null;
+  return {'광':'light','암':'dark','화염':'fire','냉기':'ice','자연':'wind'}[m[1]] || null;
+}
+/* 전장 속도 상한(하르세티형) */
+function speedCapOf(code){
+  const t = immPhrase(code);
+  return /자신\s*속도의\s*90%\s*(이하로\s*)?제한|속도가\s*전투\s*시작\s*시\s*이후로\s*고정/.test(t) ? 1 : 0;
+}
+function isOpenerCard(code){
+  const h = H[code]; if(!h) return false;
+  /* 실측 정의(28,225판)와 같은 기준 — 역할이 오프너·선턴이거나 opener/speed 태그 */
+  const r = roleOf(h);
+  return r === '오프너' || tagHas(h,'opener') || tagHas(h,'speed');
+}
+function compMatchup(mine, foe){
+  const out = {pen:0, msgs:[], parts:{rev:0, elem:0, spd:0}, codes:{rev:null, elem:null, spd:null}};
+  const M = (mine||[]).filter(function(c){ return !!H[c]; });
+  const F = (foe||[]).filter(function(c){ return !!H[c]; });
+  if(!M.length || !F.length) return out;
+  /* ① 전역 부활·불사 봉쇄 × 내 부활 의존 */
+  let gr = 0, grc = null;
+  F.forEach(function(c){ const v = globalReviveBlock(c); if(v > gr){ gr = v; grc = c; } });
+  if(gr > 0){
+    const dep = M.filter(function(c){ return revDep(c) > 0; });
+    const k = dep.length;
+    if(k){
+      const pen = (gr >= 1.4 ? 1.1 : 0.7) * k + (k >= 2 ? 1.6 : 0);
+      out.pen -= pen; out.parts.rev = pen; out.codes.rev = grc;
+      out.msgs.push({kind:'rev', code:grc, pen:pen,
+        t:'상대 <b>'+esc(H[grc].name)+'</b>이 <b>전장 부활·불사 봉쇄</b>(패시브) — 내 부활 의존 <b>'+k+'명</b>('
+          + dep.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·')+')의 부활이 아예 발생하지 않습니다'});
+    }
+  }
+  /* ② 속성 지정 추가피해 × 내 해당 속성 다수 */
+  F.forEach(function(e){
+    const tgt = elemBonusOf(e); if(!tgt) return;
+    const hit = M.filter(function(c){ return H[c].el === tgt; });
+    if(hit.length < 2) return;
+    const pen = Math.min(4.4, 2.6 + 1.0*(hit.length-2));
+    if(pen > out.parts.elem){ out.parts.elem = pen; out.codes.elem = e; }
+    out.msgs.push({kind:'elem', code:e, pen:pen,
+      t:'상대 <b>'+esc(H[e].name)+'</b>은 <b>'+(tgt==='light'?'광':tgt==='dark'?'암':elName(tgt))+'속성 대상에게 추가 피해</b>·처치 시 소멸 — 내 '+elName(tgt)+'속 <b>'+hit.length+'명</b>('
+        + hit.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·')+')이 그대로 노출됩니다'});
+  });
+  if(out.parts.elem){ out.pen -= out.parts.elem; }
+  /* ③ 속도 상한 × 내 오프너 다수 */
+  const sp = F.filter(function(c){ return speedCapOf(c); })[0];
+  if(sp){
+    const ops = M.filter(function(c){ return isOpenerCard(c); });
+    if(ops.length){
+      const pen = Math.min(2.8, 0.6*ops.length + (ops.length >= 2 ? 1.0 : 0));
+      out.pen -= pen; out.parts.spd = pen; out.codes.spd = sp;
+      if(ops.length >= 2) out.msgs.push({kind:'spd', code:sp, pen:pen,
+        t:'상대 <b>'+esc(H[sp].name)+'</b>이 <b>전장 속도를 자신의 90%로 상한</b> — 내 오프너 <b>'+ops.length+'명</b>('
+          + ops.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·')+')이 선턴을 잃습니다'});
+    }
+  }
+  out.pen = Math.round(out.pen*100)/100;
+  return out;
+}
+/* ════ v4.32 : 상대가 앞으로 낼 카운터 각 — 노출 리스크 ══════════════════
+   "상대가 카운터 낼 것도 고려를 항상 해서 픽 추천해주고" (2026-12-04)
+   상대 픽이 남아 있을 때, 내 조합(이 카드 포함)이 드러낸 축을 받아치는 카드가
+   '아직 풀에 살아 있으면' 그 카드의 실제 픽률로 기대 노출을 계산해 감점·경고합니다.
+   · 풀에 남아 있기만 해도 최소 12% 각으로 본다(람커는 실제로 카운터를 꺼낸다).
+   · 상대 다음 픽 예상(oppThreats)에 들어 있으면 그 비중만큼 더합니다.
+   · 픽률·카드 단위 감점(counter·hars)과 중복하지 않게 작게 두고, '경고'가 본체입니다. */
+let PUN = null;
+function punishers(){
+  if(PUN) return PUN;
+  const e = {light:[], dark:[], fire:[], ice:[], wind:[]}, r = [], s = [];
+  LIST.forEach(function(hh){
+    const c = hh.code;
+    const el = elemBonusOf(c); if(el && e[el]) e[el].push(c);
+    if(globalReviveBlock(c) >= 1.4) r.push(c);
+    if(speedCapOf(c)) s.push(c);
+  });
+  PUN = {elem:e, rev:r, spd:s};
+  return PUN;
+}
+function exposureRisk(code, mine, foe, step){
+  if(!step || step.t!=='pick' || step.s!=='my') return null;
+  const oppN = (S.opp||[]).filter(Boolean).length;
+  const left = Math.max(0, 5 - oppN);
+  if(!left) return null;
+  const team = (mine||[]).filter(function(c){ return c && c!==code; }).concat([code]).filter(function(c){ return !!H[c]; });
+  const N = punishers();
+  const used = {};
+  (S.my||[]).concat(S.opp||[]).forEach(function(c){ if(c) used[c]=1; });
+  (S.myPre||[]).concat(S.oppPre||[]).forEach(function(c){ if(c) used[c]=1; });
+  if(S.myBan) used[S.myBan]=1; if(S.oppBan) used[S.oppBan]=1;
+  const lightN = team.filter(function(c){ return H[c].el==='light'; }).length;
+  const darkN  = team.filter(function(c){ return H[c].el==='dark'; }).length;
+  const revN   = team.filter(function(c){ return revDep(c)>0; }).length;
+  const opN    = team.filter(function(c){ return isOpenerCard(c); }).length;
+  const th = (typeof oppThreats === 'function') ? oppThreats(step.i) : null;
+  const nextShare = {};
+  if(th && th.top) th.top.forEach(function(x){ nextShare[x.c] = x.share; });
+  const slotMul = 0.55 + 0.28*left;
+  const groups = [];
+  if(lightN >= 2 && H[code] && H[code].el === 'light')
+    groups.push({list:N.elem.light, need:'빛', n:lightN, sev:2.0 + 0.8*(lightN-2), why:'빛속 '+lightN+'명'});
+  if(darkN >= 2 && H[code] && H[code].el === 'dark')
+    groups.push({list:N.elem.dark,  need:'암', n:darkN,  sev:1.8 + 0.7*(darkN-2),  why:'암속 '+darkN+'명'});
+  if(revN >= 1 && revDep(code) > 0)
+    groups.push({list:N.rev, need:'부활', n:revN, sev:1.6 + 0.9*(revN-1), why:'부활 의존 '+revN+'명'});
+  if(opN >= 1 && isOpenerCard(code))
+    groups.push({list:N.spd, need:'속도', n:opN, sev:0.9 + 0.7*(opN-1), why:'오프너 '+opN+'명'});
+  let best = null;
+  groups.forEach(function(g){
+    const live = g.list.filter(function(c){ return c!==code && !used[c] && H[c]; });
+    if(!live.length) return;
+    let miss = 1; const names = [];
+    live.slice(0,6).forEach(function(c){
+      const hh = H[c];
+      let rate = 0;
+      try{ rate = (recentPickPct(hh)||0)/100; }catch(e){ rate = 0; }
+      if(!rate && hh.m && hh.m.pun && TOT) rate = hh.m.pun/(TOT/2);
+      let p = Math.min(0.55, 0.12 + rate + 0.45*(nextShare[c]||0));
+      p *= slotMul;
+      miss *= (1 - Math.min(0.6, p));
+      names.push({c:c, p:p, rate:rate});
+    });
+    const exp = 1 - miss;
+    const v = -(0.8 + 2.4*exp) * g.sev;
+    if(!best || v < best.v) best = {v:v, exp:exp, g:g, names:names};
+  });
+  if(!best) return null;
+  const names0 = best.names.slice(0,2).map(function(x){
+    return esc(H[x.c].name)+(x.rate ? '('+pc(x.rate*100)+'%)' : '');
+  }).join('·');
+  return {v:Math.max(-9, Math.round(best.v*100)/100), exp:best.exp, why:best.g.why, need:best.g.need,
+    t:'<b>상대 카운터 각</b> — 상대 '+left+'픽이 남았고 내 '+best.g.why+'을 받아치는 <b>'
+      + names0 + '</b>이(가) 아직 풀에 있습니다 (기대 노출 <b>'+Math.round(best.exp*100)+'%</b>)'
+      + ' — 이 픽으로 그 축을 더 키우면 위험합니다'};
 }
 
 /* ════════════════════════════════════════════════════════════════════
@@ -2701,6 +2885,37 @@ function ordStat(code,i){
 }
 function pairWR(a,b){ const p=PAIR[a+'|'+b]; return p? {n:p[0], wr:p[1]} : null; }
 function muWR(a,b){            // a가 b를 만났을 때 a의 실제 승률
+  return muTrue(a,b);
+}
+/* ════════════════════════════════════════════════════════════════════
+   v4.32 : MU(상호 매치업) 인플레 교정 — 'MU 단독 과신' 제거
+   2026-12-04 01:47 패배 : 리안나 루시엘라 vs 조향사 비브리스의 MU 표는 56.0%인데
+   실제 19,438판 맞대결(h2hPair)은 1,610판 46.9%(최근 포함 2,314판 46.6%)였습니다.
+   MU 표는 랭커 표본 평균이 58%로 부푸는 구조라 50% 기준선으로 바로 쓰면 안 됩니다.
+   → 점수·밴·예상 승률에 쓰는 muWR()은 다음 순서로 값을 만듭니다.
+     ① 두 표 합산 실제 맞대결 h2hPair 표본이 120판 이상  → 실전 승률 그대로
+     ② 40~119판  → 실전 승률과 (MU - 랭커 평균 + 50) 을 표본 비율로 섞음
+     ③ 맞대결 표본이 얇음  → MU 를 랭커 평균(MUBASE)만큼 빼고 표본으로 수축
+   전수 검증(1,400쌍, 실전 100판 이상) : MU 원값 MAE 8.02%p → 평균 차감 2.89%p.
+   ════════════════════════════════════════════════════════════════════ */
+function muTrue(a,b){
+  let q = null;
+  try{ q = muRaw(a,b); }catch(e){ q = null; }
+  let h = null;
+  try{ h = (typeof h2hPair === 'function') ? h2hPair(a,b) : null; }catch(e){ h = null; }
+  const hn = (h && h.n) ? h.n : 0;
+  const hw = hn ? 100*h.w/hn : null;
+  const cen = q ? Math.max(0, Math.min(100, 50 + (q.wr - MUBASE))) : null;
+  if(hw != null && hn >= 120) return {n:hn, wr:Math.round(hw*10)/10, src:'h2h'};
+  if(cen != null && hw != null){
+    const t = Math.min(1, hn/120);
+    return {n:Math.max(hn, Math.min(q.n, 120)), wr:Math.round((hw*t + cen*(1-t))*10)/10, src:'mix'};
+  }
+  if(cen != null) return {n:q.n, wr:Math.round((50 + (cen-50)*Math.min(1, q.n/80))*10)/10, src:'mu'};
+  if(hw != null) return {n:hn, wr:Math.round(hw*10)/10, src:'h2h'};
+  return null;
+}
+function muRaw(a,b){
   const q=MU[a+'|'+b]; if(q) return {n:q[0], wr:q[1]};
   const r=MU[b+'|'+a]; if(r) return {n:r[0], wr:Math.round((100-r[1])*10)/10};
   return null;
@@ -3074,8 +3289,19 @@ const PSS = (playerStats && playerStats.heroes) ? playerStats.heroes : {};
 const CAL = {logit:0.1455, n:19438, holdout:9719, brier:0.2431, check:0.2467,
              fitBase:(playerStats && playerStats.wr) ? playerStats.wr : null};
 function calRaw(est){
-  const z = Math.max(-6, Math.min(6, CAL.logit*(est-50)));
-  return 100/(1+Math.exp(-z));
+  const d = Math.max(-20, Math.min(20, est - 50));
+  const L = CAL.logit;
+  let p;
+  if(Math.abs(d) <= 6){
+    p = 100/(1+Math.exp(-L*d));
+  } else {
+    /* v4.32 : 계수 구간(est ±6) 밖은 로지스틱 외삽이 90%대까지 티어 오릅니다 —
+       est 59.6 → 80.2%가 바로 그 경우(2026-12-04 02:12 판의 70.8%).
+       계수 끝값에서 기울기만 1.8점/포인트로 꺾고 상한 72%(하한 28%)로 조인다. */
+    const edge = 100/(1+Math.exp(-L*6*(d>0?1:-1)));
+    p = edge + (Math.abs(d)-6)*1.8*(d>0?1:-1);
+  }
+  return Math.max(28, Math.min(72, p));
 }
 function calEstimate(est, sn){
   if(est==null) return {p:null, base:50, edge:null, conf:1};
@@ -3397,12 +3623,34 @@ function mkMDB(idname){
   Object.keys(WINN).forEach(function(c){ WSH[c] = n ? WINN[c]/n : 0; });
   return {n:n, codes:codes, idx:IDX, W:W, L:L, LOS:LOS, WIN:WIN, WINN:WINN, WSH:WSH, built:(o.built||'')};
 }
-const MDB = mkMDB('match-db');          // 기본 19,438판
-const RMDB = mkMDB('recent-db');        // v4.26 : 최근 8,787판(11/26~28) — 기본 표에 없는 신캐가 낀 판만
+const MDB = mkMDB('match-db');          // 기본 19,438판 (11/23 이전 수집분)
+const RMDB = mkMDB('recent-db');        // v4.26 : 최근 8,787판(11/26~28)
+/* ══ v4.32 : 두 실전 표를 '조회 시점 합산' — 조합 범위를 28,225판으로 ═══════════════
+   사용자 지시(2026-12-04) : "더 많은 조합 범위로 넓혀도 좋을 것 같아 최근판도 좋지만" ·
+                              "최신랭커도 좋은데 조합면에서 이긴 조합이 아주 많이 있다면 그것도 반영".
+   · MDB(2026-11-23 00:46 수집)와 RMDB(11/26~28)는 기간이 겹치지 않고, 16글자 판 문자열
+     전수 대조에서 동일 판 0건 → 그대로 더해도 중복이 없다(19,438 + 8,787 = 28,225판).
+   · 내장 JSON 블록 두 개는 그대로 둔다(HTML 용량·로딩 변화 없음) — JS 조회에서만 합산한다.
+   · 승리 팀(W) 기준 유지 : '이 조합으로 이겼다'는 근거(caseDraft)와 추천 조합 매칭은
+     승리 팀에서만 센다. 패배 팀(L)은 '상대가 진 판'을 찾는 색인으로만 쓴다(h2h 분모). */
+const DBS = [MDB, RMDB].filter(function(d){ return !!d; });
+function dbHas(D, c){ return !!D && D.idx[c] !== undefined; }
 function dbFor(codes){
   if(!RMDB) return MDB;
   for(let i=0;i<(codes||[]).length;i++){ if(codes[i] && MDB && MDB.idx[codes[i]]===undefined) return RMDB; }
   return MDB;
+}
+/* 두 표의 기준선(승리 팀 점유율)을 판수 가중으로 합친 값 — caseDraft 의 사전분포 */
+let WSHM = null;
+function mergedShare(){
+  if(WSHM) return WSHM;
+  const out = {}; let n = 0;
+  DBS.forEach(function(D){ n += D.n; });
+  DBS.forEach(function(D){
+    Object.keys(D.WINN||{}).forEach(function(c){ out[c] = (out[c]||0) + D.WINN[c]; });
+  });
+  if(n){ Object.keys(out).forEach(function(c){ out[c] = out[c]/n; }); }
+  WSHM = out; return out;
 }
 /* ── v4.17 : 실전 팀 대결 지표 (19,438판) ─────────────────────────────
    MU(상호 매치업)는 랭커 표본 평균이 57.9%로 부풀어 있어, 그대로 쓰면 어떤 조합이든
@@ -3421,25 +3669,36 @@ const INTER = function(A, B){
   return c;
 };
 const H2HC = {}, COWC = {};
+/* v4.32 : 두 표 합산 조회 — 한쪽 표에만 있는 영웅은 그 표의 몫만 더한다 */
 function h2hPair(m, f){
-  if(!MDB) return null;
+  if(!DBS.length) return null;
   const k = m+'|'+f;
   if(H2HC[k]) return H2HC[k];
-  let _D = MDB;
-  if(RMDB && (MDB.idx[m]===undefined || MDB.idx[f]===undefined) && RMDB.idx[m]!==undefined && RMDB.idx[f]!==undefined) _D = RMDB;
-  const w = INTER(_D.WIN[m], _D.LOS[f]);
-  const l = INTER(_D.LOS[m], _D.WIN[f]);
-  return H2HC[k] = {w:w, l:l, n:w+l};
+  let w = 0, l = 0, used = 0;
+  for(let i=0;i<DBS.length;i++){
+    const D = DBS[i];
+    if(!dbHas(D,m) || !dbHas(D,f)) continue;
+    w += INTER(D.WIN[m], D.LOS[f]);
+    l += INTER(D.LOS[m], D.WIN[f]);
+    used++;
+  }
+  if(!used) return H2HC[k] = {w:0, l:0, n:0, dbs:0};
+  return H2HC[k] = {w:w, l:l, n:w+l, dbs:used};
 }
 function coPair(a, b){
-  if(!MDB || !a || !b || a===b) return null;
+  if(!DBS.length || !a || !b || a===b) return null;
   const k = a<b ? a+'|'+b : b+'|'+a;
   if(COWC[k]) return COWC[k];
-  let _D = MDB;
-  if(RMDB && (MDB.idx[a]===undefined || MDB.idx[b]===undefined) && RMDB.idx[a]!==undefined && RMDB.idx[b]!==undefined) _D = RMDB;
-  const w = INTER(_D.WIN[a], _D.WIN[b]);
-  const l = INTER(_D.LOS[a], _D.LOS[b]);
-  return COWC[k] = {w:w, l:l, n:w+l};
+  let w = 0, l = 0, used = 0;
+  for(let i=0;i<DBS.length;i++){
+    const D = DBS[i];
+    if(!dbHas(D,a) || !dbHas(D,b)) continue;
+    w += INTER(D.WIN[a], D.WIN[b]);
+    l += INTER(D.LOS[a], D.LOS[b]);
+    used++;
+  }
+  if(!used) return COWC[k] = {w:0, l:0, n:0, dbs:0};
+  return COWC[k] = {w:w, l:l, n:w+l, dbs:used};
 }
 /* 조합(2~5명) 동반 승률 — 쌍별 실전 승률을 표본(min(80,n))으로 가중 평균, 표본은 50%로 수축 */
 function coWinRate(team, minN){
@@ -3534,36 +3793,43 @@ let CASEKEY='', CASE=null;
    · 내 픽 전원이 승리 팀에 있는 판은 따로 모아 '내 조합 동반 점유율'(shareAll)로 한 번 더 반영한다.
    · CASEKEY에 프리밴과 선픽/후픽을 넣어 프리밴이 바뀌면 캐시가 꼬이지 않게 한다. */
 function caseDraft(){
-  if(!MDB) return null;
-  /* v4.26 : 상대에 기본 19,438판 표에 없는 카드(신캐 c5002 등)가 있으면 최근 8,787판 표를 쓴다 */
-  const D = dbFor(enemiesState());
+  if(!DBS.length) return null;
+  /* v4.32 : 기본 19,438판 + 최근 8,787판을 함께 상대한다(합계 28,225판).
+     표마다 판 인덱스가 달라 '표번호:판번호' 로 키를 묶고, 센 것은 두 표 모두 '승리 팀(W)' 뿐이다.
+     (패배 팀은 '상대가 진 판'을 찾는 LOS 색인으로만 쓴다 — 추천 조합 근거는 승리 팀에서만) */
   const foe = enemiesState().filter(function(c){ return !!H[c]; });
   if(!foe.length) return null;
   const mine = mineState().filter(function(c){ return !!H[c]; });
   /* 양 팀이 같은 영웅을 프리밴할 수 있으므로 중복을 지운다(프리밴 영웅 집합이 기준) */
   const pre = (S.myPre||[]).concat(S.oppPre||[]).filter(function(c,i,a){ return c && a.indexOf(c)===i; });
-  const key = foe.join(',')+'#'+mine.join(',')+'#p:'+pre.slice().sort().join(',')+'#'+(S.first||'me');
+  const key = foe.join(',')+'#'+mine.join(',')+'#p:'+pre.slice().sort().join(',')+'#'+(S.first||'me')+'#'+DBS.length;
   if(CASEKEY===key) return CASE;
   CASEKEY=key; CASE=null;
   /* 이 판의 프리밴 영웅이 나온 과거 판 표시 */
   const pbSet = {}; pre.forEach(function(c){ pbSet[c]=1; });
   const pbHit = {};
-  const conflict = function(m){
-    if(m in pbHit) return pbHit[m];
+  const conflict = function(di, m){
+    const kk = di+':'+m;
+    if(kk in pbHit) return pbHit[kk];
+    const D = DBS[di];
     let bad = false;
     for(let j=0;j<4 && !bad;j++){
       const c1 = D.codes[D.W[m*4+j]], c2 = D.codes[D.L[m*4+j]];
       if((c1 && pbSet[c1]) || (c2 && pbSet[c2])) bad = true;
     }
-    return pbHit[m] = bad;
+    return pbHit[kk] = bad;
   };
   const hits = {}, hitsPB = {};
-  for(let i=0;i<foe.length;i++){
-    const lst = D.LOS[foe[i]]; if(!lst) continue;
-    for(let j=0;j<lst.length;j++){
-      const m=lst[j];
-      hits[m]=(hits[m]||0)+1;
-      if(!pre.length || !conflict(m)) hitsPB[m]=(hitsPB[m]||0)+1;
+  for(let di=0;di<DBS.length;di++){
+    const D = DBS[di];
+    for(let i=0;i<foe.length;i++){
+      if(!dbHas(D, foe[i])) continue;
+      const lst = D.LOS[foe[i]]; if(!lst) continue;
+      for(let j=0;j<lst.length;j++){
+        const kk = di+':'+lst[j];
+        hits[kk]=(hits[kk]||0)+1;
+        if(!pre.length || !conflict(di, lst[j])) hitsPB[kk]=(hitsPB[kk]||0)+1;
+      }
     }
   }
   /* 상대 몇 명이 겹치는 판을 쓸지 — 그 단계 판이 3판 이상이어야 한다 */
@@ -3593,14 +3859,16 @@ function caseDraft(){
     pbDrop = all - keep;
   }
   const list = [];
-  for(const k in HM){ const ov=HM[k]; if(ov >= sel || (sel>1 && ov === sel-1)) list.push({m:+k, ov:ov}); }
+  for(const k in HM){ const ov=HM[k]; if(ov >= sel || (sel>1 && ov === sel-1)) list.push({k:k, ov:ov}); }
   const weakW = (SN < 8) ? 0.42 : 0;            // v4.19 : 소표본이면 한 단계 넓은 모집단을 조금 섞는다
   const mineSet = {}; mine.forEach(function(c){ mineSet[c]=1; });
   const allMine = mine.length >= 2;
   const cntw = {}, raw = {}, cntAll = {};
   let WT = 0, WTA = 0, stN = 0;
   for(let i=0;i<list.length;i++){
-    const x = list[i], m = x.m;
+    const x = list[i];
+    const sp = x.k.split(':'); const D = DBS[+sp[0]]; const m = +sp[1];
+    if(!D) continue;
     if(x.ov < sel && !weakW) continue;
     let moW=0, moL=0;
     for(let j=0;j<4;j++){
@@ -3614,7 +3882,7 @@ function caseDraft(){
     const both = allW && x.ov >= foe.length;
     if(both) stN++;
     /* v4.22 : 상대 몇 명이 겹치는 판인지(커버리지)를 연속 가중 — 상대 전원까지 겹칠수록 이긴 덱의 근거가 강하다.
-       5픽에서는 '내 3장 + 상대 4장 전원 일치' 판이 19,438판에 거의 없어(엄격 조건) 완만한 가중으로 둔다. */
+       5픽에서는 '내 3장 + 상대 4장 전원 일치' 판이 표본에 거의 없어(엄격 조건) 완만한 가중으로 둔다. */
     const wt = (x.ov >= sel ? 1 : weakW)
              * (1 + 0.9*moW + (allW ? 1.2 : 0) + (both ? 1.2 : 0))
              * (moL ? Math.max(0.45, 1 - 0.22*moL) : 1);
@@ -3633,7 +3901,8 @@ function caseDraft(){
      소표본 특정 픽(카웨릭)이 1위로 쏠렸다(전투 #92552529 5픽 n=4).
      → 내 픽 동반 가중으로 WT가 커져도 표본 수는 판 단위(SN)로 세는 베이즈 사후평균을 쓴다. */
   const K0 = 4 + 15*Math.max(0, 1 - SN/16);      // SN 4 → 15.3 · SN 8 → 11.5 · SN 16+ → 4
-  const WSH = D.WSH || {};
+  /* v4.32 : 사전분포는 두 표의 '승리 팀 점유율'을 판수 가중으로 합친 값 */
+  const WSH = mergedShare();
   const share = {}, lift = {}, shareAll = {};
   const useAll = WTA >= 3;                      // 내 픽 전원 동반 판이 3판 이상일 때만
   Object.keys(WSH).forEach(function(c){
@@ -3654,7 +3923,7 @@ function caseDraft(){
   CASE = {n:SN, w:WT, wAll:WTA, strictN:stN, strict:stN>=3, cnt:cntw, cntRaw:raw, share:share, lift:lift,
           shareAll:useAll ? shareAll : null, lvl:sel, conf:conf, weak:weakW,
           relaxed:relaxed, pbDrop:pbDrop, pre:pre.slice(), mine:mine.slice(), top:topPick,
-          foe:foe.slice(), built:D.built};
+          foe:foe.slice(), built:(MDB? MDB.built : ''), dbs:DBS.length};
   return CASE;
 }
 /* v4.16 : 이 카드가 '지금 상대를 이긴 실전 덱'에서 얼마나 강한 근거인가 — -8 ~ +32 */
@@ -3674,13 +3943,56 @@ function caseScoreOf(code, cs){
   const obsN = (cs.cntRaw[code]||0);
   const obsDamp = (cs.n >= 12 || obsN >= 3) ? 1 : (0.62 + 0.12*obsN);   // 1판 0.74 · 2판 0.86
   let v = 30*cs.conf*nDamp*obsDamp*(0.62*freq + 0.38*lf*tiny);
+  /* v4.32 : '이긴 조합이 아주 많이 있다면' 그 근거를 더 키운다 — 두 표 합산으로 표본이
+     두꺼워진 카드(상대를 이긴 40판 이상 + 그 판들에서 6회 이상 채택)는 최대 +22%.
+     반대로 1~2판짜리 소표본은 위 nDamp·obsDamp 가 그대로 깎는다. */
+  const evN = Math.min(1, (cs.n||0)/40);
+  const evHit = Math.max(0, Math.min(1, (obsN-2)/4));
+  const evBoost = 1 + 0.22*evN*evHit;
+  v *= evBoost;
   if(!(cs.cntRaw[code]||0) && (cs.cnt[code]||0) < 0.6 && cs.n >= 6){
     /* 유사 상대를 이긴 덱에 한 번도 없는 카드 — 이 상대에게는 이긴 조합이 아니다 */
     v = -(3.0 + Math.min(5.0, cs.n/8))*cs.conf*nDamp;
   } else if(p > 0 && p < 0.035){
     v = Math.min(v, 4.0*cs.conf) - 2.0;                      // 1~2판만 나온 카드
   }
-  return v;
+  return Math.max(-9, Math.min(34, v));
+}
+/* ════ v4.32 : '이긴 덱' 근거의 신뢰 게이트 — 실제 맞대결과 모순되면 깎는다 ════
+   2026-12-04 01:47 패배 : 리안나 루시엘라는 조향사 비브리스의 공식 하드 카운터 대상인데
+   (실제 맞대결 2,314판 46.6%), '조향사를 이긴 덱의 30%가 리루를 썼다'는 빈도 근거로 2픽 1위였습니다.
+   그 승리 덱들은 리루가 아니라 다른 카드로 이긴 판입니다 — 인기 카드의 빈도를 '카운터'로 오독한 것.
+   → 상대 공식 하드 카운터가 나를 지목했고 내가 그 상대를 지목하지 않았으면(역방향) 이긴 덱 근거를 줄이고,
+     서로 지목한 상호 카운터(슈니엘↔조향사)는 실제 맞대결 승률로 결론을 낸다. */
+function caseGate(code, foe){
+  if(!foe || !foe.length) return {f:1};
+  const h = H[code]; if(!h) return {f:1};
+  let rev = null, fwd = null;
+  foe.forEach(function(e){
+    const E = H[e]; if(!E) return;
+    /* ctrOff[X] = 'X가 어려워하는 카드' 목록이다.
+       → E.ctrOff 에 내가 있으면  내가 상대의 공식 하드 카운터(fwd)
+       → 내 ctrOff 에 상대가 있으면  상대가 나의 공식 하드 카운터(rev) */
+    const hitMe = ((h.ctrOff||[]).indexOf(e) >= 0);        // 상대가 나를 공식 하드 카운터
+    const hitThem = ((E.ctrOff||[]).indexOf(code) >= 0);    // 내가 상대의 공식 하드 카운터
+    if(hitMe && !hitThem && !rev) rev = e;
+    if(hitThem && !hitMe && !fwd) fwd = e;
+    if(hitMe && hitThem){ if(!rev) rev = e; if(!fwd) fwd = e; }
+  });
+  const hv = h2hAvg([code], foe);
+  const rawN = hv ? (hv.w + hv.l) : 0;
+  const real = (hv && rawN >= 300) ? hv.wr : null;
+  let f = 1;
+  if(rev && fwd){
+    if(real != null) f = real >= 49 ? 1.0 : (real >= 47 ? 0.85 : 0.65);
+  } else if(rev){
+    /* 공식 하드 카운터 대상이라도 실제 맞대결이 우위면 근거를 깎지 않는다(표본 300판+) */
+    if(real == null) f = 0.45;
+    else f = real >= 53 ? 1.0 : (real >= 50 ? 0.80 : (real >= 47 ? 0.60 : 0.34));
+  } else if(fwd){
+    f = 1.10;
+  }
+  return {f:f, rev:rev, fwd:fwd, real:real, n:rawN};
 }
 /* v4.6 : 전적검색 실전 근거 스트립 — 유사 상대를 이긴 랭커 덱의 최다 픽 */
 function renderCaseStrip(rec){
@@ -4300,9 +4612,17 @@ function scorePick(code, opts){
     P.skxThin = Math.round(caseThin*100)/100;
   }
   if(cs){
-    const caseV = caseScoreOf(code, cs) * (idx===0 ? 0.9 : 1);
+    const gate = caseGate(code, foe);
+    const caseV = caseScoreOf(code, cs) * (idx===0 ? 0.9 : 1) * gate.f;
+    P.caseGate = Math.round(gate.f*100)/100;
     add('case', caseV);
     const fn = cs.foe.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·');
+    if(gate.f <= 0.6 && gate.rev){
+      why.push({w:8.4, warn:1, case:1,
+        t:'<b>실전 이긴 덱 근거 축소</b> — 상대 <b>'+esc(H[gate.rev].name)+'</b>의 <b>공식 하드 카운터 대상</b>인 카드입니다'
+          + (gate.real!=null ? ' (실제 맞대결 <b>'+pc(gate.real)+'%</b> · '+gate.n+'판)' : '')
+          + '. 이 상대를 이긴 덱의 선택 빈도는 다른 카드가 만든 것이라 그대로 믿지 않습니다'});
+    }
     if(caseV >= 3){
       const lfTxt = (cs.lift[code] || 1) >= 1.25 ? ' · 이 상대에게 <b>x'+pc(cs.lift[code])+'</b> 자주 등장'
                   : ((cs.lift[code] || 1) <= 0.8 ? ' · 이 상대엔 평소보다 적음' : '');
@@ -4574,6 +4894,32 @@ function scorePick(code, opts){
       }
     }
   }
+
+  /* ══ v4.32 : 조합 단위 치명 상성 + 상대가 앞으로 낼 카운터 각(노출 리스크) ══
+     사용자 지시(2026-12-04) : "상대가 카운터 낼 것도 고려를 항상 해서 픽 추천해주고 조합도 항상 잘 고려해줘".
+     2026-12-04 02:12 패배 : 상대 헤카테(전역 부활·불사 봉쇄)가 이미 나온 4픽에서
+     부활 의존 기원의 라스가 1순위, 이후 빛속 2명을 유지한 채 방관자 화영(광속 추가피해·처치 시 소멸)까지 맞았습니다.
+     · (a) 이 카드가 조합에 더해졌을 때 compMatchup() 이 얼마나 나빠지는가를 그대로 감점.
+     · (b) 상대가 아직 픽이 남았고, 내 조합(이 카드 포함)이 노출한 축을 받아치는 카드가
+          풀에 살아 있으면 실제 픽률로 기대 노출을 계산해 감점하고 경고를 답니다. */
+  if(foe.length){
+    const withMe = mineState().filter(function(c){ return c && c!==code; }).concat([code]);
+    const compNow = compMatchup(withMe, foe);
+    const compBefore = compMatchup(mineState().filter(function(c){ return c && c!==code; }), foe);
+    const dComp = compNow.pen - compBefore.pen;          // 이 카드가 더한 위험만
+    if(dComp < -0.2){
+      add('comp', dComp*2.2);
+      const m0 = (compNow.msgs||[]).filter(function(m){ return m.pen > 0; })[0];
+      why.push({w:5.2, warn:1, comp:1,
+        t:'<b>조합 상성 감점</b> — '+(m0 ? m0.t : esc(h.name)+'까지 더하면 상대 조합 상성이 더 나빠집니다')});
+    }
+    /* (b) 노출 리스크 — 상대 남은 픽 수 */
+    const exp = exposureRisk(code, mineState(), foe, opts.step);
+    if(exp && exp.v < 0){
+      add('exp2', exp.v);
+      why.push({w:5.0, warn:1, exp:1, t:exp.t});
+    }
+  }
   // ── 3픽 = 밴가드 ──
   const st = opts.step;
   // ── v4.3 : 내 계정 실제 승률 보정 (VLSI, 표본 5판 이상) ──
@@ -4811,8 +5157,8 @@ function scorePick(code, opts){
     let light = 0, hard = 0;
     Object.keys(P).forEach(function(k){
       const v = P[k]; if(!v || k==='case') return;
-      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall' || k==='banrisk' || k==='imm'){
-        hard += (v < 0) ? v : v*0.55;                 // 밸런스·안티 시너지·불사 해제 카운터(v4.30) 감점은 그대로
+      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall' || k==='banrisk' || k==='imm' || k==='comp' || k==='exp2'){
+        hard += (v < 0) ? v : v*0.55;                 // 밸런스·안티 시너지·불사 해제·조합 상성(v4.32) 감점은 그대로
         return;
       }
       light += ((WP[k]!==undefined) ? WP[k] : 0.45) * v;
@@ -5002,6 +5348,23 @@ function scoreBan(code, opts){
   });
   T.muBest = muBest;
   if(muHit){ sc += Math.min(4, muBest*0.3); why.push({w:3.8, hot:1, m:1, t:muHit}); }
+  /* v4.32 : 조합 단위 치명 상성 — 이 카드를 자르면 내 조합의 구멍이 얼마나 메워지는가
+     (헤카테처럼 부활·불사를 전장에서 막는 카드, 화영처럼 광속 다수를 찌르는 카드는
+      1:1 위협 점수보다 '조합을 막는 정도'가 큰데 예전엔 그 축이 없어 에스텔 뒤로 밀렸다) */
+  if(true){
+    const cur = compMatchup(mineState(), enemiesState());
+    const wth = compMatchup(mineState(), enemiesState().filter(function(c){ return c!==code; }));
+    /* gain > 0 이면 이 카드를 잘라서 내 조합 구멍이 메워진다 */
+    const gain = wth.pen - cur.pen;
+    if(gain > 0.15){
+      T.compGain = Math.round(gain*100)/100;
+      sc += Math.min(9, 4.2*gain);
+      const m = (cur.msgs||[]).filter(function(x){ return x.code===code; })[0];
+      why.push({w:5.0+gain, hot:1, comp:1,
+        t:'<b>조합을 막는 카드</b> — 이 카드를 자르면 '+(m ? String(m.t).replace(/<[^>]+>/g,'') : '내 조합 상성 구멍이 메워집니다')
+          +' (조합 상성 +'+pc(gain)+'p)'});
+    }
+  }
   const foes=enemiesState().filter(x=>x!==code);
   const roles=foes.map(x=>roleOf(H[x]));
   const r=roleOf(e);
@@ -5567,17 +5930,27 @@ function setEstimate(mineArr, foeArr){
     if(dm!=null && dp!=null) coAdj = Math.max(-2.2, Math.min(2.2, (dm - dp) * 0.24));
   }
   let est = 50;
-  if(muAvg != null) est += (muAvg - MUBASE) * 0.62 * Math.min(1, sn/300);
-  if(h2h) est += (h2h.wr - 50) * 0.62 * Math.min(1, h2h.n/200);
+  /* v4.32 : muAvg 의 출처가 실전 맞대결(h2h)로 바뀌었으므로 둘을 그대로 더하면
+     같은 19,438+8,787판 신호를 두 번 더하게 됩니다(이 판에서 +8.7p 중 +4.2p가 중복).
+     h2h 표본이 두꺼우면 h2h 를 주 축으로 쓰고 MU 항은 25%만 남깁니다. */
+  const h2hW = h2h ? Math.min(1, h2h.n/200) : 0;
+  if(muAvg != null) est += (muAvg - 50) * 0.62 * Math.min(1, sn/300) * (1 - 0.75*h2hW);
+  if(h2h) est += (h2h.wr - 50) * 0.62 * h2hW;
   est += coAdj;
   /* v4.20 : 상대 다중 속덱 압박 — 선턴·속도 제어가 내 팀보다 많고 받아치기가 모자라면 감점 */
   const spdPen = speedPenalty(mine, foe);
   est += spdPen;
+  /* v4.32 : 조합 단위 치명 상성 — 1:1 쌍 평균으로는 안 잡히는 구멍을 직접 반영.
+     (부활·불사 의존 × 전역 봉쇄 / 속성 지정 추가피해 × 해당 속성 다수 / 속도 상한 × 오프너 다수)
+     28,225판 실측 계수는 compMatchup() 주석 참조. */
+  const comp = compMatchup(mine, foe);
+  est += comp.pen;
   est = Math.max(30, Math.min(70, est));
-  return {est:est, muAvg:muAvg, muBase:MUBASE, sn:sn,
+  return {est:est, muAvg:muAvg, muBase:50, sn:sn,
           h2h:(h2h? h2h.wr : null), h2hN:(h2h? h2h.n : 0),
           mySyn:mySyn, opSyn:opSyn, myCoN:(myCo? myCo.n : 0), opCoN:(opCo? opCo.n : 0),
-          coAdj:coAdj, spdPen:spdPen, coRelMy:(myCo?coRel(myCo):0), coRelOp:(opCo?coRel(opCo):0),
+          coAdj:coAdj, spdPen:spdPen, compPen:comp.pen, compMsgs:comp.msgs, comp:comp,
+          coRelMy:(myCo?coRel(myCo):0), coRelOp:(opCo?coRel(opCo):0),
           spdThreatsFoe:speedProfile(foe).threats.length, spdThreatsMine:speedProfile(mine).threats.length,
           spdAntiMine:speedProfile(mine).anti.length,
           best:best, worst:worst, mine:mine, foe:foe};
@@ -5612,6 +5985,8 @@ function banThreat(side, code){
        · elem  = 내 픽이 이 카드에 역속성  · ans = 내 팀에 이미 있는 대응(봉인·상처·소멸·자원차단) */
     if((T.skFix||0) >= 0.5){ p.fix = Math.min(2.2, 1.8*T.skFix); b += p.fix; }
     if((T.skCar||0) >= 4){ p.lcarry = Math.min(2.6, 0.72*(T.skCar-3)); b += p.lcarry; }
+    /* v4.32 : 조합 단위 치명 상성 — 이 카드를 잘랐을 때 내 조합 구멍이 메워지는 폭 */
+    if(T.compGain){ p.comp = Math.min(4.2, 2.6*T.compGain); b += p.comp; }
     if(p.fix || p.lcarry){
       let elN = 0, ansN = 0;
       mineState().forEach(function(m){
@@ -7821,10 +8196,15 @@ function summaryHTML(){
   return '<div style="padding:9px;display:grid;gap:8px">'
     + battlePlanHTML()
     + '<div class="mv">'
-    +   '<div class="mvHead">4:4 실전 확률 <b class="'+(t.cal<48?'low':'')+'">'+pc(t.cal)+'%</b><span>19,438판 기준 · '+t.calLabel+'</span></div>'
+    +   '<div class="mvHead">4:4 실전 확률 <b class="'+(t.cal<48?'low':'')+'">'+pc(t.cal)+'%</b><span>19,438+8,787판 기준 · '+t.calLabel+'</span></div>'
     +   '<div class="mvBar"><i style="width:'+t.cal+'%"></i></div>'
-    +   '<div class="mvNote">모델 '+pc(t.est)+'% → <b>19,438판 캘리브레이션 '+pc(t.cal)+'%</b>'
-    +     ' · 상호 매치업 '+pc(t.muAvg||0)+'%(랭커 평균 '+pc(t.muBase)+'% 보정)'+(t.h2h!=null? ' · 실전 맞대결 '+pc(t.h2h)+'%':'')+'</div>'
+    +   '<div class="mvNote">모델 '+pc(t.est)+'% → <b>실전 캘리브레이션 '+pc(t.cal)+'%</b>'
+    +     ' · 상호 매치업 '+pc(t.muAvg||0)+'%(랭커 평균 차감·50 기준)'+(t.h2h!=null? ' · 실전 맞대결 '+pc(t.h2h)+'%':'')+'</div>'
+    +   (function(){ /* v4.32 : 조합 단위 치명 상성으로 까인 값과 이유 */
+          if(!t.compPen) return '';
+          return '<div class="mvRow bad">⚠ 조합 상성 '+pc(t.compPen)+'p — '
+            + ((t.compMsgs||[]).slice(0,2).map(function(m){ return String(m.t).replace(/<[^>]+>/g,''); }).join(' / ') || '상대 조합 카운터') + '</div>';
+        })()
     +   (t.best? '<div class="mvRow good">▲ '+nm(t.best.a)+' vs '+nm(t.best.b)+' '+pc(t.best.wr)+'% <small>('+t.best.n+'판)</small></div>' : '')
     +   (t.worst && t.worst.wr<50? '<div class="mvRow bad">▼ '+nm(t.worst.a)+' vs '+nm(t.worst.b)+' '+pc(t.worst.wr)+'% <small>('+t.worst.n+'판)</small></div>' : '')
     +   '<div class="mvNote">내 조합 동반 승률 '+(t.mySyn!=null?pc(t.mySyn)+'%':'—')+' · 상대 '+(t.opSyn!=null?pc(t.opSyn)+'%':'—')+'</div>'
@@ -8597,11 +8977,12 @@ function renderMobCheck(){
   let html='<div class="mobTurnRow"><span class="pb warn">'+esc(tn[0])+'</span>'+(tn[1]?'<span class="sub">'+esc(tn[1])+'</span>':'')
     + '<span class="sub" style="margin-left:auto">내 '+mine.length+'/5 · 상대 '+foe.length+'/5</span></div>';
   html+='<div class="mv">'
-    + '<div class="mvHead"><b class="'+(t.cal<48?'low':'')+'">'+pc(t.cal)+'%</b><span>4:4 실전 확률 · 19,438판 캘리브레이션 · '+t.calLabel+'</span></div>'
+    + '<div class="mvHead"><b class="'+(t.cal<48?'low':'')+'">'+pc(t.cal)+'%</b><span>4:4 실전 확률 · 19,438+8,787판 캘리브레이션 · '+t.calLabel+'</span></div>'
     + '<div class="mvBar"><i style="width:'+Math.max(0,Math.min(100,t.cal))+'%"></i></div>'
-    + '<div class="mvNote">모델 '+pc(t.est)+'% → <b>19,438판 캘리브레이션 '+pc(t.cal)+'%</b> (랭커 인플레·저표본 보정)'
+    + '<div class="mvNote">모델 '+pc(t.est)+'% → <b>실전 캘리브레이션 '+pc(t.cal)+'%</b> (랭커 인플레·저표본·조합 상성 보정)'
     + ' · 상호 매치업 '+pc(t.muAvg||0)+'% / 실전 맞대결 '+pc(t.h2h||0)+'%'
     + ' · 동반 승률 내 '+(t.mySyn!=null?pc(t.mySyn)+'%':'—')+' / 상대 '+(t.opSyn!=null?pc(t.opSyn)+'%':'—')+'</div>'
+    + (t.compPen? '<div class="mvRow bad">⚠ 조합 상성 '+pc(t.compPen)+'p — '+((t.compMsgs||[]).slice(0,2).map(function(m){ return esc(String(m.t).replace(/<[^>]+>/g,'')); }).join(' / ')||'상대 카운터')+'</div>' : '')
     + (t.best?'<div class="mvRow good">▲ '+esc(H[t.best.a].name)+' vs '+esc(H[t.best.b].name)+' '+pc(t.best.wr)+'% <small>('+t.best.n+'판)</small></div>':'')
     + (t.worst&&t.worst.wr<50?'<div class="mvRow bad">▼ '+esc(H[t.worst.a].name)+' vs '+esc(H[t.worst.b].name)+' '+pc(t.worst.wr)+'% <small>('+t.worst.n+'판)</small></div>':'')
     + '</div>';
@@ -8626,11 +9007,11 @@ function renderAll(){
     + '<span class="sm">👥 '+ownCount()+'/'+LIST.length+'</span><span class="xs">👥</span>';
   document.body.dataset.tab = TAB;
   measureMob();
-  $('subTitle').textContent = (fitOn()? 'VLSI 맞춤 · ':'')+(MS? '최신 실전 '+MS.matches.toLocaleString()+'판 · ' : '')+META.season.name;
+  $('subTitle').textContent = (fitOn()? 'VLSI 맞춤 · ':'')+(MS? '실전 '+MS.matches.toLocaleString()+'판' : '')+(RMDB? ' + 최근 '+RMDB.n.toLocaleString()+'판(합 '+((MS?MS.matches:0)+RMDB.n).toLocaleString()+'판)':'')+' · 조합 상성 · '+META.season.name;
   const hasPre = !!(MS && MS.seasons && MS.seasons['pvp_rta_ss21f']);
   $('seasonChip').textContent = META.season.name + (hasPre? ' + 프리시즌' : ' · '+String(META.season.code||'').replace('pvp_rta_',''));
   const dc=$('dataChip');
-  if(dc) dc.innerHTML = MS? ('🏆 실전 <b>'+MS.matches.toLocaleString()+'</b>판') : '🏆 실전 데이터 없음';
+  if(dc) dc.innerHTML = MS? ('🏆 실전 <b>'+((MS.matches)+ (RMDB?RMDB.n:0)).toLocaleString()+'</b>판') : '🏆 실전 데이터 없음';
   $('iSeason').textContent = META.season.name+' ('+META.season.code+') · '+META.season.start+' ~ '+META.season.end+' · '+META.season.state;
   $('iData').textContent = LIST.length+'명 영웅 · 실제 매치 '+MS.matches.toLocaleString()+'판('+MS.players+'명 랭커, '+MS.dateMin+'~'+MS.dateMax+')'
     + (MS.recent? ' · 최근 3주 '+MS.recent.toLocaleString()+'판 우선 반영' : '')
@@ -9415,7 +9796,7 @@ async function ghApi(method, path, pat, body){
 function logPayload(){
   const nm = c => (c && H[c]) ? H[c].name : null;
   const out = {
-    version: 'v4.31',
+    version: 'v4.32',
     savedAt: new Date().toISOString(),
     mode: S.first==='me' ? '선픽' : '후픽',
     vlsiPersonal: !!fitOn(),
@@ -9630,9 +10011,13 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
     logCfg:logCfg, logSaveCfg:logSaveCfg, logPayload:logPayload, applyRecord:applyRecord,
     uploadDraft:uploadDraft, logTest:logTest, logList:logList, logLoad:logLoad, openLog:openLog, closeLog:closeLog,
     logFileName:logFileName, logRepoParts:logRepoParts, logCodeOf:logCodeOf, get LOG_LIST(){return LOG_LIST;},
-    calDisplay:calDisplay, banShowPct:banShowPct, blendFinalEst:blendFinalEst};
+    calDisplay:calDisplay, banShowPct:banShowPct, blendFinalEst:blendFinalEst,
+    /* v4.32 검증용 노출 — 두 표 합산 조회·MU 교정·조합 상성·노출 리스크 */
+    h2hPair:h2hPair, coPair:coPair, muTrue:muTrue, muRaw:muRaw, get DBS(){return DBS;}, mergedShare:mergedShare,
+    compMatchup:compMatchup, exposureRisk:exposureRisk, caseGate:caseGate, revDep:revDep, globalReviveBlock:globalReviveBlock,
+    elemBonusOf:elemBonusOf, speedCapOf:speedCapOf, isOpenerCard:isOpenerCard, punishers:punishers, get WSHM(){return WSHM;}};
 })();
 </script>
 </body>
 </html>
-<!-- build: v4.29 2026-11-30 (v4.29: 개전·쿨밀·소멸 정정 — 개전 4세트(전투 시작 쿨 초기화)는 S3의 시작 쿨을 0으로 되돌려 3스가 1턴부터 준비되므로, 쿨밀기는 '잠글 수 없는 헛카운터'가 아니라 그 3스를 미는 유효 카운터다(리디카 3스·카웨릭 2스 4.0/3.6 복구). 같은 구조 카드 전수(노토스 99.9%·코르부스 99.9·메이린 99.3·헤카테 98.0·페른 51.4·타마린느 50.0·라이아 36.8)에 일괄 적용, 신성한 희생(1회 부활) 상대는 소멸·부활차단이 카운터, 빠졌던 회복·관통·피해분배무시·상처·쿨감 상호작용 보완. 이전 v4.28 (v4.28: 장비 세트 24종·아티팩트 294종 효과 원문 + 392명 실전 주력 세트·아티팩트 전수 공부. 실전 데이터(이긴 덱·상대 카운터)가 충분하면 세팅 축 가중 0.05로 최소, 표본이 얇을 때만 스킬 원문과 함께 세트/아티로 판단. 노토스 개전 4세트(전투 시작 쿨 초기화 99.9%)·신성한 희생(1회 부활 92.2%) 반영 — 쿨밀기 헛카운터 제거·3초 브리핑 '세팅' 줄·카드 📊에 세트/아티 효과 표시. 이전 v4.26 (v4.25: 명중 여부와 관계없는 추가피해·최대 생명력/투지 비례 추가피해·쿨타임 초기화를 392명 스킬 원문에서 전수 추출해, 실전 표본이 없는 신캐도 최종 밴·내 픽 추천·3초 브리핑에 위협으로 반영(봉인·상처·회복불가·쿨밀기·자원차단 카운터, 1:1 잔존 경고) / v4.24: 선픽 프리밴을 선픽 랭커 프리밴율 중심으로 교정(보조 신호 상한 2.0 · 상대가 어차피 자르는 카드는 중복 감점) + 4·5픽 단독 선턴 카운터의 최종 밴 취약 감점·경고. 이전 v4.22: 개인 68판 의존 제거 — 프리밴·1~5픽·최종 밴·4:4 승률을 전체 19,438판 승리 덱 기준으로 개편, 19,438판 홀드아웃 캘리브레이션 승률·상대 핵심 기여 밴/브리핑·3~5픽 완성 승률 축 / 이전 v4.21: v4.21: 68판 실측 기반 실전 보정 승률(모델 +5.4p 낙관 교정) + 적 캐리(내 패배 피해·MVP) 밴 가중·브리핑 '실전 위험' 줄 / v4.20: 4:4 예상 승률 조합 동반 착시 교정(50% 수축·±6p 클램프) + 상대 다중 속덱 압박 감점 / 지오 확정 선턴(행게 +20%) 반영 — 리디카 선턴 오판·킬순서 라벨(게이지증가=행게 오독) 수정 / 다중 속덱 상대 3~5픽 정화·면역·반격·봉인 가산 / v4.19: 소표본 caseDraft 감쇠·기믹 벽 대응 / v4.18: ✕ 제거 / v4.17: 프리밴 제외·개전 소울·50% 보정)-->
+<!-- build: v4.32 2026-12-04 (v4.32: 조합 단위 치명 상성(전수 판정·28,225판 실측) + 상대가 앞으로 낼 카운터 각(노출 리스크) + MU↔실전 맞대결 교정(MU 원값 MAE 8.02→2.89%p) + 표시 승률 상단 과장 완화(70.8%→60.9%) + 최종 밴을 조합을 막는 카드(화영·헤카테) 우선 + MDB 19,438판 + RMDB 8,787판 조회 시점 합산(승리 팀 기준 유지, 이긴 조합 근거 최대 +22%). 이전 v4.31: 공식 하드 카운터(ctrOff) 가중 교정 — 병합 5~7번째로 밀려 -2.31만 깎이던 것을 1순위(가중 1.0, -5.5/+6.5)로 전수 교정. 이전 v4.30: 이바나 불사 해제 × 불사 의존 하드 감점 + 천칭의 주인 전열(제물) 최우선. 이전 v4.29: 개전·쿨밀·소멸 정정. 이전 v4.28: 장비 24세트·아티팩트 294종 전수 학습.)-->
