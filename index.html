@@ -1900,7 +1900,7 @@ function compMatchup(mine, foe){
       const pen = (gr >= 1.4 ? 1.1 : 0.7) * k + (k >= 2 ? 1.6 : 0);
       out.pen -= pen; out.parts.rev = pen; out.codes.rev = grc;
       out.msgs.push({kind:'rev', code:grc, pen:pen,
-        t:'상대 <b>'+esc(H[grc].name)+'</b>이 <b>전장 부활·불사 봉쇄</b>(패시브) — 내 부활 의존 <b>'+k+'명</b>('
+        t:'상대 <b>'+esc(H[grc].name)+'</b>'+josa(H[grc].name,'이','가').slice(H[grc].name.length)+' <b>전장 부활·불사 봉쇄</b>(패시브) — 내 부활 의존 <b>'+k+'명</b>('
           + dep.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·')+')의 부활이 아예 발생하지 않습니다'});
     }
   }
@@ -1912,7 +1912,7 @@ function compMatchup(mine, foe){
     const pen = Math.min(4.4, 2.6 + 1.0*(hit.length-2));
     if(pen > out.parts.elem){ out.parts.elem = pen; out.codes.elem = e; }
     out.msgs.push({kind:'elem', code:e, pen:pen,
-      t:'상대 <b>'+esc(H[e].name)+'</b>은 <b>'+(tgt==='light'?'광':tgt==='dark'?'암':elName(tgt))+'속성 대상에게 추가 피해</b>·처치 시 소멸 — 내 '+elName(tgt)+'속 <b>'+hit.length+'명</b>('
+      t:'상대 <b>'+esc(H[e].name)+'</b>'+josa(H[e].name,'은','는').slice(H[e].name.length)+' <b>'+(tgt==='light'?'광':tgt==='dark'?'암':elName(tgt))+'속성 대상에게 추가 피해</b>·처치 시 소멸 — 내 '+elName(tgt)+'속 <b>'+hit.length+'명</b>('
         + hit.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·')+')이 그대로 노출됩니다'});
   });
   if(out.parts.elem){ out.pen -= out.parts.elem; }
@@ -1924,7 +1924,7 @@ function compMatchup(mine, foe){
       const pen = Math.min(2.8, 0.6*ops.length + (ops.length >= 2 ? 1.0 : 0));
       out.pen -= pen; out.parts.spd = pen; out.codes.spd = sp;
       if(ops.length >= 2) out.msgs.push({kind:'spd', code:sp, pen:pen,
-        t:'상대 <b>'+esc(H[sp].name)+'</b>이 <b>전장 속도를 자신의 90%로 상한</b> — 내 오프너 <b>'+ops.length+'명</b>('
+        t:'상대 <b>'+esc(H[sp].name)+'</b>'+josa(H[sp].name,'이','가').slice(H[sp].name.length)+' <b>전장 속도를 자신의 90%로 상한</b> — 내 오프너 <b>'+ops.length+'명</b>('
           + ops.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·')+')이 선턴을 잃습니다'});
     }
   }
