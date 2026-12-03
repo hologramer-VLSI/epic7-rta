@@ -1953,6 +1953,8 @@ function punishers(){
 }
 function exposureRisk(code, mine, foe, step){
   if(!step || step.t!=='pick' || step.s!=='my') return null;
+  /* 1·2픽은 상대 정보가 적어 메타·자리 적합도가 우선 — 노출 경고는 3픽부터 */
+  if((step.i||0) < 2) return null;
   const oppN = (S.opp||[]).filter(Boolean).length;
   const left = Math.max(0, 5 - oppN);
   if(!left) return null;
