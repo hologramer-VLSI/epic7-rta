@@ -8252,7 +8252,15 @@ function followKill(p){
           line += '내 <b>' + esc(nmOf(cut.m)) + '</b>(' + (cutPos || '-') + '번째) ' + cut.i + '스(' + lab
                + ')로 그 턴 전에 먼저 끊기';
       } else if(ext){
-        line += '<b>' + esc(nmOf(ext.m)) + '</b> ' + ext.i + '스(소멸)로 처치 — 부활까지 차단';
+        const extPos = posOf(ext.m);
+        const reviver = !!deathTrap(x.code);
+        if(extPos && extPos > x.pos)
+          line += '내 <b>' + esc(nmOf(ext.m)) + '</b>는 ' + extPos + '번째라 그 전엔 못 끊습니다 — 그 턴은 '
+               + defTxt + ', <b>' + esc(nmOf(ext.m)) + '</b> 턴에 ' + ext.i + '스(소멸)로 처치'
+               + (reviver ? ' — 부활까지 차단' : '');
+        else
+          line += '<b>' + esc(nmOf(ext.m)) + '</b>(' + (extPos || '-') + '번째) ' + ext.i + '스(소멸)로 처치'
+               + (reviver ? ' — 부활까지 차단' : ' — 되살아나지 않게 마무리');
       } else {
         line += def ? defTxt + ' — 끊을 수단이 없으니 그 턴 피해를 흘리고 내 딜러 턴에 점사'
                     : '끊을 수단이 없습니다 — 그 턴 피해를 흘리고 내 딜러 턴에 점사';
