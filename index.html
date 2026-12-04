@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.35 · 19,438+8,787판(28,225) · 392명 · 매일 갱신 실전 픽률·승률 · 따라하기 실전 가이드</title>
+<title>에픽세븐 실레나 밴픽 v4.36 · 19,438+8,787판(28,225) · 392명 · 매일 갱신 실전 픽률·승률 · 엘비라 상성·따라하기 실전 가이드</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1269,7 +1269,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.35</span></b><span id="subTitle">전체 19,438+8,787판(28,225) · 이긴 덱 기준 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.36</span></b><span id="subTitle">전체 19,438+8,787판(28,225) · 이긴 덱 기준 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -1654,15 +1654,44 @@ function ctrW(list, code){
   const i = (list || []).indexOf(code);
   return i < 0 ? 0 : (CWR[i] !== undefined ? CWR[i] : 0.15);
 }
+/* ══ v4.36 : 파도의 균열 엘비라(c2148) 상성·카운터 교정 ═══════════════════
+   2026-12-04 22:06 패배 : 상대 2픽 c2148 앞에서 내 보건교사 율하(c2131)·하루(c1192)·조장 아룬카(c2124)가
+   모두 1스 2턴 '봉인'(균열 가르기) + 패시브 '방어력 관통'(갈구하는 애정) + 뒤틀린 일격(공포)·저주에 당했습니다.
+   28,225판(match-db 19,438 + recent-db 8,787) 실측 — 60판 이상만:
+     · 열세(45.5% 이하) 레노아 34.3 · 달토끼 도미니엘 36.2 · 루트비히 38.6 · 슈니엘 40.5 · 카웨릭 41.7 ·
+       빌트레드 42.9 · 바사르 43.3 · 리디카 43.5 · 로앤나 44.1 · 하루 44.1 · 지오 44.2 · 벨로나 44.7 ·
+       아룬카 44.9 · 루엘 45.0 · 율하 45.3
+     · 강세(52% 이상) 천칭의 주인 59.5 · 리제트 57.1 · 이세리아 56.2 · 콜리 56.2 · 모로 55.9 · 페이라 55.8 ·
+       릴리아스 55.0 · 디에네 54.2 · 태유 53.8 · 테네브리아 52.4 · 하르세티 52.2 · 리나크 52.2
+   그런데 meta-data.hardCounters(c2148)는 ['c1183','c2131','c2124'] (에스텔 50.8 · 율하 45.3 · 아룬카 44.9)로
+   실제 열세인 두 장을 '공식 하드 카운터'로 두고 있었습니다(추천 +6.5점) — 그래서 아룬카가 3픽에 올라왔습니다.
+   ★ 매일 23시 자동 갱신이 meta-data 를 다시 쓰므로 교정은 코드에서 합니다(이 블록은 갱신에도 남습니다). */
+const ELVIRA_CODE = 'c2148';
+/* c2148 의 공식 하드 카운터(ctrOff)를 실전 강세 3장으로 교체 — 율하·아룬카는 삭제 */
+const CTR_OFF_FIX = { c2148: ['c6005', 'c2186', 'c2024'] };
+/* 실전이 뒤집은 카운터 표기 삭제(카운터 목록에서도 뺀다) */
+const CTR_DROP = { c2148: ['c1183', 'c2131', 'c2124', 'c1133'] };
+/* 공식 지표 하드 카운터 전수 게이트 — 실전 맞대결이 45.5% 이하로 뒤집히면 하드 카운터로 치지 않는다
+   (두 표 합산 120판 이상 표본 기준 · 2026-12-04 전수 감사에서 이런 모순 44쌍, 그중 200판+ 24쌍) */
+const CTR_OFF_MIN_WR = 45.5, CTR_OFF_MIN_N = 120;
 /* v4.31 : 공식 지표 하드 카운터(ctrOff) 가중 교정
    applyFullData 병합에서 공식 3명이 392명 DB 1~4순위 뒤(병합 5~7번째)로 밀려
    ctrW 가중이 0.42~0.60까지만 나왔다. 공식 지표 카운터는 병합 순위와 무관하게
    1순위(가중 1.0) 이상으로 본다 — 2026-12-04 01:47 패배(조향사 비브리스가
-   리안나 루시엘라의 공식 하드 카운터인데 -2.31만 감점) 재발 방지. */
+   리안나 루시엘라의 공식 하드 카운터인데 -2.31만 감점) 재발 방지.
+   v4.36 : 표본이 충분한데 실전이 45.5% 이하로 뒤집은 하드 카운터는 여기서 걸러진다. */
+function ctrOffHit(card, code){
+  if(!card || !code || (card.ctrOff || []).indexOf(code) < 0) return false;
+  /* card.ctrOff = 'card 가 어려워하는 카드' 목록 → code 가 실제로 card 를 이기는지 본다 */
+  let q = null;
+  try{ q = muWR(code, card.code); }catch(e){ q = null; }
+  if(!q || !(q.n >= CTR_OFF_MIN_N)) return true;      /* 표본이 얇으면 공식 표를 존중 */
+  return q.wr > CTR_OFF_MIN_WR;
+}
 function ctrWA(card, code){
   if(!card) return 0;
   const w = ctrW(card.ctr, code);
-  return ((card.ctrOff || []).indexOf(code) >= 0) ? Math.max(w, 1.0) : w;
+  return ctrOffHit(card, code) ? Math.max(w, 1.0) : w;
 }
 /* 내 카드가 이 기믹을 갖고 있는가 (앱 태그 + full DB 기믹 + 스킬 프로필) */
 function hasGimmick(code, t){
@@ -1754,7 +1783,9 @@ const CTR_FIX = {
   c2181: ['c2024','c2046','c1073','c5149','c1191','c1176','c2074'],
   /* v4.13 : 프리렌(c1172) — 미지의 개척자 폴리티스(자원 획득 50% 감소 + 행게 밀기)가 핵심 카운터.
      프리렌은 '시작 자원 40% + 소울 4 이상 방어 마법'으로 굴러가므로 자원을 말리면 3스(버프 전부 해제+관통)까지 못 간다. */
-  c1172: ['c5112','c1176','c1153','c2131','c2007','c2024','c1183','c1117']
+  c1172: ['c5112','c1176','c1153','c2131','c2007','c2024','c1183','c1117'],
+  /* v4.36 : c2148(파도의 균열 엘비라) — 28,225판 실전 강세 순(카운터 순위 가중 CWR 순서) */
+  c2148: ['c6005','c2186','c2024','c5033','c2187','c2125','c5089','c2076','c2127','c6050','c1153','c1168']
 };
 /* 노토스 상대 카운터 가중치 — 공식 지표상 카웨릭이 노토스에게 약하다고 잡혀 있어도,
    실제 운영은 반대다: 노토스는 개전 4세트(실전 99.9%)로 3스(투신)가 1턴부터 준비되므로
@@ -1911,8 +1942,33 @@ function isOpenerCard(code){
   const r = roleOf(h);
   return r === '오프너' || tagHas(h,'opener') || tagHas(h,'speed');
 }
+/* ══ v4.36 : c2148(파도의 균열 엘비라) 상대 실전 표 ═════════════════════════
+   h2hPair(두 표 합산 28,225판) — 그 카드의 팀이 c2148의 팀을 이긴 비율.
+   매일 23시 recent-db 가 자라면 표도 같이 갱신된다(내장 목록을 고정하지 않는다). */
+let ELV_T = null;
+function elvTable(){
+  if(ELV_T) return ELV_T;
+  const t = {};
+  for(let i=0;i<LIST.length;i++){
+    const c = LIST[i].code;
+    const q = h2hPair(c, ELVIRA_CODE);
+    if(q && q.n) t[c] = {wr: 100*q.w/q.n, n: q.n};
+  }
+  ELV_T = t;
+  return t;
+}
+function elvVs(code){ return elvTable()[code] || null; }
+/* 28,225판 60판 이상에서 45.5% 이하 = 실제 열세 */
+function elvWeak(code){ const q = elvVs(code); return !!(q && q.n >= 60 && q.wr <= 45.5); }
+/* 52% 이상 = 실제 강세 (50판 이상 — 태유처럼 50판대 강세 카드 포함) */
+function elvStrong(code){ const q = elvVs(code); return !!(q && q.n >= 50 && q.wr >= 52); }
+function elvWeakN(team){
+  let n = 0;
+  (team||[]).forEach(function(c){ if(c && elvWeak(c)) n++; });
+  return n;
+}
 function compMatchup(mine, foe){
-  const out = {pen:0, msgs:[], parts:{rev:0, elem:0, spd:0}, codes:{rev:null, elem:null, spd:null}};
+  const out = {pen:0, msgs:[], parts:{rev:0, elem:0, spd:0, elv:0}, codes:{rev:null, elem:null, spd:null, elv:null}};
   const M = (mine||[]).filter(function(c){ return !!H[c]; });
   const F = (foe||[]).filter(function(c){ return !!H[c]; });
   if(!M.length || !F.length) return out;
@@ -1952,6 +2008,21 @@ function compMatchup(mine, foe){
       if(ops.length >= 2) out.msgs.push({kind:'spd', code:sp, pen:pen,
         t:'상대 <b>'+esc(H[sp].name)+'</b>'+josa(H[sp].name,'이','가').slice(H[sp].name.length)+' <b>전장 속도를 자신의 90%로 상한</b> — 내 오프너 <b>'+ops.length+'명</b>('
           + ops.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·')+')이 선턴을 잃습니다'});
+    }
+  }
+  /* ④ v4.36 : 상대 c2148 — 1스 '균열 가르기' 75% 2턴 봉인 + 패시브 방어력 관통 + 뒤틀린 일격(공포)·저주
+     · 봉인은 스킬을 잠그고, 패시브 관통(치명·강타 없음)은 방어력으로 막지 못한다.
+     · 내 조합에 28,225판 실측 45.5% 이하 카드가 겹칠수록 한 사람이 아니라 조합이 같이 짓밟힌다:
+       1명 -1.1 / 2명 -2.7 / 3명 -3.4 / 4명 -4.1 (2026-12-04 22:06 패배: 율하·하루·아룬카가 동시에 묶임) */
+  if(F.indexOf(ELVIRA_CODE) >= 0){
+    const wk = M.filter(elvWeak);
+    const k = wk.length;
+    if(k){
+      const pen = k === 1 ? 1.1 : Math.min(4.2, 2.7 + 0.7*(k-2));
+      out.pen -= pen; out.parts.elv = pen; out.codes.elv = ELVIRA_CODE;
+      out.msgs.push({kind:'elv', code:ELVIRA_CODE, pen:pen,
+        t:'상대 <b>파도의 균열 엘비라</b>— <b>1스 2턴 봉인</b>·패시브 <b>방어력 관통</b> 앞에서 내 열세 카드 <b>'+k+'명</b>('
+          + wk.slice(0,3).map(function(c){ return esc(H[c].name)+' '+pc(elvVs(c).wr)+'%'; }).join('·')+')이 스킬을 잠기고 관통딜을 그대로 맞습니다'});
     }
   }
   out.pen = Math.round(out.pen*100)/100;
@@ -2212,6 +2283,12 @@ applyFullData();
     META.counters[k] = add.concat(cur);
   });
 })();
+/* v4.36 : 실전이 뒤집은 카운터는 목록에서도 지운다(c2148 = 율하·아룬카·지오·에스텔) */
+Object.keys(CTR_DROP).forEach(function(k){
+  if(META.counters[k]) META.counters[k] = META.counters[k].filter(function(c){ return CTR_DROP[k].indexOf(c) < 0; });
+  if(META.countersOfficial && META.countersOfficial[k])
+    META.countersOfficial[k] = META.countersOfficial[k].filter(function(c){ return CTR_DROP[k].indexOf(c) < 0; });
+});
 const H = {}, LIST = [];
 META.heroes.forEach(function(h){
   const o = {
@@ -2227,6 +2304,8 @@ META.heroes.forEach(function(h){
   o.pick=o.stat[0]; o.win=o.stat[1]; o.ban=o.stat[2]; o.rank=o.stat[3];
   H[h[0]] = o; LIST.push(o);
 });
+/* v4.36 : 공식 하드 카운터(ctrOff) 교정 — 28,225판 실전 강세 3장(c6005·c2186·c2024)으로 */
+Object.keys(CTR_OFF_FIX).forEach(function(k){ if(H[k]) H[k].ctrOff = CTR_OFF_FIX[k].slice(); });
 const EXTRA = META.extra || {};
 const IMG = c => 'https://static-pubcomm.onstove.com/event/live/epic7/guide/images/hero/' + c + '_s.png';
 const MAXPICK = Math.max.apply(null, LIST.map(x=>x.pick)) || 1;
@@ -2413,6 +2492,9 @@ function targetScore(code, mine){
   /* v4.19 : 인왕서기 보유자는 그 판의 점사 1순위 — 그녀가 살아 있으면 나머지는 단일 지정이 막힌다
      (v4.19 이전 : 1순위 보이세 점사 + 금기 '단일 불가'가 동시에 나와 브리핑이 모순되었다). */
   if(hasCond(code,'target_lock')) s += 16;
+  /* v4.36 : 상대 c2148 — 내 팀에 실전 열세 카드가 2명 이상이면 1스 2턴 봉인이 매 턴 다시 들어와
+     두 명이 동시에 멈춘다. 봉인이 아니라 '엘비라를 먼저 자르는 것'이 답이므로 점사 순서를 앞당긴다. */
+  if(code === ELVIRA_CODE){ const _k = (mine||[]).filter(elvWeak).length; if(_k >= 2) s += 9 + 2*Math.min(2, _k-2); }
   /* v4.13 : 하르세티는 살아 있는 동안 양 팀 턴 순서를 자기 속도에 묶는다 — 최우선 정리 대상 */
   if(code === 'c1153') s += 14;
   try{ const b=scoreBan(code); if(b) s += b.sc*0.35; }catch(e){}
@@ -3441,7 +3523,7 @@ function deckThreat(code){
     const M = H[mc];
     let w = 0, txt = '';
     const dw = ctrW(M.ctr, code);
-    if((M.ctrOff||[]).indexOf(code)>=0){ w = 3.2; txt = '공식 지표 카운터'; }
+    if(ctrOffHit(M, code)){ w = 3.2; txt = '공식 지표 카운터'; }
     else if(dw >= 0.7){ w = 3.2*dw; txt = '카운터 '+(M.ctr.indexOf(code)+1)+'순위'; }
     else if((EXTRA[code]||[]).indexOf(mc)>=0){ w = 2.6; txt = '기믹 카운터'; }
     else {
@@ -4114,8 +4196,8 @@ function caseGate(code, foe){
     /* ctrOff[X] = 'X가 어려워하는 카드' 목록이다.
        → E.ctrOff 에 내가 있으면  내가 상대의 공식 하드 카운터(fwd)
        → 내 ctrOff 에 상대가 있으면  상대가 나의 공식 하드 카운터(rev) */
-    const hitMe = ((h.ctrOff||[]).indexOf(e) >= 0);        // 상대가 나를 공식 하드 카운터
-    const hitThem = ((E.ctrOff||[]).indexOf(code) >= 0);    // 내가 상대의 공식 하드 카운터
+    const hitMe = ctrOffHit(h, e);        // 상대가 나를 공식 하드 카운터
+    const hitThem = ctrOffHit(E, code);    // 내가 상대의 공식 하드 카운터
     if(hitMe && !hitThem && !rev) rev = e;
     if(hitThem && !hitMe && !fwd) fwd = e;
     if(hitMe && hitThem){ if(!rev) rev = e; if(!fwd) fwd = e; }
@@ -4558,7 +4640,7 @@ function scorePick(code, opts){
     if(cw > 0){
       const ci = E.ctr.indexOf(code);
       w = 6.5 * cw;
-      txt = '상대 <b>'+E.name+'</b>'+josa(E.name,'이','가').slice(E.name.length)+' 어려워하는 카운터'+((E.ctrOff||[]).indexOf(code)>=0 ? ' <b>공식 지표</b>' : (ci === 0 ? ' <b>1순위</b>' : ' '+(ci+1)+'순위'));
+      txt = '상대 <b>'+E.name+'</b>'+josa(E.name,'이','가').slice(E.name.length)+' 어려워하는 카운터'+(ctrOffHit(E, code) ? ' <b>공식 지표</b>' : (ci === 0 ? ' <b>1순위</b>' : ' '+(ci+1)+'순위'));
     }
     const ex=(EXTRA[code]||[]);
     if(ex.indexOf(e)>=0 && w<5.5){ w=5.5; txt='상대 <b>'+E.name+'</b>의 기믹 카운터'; }
@@ -4570,7 +4652,7 @@ function scorePick(code, opts){
     if(w>=3 && w>bestW){ bestW=w; bestFoe=txt; }
     add('counter', w*k);
     const hw = ctrWA(h, e);
-    if(hw > 0){ add('counter', -5.5*hw*k); why.push({w:-1.8, t:'상대 <b>'+E.name+'</b>에게 약한 상성('+((h.ctrOff||[]).indexOf(e)>=0 ? '공식 지표 하드 카운터' : '카운터 '+(h.ctr.indexOf(e)+1)+'순위')+')'}); }
+    if(hw > 0){ add('counter', -5.5*hw*k); why.push({w:-1.8, t:'상대 <b>'+E.name+'</b>에게 약한 상성('+(ctrOffHit(h, e) ? '공식 지표 하드 카운터' : '카운터 '+(h.ctr.indexOf(e)+1)+'순위')+')'}); }
     const te2=tagEdges(E,h);
     if(te2.v>0){
       add('counter', -Math.min(5.0, te2.v*1.7)*k);
@@ -4660,6 +4742,34 @@ function scorePick(code, opts){
       add('hars', v);
       why.push({w:4.6+v, hot:1, hars:1,
         t:'하르세티 대응 — '+cur[1]+((q && q.n>=25) ? ' · 실전 <b>'+pc(q.wr)+'%</b> ('+q.n+'판)' : '')});
+    }
+  }
+
+  /* ── v4.36 : 상대 파도의 균열 엘비라(c2148) ──────────────────────────
+     1스 '균열 가르기' 75% 2턴 봉인 + 40% 뒤틀린 일격(광역·흡혈·35% 1턴 공포, 잠식이면 확률 2배),
+     패시브 '갈구는 애정' 공격 시 방어력 관통(치명·강타 없음), 3스 '저주의 파도' 저주·행게 50%.
+     → 남기면 내 1~2명이 스킬을 못 쓰고 관통딜에 누우므로, 28,225판 실측으로 가립니다.
+       열세(45.5% 이하)는 감점 + 내 팀에 이미 열세 카드가 있으면 추가 감점(봉인·관통이 겹침),
+       강세(52% 이상)는 가점(공식 하드 카운터 3장은 counter 축에서 이미 +6.5) */
+  if(foe.indexOf(ELVIRA_CODE) >= 0){
+    const eq = elvVs(code);
+    if(elvWeak(code)){
+      const sev = Math.min(1, (45.5 - eq.wr) / 12);            /* 34%까지 갈수록 무겁게 */
+      const already = elvWeakN(mine.filter(function(c){ return c !== code; }));
+      const pen = 1.6 + 1.0*sev + (already >= 1 ? 1.1 + 0.7*Math.min(2, already-1) : 0);
+      add('elv', -pen);
+      why.push({w:6.4+pen, warn:1, m:1, elv:1,
+        t:'상대 <b>파도의 균열 엘비라</b> 상대 <b>실전 '+pc(eq.wr)+'%</b> ('+eq.n+'판) — <b>1스 2턴 봉인</b>·패시브 <b>방어력 관통</b>에 누는 카드'
+          + (already ? ' · 내 열세 카드가 이미 <b>'+already+'명</b>이라 봉인·관통이 겹칩니다' : '')});
+    } else if(elvStrong(code)){
+      const hi = eq.wr >= 56;
+      add('elv', hi ? 2.2 : 1.5);
+      why.push({w: hi?6.0:4.6, hot:1, m:1, elv:1,
+        t:'상대 <b>파도의 균열 엘비라</b> 상대 <b>실전 '+pc(eq.wr)+'%</b> ('+eq.n+'판) — 실제로 이긴 카드'});
+    } else if(isOpenerCard(code)){
+      add('elv', -0.8);
+      why.push({w:2.6, warn:1, elv:1,
+        t:'상대 <b>파도의 균열 엘비라</b> 1스 <b>2턴 봉인</b> — 선턴 스킬을 여는 오프너라 첫 턴이 잠기면 밀립니다'});
     }
   }
 
@@ -5309,7 +5419,7 @@ function scorePick(code, opts){
     let light = 0, hard = 0;
     Object.keys(P).forEach(function(k){
       const v = P[k]; if(!v || k==='case') return;
-      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall' || k==='banrisk' || k==='imm' || k==='comp' || k==='exp2'){
+      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall' || k==='banrisk' || k==='imm' || k==='comp' || k==='exp2' || k==='elv'){
         hard += (v < 0) ? v : v*0.55;                 // 밸런스·안티 시너지·불사 해제·조합 상성(v4.32) 감점은 그대로
         return;
       }
@@ -5472,7 +5582,7 @@ function scoreBan(code, opts){
   let hit=null;
   mineState().forEach(function(m){
     const M=H[m];
-    if((M.ctrOff||[]).indexOf(code)>=0){ sc+=5; T.ctrHits++; if(!hit) hit='내 <b>'+M.name+'</b>'+josa(M.name,'을','를').slice(M.name.length)+' 공식 지표상 직접 카운터'; }
+    if(ctrOffHit(M, code)){ sc+=5; T.ctrHits++; if(!hit) hit='내 <b>'+M.name+'</b>'+josa(M.name,'을','를').slice(M.name.length)+' 공식 지표상 직접 카운터'; }
     const te=tagEdges(e,M);
     if(te.v>0){ sc+=Math.min(4, te.v*1.6); T.tagSum+=te.v; if(te.v>T.tagV) T.tagV=te.v;
       if(!hit) hit='내 <b>'+M.name+'</b>의 <b>'+josa(te.msgs[0].def,'을','를')+'</b> 무력화 — '+te.msgs[0].t; }
@@ -5515,6 +5625,22 @@ function scoreBan(code, opts){
       why.push({w:5.0+gain, hot:1, comp:1,
         t:'<b>조합을 막는 카드</b> — 이 카드를 자르면 '+(m ? String(m.t).replace(/<[^>]+>/g,'') : '내 조합 상성 구멍이 메워집니다')
           +' (조합 상성 +'+pc(gain)+'p)'});
+    }
+  }
+  /* ── v4.36 : c2148 밴 우선도 — 내 픽에 28,225판 실측 45.5% 이하 카드가 겹치면 자체를 밴 1순위로 ──
+     (2026-12-04 22:06 패배: 4:4에 율하·하루·아룬카가 남아 1스 봉인·패시브 관통에 같이 묶임) */
+  if(code === ELVIRA_CODE && enemiesState().indexOf(ELVIRA_CODE) >= 0){
+    const team = mineState().filter(Boolean);
+    const wk = team.filter(elvWeak);
+    T.elvBan = wk.length;
+    if(wk.length >= 1){
+      const v = wk.length >= 2 ? (3.4 + 1.4*Math.min(2, wk.length-2)) : 1.2;
+      sc += v;
+      why.push({w:9.0+v, hot:1, warn:1, elv:1,
+        t:'내 조합에 <b>파도의 균열 엘비라</b> 열세 카드 <b>'+wk.length+'명</b>('
+          + wk.slice(0,3).map(function(c){ return esc(H[c].name)+' '+pc(elvVs(c).wr)+'%'; }).join('·')
+          + ') — 남기면 <b>1스 2턴 봉인</b>·패시브 <b>방어력 관통</b>·뒤틀린 일격(공포)에 같이 묶입니다'
+          + (wk.length>=2 ? ' · <b>최종 밴 1순위</b>' : '')});
     }
   }
   const foes=enemiesState().filter(x=>x!==code);
@@ -5636,7 +5762,7 @@ function scoreOppPick(code, step){
   let best=null, bw=0;
   mine.forEach(function(m){
     const M=H[m]; let w=0, txt='';
-    const ow2 = (M.ctrOff||[]).indexOf(code)>=0 ? 1 : ctrW(M.ctr, code);
+    const ow2 = ctrOffHit(M, code) ? 1 : ctrW(M.ctr, code);
     if(ow2 > 0){
       w=4.6*ow2; txt='내 <b>'+esc(M.name)+'</b>'+josa(M.name,'을','를').slice(M.name.length)+' 공식 지표로 잡는 카드 — 상대가 고르면 위험';
     }
@@ -6156,6 +6282,8 @@ function banThreat(side, code){
     if((T.skCar||0) >= 4){ p.lcarry = Math.min(2.6, 0.72*(T.skCar-3)); b += p.lcarry; }
     /* v4.32 : 조합 단위 치명 상성 — 이 카드를 잘랐을 때 내 조합 구멍이 메워지는 폭 */
     if(T.compGain){ p.comp = Math.min(4.2, 2.6*T.compGain); b += p.comp; }
+    /* v4.36 : c2148 — 내 열세 카드가 2명 이상이면 최종 밴 정렬에서 크게 올린다 */
+    if((T.elvBan||0) >= 2){ p.elv = Math.min(3.4, 1.4*T.elvBan); b += p.elv; }
     if(p.fix || p.lcarry){
       let elN = 0, ansN = 0;
       mineState().forEach(function(m){
@@ -6193,7 +6321,7 @@ function banThreat(side, code){
     let ctr=0, tagMax=0, extra=0, muBest=0, muWith=null;
     foes.forEach(function(f){
       const F=H[f]; if(!F) return;
-      ctr += ((F.ctrOff||[]).indexOf(code)>=0 ? 1 : ctrW(F.ctr, code));   // 상대가 어려워하는 카운터(공식 우선 + 순위 가중)
+      ctr += (ctrOffHit(F, code) ? 1 : ctrW(F.ctr, code));   // 상대가 어려워하는 카운터(공식 우선 + 순위 가중)
       const te=tagEdges(h,F); if(te.v>tagMax) tagMax=te.v;
       if((EXTRA[f]||[]).indexOf(code)>=0) extra++;
       const q=muWR(code,f);
@@ -8162,6 +8290,9 @@ function briefFrom(p){
       tb2 = xtLc ? xtLc : ('1:1 장기전 금지 — '+ansTxt);
     }
   }
+  /* v4.36 : 상대 c2148 — 1스 봉인·뒤틀린 일격(공포)이 이 판의 결정적 함정이면 '주의·금기'에 먼저 */
+  const elvT = elvTabooLine(mine, foe);
+  if(elvT) tb2 = elvT;
   const eqSet = (typeof eqWarnLine === 'function') ? eqWarnLine(foe) : '';
   /* ⑨ v4.30 : 제물·불사 무력 경고 — 상대가 불사 해제·분배 무시를 가지고
      내 조합이 제물(피해 분배·불사 1회)이나 불사 위에 서 있으면 먼저 짚는다. */
@@ -8366,6 +8497,66 @@ function xtTabooLine(mine, foe){
   if(!xtF.length || !xs.length) return '';
   return nmOf(xtF[0])+' 추가턴 반응 — '
     + xs.slice(0, 2).map(function(x){ return nmOf(x.code)+' '+(x.src === 'passive' ? '패시브' : x.i+'스'); }).join('·')+' 금지';
+}
+/* ════════════════════════════════════════════════════════════════════
+   v4.36 : 상대 c2148(파도의 균열 엘비라) — 3초 브리핑·따라하기 가이드
+   스킬 원문(skill-data c2148)
+     · 1스 '균열 가르기' : 75% 2턴 봉인 후 공격, 자기 턴에 40% '뒤틀린 일격'(광역·피해 일부 회복·35% 1턴 공포),
+       잠식 상태면 확률 2배 / 소울번(10) = 뒤틀린 일격 확률 100%
+     · 2스·패시브 '갈구하는 애정' : 전투 시작 시 잠식, 공격 시 방어력 관통(치명·강타 없음),
+       아군이 스킬 쓸 때마다 적 전체의 약화효과 수 x25% 확률로 자신 행게 10%
+     · 3스·각성 '저주의 파도' : 대상을 제외한 적 전체 35% 2턴 저주 + 행게 50%
+   ※ 적의 투지 획득 100% 감소('투지 봉인')는 같은 이름 다른 카드 c1148 엘비라 — 혼동 금지.
+   ════════════════════════════════════════════════════════════════════ */
+function elvCleansers(team){
+  const out = [];
+  (team||[]).forEach(function(c){
+    if(!H[c] || out.indexOf(c) >= 0) return;
+    if(findSlot(c,'약화해제') || findSlot(c,'해제') || hasCond(c,'cleanse')) out.push(c);
+  });
+  return out;
+}
+function elvTabooLine(mine, foe){
+  if(!foe || foe.indexOf(ELVIRA_CODE) < 0) return '';
+  const cl = elvCleansers(mine);
+  return '엘비라 1스 봉인·뒤틀린 일격(공포) — '
+    + (cl.length ? nmOf(cl[0])+' 약화해제로 풀기 · 먼저 자르기' : '정화 없음: 엘비라를 먼저 자르기');
+}
+/* 따라하기 가이드 — 엘비라가 있을 때만 그리는 블록 */
+function elvFollow(mine, foe, p){
+  if(!foe || foe.indexOf(ELVIRA_CODE) < 0) return null;
+  const out = [];
+  const cl = elvCleansers(mine);
+  const clTxt = cl.length
+    ? cl.slice(0, 2).map(function(c){
+        const i = findSlot(c,'약화해제') || findSlot(c,'해제');
+        return '<b>' + esc(nmOf(c)) + '</b>' + (i ? ' ' + i + '스(약화해제)' : ' 약화해제');
+      }).join(' · ')
+    : '';
+  const wk = (mine||[]).filter(elvWeak);
+  const wkTxt = wk.length
+    ? wk.map(function(c){ return '<b>' + esc(nmOf(c)) + '</b> ' + pc(elvVs(c).wr) + '%(' + elvVs(c).n + '판)'; }).join(' · ')
+    : '';
+  /* 앱이 매긴 점사 순서에서 엘비라가 몇 순위인지 */
+  const tg = (p && p.targets) ? p.targets : [];
+  const ei = tg.map(function(x){ return x.code; }).indexOf(ELVIRA_CODE);
+  const first = tg.length ? tg[0] : null;
+  /* ① 1순위 점사 또는 약화해제 우선 */
+  const ord = (ei === 0)
+    ? '<b>점사 1순위</b> — 봉인이 다시 들어오기 전에 끊기'
+    : (ei > 0 && first)
+      ? '<b>점사 ' + (ei + 1) + '순위</b>(1순위 ' + esc(first.name) + ') — 1순위를 끊은 그 턴에 엘비라로'
+      : '점사 순서에 넣어 먼저 끊기';
+  out.push('<b>① 엘비라 점사 또는 봉인 정화</b> — ' + ord +
+    (clTxt ? ' · 봉인 들어오면 ' + clTxt + '로 한 번에 해제(봉인·공포·저주)'
+           : ' · <b>정화(약화해제) 카드가 없으니 점사가 유일한 길</b>입니다'));
+  /* ② 1스 봉인 + 뒤틀린 일격 */
+  out.push('<b>② 1스 경계</b> — 75% <b>2턴 봉인</b>(스킬 잠금) + 자기 턴 40% <b>뒤틀린 일격</b>(광역·흡혈·35% 1턴 공포), 잠식이면 확률 2배. 소울번(10)이면 뒤틀린 일격 100%');
+  out.push('패시브 <b>방어력 관통</b>(치명·강타 없음) — 방어력으로는 못 버티니 보호막·불사·회복으로 받습니다');
+  if(wkTxt) out.push('<b>내 열세 카드</b>(28,225판) ' + wkTxt + ' — 봉인·관통이 같이 들어오면 두 명이 동시에 멈춥니다');
+  out.push('3스 <b>저주의 파도</b> — 대상을 제외한 광역 35% 2턴 저주 + 행게 50%, 그리고 <b>내가 건 약화효과 수만큼 엘비라 행게가 올라갑니다</b> — 디버프는 정화한 뒤에');
+  out.push('<b>투지 봉인(적 투지 획득 100% 감소)은 c1148 엘비라</b> — 이름만 같은 다른 카드입니다(혼동 금지)');
+  return {lines: out, weak: wk, cleansers: cl, rank: ei >= 0 ? ei + 1 : 0};
 }
 /* ① 소울번 분기 — 내 4장의 실제 소울번 스킬과 개전 소울 공급원으로 계산 */
 function soulBranch(mine, foe, t1){
@@ -8681,7 +8872,7 @@ function followPlan(p){
   } else {
     soul.no.push('내 조합에 소울번 스킬이 없습니다 — 소울 대신 3스 쿨과 상대 핵심기 쿨만 보세요');
   }
-  return {ok:true, soul:soul, kill:followKill(p), react:followReact(p)};
+  return {ok:true, soul:soul, kill:followKill(p), react:followReact(p), elv:elvFollow(mine, foe, p)};
 }
 /* ③ 렌더 — 접힌 섹션. 최종 4:4 확정이면 펼친 채로 맨 위에 둔다 */
 function followHTML(p){
@@ -8693,7 +8884,9 @@ function followHTML(p){
   return '<details class="pbDeep pbFollow"' + (p.final ? ' open' : '') + ' id="pbFollow">'
     + '<summary>🎮 바로 따라 하기 · 소울번 & 상황별 킬 판단'
     +   '<span class="pbSum">' + (p.final ? '4:4 확정 · 펼침' : '밴 전 기준') + '</span></summary>'
-    + '<div class="pbFq">읽는 순서 — ① 소울번을 켤 수 있는지 → ② 기본 킬 순서 → ⑴ 딸피 ⑵ 먼저 오는 위험 카드 ⑶ 버티기 중 해당하는 것 → ③ 상대 패시브를 깨우는 내 스킬(해당 시)</div>'
+    + '<div class="pbFq">읽는 순서 — ' + (F.elv ? '⚠ 엘비라 대응 먼저 → ' : '') + '① 소울번을 켤 수 있는지 → ② 기본 킬 순서 → ⑴ 딸피 ⑵ 먼저 오는 위험 카드 ⑶ 버티기 중 해당하는 것 → ③ 상대 패시브를 깨우는 내 스킬(해당 시)</div>'
+    + (F.elv ? ('<div class="pbF"><div class="pbFH">⚠ 파도의 균열 엘비라 대응 — 이 판 먼저</div>'
+        + ul(F.elv.lines) + '</div>') : '')
     + '<div class="pbF"><div class="pbFH">① 소울번 — 켤까, 아낄까</div>'
     +   '<div class="pbFq">' + (F.soul.ok
           ? '✅ 이 판은 <b>1턴 소울번이 됩니다</b>'
@@ -10745,9 +10938,13 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
     followReact:followReact, xtReactFoe:xtReactFoe, naReactFoe:naReactFoe, addReactFoe:addReactFoe,
     myXtraSkills:myXtraSkills, xtAltSlot:xtAltSlot, xtTabooLine:xtTabooLine, keepKeyword:keepKeyword, noteOf:noteOf,
     /* v4.35 검증용 노출 — 일일 실전 지표(RMDB→MDB) 게산 */
-    value:value, statLine:statLine, dstPick:dstPick, dstWin:dstWin, dstAll:dstAll, dstOf:dstOf, get DST(){return DST;}};
+    value:value, statLine:statLine, dstPick:dstPick, dstWin:dstWin, dstAll:dstAll, dstOf:dstOf, get DST(){return DST;},
+    /* v4.36 검증용 노출 — 엘비라(c2148) 상성·카운터 교정 */
+    ELVIRA_CODE:ELVIRA_CODE, elvTable:elvTable, elvVs:elvVs, elvWeak:elvWeak, elvStrong:elvStrong, elvWeakN:elvWeakN,
+    elvFollow:elvFollow, elvTabooLine:elvTabooLine, elvCleansers:elvCleansers, ctrOffHit:ctrOffHit,
+    CTR_OFF_FIX:CTR_OFF_FIX, CTR_DROP:CTR_DROP, get META(){return META;}};
 })();
 </script>
 </body>
 </html>
-<!-- build: v4.35 2026-12-04 (v4.35: 월간 공식 통계표 의존 제거 — 매일 23시 갱신되는 recent-db(RMDB)+match-db(MDB) 28,225판에서 모든 영웅의 픽률·승률·표본을 그 자리에서 집계(DST)해 value·1~5픽 추천·카드 표시에 반영. 신캐 바니걸 메이드 세실리아(c5002)는 공식 표 [0,50,0,999]였지만 실전 854픽·승률 51.9%·최근 픽률 4.86%로 정상 반영. 공식 표는 두 표에 표본이 전혀 없는 카드의 폴백만. 이전 v4.34: 상대 패시브 회피 — 달토끼 도미니엘(c6037)처럼 적의 추가 턴에 반응하는 패시브 앞에서 오프닝 추가턴 스킬(심미르 2스)을 빼고 은신·보호막(3스)부터, 🎮 바로 따라 하기 ③ 스킬 순서·봉인 신설(추가 턴·비공격·추가타/반격 세 축을 392명 전수 판정, 해당 시만 표시), 3초 브리핑 행 구성 불변. 이전 v4.33: 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 이전 v4.32: 조합 단위 치명 상성(전수 판정·28,225판 실측) + 상대가 앞으로 낼 카운터 각(노출 리스크) + MU↔실전 맞대결 교정(MU 원값 MAE 8.02→2.89%p) + 표시 승률 상단 과장 완화(70.8%→60.9%) + 최종 밴을 조합을 막는 카드(화영·헤카테) 우선 + MDB 19,438판 + RMDB 8,787판 조회 시점 합산(승리 팀 기준 유지, 이긴 조합 근거 최대 +22%). 이전 v4.31: 공식 하드 카운터(ctrOff) 가중 교정 — 병합 5~7번째로 밀려 -2.31만 깎이던 것을 1순위(가중 1.0, -5.5/+6.5)로 전수 교정. 이전 v4.30: 이바나 불사 해제 × 불사 의존 하드 감점 + 천칭의 주인 전열(제물) 최우선. 이전 v4.29: 개전·쿨밀·소멸 정정. 이전 v4.28: 장비 24세트·아티팩트 294종 전수 학습.)-->
+<!-- build: v4.36 2026-12-04 (v4.36: 파도의 균열 엘비라(c2148) 상성·카운터 보완 — 28,225판 실측에서 실제 열세(45.5% 이하: 레노아 34.3·도미니엘 36.2·루트비히 38.6·슈니엘 40.5·카웨릭 41.7·빈트레드 42.9·바사르 43.3·리디카 43.5·로앤나 44.1·하루 44.1·지오 44.2·벨로나 44.7·아룬카 44.9·루엘 45.0·율하 45.3)와 강세(52% 이상: 천칭의 주인 59.5·리제트 57.1·이세리아 56.2·콜리 56.2·모로 55.9·페이라 55.8·릴리아스 55.0·디에네 54.2·태유 53.8)를 추천에 반영. ctrOff(c2148)에 잘못 들어 있던 율하·아룬카·지오·에스텔 삭제 → 강세 3장(c6005·c2186·c2024)으로 교체하고, 공식 하드 카운터가 실전 45.5% 이하로 뒤집히면 하드 카운터로 치지 않는 전수 게이트 추가(전체 392명 감사 44쌍 → 120판 이상 31쌍 제외, 200판+ 24쌍). 조합 상성(compMatchup)에 엘비라 전용 축(열세 카드 1명 -1.1 / 2명 -2.7 / 3명 -3.4) + 최종 밴 우선도(내 열세 2명 이상) + 3초 브리핑 ‘주의·금기’와 🎮 따라하기에 1스 2턴 봉인·뒤틀린 일격(공포)·패시브 관통·정화 우선·투지 봉인(c1148과 혼동 금지) 표시. 이전 v4.35: 월간 공식 통계표 의존 제거 — 매일 23시 갱신되는 recent-db(RMDB)+match-db(MDB) 28,225판에서 모든 영웅의 픽률·승률·표본을 그 자리에서 집계(DST)해 value·1~5픽 추천·카드 표시에 반영. 신캐 바니걸 메이드 세실리아(c5002)는 공식 표 [0,50,0,999]였지만 실전 854픽·승률 51.9%·최근 픽률 4.86%로 정상 반영. 공식 표는 두 표에 표본이 전혀 없는 카드의 폴백만. 이전 v4.34: 상대 패시브 회피 — 달토끼 도미니엘(c6037)처럼 적의 추가 턴에 반응하는 패시브 앞에서 오프닝 추가턴 스킬(심미르 2스)을 빼고 은신·보호막(3스)부터, 🎮 바로 따라 하기 ③ 스킬 순서·봉인 신설(추가 턴·비공격·추가타/반격 세 축을 392명 전수 판정, 해당 시만 표시), 3초 브리핑 행 구성 불변. 이전 v4.33: 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 이전 v4.32: 조합 단위 치명 상성(전수 판정·28,225판 실측) + 상대가 앞으로 낼 카운터 각(노출 리스크) + MU↔실전 맞대결 교정(MU 원값 MAE 8.02→2.89%p) + 표시 승률 상단 과장 완화(70.8%→60.9%) + 최종 밴을 조합을 막는 카드(화영·헤카테) 우선 + MDB 19,438판 + RMDB 8,787판 조회 시점 합산(승리 팀 기준 유지, 이긴 조합 근거 최대 +22%). 이전 v4.31: 공식 하드 카운터(ctrOff) 가중 교정 — 병합 5~7번째로 밀려 -2.31만 깎이던 것을 1순위(가중 1.0, -5.5/+6.5)로 전수 교정. 이전 v4.30: 이바나 불사 해제 × 불사 의존 하드 감점 + 천칭의 주인 전열(제물) 최우선. 이전 v4.29: 개전·쿨밀·소멸 정정. 이전 v4.28: 장비 24세트·아티팩트 294종 전수 학습.)-->
