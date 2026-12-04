@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.34 · 19,438+8,787판(28,225) · 392명 · 따라하기 실전 가이드(소울번·킬 판단·상대 패시브 회피)</title>
+<title>에픽세븐 실레나 밴픽 v4.35 · 19,438+8,787판(28,225) · 392명 · 매일 갱신 실전 픽률·승률 · 따라하기 실전 가이드</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1269,7 +1269,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.34</span></b><span id="subTitle">전체 19,438+8,787판(28,225) · 이긴 덱 기준 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.35</span></b><span id="subTitle">전체 19,438+8,787판(28,225) · 이긴 덱 기준 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -2658,7 +2658,11 @@ function slotRank(code, i, mode){
     const arr = [];
     LIST.forEach(function(h){
       const sp = slotSplit(h.code, i, mode);
-      arr.push([h.code, sp?sp.on:0, sp&&sp.wr!=null?sp.wr:0]);
+      /* v4.35 : order-data(OD)에 없는 신캐는 recent-data 로 병합된 m.ron/row 로 순위를 매긴다.
+         0으로 두면 데이터가 있는데도 '이 자리 392위'로 밀려 3픽 밴가드·근거 줄이 왜곡된다. */
+      const on = sp ? sp.on : ((h.m && h.m.ron) ? (h.m.ron[i]||0) : 0);
+      const wr = (sp && sp.wr!=null) ? sp.wr : ((h.m && h.m.row && h.m.ron && h.m.ron[i]) ? 100*(h.m.row[i]||0)/h.m.ron[i] : 0);
+      arr.push([h.code, on, wr]);
     });
     arr.sort(function(a,b){ return b[1]-a[1] || b[2]-a[2]; });
     const m = {}; arr.forEach(function(x,ix){ m[x[0]] = ix+1; });
@@ -3668,6 +3672,115 @@ function dbFor(codes){
   for(let i=0;i<(codes||[]).length;i++){ if(codes[i] && MDB && MDB.idx[codes[i]]===undefined) return RMDB; }
   return MDB;
 }
+/* ══ v4.35 : 일일 실전 지표 — 월간 공식 통계표 대신 매일 쌓이는 실전 표 ══════════
+   사용자 지시(2026-12-04) : "다 반영해줘 월간 통계표가 아니라 매일 단위로 봐야지 않아? 매일 업뎃 중이잖아"
+   · 지금까지 픽률·승률은 meta-data.stats(마스터·챔피언·레전드 월간 표)를 썼고, 그 표가 비어 있는
+     신캐(바니걸 메이드 세실리아 c5002 = [0,50,0,999])는 추천 가중치에서 사실상 0으로 빠졌다.
+   · 이제 매일 23시 갱신되는 recent-db(RMDB)와 match-db(MDB)의 실제 픽/승리를 그 자리에서 센다.
+       DST.t[c] = {rp, rw : recent-db 픽 수·승 수, bp, bw : match-db 픽 수·승 수}
+       픽률(%) = 픽 수 / (2 × 판수) — 판마다 양 팀이 8칸을 채우므로 '팀 한 칸' 기준
+       승률(%) = 승 수 / 픽 수 (표본 90판으로 50% 수축 — 실전 표는 50%가 기준선)
+   · 표본이 최근 창에서 얇으면 누적 창으로 내려가고, 둘 다 없을 때만 공식 표를 쓴다(value()).
+   · 밴·프리밴은 두 표에 남지 않으므로 기존 실제 소스(match-data rbn · 공식 ban · preBanPct)를 유지한다.
+   ═══════════════════════════════════════════════════════════════════ */
+const DST = (function(){
+  const t = {}; let rn = 0, bn = 0;
+  const get = function(c){ return t[c] || (t[c] = {rp:0, rw:0, bp:0, bw:0}); };
+  if(RMDB){
+    rn = RMDB.n;
+    Object.keys(RMDB.WINN||{}).forEach(function(c){ const x=get(c); x.rp += RMDB.WINN[c]; x.rw += RMDB.WINN[c]; });
+    Object.keys(RMDB.LOS||{}).forEach(function(c){ get(c).rp += (RMDB.LOS[c]||[]).length; });
+  }
+  if(MDB){
+    bn = MDB.n;
+    Object.keys(MDB.WINN||{}).forEach(function(c){ const x=get(c); x.bp += MDB.WINN[c]; x.bw += MDB.WINN[c]; });
+    Object.keys(MDB.LOS||{}).forEach(function(c){ get(c).bp += (MDB.LOS[c]||[]).length; });
+  }
+  return {t:t, rn:rn, bn:bn, built:(RMDB&&RMDB.built)||(MDB&&MDB.built)||''};
+})();
+const DST_MIN_PICK = 12;   /* 최근 창 픽 12회 미만은 잡음 — 누적 창으로 내려간다 */
+const DST_MIN_WIN  = 25;   /* 승률은 픽 25회부터 */
+function dstOf(code){ return (code && DST.t[code]) || null; }
+/* 픽률 한 칸 — 최근 창(daily-data) → 3일 창(recent-data) → 최근(recent-db) → 누적(match-db) */
+function dstPick(code){
+  const d = ddPick(code); if(d) return d;
+  const p = postPick(code); if(p) return p;
+  const r = dstOf(code); if(!r) return null;
+  if(r.rp >= DST_MIN_PICK && DST.rn) return {pct:100*r.rp/(2*DST.rn), n:r.rp, src:'recent'};
+  if(r.bp >= DST_MIN_PICK && DST.bn) return {pct:100*r.bp/(2*DST.bn), n:r.bp, src:'base'};
+  if(r.rp && DST.rn) return {pct:100*r.rp/(2*DST.rn), n:r.rp, src:'recent'};
+  if(r.bp && DST.bn) return {pct:100*r.bp/(2*DST.bn), n:r.bp, src:'base'};
+  return null;
+}
+function dstWin(code){
+  const d = ddWin(code); if(d) return d;
+  const p = postWin(code); if(p) return p;
+  const r = dstOf(code); if(!r) return null;
+  if(r.rp >= DST_MIN_WIN) return {pct:shrink(r.rw,r.rp,90), n:r.rp, src:'recent'};
+  if(r.bp >= DST_MIN_WIN) return {pct:shrink(r.bw,r.bp,90), n:r.bp, src:'base'};
+  if(r.rp >= 6) return {pct:shrink(r.rw,r.rp,90), n:r.rp, src:'recent'};
+  return null;
+}
+/* 두 표 합산 — 카드 상세·근거 줄 */
+function dstAll(code){
+  const d = dstOf(code); if(!d) return null;
+  const n = DST.rn + DST.bn, p = d.rp + d.bp, w = d.rw + d.bw;
+  if(!n) return null;
+  return {pun:p, puw:w, n:n, pick:n? 100*p/(2*n) : 0, win:(p>=DST_MIN_WIN ? shrink(w,p,90) : null)};
+}
+const DST_DB = (MDB?MDB.n:0) + (RMDB?RMDB.n:0);
+/* ══ v4.35 : daily-data — 최근 창(기본 7일)의 픽순서·밴·프리밴 ══════════════════
+   매일 23시 `epic7_rta_recent_update.py` 가 recent-db 와 함께 다시 쓴다.
+   픽률·승률은 DST(recent-db+match-db)가, 밴·픽순서는 이 블록이 일일 소스다.
+   · h[c] = match-data 와 같은 압축 배열
+     [n,w,bn,bnw][on5][ow5][ob5][fpn,fpw,pun,puw][rpun,rpuw,rbn,rfpn,rfpw][ron5][row5][rn,rw]
+   · 밴은 판당 2회(양 팀이 하나씩)라 합계 = 2×판수 — 밴율(%) = rbn / rn
+   ═══════════════════════════════════════════════════════════════════ */
+const DDAY = (function(){ try{ return JSON.parse(document.getElementById('daily-data').textContent); }catch(e){ return null; } })();
+function ddOf(code){ return (DDAY && DDAY.h && code) ? (DDAY.h[code] || null) : null; }
+function ddBan(code){
+  const a = ddOf(code); if(!a) return null;
+  const n = a[38]||0, bn = a[25]||0;
+  if(n < 200 || bn < 25) return null;          /* 표본이 얇으면 기존 소스로 */
+  return {pct:100*bn/n, n:n, bn:bn, from:(DDAY&&DDAY.from)||'', to:(DDAY&&DDAY.to)||''};
+}
+const DDP_MIN_N = 300;   /* daily-data 창이 이보다 작으면 잡음 — 3일 창(recent-data)·최근 표로 */
+const DDP = (DDAY && DDAY.h && DDAY.n >= DDP_MIN_N) ? {n:DDAY.n, h:DDAY.h, from:DDAY.from||'', to:DDAY.to||''} : null;
+function ddPick(code){
+  if(!DDP) return null;
+  const a = DDP.h[code]; if(!a) return null;
+  const pun = a[21]||0;
+  if(pun < DST_MIN_PICK) return null;
+  return {pct:100*pun/(2*DDP.n), n:pun, src:'day'};
+}
+function ddWin(code){
+  if(!DDP) return null;
+  const a = DDP.h[code]; if(!a) return null;
+  const pun = a[21]||0, puw = a[22]||0;
+  if(pun < DST_MIN_WIN) return null;
+  return {pct:shrink(puw,pun,90), n:pun, src:'day'};
+}
+/* recent-data 의 3일 창(post 11/26~28) — daily-data 가 없을 때의 최신 레이어 */
+function postPick(code){
+  if(!RCN || !RCN.p || !RCN.post_n) return null;
+  const a = RCN.p[code]; if(!a) return null;
+  const pun = a[0]||0;
+  if(pun < DST_MIN_PICK) return null;
+  return {pct:100*pun/(2*RCN.post_n), n:pun, src:'post'};
+}
+function postWin(code){
+  if(!RCN || !RCN.p) return null;
+  const a = RCN.p[code]; if(!a) return null;
+  const pun = a[0]||0, puw = a[1]||0;
+  if(pun < DST_MIN_WIN) return null;
+  return {pct:shrink(puw,pun,90), n:pun, src:'post'};
+}
+function srcLabel(src){
+  if(src==='day') return '최근 '+((DDP&&DDP.n)||0).toLocaleString()+'판';
+  if(src==='post') return '최근 3일 '+((RCN&&RCN.post_n)||0).toLocaleString()+'판';
+  if(src==='recent') return '최근 '+DST.rn.toLocaleString()+'판';
+  return '누적 '+DST.bn.toLocaleString()+'판';
+}
 /* 두 표의 기준선(승리 팀 점유율)을 판수 가중으로 합친 값 — caseDraft 의 사전분포 */
 let WSHM = null;
 function mergedShare(){
@@ -4045,16 +4158,21 @@ function renderCaseStrip(rec){
 const normPick = p => Math.log1p(Math.max(0,p))/Math.log1p(MAXPICK);
 const normBan  = (b,p) => Math.min(1, Math.max(0,b)/40) * Math.min(1, Math.max(0,p||0)/4);
 const winAdj   = w => Math.max(-0.6, Math.min(1.2, (w-50)/8));
-/* 영웅 한 명의 종합 가치 — 최근 실전(11월) 픽률·승률이 중심, 공식 통합 지표는 보조 */
+/* 영웅 한 명의 종합 가치 — v4.35 : 매일 갱신되는 실전 표(RMDB→MDB)의 픽률·승률이 중심.
+   공식 월간 표(meta-data.stats)는 두 표에 표본이 전혀 없을 때만 보조로 쓴다. */
 function value(h){
-  const m=h.m; let v=0;
-  if(m && m.rpun) v += 2.0*Math.log1p(recentPickPct(h))/Math.log1p(30);
-  const rw = recentWin(h);
-  if(rw!=null) v += 1.5*winAdj(rw);
-  if(m && m.rn) v += 0.25*Math.min(1, recentBanPct(h)/40);
-  if(m && !m.rpun && m.pun>=20) v += 1.3*winAdj(shrink(m.puw,m.pun,90))*Math.min(1,m.pun/80);
-  if(h.pick>0){
-    v += 0.5*normPick(h.pick) + 0.35*normBan(h.ban,h.pick) + 0.35*winAdj(h.win)*Math.min(1,h.pick/6);
+  let v=0;
+  const dp = dstPick(h.code), dw = dstWin(h.code);
+  if(dp) v += 2.0*Math.log1p(dp.pct)/Math.log1p(30);
+  if(dw) v += 1.5*winAdj(dw.pct);
+  if(dp || dw) v += 0.25*Math.min(1, recentBanPct(h)/40);
+  if(!dp && !dw){
+    /* 실전 표에 아직 한 번도 안 나온 카드만 공식 표 폴백 */
+    const m=h.m;
+    if(m && m.pun>=20) v += 1.3*winAdj(shrink(m.puw,m.pun,90))*Math.min(1,m.pun/80);
+    if(h.pick>0){
+      v += 0.5*normPick(h.pick) + 0.35*normBan(h.ban,h.pick) + 0.35*winAdj(h.win)*Math.min(1,h.pick/6);
+    }
   }
   return v;
 }
@@ -4115,9 +4233,13 @@ function josa(name, withB, withoutB){
   return name + (has? withB : withoutB);
 }
 function statLine(h){
-  if(h.pick>0) return '픽 '+fmt(h.pick)+'% · 승 '+fmt(h.win)+'% · 밴 '+fmt(h.ban)+'%';
-  const rp=recentPickPct(h), rw=recentWin(h);
-  if(rp>0) return '실전 픽 '+pc(rp)+'%'+(rw!=null?' · 승 '+pc(rw)+'%':'');
+  const dp=dstPick(h.code), dw=dstWin(h.code);
+  if(dp){
+    return srcLabel(dp.src)+' 픽 '+pc(dp.pct)+'%'
+      + (dw?' · 승 '+pc(dw.pct)+'%':'')
+      + (recentBanPct(h)>0?' · 밴 '+pc(recentBanPct(h))+'%':'');
+  }
+  if(h.pick>0) return '공식 픽 '+fmt(h.pick)+'% · 승 '+fmt(h.win)+'% · 밴 '+fmt(h.ban)+'%';
   return '표본 적음';
 }
 
@@ -4200,10 +4322,12 @@ function scorePick(code, opts){
 
   add('base', value(h)*(REACT ? 6.0 : 10));
 
-  // ── 최근 3주 실전 지표 (가장 중요한 근거) ──
+  // ── 일일 실전 지표 (매일 23시 갱신되는 recent-db 중심 · 가장 중요한 근거) ──
   const rp=recentPickPct(h), rw=recentWin(h);   // 밴률은 1픽 추천에서 감점으로 쓰지 않는다
-  if(rp>0){
-    why.push({w:2.0, m:1, t:'최근 3주 실전 <b>픽률 '+pc(rp)+'%</b>'+(rw!=null?' · 승률 <b>'+pc(rw)+'%</b>':'')+' ('+(h.m?h.m.rpun:0)+'판)'});
+  const _dp = dstPick(h.code), _dw = dstWin(h.code);
+  if(_dp){
+    why.push({w:2.0, m:1, t:srcLabel(_dp.src)+' 실전 <b>픽률 '+pc(rp)+'%</b>'+(rw!=null?' · 승률 <b>'+pc(rw)+'%</b>':'')
+      +' ('+_dp.n.toLocaleString()+'픽'+(recentBanPct(h)>0?' · 밴 '+pc(recentBanPct(h))+'%':'')+')'});
   } else if(h.pick>0){
     why.push({w:1.2, t:'<b>'+statLine(h)+'</b>'+(h.rank<=10?' · 통합 TOP'+h.rank:'')});
   } else if(h.m && h.m.pun){
@@ -5422,9 +5546,9 @@ function scoreBan(code, opts){
   if(elBadN && mFix >= 0.5){
     why.push({w:3.2, hot:1, skm:1, t:'내 픽 <b>'+elBadN+'명</b>이 <b>'+elName(e.el)+'</b>에 역속성 — 명중 무관 추가피해는 역속성으로도 막히지 않습니다'});
   }
-  /* v4.26 : 최근 실전(11/26~28) 근거 — 신캐는 기본 19,438판에 한 판도 없다 */
-  const eRc = e.rc || null;
-  if(eRc && eRc.pun >= 60){
+  /* v4.35 : 일일 실전 표(RMDB→MDB) 근거 — 월간 표에 없던 신캐도 실제 픽·승으로 */
+  const eDa = dstAll(e.code), eDw = dstWin(e.code), eDp = dstPick(e.code);
+  if(eDa && eDa.pun >= 60){
     const vs = (RCN && RCN.ctr && RCN.ctr.c5002 && e.code === 'c5002') ? RCN.ctr.c5002 : null;
     let extra = '';
     if(vs && vs.length){
@@ -5433,8 +5557,10 @@ function scoreBan(code, opts){
         .map(function(x){ const q=H[x[0]]; return (q?q.name:x[0])+' <b>'+(+x[2]).toFixed(1)+'%</b>('+x[1]+'판)'; });
       if(top.length) extra = '<br>· 실전 카운터 — '+top.join(' · ');
     }
-    why.push({w:4.2, hot:1, m:1, t:'최근 실전 <b>'+eRc.pun+'판</b> — 픽률 <b>'+pc(100*eRc.pun/eRc.n)+'%</b> · 승률 <b>'+pc(eRc.wr)+'%</b>'
-      +(eRc.fpn ? ' · 선픽 '+pc(100*eRc.fpw/eRc.fpn)+'%' : '')+extra});
+    why.push({w:4.2, hot:1, m:1, t:'실전 <b>'+eDa.pun.toLocaleString()+'픽</b> — 픽률 <b>'+pc(eDa.pick)+'%</b> · 승률 <b>'
+      +(eDw?pc(eDw.pct):'-')+'%</b>'
+      +(eDp && eDp.src==='recent' ? ' · 최근 '+DST.rn.toLocaleString()+'판 기준' : '')
+      +(recentBanPct(e)>0 ? ' · 밴 '+fmt(recentBanPct(e))+'%' : '')+extra});
   }
   if(e.note) why.push({w:1.2, note:1, t:e.note});
   if(!why.length) why.push({w:1, t:statLine(e)});
@@ -5599,8 +5725,9 @@ function candidates(kind){
   return LIST.filter(function(h){
     if(blocked[h.code]) return false;
     if(!kind.ignoreMissing && isMissing(h.code)) return false;
-    const hasReal = !!(h.m && (h.m.pun>0));
-    if(h.pick<=0 && h.ban<=0 && !hasReal && kind.mode!=='ban') return false;   // 표본 없음
+    const _ds = dstOf(h.code);
+    const hasReal = !!(_ds && (_ds.rp + _ds.bp > 0)) || !!(h.m && (h.m.pun>0));
+    if(h.pick<=0 && h.ban<=0 && !hasReal && kind.mode!=='ban') return false;   // 실전 표본 없음
     return true;
   });
 }
@@ -5833,7 +5960,7 @@ function slotHTML(kind, side, i, code, extraCls){
       const sl = (kind==='pick' && i<=2) ? setNames(code) : null;
       inner += '<span class="meta">'
         + '<span class="nm">'+esc(h.name)+'</span>'
-        + '<span class="st">'+(guard?'<span class="gchip">🛡️ 밴가드</span>':'')+esc(h.role||jobName(h.job))+' · 픽 '+(h.pick>0?fmt(h.pick):pc(recentPickPct(h)))+'%</span>'
+        + '<span class="st">'+(guard?'<span class="gchip">🛡️ 밴가드</span>':'')+esc(h.role||jobName(h.job))+' · 픽 '+pc(recentPickPct(h))+'%</span>'
         + (sl && sl.eq ? '<span class="sl-set">'+esc(sl.eq)+(sl.art?' · '+esc(sl.art):'')+'</span>' : '')
         + '</span>';
       inner += '<span class="close" data-clear="1" title="지우기" role="button" aria-label="지우기">✕</span>';
@@ -5866,22 +5993,36 @@ function jobIcon(job, size){
   return icoHTML('job', job, 'job-ico', size, jobName(job));
 }
 
-/* ---------------- v4.2 : 최근(11월) 실전 지표 ---------------- */
+/* ---------------- v4.35 : 일일 실전 지표 (RMDB → MDB → recent-data/공식 폴백) ----------------
+   최근 창(recent-db, 매일 23시 갱신)의 픽률·승률을 먼저 보고, 표본이 얇으면 누적 창(match-db),
+   두 표에 한 번도 안 나온 카드는 예전처럼 recent-data → match-data → 0으로 내려간다. */
 function recentPickPct(h){
-  const m=h&&h.m; if(!m) return 0;
-  /* v4.26 : 기본 19,438판에 없던 신캐는 최근 구간(11/26~28) 픽률로 본다 */
-  if(h.rc) return h.rc.n ? 100*h.rc.pun/h.rc.n : 0;
-  if(m.rpun===undefined) return TOT ? 100*m.pun/TOT : 0;      // 예전 형식 데이터 호환
-  return TOTR ? 100*m.rpun/TOTR : 0;
+  if(!h) return 0;
+  const dp = dstPick(h.code);
+  if(dp) return dp.pct;
+  const m=h.m;
+  if(h.rc) return h.rc.n ? 100*h.rc.pun/(2*h.rc.n) : 0;      /* recent-data 폴백(팀 한 칸 기준) */
+  if(m && m.rpun!==undefined) return TOTR ? 100*m.rpun/TOTR : 0;      // 예전 형식 데이터 호환
+  return (m && TOT) ? 100*m.pun/TOT : 0;
 }
 function recentWin(h){
-  const m=h&&h.m; if(!m) return null;
+  if(!h) return null;
+  const dw = dstWin(h.code);
+  if(dw) return dw.pct;
+  const m=h.m;
   if(h.rc && h.rc.wr!=null) return h.rc.wr;
-  if(m.rpun===undefined) return m.pun>=25 ? shrink(m.puw,m.pun,90) : null;
-  return m.rpun>=25 ? shrink(m.rpuw,m.rpun,90) : null;
+  if(m && m.rpun!==undefined) return m.rpun>=25 ? shrink(m.rpuw,m.rpun,90) : null;
+  return (m && m.pun>=25) ? shrink(m.puw,m.pun,90) : null;
+}
+function recentPickN(h){
+  const dp = h && dstPick(h.code);
+  if(dp) return dp.n;
+  return (h && h.rc) ? h.rc.pun : ((h && h.m) ? (h.m.rpun||0) : 0);
 }
 function recentBanPct(h){
-  const m=h&&h.m; if(!m) return 0;
+  if(!h) return 0;
+  const b = ddBan(h.code); if(b) return b.pct;      /* v4.35 : 최근 창(매일 갱신) 밴율 */
+  const m=h.m; if(!m) return 0;
   if(h.rc) return h.rc.n ? 100*h.rc.ban/h.rc.n : 0;
   if(m.rbn===undefined) return m.n ? 100*m.bn/m.n : 0;
   return m.rn ? 100*m.rbn/m.rn : 0;
@@ -6439,10 +6580,11 @@ function recCard(r, idx, rec){
   const guardWhy = isGuard
     ? '<li class="guard1"><b>🛡️ 밴가드 보호</b> — 상대 최종 밴에서 지켜지는 3픽</li>' : '';
   const rp = recentPickPct(h), rw = recentWin(h);
+  const _dp = dstPick(h.code);
   const metab = '<span class="p"><i>실전픽</i>'+pc(rp)+'%</span>'
     + (myTurn && r.ord ? '<span class="p" title="선픽/후픽 분리 실전 '+(r.ord.mode==='f'?'선픽':'후픽')+' '+(rec.step.i+1)+'픽"><i>'+(rec.step.i+1)+'픽</i>'+pc(r.ord.pct)+'%'+(r.ord.wr!=null?'·'+pc(r.ord.wr)+'%':'')+'</span>' : '')
     + (rw!=null? '<span class="w"><i>승</i>'+pc(rw)+'%</span>':'')
-    + (h.pick>0? '<span><i>공식</i>'+fmt(h.pick)+'%</span>':'<span><i>신규</i>실전</span>')
+    + (_dp? '<span title="'+(h.name)+' — '+(h.pick>0?'공식 월간 ' + fmt(h.pick) + '%':'공식 표본 없음')+'"><i>'+(h.pick>0?'공식':'신규')+'</i>'+(h.pick>0?fmt(h.pick)+'%':'실전')+'</span>':'<span><i>공식</i>'+fmt(h.pick)+'%</span>')
     + (h.ban>0? '<span class="b"><i>밴</i>'+fmt(h.ban)+'%</span>':'')
     + '<span style="border-color:transparent;background:transparent;padding-left:0;color:#7f93b5">'+esc(h.role||jobName(h.job))+'</span>';
   const setLine = setChips(h.code, 2);
@@ -10166,13 +10308,24 @@ function caseThinness(cs, foe){
 function skStatRows(code, rec){
   const h = H[code]; if(!h) return '';
   const rows = [];
-  const pick = (h.pick>0?fmt(h.pick):pc(recentPickPct(h)));
-  const win = (h.win!=null?pc(h.win):(recentWin(h)!=null?pc(recentWin(h)):'-'));
-  rows.push(['전체 19,438판', '픽 <b>'+pick+'%</b> · 승 <b>'+win+'%</b>'+(h.ban>0?' · 밴 <b>'+fmt(h.ban)+'%</b>':'')+(h.rank?' <span class="bad">#'+h.rank+'</span>':'')]);
-  /* v4.26 : 최근 실전(11/26~28) 레이어 — 기본 표본에 없던 신캐도 실제 수치로 */
+  /* v4.35 : 월간 공식 표 대신 매일 갱신되는 실전 표를 먼저 보여 준다. */
+  const dp=dstPick(code), dw=dstWin(code), da=dstAll(code);
+  if(dp){
+    rows.push([srcLabel(dp.src), '픽률 <b>'+pc(dp.pct)+'%</b> · 픽 <b>'+dp.n.toLocaleString()+'회</b> · 승 <b>'
+      + (dw?pc(dw.pct):'-')+'%</b>'+(recentBanPct(h)>0?' · 밴 <b>'+pc(recentBanPct(h))+'%</b>':'')]);
+  }
+  if(da){
+    rows.push(['실전 두 표 '+DST_DB.toLocaleString()+'판', '픽률 <b>'+pc(da.pick)+'%</b> · 픽 <b>'+da.pun.toLocaleString()+'회</b> · 승 <b>'
+      + (da.win!=null?pc(da.win):'-')+'%</b>'+(h.rank&&h.rank<999?' <span class="bad">공식 #'+h.rank+'</span>':'')]);
+  } else if(!dp && h.pick>0){
+    rows.push(['공식 월간', '픽 <b>'+fmt(h.pick)+'%</b> · 승 <b>'+fmt(h.win)+'%</b>'+(h.ban>0?' · 밴 <b>'+fmt(h.ban)+'%</b>':'')+' <span class="bad">#'+h.rank+'</span>']);
+  } else {
+    rows.push(['실전 표본', '<b>없음</b> — 두 실전 표에 한 번도 안 나온 카드']);
+  }
+  /* 예전 recent-data(11/26~28) 지표 — 두 실전 표와 교차 확인용 */
   if(h.rc){
-    rows.push(['최근 실전', '<b>'+fmt(h.rc.pun)+'판</b> / '+fmt(h.rc.n)+'판 (픽률 <b>'+pc(100*h.rc.pun/h.rc.n)+'%</b>)'
-      +' · 승 <b>'+pc(h.rc.wr)+'%</b>'+(h.rc.fpn?' · 선픽 '+pc(100*h.rc.fpw/h.rc.fpn)+'%':'')]);
+    rows.push(['예전 최근 레이어', '<b>'+fmt(h.rc.pun)+'픽</b> / '+fmt(h.rc.n)+'판 (픽률 <b>'+pc(100*h.rc.pun/(2*h.rc.n))+'%</b> · 팀 한 칸 기준)'
+      +' · 승 <b>'+pc(h.rc.wr)+'%</b>']);
   }
   const vsC = vsC5002(code);
   if(vsC) rows.push(['세실리아 상대', '실전 <b>'+pc(vsC.wr)+'%</b> ('+vsC.n+'판) — 최근 11/26~28']);
@@ -10263,7 +10416,7 @@ function openSkillModal(code){
   const h = H[code]; if(!h) return;
   const body = $('skBody'); if(!body) return;
   body.innerHTML = '<div class="skHero"><span class="ava">'+portrait(code,46)+'</span>'
-    + '<div><div class="nm">'+esc(h.name)+'</div><div class="sub">'+elName(h.el)+' · '+esc(h.role||jobName(h.job))+' · '+(h.pick>0?('픽 '+fmt(h.pick)+'%'):('최근 픽 '+pc(recentPickPct(h))+'%'))+'</div></div></div>'
+    + '<div><div class="nm">'+esc(h.name)+'</div><div class="sub">'+elName(h.el)+' · '+esc(h.role||jobName(h.job))+' · 실전 픽 '+pc(recentPickPct(h))+'%'+(recentWin(h)!=null?' · 승 '+pc(recentWin(h))+'%':'')+'</div></div></div>'
     + '<div class="skH">📊 <b>실전 수치</b></div><div class="skRows">'+skStatRows(code, null)+'</div>'
     + '<div class="skH" style="margin-top:2px">📖 <b>스킬 설명</b><span style="color:#6f86a6;font-weight:700">'+esc((ski(code)&&SKSRC[ski(code).src])||'')+'</span></div>'
     + skSkillRows(code);
@@ -10590,9 +10743,11 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
     soulOpening:soulOpening, foeDanger:foeDanger, deathTrap:deathTrap, turnOrderAll:turnOrderAll, followKill:followKill,
     /* v4.34 검증용 노출 — 상대 패시브 반응 축(추가 턴·비공격·추가타/반격) */
     followReact:followReact, xtReactFoe:xtReactFoe, naReactFoe:naReactFoe, addReactFoe:addReactFoe,
-    myXtraSkills:myXtraSkills, xtAltSlot:xtAltSlot, xtTabooLine:xtTabooLine, keepKeyword:keepKeyword, noteOf:noteOf};
+    myXtraSkills:myXtraSkills, xtAltSlot:xtAltSlot, xtTabooLine:xtTabooLine, keepKeyword:keepKeyword, noteOf:noteOf,
+    /* v4.35 검증용 노출 — 일일 실전 지표(RMDB→MDB) 게산 */
+    value:value, statLine:statLine, dstPick:dstPick, dstWin:dstWin, dstAll:dstAll, dstOf:dstOf, get DST(){return DST;}};
 })();
 </script>
 </body>
 </html>
-<!-- build: v4.34 2026-12-04 (v4.34: 상대 패시브 회피 — 달토끼 도미니엘(c6037)처럼 적의 추가 턴에 반응하는 패시브 앞에서 오프닝 추가턴 스킬(심미르 2스)을 빼고 은신·보호막(3스)부터, 🎮 바로 따라 하기 ③ 스킬 순서·봉인 신설(추가 턴·비공격·추가타/반격 세 축을 392명 전수 판정, 해당 시만 표시), 3초 브리핑 행 구성 불변. 이전 v4.33: 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 이전 v4.32: 조합 단위 치명 상성(전수 판정·28,225판 실측) + 상대가 앞으로 낼 카운터 각(노출 리스크) + MU↔실전 맞대결 교정(MU 원값 MAE 8.02→2.89%p) + 표시 승률 상단 과장 완화(70.8%→60.9%) + 최종 밴을 조합을 막는 카드(화영·헤카테) 우선 + MDB 19,438판 + RMDB 8,787판 조회 시점 합산(승리 팀 기준 유지, 이긴 조합 근거 최대 +22%). 이전 v4.31: 공식 하드 카운터(ctrOff) 가중 교정 — 병합 5~7번째로 밀려 -2.31만 깎이던 것을 1순위(가중 1.0, -5.5/+6.5)로 전수 교정. 이전 v4.30: 이바나 불사 해제 × 불사 의존 하드 감점 + 천칭의 주인 전열(제물) 최우선. 이전 v4.29: 개전·쿨밀·소멸 정정. 이전 v4.28: 장비 24세트·아티팩트 294종 전수 학습.)-->
+<!-- build: v4.35 2026-12-04 (v4.35: 월간 공식 통계표 의존 제거 — 매일 23시 갱신되는 recent-db(RMDB)+match-db(MDB) 28,225판에서 모든 영웅의 픽률·승률·표본을 그 자리에서 집계(DST)해 value·1~5픽 추천·카드 표시에 반영. 신캐 바니걸 메이드 세실리아(c5002)는 공식 표 [0,50,0,999]였지만 실전 854픽·승률 51.9%·최근 픽률 4.86%로 정상 반영. 공식 표는 두 표에 표본이 전혀 없는 카드의 폴백만. 이전 v4.34: 상대 패시브 회피 — 달토끼 도미니엘(c6037)처럼 적의 추가 턴에 반응하는 패시브 앞에서 오프닝 추가턴 스킬(심미르 2스)을 빼고 은신·보호막(3스)부터, 🎮 바로 따라 하기 ③ 스킬 순서·봉인 신설(추가 턴·비공격·추가타/반격 세 축을 392명 전수 판정, 해당 시만 표시), 3초 브리핑 행 구성 불변. 이전 v4.33: 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 이전 v4.32: 조합 단위 치명 상성(전수 판정·28,225판 실측) + 상대가 앞으로 낼 카운터 각(노출 리스크) + MU↔실전 맞대결 교정(MU 원값 MAE 8.02→2.89%p) + 표시 승률 상단 과장 완화(70.8%→60.9%) + 최종 밴을 조합을 막는 카드(화영·헤카테) 우선 + MDB 19,438판 + RMDB 8,787판 조회 시점 합산(승리 팀 기준 유지, 이긴 조합 근거 최대 +22%). 이전 v4.31: 공식 하드 카운터(ctrOff) 가중 교정 — 병합 5~7번째로 밀려 -2.31만 깎이던 것을 1순위(가중 1.0, -5.5/+6.5)로 전수 교정. 이전 v4.30: 이바나 불사 해제 × 불사 의존 하드 감점 + 천칭의 주인 전열(제물) 최우선. 이전 v4.29: 개전·쿨밀·소멸 정정. 이전 v4.28: 장비 24세트·아티팩트 294종 전수 학습.)-->
