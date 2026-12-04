@@ -8693,7 +8693,7 @@ function elvFollow(mine, foe, p){
   /* ② 1스 봉인 + 뒤틀린 일격 */
   out.push('<b>② 1스 경계</b> — 75% <b>2턴 봉인</b>(스킬 잠금) + 자기 턴 40% <b>뒤틀린 일격</b>(광역·흡혈·35% 1턴 공포), 잠식이면 확률 2배. 소울번(10)이면 뒤틀린 일격 100%');
   out.push('패시브 <b>방어력 관통</b>(치명·강타 없음) — 방어력으로는 못 버티니 보호막·불사·회복으로 받습니다');
-  if(wkTxt) out.push('<b>내 열세 카드</b>(28,225판) ' + wkTxt + ' — 봉인·관통이 같이 들어오면 두 명이 동시에 멈춥니다');
+  if(wkTxt) out.push('<b>내 열세 카드</b>('+dataTotAll().toLocaleString()+'판) ' + wkTxt + ' — 봉인·관통이 같이 들어오면 두 명이 동시에 멈춥니다');
   out.push('3스 <b>저주의 파도</b> — 대상을 제외한 광역 35% 2턴 저주 + 행게 50%, 그리고 <b>내가 건 약화효과 수만큼 엘비라 행게가 올라갑니다</b> — 디버프는 정화한 뒤에');
   out.push('<b>투지 봉인(적 투지 획득 100% 감소)은 c1148 엘비라</b> — 이름만 같은 다른 카드입니다(혼동 금지)');
   return {lines: out, weak: wk, cleansers: cl, rank: ei >= 0 ? ei + 1 : 0};
@@ -9240,7 +9240,7 @@ function summaryHTML(){
   return '<div style="padding:9px;display:grid;gap:8px">'
     + battlePlanHTML()
     + '<div class="mv">'
-    +   '<div class="mvHead">4:4 실전 확률 <b class="'+(t.cal<48?'low':'')+'">'+pc(t.cal)+'%</b><span>19,438+8,787판 기준 · '+t.calLabel+'</span></div>'
+    +   '<div class="mvHead">4:4 실전 확률 <b class="'+(t.cal<48?'low':'')+'">'+pc(t.cal)+'%</b><span>'+dataTotTxt()+'판 기준 · '+t.calLabel+'</span></div>'
     +   '<div class="mvBar"><i style="width:'+t.cal+'%"></i></div>'
     +   '<div class="mvNote">모델 '+pc(t.est)+'% → <b>실전 캘리브레이션 '+pc(t.cal)+'%</b>'
     +     ' · 상호 매치업 '+pc(t.muAvg||0)+'%(랭커 평균 차감·50 기준)'+(t.h2h!=null? ' · 실전 맞대결 '+pc(t.h2h)+'%':'')+'</div>'
@@ -10013,6 +10013,12 @@ function renderMobBar(){
   bar.setAttribute('aria-label', esc(b.txt)+' — 눌러서 보드 열기');
   measureMob();
 }
+/* v4.37 : 판수 표기 — 매일 누적되는 recent-db(11,512판)를 화면 문구에도 그대로 반영한다 */
+function dataTotTxt(){ const a=(typeof MS!=='undefined'&&MS&&MS.matches)?MS.matches:19438;
+  const b=(typeof RMDB!=='undefined'&&RMDB&&RMDB.n)?RMDB.n:0;
+  return a.toLocaleString()+'+'+b.toLocaleString(); }
+function dataTotAll(){ const a=(typeof MS!=='undefined'&&MS&&MS.matches)?MS.matches:19438;
+  const b=(typeof RMDB!=='undefined'&&RMDB&&RMDB.n)?RMDB.n:0; return a+b; }
 function renderMobCheck(){
   const body=$('mobChkBody'); if(!body) return;
   const t=teamEstimate();
@@ -10021,7 +10027,7 @@ function renderMobCheck(){
   let html='<div class="mobTurnRow"><span class="pb warn">'+esc(tn[0])+'</span>'+(tn[1]?'<span class="sub">'+esc(tn[1])+'</span>':'')
     + '<span class="sub" style="margin-left:auto">내 '+mine.length+'/5 · 상대 '+foe.length+'/5</span></div>';
   html+='<div class="mv">'
-    + '<div class="mvHead"><b class="'+(t.cal<48?'low':'')+'">'+pc(t.cal)+'%</b><span>4:4 실전 확률 · 19,438+8,787판 캘리브레이션 · '+t.calLabel+'</span></div>'
+    + '<div class="mvHead"><b class="'+(t.cal<48?'low':'')+'">'+pc(t.cal)+'%</b><span>4:4 실전 확률 · '+dataTotTxt()+'판 캘리브레이션 · '+t.calLabel+'</span></div>'
     + '<div class="mvBar"><i style="width:'+Math.max(0,Math.min(100,t.cal))+'%"></i></div>'
     + '<div class="mvNote">모델 '+pc(t.est)+'% → <b>실전 캘리브레이션 '+pc(t.cal)+'%</b> (랭커 인플레·저표본·조합 상성 보정)'
     + ' · 상호 매치업 '+pc(t.muAvg||0)+'% / 실전 맞대결 '+pc(t.h2h||0)+'%'
@@ -10718,7 +10724,7 @@ function skillPanelHTML(code, rec){
   const sm = (rec && enemiesState().filter(function(c){return c&&H[c];}).length) ? skillMatch(code, enemiesState(), {}) : null;
   const cs = (rec && rec.step && rec.step.t==='pick') ? caseDraft() : null;
   const thin = caseThinness(cs, enemiesState());
-  return '<div class="skH">📊 <b>실전 수치</b><span style="color:#6f86a6;font-weight:700">19,438판</span></div>'
+  return '<div class="skH">📊 <b>실전 수치</b><span style="color:#6f86a6;font-weight:700">'+((typeof MS!=='undefined'&&MS&&MS.matches)?MS.matches:19438).toLocaleString()+'판</span></div>'
     + '<div class="skRows">'+skStatRows(code, rec)+'</div>'
     + (sm && Math.abs(sm.v)>=0.9
         ? '<div class="skNote"><b>스킬 상성 '+ (sm.v>0?'+':'') + sm.v.toFixed(1) +'</b> — '+sm.msgs.join(' / ')
