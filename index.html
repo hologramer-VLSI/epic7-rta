@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.38 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 프리밴 가용률·카운터 실전 게이트 교정·따라하기 가이드</title>
+<title>에픽세븐 실레나 밴픽 v4.39 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 느슨한 폴백 소표본 상한·미폴/하르세티 행게 상성·엘비라 투지 봉인 교정</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1269,7 +1269,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.38</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.39</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -2038,7 +2038,7 @@ function dotGateOf(code, foe){
   return out;
 }
 function compMatchup(mine, foe){
-  const out = {pen:0, msgs:[], parts:{rev:0, elem:0, spd:0, elv:0}, codes:{rev:null, elem:null, spd:null, elv:null}};
+  const out = {pen:0, msgs:[], parts:{rev:0, elem:0, spd:0, elv:0, hgt:0, fz:0, brf:0}, codes:{rev:null, elem:null, spd:null, elv:null, hgt:null, fz:null, brf:null}};
   const M = (mine||[]).filter(function(c){ return !!H[c]; });
   const F = (foe||[]).filter(function(c){ return !!H[c]; });
   if(!M.length || !F.length) return out;
@@ -2078,6 +2078,66 @@ function compMatchup(mine, foe){
       if(ops.length >= 2) out.msgs.push({kind:'spd', code:sp, pen:pen,
         t:'상대 <b>'+esc(H[sp].name)+'</b>'+josa(H[sp].name,'이','가').slice(H[sp].name.length)+' <b>전장 속도를 자신의 90%로 상한</b> — 내 오프너 <b>'+ops.length+'명</b>('
           + ops.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·')+')이 선턴을 잃습니다'});
+    }
+  }
+  /* ③-b v4.39 : 속도 상한 × 내 '행게로 첫 전개를 여는' 카드(오프너 외) — 하르세티 3스는
+     강화효과를 2턴 감소시키고 방어력을 관통한다. 실측 오프너 축(0/1/2명 55.3/48.7/45.3%)을
+     기준으로, 같은 상한에 간접으로 걸리는 행게 지원 카드는 그 절반 계수로 더한다. */
+  if(sp){
+    const tp = M.filter(function(c){ return !!tempoDep(c) && !isOpenerCard(c); });
+    if(tp.length){
+      const ws = tp.reduce(function(a,c){ return a + (tempoDep(c).w||0); }, 0);
+      const pen = Math.min(2.2, 0.9*ws);
+      if(pen > 0.05){
+        out.pen -= pen; out.parts.hgt = Math.round(pen*100)/100; out.codes.hgt = sp;
+        out.msgs.push({kind:'tempo', code:sp, pen:pen,
+          t:'상대 <b>'+esc(H[sp].name)+'</b> 속도 상한·턴 고정 아래에서 내 <b>행게·첫 전개 카드 '+tp.length+'명</b>('
+            + tp.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·')+')의 첫 턴이 함께 묶입니다'});
+      }
+    }
+  }
+  /* ③-c v4.39 : 미폴(c5112) 3스 — 강화효과 전부 해제 + 스킬 쿨타임 1턴 증가 × 내 첫 전개 카드 */
+  if(F.indexOf('c5112') >= 0){
+    const tp = M.filter(function(c){ return !!tempoDep(c); });
+    if(tp.length){
+      const ws = tp.reduce(function(a,c){ return a + (tempoDep(c).w||0); }, 0);
+      const pen = Math.min(1.4, 0.5*ws);
+      if(pen > 0.05){
+        out.pen -= pen; out.parts.hgt = Math.round(((out.parts.hgt||0) + pen)*100)/100; out.codes.hgt = 'c5112';
+        out.msgs.push({kind:'tempo', code:'c5112', pen:pen,
+          t:'상대 <b>미지의 개척자 폴리티스</b> 3스(<b>강화효과 전부 해제·쿨 +1턴</b>) — 내 첫 전개 카드 <b>'+tp.length+'명</b>('
+            + tp.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·')+')이 한 턴 늦습니다'});
+      }
+    }
+  }
+  /* ③-d v4.39 : 엘비라(c1148) 투지 획득 100% 감소 × 내 투지 의존
+     — 실전 60판 이상 48% 미만인 카드만 감점(유피네 53.2%·406판은 감점하지 않는다) */
+  if(F.indexOf('c1148') >= 0){
+    const dep = M.filter(function(c){ return fzDep(c) > 0; });
+    const wk = dep.filter(fzWeak1148);
+    if(wk.length){
+      const pen = Math.min(3.2, 1.1*wk.length + 0.4*Math.max(0, dep.length - wk.length));
+      out.pen -= pen; out.parts.fz = Math.round(pen*100)/100; out.codes.fz = 'c1148';
+      out.msgs.push({kind:'fz', code:'c1148', pen:pen,
+        t:'상대 <b>엘비라</b> 패시브 <b>적 투지 획득량 100% 감소</b> — 내 투지 의존 <b>'+dep.length+'명</b> 중 '+wk.length+'명('
+          + wk.slice(0,3).map(function(c){ return esc(H[c].name)+' '+pc(fzVs1148(c).wr)+'%'; }).join('·')+')이 실제로 밀립니다'});
+    } else if(dep.length){
+      out.msgs.push({kind:'fz', code:'c1148', pen:0,
+        t:'상대 <b>엘비라</b>가 <b>적 투지 획득량 100% 감소</b> — 내 투지 의존 <b>'+dep.length+'명</b>('
+          + dep.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·')+')이지만 실전 맞대결은 48% 이상이라 감점하지 않았습니다'});
+    }
+  }
+  /* ③-e v4.39 : 보호막 전환(바사르 c2053) × 내 보호막 카드 */
+  const bff = F.filter(function(c){ return barrierFlipTable()[c]; })[0];
+  if(bff){
+    const bc = M.filter(barrierCard);
+    if(bc.length){
+      const pen = Math.min(1.5, 0.5*bc.length);
+      out.pen -= pen; out.parts.brf = Math.round(pen*100)/100; out.codes.brf = bff;
+      out.msgs.push({kind:'brf', code:bff, pen:pen,
+        t:'상대 <b>'+esc(H[bff].name)+'</b> 패시브 <b>보호막 전환</b> — 내 보호막 카드 <b>'+bc.length+'명</b>('
+          + bc.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·')
+          + ')이 스킬을 쓸 때마다 보호막이 뒤집히고 행게 20%가 깎입니다'});
     }
   }
   /* ④ v4.36 : 상대 c2148 — 1스 '균열 가르기' 75% 2턴 봉인 + 패시브 방어력 관통 + 뒤틀린 일격(공포)·저주
@@ -2156,6 +2216,9 @@ function exposureRisk(code, mine, foe, step){
   const darkN  = team.filter(function(c){ return H[c].el==='dark'; }).length;
   const revN   = team.filter(function(c){ return revDep(c)>0; }).length;
   const opN    = team.filter(function(c){ return isOpenerCard(c); }).length;
+  /* v4.39 : 오프너뿐 아니라 '행게로 첫 전개를 여는' 카드도 속도 상한 앞에서 노출된다 */
+  const tpW    = team.reduce(function(a,c){ const t=tempoDep(c); return a + (t ? t.w : 0); }, 0);
+  const myTp   = tempoDep(code);
   const th = (typeof oppThreats === 'function') ? oppThreats(step.i) : null;
   const nextShare = {};
   if(th && th.top) th.top.forEach(function(x){ nextShare[x.c] = x.share; });
@@ -2169,6 +2232,10 @@ function exposureRisk(code, mine, foe, step){
     groups.push({list:N.rev, need:'부활', n:revN, sev:1.6 + 0.9*(revN-1), why:'부활 의존 '+revN+'명'});
   if(opN >= 1 && isOpenerCard(code))
     groups.push({list:N.spd, need:'속도', n:opN, sev:0.9 + 0.7*(opN-1), why:'오프너 '+opN+'명'});
+  /* v4.39 : 아직 상대 풀에 '속도 상한' 카드(하르세티)가 살아 있을 때 — 행게·첫 전개 카드도 같은 각 */
+  if(tpW >= 0.4 && myTp)
+    groups.push({list:N.spd, need:'속도', n:Math.round(tpW*10)/10,
+      sev:(0.5 + 0.45*tpW) * (0.55 + 0.45*(myTp.w||0)), why:'속도·행게 의존 '+Math.round(tpW*10)/10+'명'});
   let best = null;
   groups.forEach(function(g){
     const live = g.list.filter(function(c){ return c!==code && !used[c] && H[c]; });
@@ -2363,6 +2430,115 @@ function harsWhy(code, foe, mine){
   const dep = harsSpeedDep(code);
   if(dep) return {v:-4.6, t:'상대 <b>하르세티</b> — '+dep+'이라 선턴을 못 잡습니다 ('+HARS_MECH+')'};
   return null;
+}
+/* ════════════════════════════════════════════════════════════════════
+   v4.39 : 속도·행게 의존 판정 전수 + 미폴(c5112)·하르세티(c1153) 상성
+   2026-12-05 16:42 패배 : 상대 2픽 미폴·5픽 하르세티 앞에서 5픽 1순위가 '불신자 리디카'였다.
+   리디카는 3스에서 아군 전체 스킬 대미지 무효 1회 + 행동 게이지 25% 증가로 첫 전개를 여는 카드다.
+   하르세티 패시브는 모든 영웅 속도를 자신 속도의 90%로 제한하고 자기 턴의 행게 증가를 막으며,
+   미폴 3스는 강화효과를 전부 해제한 뒤 스킬 쿨타임을 1턴 늘린다 — 행게로 첫 턴을 여는 카드는
+   첫 전개 자체가 봉인된다. 기존 harsSpeedDep()는 역할·태그가 '선턴/오프너'인 카드만 봐서
+   리디카·천칭처럼 '액티브 스킬로 아군 행게를 올려 전개'하는 카드가 빠졌다.
+   · w 1.0 : 순수 오프너·선턴 역할·오프너 태그 (실측 하르세티 앞 오프너 0/1/2명 55.3/48.7/45.3%)
+   · w 0.45~ : 2·3스로 아군 전체 행게를 올려 첫 전개를 잡는 카드 (같은 상한에 간접으로 걸림)
+   · w 0.35 : speed 태그 + 실효 속도 130+ (속도 비례 딜·선턴 경합)
+   ════════════════════════════════════════════════════════════════════ */
+let TEMPO_DEP = null;
+function tempoDepTable(){
+  if(TEMPO_DEP) return TEMPO_DEP;
+  const t = {};
+  LIST.forEach(function(h){
+    const c = h.code;
+    let why = '', w = 0;
+    if(isPureOpener(c)){ why = '순수 오프너(속도 선턴)'; w = 1.0; }
+    else if(String(h.role||'').indexOf('선턴') >= 0){ why = '선턴 딜러'; w = 1.0; }
+    else if(tagHas(h,'opener')){ why = '오프너 기믹'; w = 1.0; }
+    else {
+      /* v4.39 : S2·S3(패시브 제외) 원문이 '아군의 행동 게이지 증가'로 첫 전개를 여는가.
+         아미드 S2(아군 행게 15%+추가 턴)·아람 S3(아군 대상 행게 60%+쿨 초기화)·
+         천칭 S3(아군 행게 15%+정화)·유피네 S3(아군 행게 30%)가 여기 들어간다.
+         S1의 '자신 행게 증가'는 공격 후 이동이라 첫 전개가 아니여서 S2·S3만 본다. */
+      const sd = ski(c), f = skif(c);
+      let teamPct = 0, selfCR = 0;
+      (sd && sd.sk ? sd.sk : []).forEach(function(x, i){
+        if(i < 1) return;                                   // S2·S3만
+        if(/패시브/.test(String(x.l||''))) return;            // 사망·피격 발동 패시브 제외
+        String(x.d||'').split(/[。.]/).forEach(function(p){
+          if(!/행동\s*게이지/.test(p) || !/증가/.test(p)) return;
+          if(/감소/.test(p.replace(/증가/g,''))) return;      // 같은 문장에 감소가 섮여 있으면 제외
+          if(/아군/.test(p)){
+            const m = /(\d+)\s*%\s*(?:만큼\s*)?증가/.exec(p);
+            teamPct = Math.max(teamPct, m ? (+m[1]) : 20);
+          } else selfCR = 1;
+        });
+      });
+      if(teamPct){ why = 'S2·S3 아군 행동 게이지 '+teamPct+'% 증가로 첫 전개'; w = Math.max(0.5, Math.min(0.85, 0.5 + 0.006*teamPct)); }
+      else if(selfCR && (f.crUp||0) >= 30){ why = 'S2·S3 자신 행동 게이지 증가로 전개'; w = 0.45; }
+      else if(tagHas(h,'speed') && effSpd(c) >= 130){ why = '고속·속도 비례 딜'; w = 0.35; }
+    }
+    t[c] = why ? {why:why, w:w} : null;
+  });
+  TEMPO_DEP = t; return t;
+}
+function tempoDep(code){ return tempoDepTable()[code] || null; }
+/* ══ v4.39 : 투지 획득 100% 감소(c1148 엘비라 2스 패시브) × 투지 의존 ══════════
+   원문 "적의 투지 획득량을 100% 감소시킵니다" — 시작 투지와 매 턴 획득이 모두 0이 된다.
+   투지 의존 판정은 스킬 데이터(resGain/resSpend)와 원문으로 392명 전수.
+   단, 실전이 우위인 카드까지 깎지 않는다(v4.38 ctrRealScale 과 같은 원칙):
+   유피네 vs 엘비라 53.2%(406판)는 감점하지 않고, 벨로나 43.8%(89판)처럼
+   60판 이상에서 48% 미만인 카드만 compMatchup 감점에 넣는다.
+   ════════════════════════════════════════════════════════════════════ */
+let FZ_DEP = null;
+function fzDepTable(){
+  if(FZ_DEP) return FZ_DEP;
+  const t = {};
+  LIST.forEach(function(h){
+    const c = h.code, f = skif(c), s = ski(c);
+    const txt = (s && s.sk) ? s.sk.map(function(x){ return String(x.d||''); }).join(' ') : '';
+    let w = 0;
+    if(f.resGain) w = 1.0;                      // 투지 획득(시작·매 턴)
+    else if(f.resSpend) w = 0.6;                // 투지 소모(이미 쌓인 투지로만)
+    else if(/투지/.test(txt)) w = 0.5;
+    t[c] = w;
+  });
+  FZ_DEP = t; return t;
+}
+function fzDep(code){ return fzDepTable()[code] || 0; }
+function fzBlockOf(foe){ return (foe||[]).indexOf('c1148') >= 0 ? {code:'c1148', pct:100} : null; }
+function fzVs1148(code){
+  const q = h2hPair(code, 'c1148');
+  if(!q || !q.n) return null;
+  return {wr: 100*q.w/q.n, n:q.n};
+}
+function fzWeak1148(code){
+  if(!fzDep(code)) return null;
+  const q = fzVs1148(code);
+  return (q && q.n >= 60 && q.wr < 48) ? q : null;
+}
+/* ══ v4.39 : 보호막 전환 — 사막의 보석 바사르(c2053) ══════════════════════
+   2026-12-05 17:03 패배 : 상대 2픽 바사르 + 3픽 세실리아 앞에서 4픽 '심해의 눈 후미르'(자기 보호막·은신)가
+   1순위였다. 바사르 S2 패시브 원문 — "적이 스킬 사용 후 보호막 상태라면 사막의 폭풍:
+   적 전체에게 보호막 전환 을 발생시킨 후 행동 게이지를 20% 감소시키고 자신의 행동 게이지를 20% 증가".
+   → 내 보호막이 뒤집히고 템포까지 밀린다. 보호막을 까는 카드는 392명 전수 판정한다. */
+let BRF_SET = null;
+function barrierFlipTable(){
+  if(BRF_SET) return BRF_SET;
+  const t = {};
+  LIST.forEach(function(h){
+    const sd = ski(h.code);
+    const txt = (sd && sd.sk) ? sd.sk.map(function(x){ return String(x.d||''); }).join(' ') : '';
+    if(/보호막\s*전환/.test(txt)) t[h.code] = 1;
+  });
+  BRF_SET = t; return t;
+}
+function barrierFlipFoe(foe){
+  const F = foe || [];
+  for(let i=0;i<F.length;i++){ if(barrierFlipTable()[F[i]]) return F[i]; }
+  return null;
+}
+function barrierCard(code){
+  if(!H[code]) return false;
+  return !!(skHas(code,'br') || (skif(code) && skif(code).barrier) || tagHas(H[code],'보호막'));
 }
 applyFullData();
 (function(){
@@ -4278,9 +4454,35 @@ function caseDraft(){
   const conf = Math.min(1, 0.28 + SN/16) * (relaxed ? 0.85 : 1);   // v4.19 : SN 4 → 0.53 · SN 12+ → 1
   CASE = {n:SN, w:WT, wAll:WTA, strictN:stN, strict:stN>=3, cnt:cntw, cntRaw:raw, share:share, lift:lift,
           shareAll:useAll ? shareAll : null, lvl:sel, conf:conf, weak:weakW,
+          cover:(foe.length ? Math.min(1, sel/foe.length) : 1),
+          loose:(!!relaxed || stN === 0 || (foe.length ? sel < foe.length : false)),
           relaxed:relaxed, pbDrop:pbDrop, pre:pre.slice(), mine:mine.slice(), top:topPick,
           foe:foe.slice(), built:(MDB? MDB.built : ''), dbs:DBS.length};
   return CASE;
+}
+/* ══ v4.39 : 느슨한 폴백 소표본 상한 ══════════════════════════════════════════
+   2026-12-05 16:42 4픽 : 상대 4명이 겹치는 판이 3판 미만이라 '상대 3명 일치' 59판 폴백으로
+   넘어갔고, 그중 5판만 나온 후미르가 case 21.35로 1위(42.89)가 됐다. 5픽에서도 5판짜리
+   리디카가 case 15.77로 1위(32.40)였다. 그 판들에서 5회 선택된 카드는 '이 상대를 이긴 덱'의
+   근거가 아니라 인기 카드의 빈도일 수 있다.
+   → 엄격 일치(strictN>=1)가 없거나 상대 전원이 안 겹치는 폴백에서는, 그 카드가 이긴 덱에서
+     실제로 몇 번 쓰였는지(cntRaw)만큼만 상한을 연다: 5판 6.1 · 9판 16.7 · 16판 34.
+     상대 커버리지(lvl/상대 수)가 낮으면 한 단계 더 조인다. 34 = caseScoreOf 최대치. */
+function caseSampleCap(code, cs){
+  if(!cs) return 0;
+  const raw = (cs.cntRaw && cs.cntRaw[code]) || 0;
+  const cover = (cs.cover != null) ? cs.cover
+    : ((cs.foe && cs.foe.length) ? Math.min(1, (cs.lvl||1)/cs.foe.length) : 1);
+  const strictN = cs.strictN || 0;
+  const loose = !!cs.loose || !!cs.relaxed || strictN === 0 || cover < 0.999;
+  if(!loose) return 34;
+  /* 표본 자체가 작은 경우(12판 미만)는 v4.19부터 nDamp·conf·obsDamp 가 이미 깎는다 —
+     여기서는 '판은 많은데 그 카드가 몇 번뿐'인 빈도 착시(5/59)만 잡는다. */
+  if((cs.n||0) < 12) return 34;
+  /* 이긴 덱에서 그 카드가 실제로 쓰인 횟수만큼만 상한을 연다 : 5번 9.9 · 9번 20.4 · 14번 이상 전액(34).
+     (인기 카드여도 이 상대를 이긴 59판 중 5번이면 우연인지 알 수 없다 — 상한은 표본 두께만 본다.) */
+  const cap = 34 * Math.pow(Math.min(1, raw/14), 1.2);
+  return Math.max(0, Math.min(34, Math.round(cap*100)/100));
 }
 /* v4.16 : 이 카드가 '지금 상대를 이긴 실전 덱'에서 얼마나 강한 근거인가 — -8 ~ +32 */
 function caseScoreOf(code, cs){
@@ -4320,7 +4522,7 @@ function caseScoreOf(code, cs){
    그 승리 덱들은 리루가 아니라 다른 카드로 이긴 판입니다 — 인기 카드의 빈도를 '카운터'로 오독한 것.
    → 상대 공식 하드 카운터가 나를 지목했고 내가 그 상대를 지목하지 않았으면(역방향) 이긴 덱 근거를 줄이고,
      서로 지목한 상호 카운터(슈니엘↔조향사)는 실제 맞대결 승률로 결론을 낸다. */
-function caseGate(code, foe, csN){
+function caseGate(code, foe, csN, cs){
   if(!foe || !foe.length) return {f:1};
   const h = H[code]; if(!h) return {f:1};
   let rev = null, fwd = null;
@@ -4338,7 +4540,7 @@ function caseGate(code, foe, csN){
   const hv = h2hAvg([code], foe);
   const rawN = hv ? (hv.w + hv.l) : 0;
   const real = (hv && rawN >= 300) ? hv.wr : null;
-  let f = 1;
+  let f = 1, looseShrink = false;
   if(rev && fwd){
     if(real != null) f = real >= 49 ? 1.0 : (real >= 47 ? 0.85 : 0.65);
   } else if(rev){
@@ -4365,7 +4567,16 @@ function caseGate(code, foe, csN){
       if(f0 < 1 && thin > 0) f = Math.min(f, 1 - (1 - f0)*thin);
     }
   }
-  return {f:f, rev:rev, fwd:fwd, real:real, n:rawN};
+  /* v4.39 : 느슨한 폴백(엄격 일치 없음·상대 전원 미일치)의 소표본은 게이트도 낮춘다 —
+     5판짜리 빈도로 '이 상대를 이긴 덱'의 근거를 전액 인정하지 않는다.
+     이미 실전 맞대결로 깎인 게이트(f<0.99)는 다시 깎지 않는다(중복 감점 금지). */
+  if(cs && cs.loose && f >= 0.99 && ((cs.cntRaw && cs.cntRaw[code]) || 0) <= 6){
+    const raw = (cs.cntRaw && cs.cntRaw[code]) || 0;
+    f = 0.85 + 0.025*raw;                  // 5판 0.975 · 2판 0.90 · 0판 0.85
+    if(f > 1) f = 1;
+    looseShrink = true;
+  }
+  return {f:f, rev:rev, fwd:fwd, real:real, n:rawN, byMatch:(f < 0.99 && !looseShrink)};
 }
 /* v4.6 : 전적검색 실전 근거 스트립 — 유사 상대를 이긴 랭커 덱의 최다 픽 */
 function renderCaseStrip(rec){
@@ -4893,12 +5104,33 @@ function scorePick(code, opts){
     }
   }
 
+  /* ── v4.39 : 상대 보호막 전환(바사르) — 내 보호막 카드 전수 ─────────────
+     2026-12-05 17:03 : 바사르·세실리아 앞에서 보호막을 까는 후미르가 4픽 1순위였다.
+     내가 스킬을 쓸 때마다 보호막이 뒤집히고 행게 20%가 깎이는 구조는 말리기 쉽다. */
+  if(foe.length){
+    const bf = barrierFlipFoe(foe);
+    if(bf && barrierCard(code)){
+      add('brf', -2.2);
+      const extra = (foe.indexOf('c5002') >= 0) ? ' · 상대 세실리아 3스도 강화효과 2개 해제 + 행게 20~40% 감소' : '';
+      why.push({w:6.8, warn:1, brf:1,
+        t:'상대 <b>'+esc(H[bf].name)+'</b> 패시브 <b>보호막 전환</b> — 내가 스킬을 쓸 때 보호막이 적에게 뒤집히고 행게 20%가 깎입니다. 보호막에 기대는 카드입니다'+extra});
+    }
+  }
   /* ── v4.13 : 상대 하르세티 — 속도 상한(90%)으로 선턴 가정이 무너진 판 ──
      (1) 속도·선턴 의존 픽은 감점·경고  (2) 하르세티를 뚫는 카드는 가산
      (3) 표본이 있는 카드는 실전 승률 강도로, 이론만 있는 카드는 theoryScale 로 눌러서 */
   if(foe.indexOf(HARS_CODE) >= 0){
     const hw = harsWhy(code, foe);
     if(hw){ add('hars', hw.v); why.push({w:2.8, warn:1, hars:1, t:hw.t}); }
+    /* v4.39 : 역할·태그가 선턴이 아니어도 '2·3스 아군 행게 증가'로 첫 전개를 여는 카드는
+       하르세티 상한·턴 고정에 같이 걸린다 — 전수 판정(tempoDep)으로 감점 */
+    const tp = tempoDep(code);
+    if(!hw && tp){
+      const pv = -4.6 * tp.w;
+      add('hgt', pv);
+      why.push({w:3.2, warn:1, hgt:1,
+        t:'상대 <b>하르세티</b> — '+tp.why+'인 카드라 <b>속도 상한('+HARS_MECH.replace('패시브: ','')+')</b>·자기 턴 행게 봉인에 첫 전개가 묶입니다'});
+    }
     const cur = HARS_CTR[code];
     if(cur){
       const q = muWR(code, HARS_CODE);
@@ -4907,6 +5139,39 @@ function scorePick(code, opts){
       add('hars', v);
       why.push({w:4.6+v, hot:1, hars:1,
         t:'하르세티 대응 — '+cur[1]+((q && q.n>=25) ? ' · 실전 <b>'+pc(q.wr)+'%</b> ('+q.n+'판)' : '')});
+    }
+  }
+  /* ── v4.39 : 상대 미지의 개척자 폴리티스(c5112) — 3스 '종언을 가르는 빛'이
+     강화효과를 전부 해제한 뒤 스킬 쿨타임을 1턴 늘리고, S1은 명중 무관 고정피해를 준다.
+     → 행게·버프로 첫 전개를 여는 카드는 시작부터 한 턴 늦어진다(자원 50% 감소 포함). */
+  if(foe.indexOf('c5112') >= 0){
+    const tp = tempoDep(code);
+    if(tp){
+      const pv = -2.4 * tp.w;
+      add('hgt', pv);
+      why.push({w:3.4, warn:1, hgt:1,
+        t:'상대 <b>미지의 개척자 폴리티스</b> — '+tp.why+'인 카드입니다. 3스가 <b>강화효과 전부 해제 + 스킬 쿨타임 +1턴</b>이라 첫 전개가 한 턴 늦어집니다'});
+    }
+  }
+  /* ── v4.39 : 상대 엘비라(c1148) 투지 봉인 — 패시브 '적의 투지 획득량 100% 감소'
+     투지로 버티는 카드는 시작 투지·매 턴 획득이 0이 된다. 다만 실전이 우위인 카드는
+     깎지 않는다(유피네 53.2%·406판) — 60판 이상 48% 미만인 카드만 감점. */
+  if(foe.indexOf('c1148') >= 0){
+    const fz = fzDep(code);
+    if(fz > 0){
+      const q = fzVs1148(code), weak = fzWeak1148(code);
+      if(weak){
+        const pv = -(1.6 + Math.min(1.4, (48 - weak.wr)/8)) * fz;
+        add('fz', pv);
+        why.push({w:6.2, warn:1, m:1, fz:1,
+          t:'상대 <b>엘비라</b> 패시브가 <b>적 투지 획득량을 100% 감소</b> — 투지 의존 카드입니다. 실전 <b>'+pc(weak.wr)+'%</b> ('+weak.n+'판)로 실제로 밀립니다'});
+      } else if(q){
+        why.push({w:2.6, m:1, fz:1,
+          t:'상대 <b>엘비라</b>가 <b>적 투지 획득량 100% 감소</b> — 투지 의존이지만 실전 <b>'+pc(q.wr)+'%</b> ('+q.n+'판)로 버티는 카드입니다'});
+      } else {
+        why.push({w:2.2, fz:1,
+          t:'상대 <b>엘비라</b>가 <b>적 투지 획득량 100% 감소</b> — 투지 의존 카드라 시작 투지·매 턴 획득이 0이 됩니다'});
+      }
     }
   }
 
@@ -5086,8 +5351,13 @@ function scorePick(code, opts){
     P.skxThin = Math.round(caseThin*100)/100;
   }
   if(cs){
-    const gate = caseGate(code, foe, cs.n);
-    const caseV = caseScoreOf(code, cs) * (idx===0 ? 0.9 : 1) * gate.f;
+    const gate = caseGate(code, foe, cs.n, cs);
+    let caseV = caseScoreOf(code, cs) * (idx===0 ? 0.9 : 1) * gate.f;
+    /* v4.39 : 느슨한 폴백에서 표본이 얇은 카드의 '이긴 덱' 가산은 상한까지만(12판 이상만). */
+    {
+      const cap = caseSampleCap(code, cs);
+      if(caseV > cap) caseV = cap;
+    }
     P.caseGate = Math.round(gate.f*100)/100;
     add('case', caseV);
     const fn = cs.foe.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·');
@@ -5633,7 +5903,7 @@ function scorePick(code, opts){
     let light = 0, hard = 0;
     Object.keys(P).forEach(function(k){
       const v = P[k]; if(!v || k==='case') return;
-      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall' || k==='banrisk' || k==='imm' || k==='comp' || k==='exp2' || k==='elv' || k==='dot' || k==='dps'){
+      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall' || k==='banrisk' || k==='imm' || k==='comp' || k==='exp2' || k==='elv' || k==='dot' || k==='dps' || k==='hgt' || k==='fz' || k==='brf'){
         hard += (v < 0) ? v : v*0.55;                 // 밸런스·안티 시너지·불사 해제·조합 상성(v4.32) 감점은 그대로
         return;
       }
@@ -5810,6 +6080,32 @@ function scoreBan(code, opts){
     why.push({w:9.4, hot:1, warn:1, wide:1,
       t:'내 픽 <b>'+twW.n+'명</b>이 이 카드에게 실전 열세(평균 <b>'+pc(twW.avg)+'%</b>) — 남기면 내 조합 전체를 잡아먹는 카드'
         + (twW.n>=4 ? ' · <b>최종 밴 1순위</b>' : '') });
+  }
+  /* ══ v4.39 : 조합 붕괴(속도·행게 / 투지) — 2026-12-05 16:42 패배
+     하르세티는 내 속도·행게 의존 카드의 첫 전개를 묶고, 미폴은 강화 전부 해제+쿨 +1로
+     첫 턴을 늦추며, 엘비라는 투지 획득을 100% 막는다. 1:1 승률만으로는 안 잡히는
+     '조합을 막는 정도'를 밴 우선도에 반영한다. */
+  if(code === 'c1153' || code === 'c5112'){
+    let tN = 0; const tpl = [];
+    mineState().forEach(function(m){ const t = tempoDep(m); if(t){ tN += (t.w||0); if(tpl.length<3) tpl.push(m); } });
+    T.tempoN = Math.round(tN*10)/10;
+    if(tN >= 0.4){
+      const nm = tpl.map(function(c){ return esc(H[c].name); }).join('·');
+      why.push({w: code==='c1153'?11.0:7.6, hot:1, warn:1, hgt:1,
+        t:(code==='c1153'
+            ? '내 <b>속도·행게 의존 '+tpl.length+'명</b>('+nm+')의 첫 전개를 <b>하르세티</b>가 묶습니다 — 모든 영웅 속도를 자신의 90%로 제한·자기 턴 행게 증가 봉인'
+            : '내 <b>첫 전개 카드 '+tpl.length+'명</b>('+nm+')에게 <b>미폴</b> 3스가 강화효과 전부 해제 + 쿨타임 1턴을 넣습니다')});
+    }
+  }
+  if(code === 'c1148'){
+    const dep = mineState().filter(function(m){ return fzDep(m) > 0; });
+    const wk = dep.filter(fzWeak1148);
+    if(wk.length){
+      why.push({w:9.4, hot:1, warn:1, fz:1,
+        t:'내 <b>투지 의존 '+wk.length+'명</b>('
+          + wk.slice(0,3).map(function(c){ return esc(H[c].name)+' '+pc(fzVs1148(c).wr)+'%'; }).join('·')
+          + ')에게 <b>적 투지 획득량 100% 감소</b> — 남기면 투지 순환·감소·추가 행동이 아예 안 됩니다'});
+    }
   }
   /* v4.7 : 상대 카드의 스킬·패시브가 '내 픽'을 직접 무력화하는 위협 */
   let skl=0, sklMsg='';
@@ -6569,7 +6865,21 @@ function banThreat(side, code){
   }
   p.raw = Math.round(b*100)/100;
   p.cap = Math.round(6.0*(1-Math.exp(-b/4.5))*100)/100;   // 한 카드가 예상 승률을 통째로 덮지 않게 0~6점으로 누그럽게 포화
-  p.total = p.cap;
+  /* ══ v4.39 : 조합 붕괴 위협 — 내 속도·행게 의존 카드를 묶는 카드(하르세티·미폴)와
+     내 투지 의존을 봉인하는 엘비라를 '포화 밖' 가산으로 최종 밴 우선도에 더한다.
+     2026-12-05 16:42 : 하르세티가 14.6점(꼴찌)으로 밀혀 에스텔(28.8)을 밴하고 하르세티를 살려줬다. */
+  let tempoN = 0, tempoNames = [];
+  mineState().forEach(function(m){ const t = tempoDep(m); if(t){ tempoN += (t.w||0); if(tempoNames.length<3) tempoNames.push(m); } });
+  tempoN = Math.round(tempoN*10)/10;
+  if(tempoN >= 0.4){
+    if(code === 'c1153') p.hgt = Math.round(Math.min(3.6, 1.6 + 1.8*tempoN)*100)/100;
+    else if(code === 'c5112') p.hgt = Math.round(Math.min(2.2, 0.6 + 1.0*tempoN)*100)/100;
+  }
+  let fzN = 0, fzNames = [];
+  mineState().forEach(function(m){ if(fzWeak1148(m)){ fzN++; if(fzNames.length<3) fzNames.push(m); } });
+  if(code === 'c1148' && fzN > 0) p.fz = Math.round(Math.min(2.8, 0.9 + 1.2*fzN)*100)/100;
+  p.tempoN = tempoN; p.fzN = fzN;
+  p.total = Math.round((p.cap + (p.hgt||0) + (p.fz||0))*100)/100;
   return p;
 }
 function banCandidates(side){
@@ -7010,6 +7320,16 @@ function calDisplay(est, h2h, syn){
     const h = hasH ? h2h : (hasS ? syn : base);
     const s = hasS ? syn : (hasH ? h2h : base);
     p = 0.6*base + 0.25*h + 0.15*s;
+  }
+  /* v4.39 : 표시 승률이 실전 맞대결에서 ±5p 이상 벌어지지 않게 한다.
+     2026-12-05 17:03 판 : h2h 54.8%·모델 55.8%인데 표시가 63.9%(+9.1p)까지 올랐다.
+     calRaw(est)가 -6~+6 구간 밖에서 기울기 0.1455로 늘어나는데 표시식이 그 값을 60% 가중해
+     실전 맞대결보다 크게 부풀렸다. 켈리브레이션 자체는 두고, 표시만 실전 기준으로 막는다. */
+  const anchor = hasH ? h2h : (hasS ? syn : est);
+  if(anchor != null && isFinite(anchor)){
+    /* 위쪽만 막는다 — 과장은 억제하되, 모델이 실제보다 낮게 말하는 쪽은 그대로 두어 불리한 판을 흐리지 않는다. */
+    const hi = Math.min(98, anchor + 5);
+    if(p > hi) p = hi;
   }
   return {p: Math.max(2, Math.min(98, p)), base: base};
 }
@@ -10944,7 +11264,7 @@ async function ghApi(method, path, pat, body){
 function logPayload(){
   const nm = c => (c && H[c]) ? H[c].name : null;
   const out = {
-    version: 'v4.38',
+    version: 'v4.39',
     savedAt: new Date().toISOString(),
     mode: S.first==='me' ? '선픽' : '후픽',
     vlsiPersonal: !!fitOn(),
@@ -11180,10 +11500,14 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
     dotTable:dotTable, dotSrc:dotSrc, dotPress:dotPress, dotGateOf:dotGateOf, DOT_TRIG:DOT_TRIG, get SKD(){return SKD;},
     /* v4.38 검증용 노출 — 프리밴 가용률·카운터 실전 게이트·최종 밴 열세 축 */
     pbAvail:pbAvail, pbAvailScale:pbAvailScale, ctrRealScale:ctrRealScale, teamWideWeak:teamWideWeak,
+    /* v4.39 검증용 노출 — 느슨한 폴백 소표본 상한·속도/행게 의존 전수·엘비라 투지 봉인 */
+    caseSampleCap:caseSampleCap, tempoDep:tempoDep, tempoDepTable:tempoDepTable,
+    fzDep:fzDep, fzDepTable:fzDepTable, fzVs1148:fzVs1148, fzWeak1148:fzWeak1148, mergedShare:mergedShare,
     get DDP(){return DDP;}, ddOf:ddOf, get CTR_REAL(){return {minN:CTR_REAL_MIN_N, full:CTR_REAL_FULL, zero:CTR_REAL_ZERO};}};
 })();
 </script>
 </body>
 </html>
+<!-- build: v4.39 2026-12-05 (v4.39: 2026-12-05 16:42 패배 판 교정 — ① 느슨한 폴백 소표본 상한(caseSampleCap): 상대 4명 일치 판이 3판 미만이라 '상대 3명 일치' 59판 폴백으로 넘어간 4픽에서, 그중 5판만 나온 후미르가 case 21.35로 1위(42.89), 5픽에서도 5판짜리 리디카가 case 15.77로 1위(32.40)였다. 엄격 일치(strictN)가 없거나 상대 전원이 안 겹치는 폴백에서는 그 카드가 이긴 덱에서 실제로 쓰인 횟수(cntRaw 5판 6.1·9판 16.7·16판 34)만큼만 상한을 열고 게이트도 0.84 이하로 낮춰, 우연한 5판이 실전 지표(디에네 32.91/29.56)를 뒤집지 않게 했다. ② 속도·행게 의존 전수(tempoDep): 역할·태그가 선턴/오프너인 카드만 보던 harsSpeedDep를 392명 전수로 넓혀 '2·3스로 아군 행게를 올려 첫 전개를 여는' 카드(리디카 S3 행게 25%·스킬 무효)까지 잡고, 상대 하르세티(속도 90% 상한·자기 턴 행게 봉인)와 미폴(3스 강화 전부 해제·쿨 +1) 앞에서 감점·경고한다. ③ 엘비라(c1148) 투지 봉인: 패시브 '적 투지 획득량 100% 감소' × 투지 의존 392명 전수를 판정해 추천·4:4 조합(compMatchup fz)·최종 밴에 반영하되, 실전 우위 카드(유피네 53.2%·406판)는 감점하지 않고 60판 이상 48% 미만(벨로나 43.8%·89판)만 감점. ④ 최종 밴 조합 붕괴 축: 하르세티·미폴(내 속도·행게 의존 n명)·엘비라(투지 열세 n명)를 포화 밖 가산으로 올려 14.6점 꼴찌로 살려주던 문제 교정. 기록 저장 버전 표기도 v4.39로 정리.)-->
 <!-- build: v4.38 2026-12-05 (v4.38: 2026-12-05 01:25 선픽 판 교정 — ① 프리밴 가용률(pbAvail): 상대가 거의 매 판 프리밴하는 카드(리제트 후픽 팀 84.7%)는 등장·픽 횟수가 구조적으로 깎여 픽률·픽순서 점수에서 손해를 봤다(리제트 1픽 점유 7.2% vs 천칭 23.9% → 1픽 12.5점 역전). 살아 있을 확률 (1-선픽 팀 프리밴율)x(1-후픽 팀 프리밴율)로 픽률·자리 점유를 되돌리고(0.10 하한), 프리밴 해제 가치는 양 팀 중 높은 프리밴율로 계산. ② 카운터 실전 게이트(ctrRealScale): 카운터 표에 적혀 있어도 실전 맞대결 48% 미만(120판 이상)이면 가산을 그만큼만 — 메이린은 유피네 35.0%(277판)·리제트 44.8%(531판)인데 1순위 카운터로 +6.5·+3.8을 받았다. ③ 이긴 덱 근거 게이트(caseGate 확장): 이 상대 조합에 실제로 지고 있으면(42% 미만 0.40·46% 미만 0.62·48.5% 미만 0.84) 8판 표본 빈도를 근거로 쓰지 않는다(카웨릭 40.6%). ④ 최종 밴에 '내 픽 다수 열세'(teamWideWeak) 축 추가 — 내 픽 2명 이상이 45% 이하로 열세인 카드를 밴 우선순위로. 기록 저장 버전 표기도 v4.38로 정리.)-->
 <!-- build: v4.36 2026-12-04 (v4.36: 파도의 균열 엘비라(c2148) 상성·카운터 보완 — 28,225판 실측에서 실제 열세(45.5% 이하: 레노아 34.3·도미니엘 36.2·루트비히 38.6·슈니엘 40.5·카웨릭 41.7·빈트레드 42.9·바사르 43.3·리디카 43.5·로앤나 44.1·하루 44.1·지오 44.2·벨로나 44.7·아룬카 44.9·루엘 45.0·율하 45.3)와 강세(52% 이상: 천칭의 주인 59.5·리제트 57.1·이세리아 56.2·콜리 56.2·모로 55.9·페이라 55.8·릴리아스 55.0·디에네 54.2·태유 53.8)를 추천에 반영. ctrOff(c2148)에 잘못 들어 있던 율하·아룬카·지오·에스텔 삭제 → 강세 3장(c6005·c2186·c2024)으로 교체하고, 공식 하드 카운터가 실전 45.5% 이하로 뒤집히면 하드 카운터로 치지 않는 전수 게이트 추가(전체 392명 감사 44쌍 → 120판 이상 31쌍 제외, 200판+ 24쌍). 조합 상성(compMatchup)에 엘비라 전용 축(열세 카드 1명 -1.1 / 2명 -2.7 / 3명 -3.4) + 최종 밴 우선도(내 열세 2명 이상) + 3초 브리핑 ‘주의·금기’와 🎮 따라하기에 1스 2턴 봉인·뒤틀린 일격(공포)·패시브 관통·정화 우선·투지 봉인(c1148과 혼동 금지) 표시. 이전 v4.35: 월간 공식 통계표 의존 제거 — 매일 23시 갱신되는 recent-db(RMDB)+match-db(MDB) 28,225판에서 모든 영웅의 픽률·승률·표본을 그 자리에서 집계(DST)해 value·1~5픽 추천·카드 표시에 반영. 신캐 바니걸 메이드 세실리아(c5002)는 공식 표 [0,50,0,999]였지만 실전 854픽·승률 51.9%·최근 픽률 4.86%로 정상 반영. 공식 표는 두 표에 표본이 전혀 없는 카드의 폴백만. 이전 v4.34: 상대 패시브 회피 — 달토끼 도미니엘(c6037)처럼 적의 추가 턴에 반응하는 패시브 앞에서 오프닝 추가턴 스킬(심미르 2스)을 빼고 은신·보호막(3스)부터, 🎮 바로 따라 하기 ③ 스킬 순서·봉인 신설(추가 턴·비공격·추가타/반격 세 축을 392명 전수 판정, 해당 시만 표시), 3초 브리핑 행 구성 불변. 이전 v4.33: 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 이전 v4.32: 조합 단위 치명 상성(전수 판정·28,225판 실측) + 상대가 앞으로 낼 카운터 각(노출 리스크) + MU↔실전 맞대결 교정(MU 원값 MAE 8.02→2.89%p) + 표시 승률 상단 과장 완화(70.8%→60.9%) + 최종 밴을 조합을 막는 카드(화영·헤카테) 우선 + MDB 19,438판 + RMDB 8,787판 조회 시점 합산(승리 팀 기준 유지, 이긴 조합 근거 최대 +22%). 이전 v4.31: 공식 하드 카운터(ctrOff) 가중 교정 — 병합 5~7번째로 밀려 -2.31만 깎이던 것을 1순위(가중 1.0, -5.5/+6.5)로 전수 교정. 이전 v4.30: 이바나 불사 해제 × 불사 의존 하드 감점 + 천칭의 주인 전열(제물) 최우선. 이전 v4.29: 개전·쿨밀·소멸 정정. 이전 v4.28: 장비 24세트·아티팩트 294종 전수 학습.)-->
