@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.39 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 느슨한 폴백 소표본 상한·미폴/하르세티 행게 상성·엘비라 투지 봉인 교정</title>
+<title>에픽세븐 실레나 밴픽 v4.40 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 0표본 카드 표본 게이트·픽 자리 적합도·탱힐 공백 승률·밴 내성/플랜 B 교정</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1269,7 +1269,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.39</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.40</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -2038,7 +2038,7 @@ function dotGateOf(code, foe){
   return out;
 }
 function compMatchup(mine, foe){
-  const out = {pen:0, msgs:[], parts:{rev:0, elem:0, spd:0, elv:0, hgt:0, fz:0, brf:0}, codes:{rev:null, elem:null, spd:null, elv:null, hgt:null, fz:null, brf:null}};
+  const out = {pen:0, msgs:[], parts:{rev:0, elem:0, spd:0, elv:0, hgt:0, fz:0, brf:0, role:0}, codes:{rev:null, elem:null, spd:null, elv:null, hgt:null, fz:null, brf:null, role:null}};
   const M = (mine||[]).filter(function(c){ return !!H[c]; });
   const F = (foe||[]).filter(function(c){ return !!H[c]; });
   if(!M.length || !F.length) return out;
@@ -2174,6 +2174,35 @@ function compMatchup(mine, foe){
           + '뿐인 4인 조합 — 상대 유지력 <b>'+sus.length+'명</b>('
           + sus.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·')
           + ')을 뚫을 딜이 부족합니다'});
+    }
+  }
+  /* ⑥ v4.40 : 역할군 공백 — 탱·힐 0명 / 케어 0명 / 캐리 딜 0명
+     2026-12-07 01:03 판: 상대 최종 밴으로 천칭의 주인(탱)이 잘려 내 4인이
+     아룬카·프리렌·루나·후미르가 됐는데도 예상 55.3%가 떴다. 1:1 맞대결·조합 동반
+     승률은 '역할군이 비었을 때 실제로 무너지는 것'을 못 본다 → 조합 상성에 직접 축으로 넣는다. */
+  if(M.length >= 4){
+    const rl = M.map(function(c){ return roleOf(H[c]); });
+    const tankN = rl.filter(function(r){ return r==='탱'; }).length;
+    const healN = rl.filter(function(r){ return r==='힐'; }).length;
+    const careN = M.filter(function(c){ return isCareCard(H[c]); }).length;
+    const dpsN  = M.filter(mainFire).length;
+    const addRole = function(pen, msg){
+      out.pen -= pen;
+      out.parts.role = Math.round(((out.parts.role||0) + pen)*100)/100;
+      out.msgs.push({kind:'role', code:null, pen:pen, t:msg});
+    };
+    if(!dpsN){
+      addRole(3.0, '<b>화력 공백</b> — 내 4인에 캐리 딜이 <b>0명</b>입니다. 상대 회복·보호막을 벗길 딜이 없습니다');
+    }
+    if(tankN === 0 && healN === 0){
+      addRole(2.6, '<b>탱·힐 0명</b> — 내 4인이 전열을 받아줄 탱커도, 회복·해제 힐러도 없이 딜러진만 남았습니다'
+        + ' ('+M.slice(0,4).map(function(c){ return esc(H[c].name); }).join('·')+'의 역할: '
+        + rl.slice(0,4).map(roleShort).join('·')+')');
+    } else if(careN === 0){
+      addRole(1.8, '<b>케어 0명</b> — 회복·약화해제 카드가 없어 상대 갉기·제어에 그대로 말립니다'
+        + ' ('+rl.slice(0,4).map(roleShort).join('·')+')');
+    } else if(tankN === 0){
+      addRole(1.0, '<b>탱커 0명</b> — 전열을 받아줄 카드가 없어 딜러진이 먼저 열립니다');
     }
   }
   out.pen = Math.round(out.pen*100)/100;
@@ -4743,6 +4772,99 @@ function pickBasis(code, mine, foe){
   }
   return bits.slice(0,3).join(' · ');
 }
+/* ══ v4.40 : 실전 표본 게이트 — '이론 보정'이 실전 축을 덮지 못하게 ═══════════
+   2026-12-07 01:03 선픽 판: 4픽 1위 아룬카(23.8)는 전체 실전 30,950판에서
+   등장 0판(공식 픽률 0 · 상성 0 · 동반 0 · 이긴 덱 0)인데도 1~5위에 올랐다.
+   점수 전부가 태그·역할·축 보정에서 나왔다 — 딜러 확보 bal +9.8 · 케어 축 axis +6.0 ·
+   공식 시너지 syn +6.6 · 역할 arch +3.6 · 조합 cond +2.3 · 스킬 skx +2.3 ·
+   세팅 eq +0.2 등 합 30점 이상. 같은 이유로 라이아(19판)·아키(293판)·페른(35판)도
+   실전 카드를 제쳤다.
+   왜 이런 일이 생겼나 — v4.13~v4.39에서 조합 밸런스(bal·axis)·시너지(syn·arch)·
+   스킬(skx·skill)·세팅(eq) 축이 계속 늘었고, 그 축들은 표본과 무관하게 392명 전원에
+   같은 식으로 적용되며, 상당수가 tanh 압축(±8) 밖 hard 버킷이라 선형으로 더해졌다.
+   v4.39의 caseSampleCap은 '이긴 덱' 한 축만 상한을 걸었고, 보정 총합에는 상한이 없었다.
+   사용자 원칙: '데이터에 없는 조합은 스킬·수치로 판단'(허용) / '전적이 아예 없는 카드를
+   1순위로'(금지) → 카드는 후보에 남기되, 이론 보정 합계에 표본 비례 상한을 둔다. */
+const THEO_N_FULL = 600;      /* 실전 600픽(약 2%) 이상이면 이론 보정 상한 없음 */
+const THEO_K = {syn:1, syn2:1, arch:1, plan:1, oppNx:1, deny:1, dbl:1, form:1, cond:1,
+                role:1, preban:1, art:1, exp:1, el:1, skill:1, eq:1, counter:1,
+                hars:1, hgt:1, elv:1, dot:1, fz:1, brf:1, tempo:1, wall:1, comp:1,
+                banrisk:1, imm:1, exp2:1, bal:1, axis:1, anti:1, weak:1, dps:1,
+                fire:1, skx:1, bres:1, slotfit:1};
+/* 이 카드가 실제로 몇 판 등장했는가 — 최근 누적·14일 창·공식 픽률 환산 중 최댓값 */
+function dataEvidence(code){
+  const h = H[code]; if(!h) return 0;
+  let n = 0;
+  const d = dstAll(code);
+  if(d && d.pun) n = Math.max(n, d.pun);
+  if(h.m && h.m.pun) n = Math.max(n, h.m.pun);
+  if(h.pick > 0) n = Math.max(n, Math.round(h.pick/100 * Math.max(1, DST_DB)));
+  return n;
+}
+/* 표본 n판에서 허용되는 이론 보정 상한(점) — 0판 5.0 · 12판 7.0 · 40판 10.0 · 120판 15.0 · 400판 22.0 · 600판 이상 무제한
+   기준: 실전 4·5픽에서 상위권 카드의 이론 보정 순기여 중앙값이 6~9점, 하위권까지 뻗으면 15점대다.
+   그래서 0~40픽 카드는 '상위권 한 장'을 만들 수 있는 10점 미만으로 막고, 표본이 두꺼울수록 상한을 연다. */
+const THEO_PTS = [[0,5.0],[12,7.0],[40,10.0],[120,15.0],[240,18.0],[400,22.0],[600,30.0]];
+function theoryCap(n){
+  if(n >= THEO_N_FULL) return Infinity;
+  if(n <= 0) return THEO_PTS[0][1];
+  for(let i=1;i<THEO_PTS.length;i++){
+    const n1 = THEO_PTS[i][0], c1 = THEO_PTS[i][1];
+    const n0 = THEO_PTS[i-1][0], c0 = THEO_PTS[i-1][1];
+    if(n < n1) return c0 + (c1-c0)*(n-n0)/(n1-n0);
+  }
+  return Infinity;
+}
+/* ══ v4.40 : 픽 슬롯 역할 적합도 — 1~3픽 전용 카드가 마지막 자리에 오는 역전 ══
+   2026-12-07 01:03 5픽: 실전 5픽 자리 45위·자리 점유 3.5%인 후미르(3픽 전용 64.5%)가
+   19.1로 1위, 상대 3픽 하르세티(밴 불가)에 548판 63.3%인 기원의 라스가 2위로 밀렸다.
+   마지막 자리는 상대 최종 밴으로 지킬 수 없어, 실전에 그 자리로 거의 안 나오는 카드를
+   세우면 조합이 빈다 → 자리 전용도(ownShare)와 표본으로 감점한다. */
+function slotRoleFit(code, idx){
+  if(idx < 3) return null;
+  const po = pickOrderFit(code, idx);
+  if(!po || !po.tot || po.tot < 100) return null;
+  const share = po.ownShare;
+  const nRel = Math.min(1, po.tot/300);
+  const lim = (idx >= 4) ? 0.06 : 0.05;
+  if(po.bestSlot >= 0 && po.bestSlot <= 2 && po.bestShare >= 0.55 && share <= lim){
+    const w = Math.min(1, (po.bestShare - share)/0.35) * nRel;
+    const pen = ((idx >= 4) ? 2.6 : 2.0) + ((idx >= 4) ? 3.4 : 2.4)*w;
+    return {v:-pen, share:share, bestSlot:po.bestSlot, rank:po.rank,
+      t:'<b>자리 부적합</b> — 실전에서 <b>'+(po.bestSlot+1)+'픽</b> 전용('+pc(po.bestShare*100)+'%)인 카드입니다. '
+        + (idx+1)+'픽 자리는 '+Math.round(share*1000)/10+'%'+(po.rank?' · 이 자리 '+po.rank+'위':'')+'뿐이고, '
+        + ((idx>=4) ? '마지막 자리는 최종 밴으로 지킬 수 없어 여기 세우면 조합이 빕니다'
+                    : '이 자리에 세우면 실전에서 쓰지 않는 자리라 조합이 어색해집니다')};
+  }
+  return null;
+}
+/* ══ v4.40 : 최종 밴 내성 — 밴률이 높은 한 장을 잃어도 4:4가 버티는가 ══════════
+   사용자 지적: "내가 1위로 내놓던 것들이 다 밴된다". 앱 stats의 밴률(공식 전적검색과
+   1~2%p 내 일치: 디에네 40.5 · 루트비히 35.4 · 리제트 34.8 · 벨리안 32.9)로,
+   이 카드가 내 팀에서 유일하게 담당한 축(캐리 딜·힐·케어·탱·오프너)을 밴 1장으로
+   잃는지 보고 감점한다. 축이 겹쳐 남으면 감점하지 않는다. */
+function banResilience(code){
+  const team = (S.my||[]).filter(function(c){ return c && H[c]; }).concat([code]).filter(function(c){ return !!H[c]; });
+  if(team.length < 3) return null;
+  const b = recentBanPct(H[code]);
+  if(b < 15) return null;
+  const rest = team.filter(function(c){ return c !== code; });
+  const gap = function(arr){
+    let n = 0;
+    if(!arr.some(mainFire)) n++;
+    if(!arr.some(function(c){ return roleOf(H[c])==='힐'; })) n++;
+    if(!arr.some(function(c){ return isCareCard(H[c]); })) n++;
+    if(!arr.some(function(c){ return roleOf(H[c])==='탱'; })) n++;
+    if(!arr.some(function(c){ return isOpenerCard(c) || roleOf(H[c])==='오프너'; })) n++;
+    return n;
+  };
+  const d = gap(rest) - gap(team);
+  if(d <= 0) return null;
+  const v = -(1.1 + 1.1*d) * Math.min(1, b/40);
+  return {v:v, ban:b, axes:d,
+    t:'<b>최종 밴 내성</b> — 이 카드는 밴률 <b>'+pc(b)+'%</b>이고, 내 조합에서 '
+      + d + '개 축(캐리 딜·힐·케어·탱·오프너)을 혼자 담당합니다. 밴 1장으로 지워지면 그 축이 빕니다'};
+}
 function scorePick(code, opts){
   opts = opts || {};
   const h=H[code];
@@ -5652,7 +5774,7 @@ function scorePick(code, opts){
     const compBefore = compMatchup(mineState().filter(function(c){ return c && c!==code; }), foe);
     /* v4.37 : '화력 공백'(dps)은 이 카드가 딜러냐로 갈리는 축이라 조합 상성 델타에서 빼고
        픽 단계의 dps 축에서 따로 계산한다(같은 감점을 두 번 주지 않는다) */
-    const dComp = (compNow.pen + (compNow.parts.dps||0)) - compBefore.pen;   // 이 카드가 더한 위험만(parts 는 양수 크기)
+    const dComp = (compNow.pen + (compNow.parts.dps||0) + (compNow.parts.role||0)) - compBefore.pen;   // 이 카드가 더한 위험만(parts 는 양수 크기)
     if(dComp < -0.2){
       add('comp', dComp*2.2);
       const m0 = (compNow.msgs||[]).filter(function(m){ return m.pen > 0 && m.kind !== 'dps'; })[0];
@@ -5884,6 +6006,13 @@ function scorePick(code, opts){
     if(exposed<=6){ add('exp', 1.6); why.push({w:1.5, t:'선픽 안전 — 상위권이 지목한 카운터 '+expRaw+'명'}); }
     else if(exposed>=11){ add('exp', -1.6); why.push({w:-1.1, t:'카운터 노출 '+expRaw+'명 — 초반 픽은 위험'}); }
   }
+  /* ── v4.40 : 슬롯 역할 적합도 · 최종 밴 내성 ────────────────────────── */
+  if(st && st.t==='pick' && st.s==='my'){
+    const sf = slotRoleFit(code, idx);
+    if(sf){ add('slotfit', sf.v); why.push({w:6.6, warn:1, slotfit:1, t:sf.t}); }
+    const br = banResilience(code);
+    if(br){ add('bres', br.v); why.push({w:5.8, warn:1, bres:1, t:br.t}); }
+  }
   if(h.note) why.push({w:1.2, note:1, t:h.note});
   /* v4.6 : 고정 기본점 압축 — 상위 30~40명 기본점 차이를 6~10점대로 모은다(순서는 유지).
      2~5픽+상대 픽이 있는 국면에서만 적용하고, 1픽은 기존 스케일을 그대로 쓴다. */
@@ -5900,14 +6029,19 @@ function scorePick(code, opts){
                 'syn':0.50,'syn2':0.50,'preban':0.52,'plan':0.45,'oppNx':0.36,'deny':0.50,
                 'dbl':0.42,'banv':0.38,'fit':0.50,'exp':0.50,'art':0.50,'cond':0.50,'form':0.50,
                 'role':0.50,'ace':0.18};
-    let light = 0, hard = 0;
+    let light = 0, hard = 0, lightT = 0, hardT = 0;
     Object.keys(P).forEach(function(k){
       const v = P[k]; if(!v || k==='case') return;
-      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall' || k==='banrisk' || k==='imm' || k==='comp' || k==='exp2' || k==='elv' || k==='dot' || k==='dps' || k==='hgt' || k==='fz' || k==='brf'){
-        hard += (v < 0) ? v : v*0.55;                 // 밸런스·안티 시너지·불사 해제·조합 상성(v4.32) 감점은 그대로
+      const theo = !!THEO_K[k];
+      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall' || k==='banrisk' || k==='imm' || k==='comp' || k==='exp2' || k==='elv' || k==='dot' || k==='dps' || k==='hgt' || k==='fz' || k==='brf' || k==='bres' || k==='slotfit'){
+        const hv = (v < 0) ? v : v*0.55;             // 밸런스·안티 시너지·불사 해제·조합 상성(v4.32) 감점은 그대로
+        hard += hv;
+        if(theo && hv > 0) hardT += hv;
         return;
       }
-      light += ((WP[k]!==undefined) ? WP[k] : 0.45) * v;
+      const _w = ((WP[k]!==undefined) ? WP[k] : 0.45);
+      light += _w * v;
+      if(theo) lightT += _w * v;
     });
     const CAP = 8.0;
     const lightS = CAP*Math.tanh(light/CAP);
@@ -5915,13 +6049,61 @@ function scorePick(code, opts){
     if(wpV) P['wp'] = Math.round(wpV*100)/100;   // v4.22 : 완성 승률 축(압축 밖)
     sc += wpV;
     /* v4.23 : 표본이 얇을수록 스킬·수치 축을 압축 밖에서 직접 더한다 */
-    sc += skxV * (0.15 + 1.75*caseThin);
+    const skxAdd = skxV * (0.15 + 1.75*caseThin);
+    sc += skxAdd;
     /* v4.16 : 이 자리(1~5픽) 실전 비중이 극히 낮은 카드의 안전장치 */
     if(po && po.tot>=200 && po.share<0.03 && idx!==po.bestSlot) sc -= 3.0;
+    /* ── v4.40 : 표본 게이트 — 이론 보정이 실제로 더한 점수에 상한 ──
+       tanh는 단조함수라, '이론 축을 뺀 light'와의 차이 = 이론 보정의 순기여분이다.
+       여기에 hard 버킷의 양수 기여·압축 밖 skx 기여를 더해, 표본 상한을 넘는 만큼만 깎는다. */
+    {
+      const evN = dataEvidence(code);
+      const tcap = theoryCap(evN);
+      if(tcap !== Infinity){
+        const theoFinal = (lightS - CAP*Math.tanh((light - lightT)/CAP))
+                        + hardT + Math.max(0, skxAdd);
+        if(theoFinal > tcap){
+          const cut = theoFinal - tcap;
+          sc -= cut;
+          P.bcap = -Math.round(cut*100)/100;
+          P.theo = Math.round(theoFinal*100)/100;
+          P.evn = evN;
+          why.push({w:6.8, warn:1, bcap:1,
+            t:'<b>표본 게이트</b> — 실전 <b>'+evN+'픽</b>뿐인 카드입니다. 태그·역할·시너지 보정이 '
+              + '<b>+'+Math.round(theoFinal*10)/10+'점</b>인데, 표본 '+evN+'픽에 허용되는 상한은 '
+              + '<b>+'+Math.round(tcap*10)/10+'점</b>이라 '+Math.round(cut*10)/10+'점을 깎았습니다'
+              + ' (스킬·수치 판단은 유지, 1순위 제한)'});
+        } else if(opts.dbg){ P.theo = Math.round(theoFinal*100)/100; P.evn = evN; }
+      } else if(opts.dbg){ P.evn = evN; }
+    }
     if(opts.dbg){ P.metaRaw = Math.round(meta*100)/100; P.metaSc = Math.round(metaSc*100)/100;
                   P.lightS = Math.round(lightS*100)/100; P.hardK = Math.round(hard*100)/100; }
   } else {
     sc += metaSc + wpV + skxV * (0.30 + 0.75*caseThin);
+    /* v4.40 : 1픽(상대 픽 없음)도 같은 표본 게이트를 적용한다.
+       이 국면은 압축(tanh)이 없어 점수 스케일이 2배 이상 크므로 상한을 ×2.2로 환산한다. */
+    {
+      const evN = dataEvidence(code);
+      const tcap = theoryCap(evN) * 2.2;
+      if(tcap !== Infinity && evN < 600){
+        let th1 = 0;
+        Object.keys(P).forEach(function(k){
+          const v = P[k]; if(!v || !THEO_K[k] || v <= 0) return;
+          if(k==='case'||k==='bcap') return;
+          th1 += v;
+        });
+        const skxAdd1 = Math.max(0, skxV * (0.30 + 0.75*caseThin));
+        const theoFinal1 = th1 + skxAdd1;
+        if(theoFinal1 > tcap){
+          const cut = theoFinal1 - tcap;
+          sc -= cut;
+          P.bcap = -Math.round(cut*100)/100; P.theo = Math.round(theoFinal1*100)/100; P.evn = evN;
+          why.push({w:6.8, warn:1, bcap:1,
+            t:'<b>표본 게이트</b> — 실전 <b>'+evN+'픽</b>뿐인 카드입니다. 태그·역할·시너지 보정이 '
+              + '<b>+'+Math.round(theoFinal1*10)/10+'점</b>이라 표본 상한(+'+Math.round(tcap*10)/10+'점)까지만 반영했습니다'});
+        } else if(opts.dbg){ P.theo = Math.round(theoFinal1*100)/100; P.evn = evN; }
+      } else if(opts.dbg){ P.evn = evN; }
+    }
     if(opts.dbg){ P.metaRaw = Math.round(meta*100)/100; P.metaSc = Math.round(metaSc*100)/100; }
   }
   /* v4.13 : 학습 근거 줄 — '왜 이 픽인지' 스킬·패시브·전적을 카드에 그대로 보여준다 */
@@ -6415,8 +6597,32 @@ function computeRecs(){
     arr = candidates({step:step, ignoreMissing:true}).map(h=>scoreOppPick(h.code, step));
   }
   if(kind!=='ban') arr.sort((a,b)=>b.sc-a.sc);
-  return {kind:kind, label:ctx.label, step:step, arr:arr, opp:opp,
+  const rec = {kind:kind, label:ctx.label, step:step, arr:arr, opp:opp,
           prePartner:(kind==='pre' ? myPrePartner(step) : null)};
+  /* v4.40 : 플랜 B — 1순위 카드의 밴률이 높으면, 그 카드가 최종 밴으로 잘렸을 때
+     같은 축을 맡을 대안 1장을 함께 보여준다(사용자: "1위로 내놓던 것들이 다 밴된다"). */
+  if(kind==='pick' && arr.length){
+    rec.planB = planBOf(arr, arr[0]);
+  }
+  return rec;
+}
+function planBOf(arr, top){
+  if(!top || !top.code || !H[top.code]) return null;
+  const b = recentBanPct(H[top.code]);
+  if(b < 22) return null;
+  const role = roleOf(H[top.code]);
+  const isDps = mainFire(top.code);
+  let alt = null;
+  for(let i=1;i<arr.length;i++){
+    const c = arr[i].code; if(!H[c] || arr[i].sc <= 0) continue;
+    if(dataEvidence(c) < 60) continue;                     /* 대안은 실전 표본이 있는 카드로 */
+    const same = (roleOf(H[c]) === role) || (isDps && mainFire(c));
+    if(!same) continue;
+    alt = arr[i]; break;
+  }
+  if(!alt) return null;
+  return {code:alt.code, name:H[alt.code].name, ban:b, role:role,
+          banTxt:pc(b), roleTxt:roleLabel(role)};
 }
 
 
@@ -7294,6 +7500,11 @@ function recCard(r, idx, rec){
           if(r.ace && !isGuard) tg.push('<span class="pb ace">🛡️ 밴가드 보호</span>');   // 3픽은 위의 밴가드 태그로 충분
           if(r.rm) tg.push('<span class="pb rm">🏅 롤모델 시너지</span>');
           if(r.caseM>=2) tg.push('<span class="pb case">🏆 실전 유사 덱 '+r.caseM+'회</span>');
+          /* v4.40 : 표본 게이트·플랜 B — 모바일 3초 판독을 해치지 않는 짧은 칩 하나씩 */
+          if(r.parts && r.parts.bcap) tg.push('<span class="pb bad">📉 표본 '+((r.parts.evn!=null)?r.parts.evn:'0')+'픽 −'+Math.round(Math.abs(r.parts.bcap)*10)/10+'</span>');
+          if(idx===0 && rec && rec.planB && H[rec.planB.code]){
+            tg.push('<span class="pb pair" title="'+esc(H[r.code].name)+' 밴률 '+rec.planB.banTxt+'% — 잘리면 '+esc(rec.planB.roleTxt)+' 축을 '+esc(rec.planB.name)+'로 대체">🅱️ 밴 '+rec.planB.banTxt+'% → '+esc(rec.planB.name)+'</span>');
+          }
           // v4.7 : 속성·스킬 상성 가산이 실제로 순위를 올린 카드에 표시
           if(r.parts && r.parts.art>=0.6) tg.push('<span class="pb art">🏺 아티팩트 대응 +'+Math.round(r.parts.art*10)/10+'</span>');
           if(r.parts && r.parts.skill>=3) tg.push('<span class="pb skl">⚔ 패시브 상성 +'+Math.round(r.parts.skill*10)/10+'</span>');
@@ -7341,6 +7552,33 @@ function teamEstimate(){
   const c = calDisplay(e.est, e.h2h, e.mySyn);
   e.cal = c.p; e.calBase = c.base; e.calEdge = c.p - e.est; e.calLabel = calLabel(c.p);
   e.calN = CAL.n; e.calConf = c.conf; e.calBrier = CAL.brier;
+  /* v4.40 : 역할군 공백(탱·힐·케어·화력 0명)은 표시 확률에서도 상한을 건다.
+     2026-12-07 01:03 판: 최종 밴으로 탱(천칭의 주인)이 잘려 탱·힐 0명인 4인인데 55.3%가 떴다.
+     1:1 맞대결(h2h)이 좋아도 역할이 빈 4:4는 실제로 무너지므로, 표시는 실전 h2h에서
+     공백 폭만큼 빼고 그 위로 올리지 않는다. */
+  const rg = (e.comp && e.comp.parts && e.comp.parts.role) ? e.comp.parts.role : 0;
+  e.roleGap = rg;
+  if(rg > 0.2){
+    const anchor = (e.h2h != null && isFinite(e.h2h)) ? e.h2h : e.est;
+    const hi = Math.min(98, anchor - rg*0.6);
+    if(e.cal > hi){ e.calPre = e.cal; e.cal = Math.max(2, hi); }
+  }
+  /* v4.40 : 4:4에 실전 표본이 거의 없는 카드(0~11픽)가 있으면 예상 승률을 그만큼 낮춰 표시한다.
+     2026-12-07 01:03 판의 4인에 0픽 키드(아룬카)가 들어 있었는데 표시가 55.3%였다 —
+     근거가 없는 카드가 포함된 조합은 같은 숫자를 보여줄 근거가 없다. */
+  const unp = ((e.mine||[]).length >= 4)
+    ? (e.mine||[]).filter(function(c){ return H[c] && dataEvidence(c) < 12; }) : [];
+  if(unp.length){
+    const k = Math.min(3.0, 1.4*unp.length);
+    const nm = unp.map(function(c){ return H[c] ? H[c].name : c; }).join('·');
+    e.unproven = unp.length;
+    e.cal = Math.max(2, e.cal - k);
+    e.est = Math.max(30, e.est - 0.7*unp.length);
+    if(e.comp && e.comp.msgs){
+      e.comp.msgs.push({kind:'unproven', code:unp[0], pen:k,
+        t:'<b>실전 표본 없는 카드 '+unp.length+'명</b>('+esc(nm)+') — 4:4 예상 승률을 <b>'+k.toFixed(1)+'p</b> 낮췄습니다'});
+    }
+  }
   return e;
 }
 /* ---------------- v4.5.3 : 4:4 배치 · 쌀 운영 방향 ----------------
@@ -11264,7 +11502,7 @@ async function ghApi(method, path, pat, body){
 function logPayload(){
   const nm = c => (c && H[c]) ? H[c].name : null;
   const out = {
-    version: 'v4.39',
+    version: 'v4.40',
     savedAt: new Date().toISOString(),
     mode: S.first==='me' ? '선픽' : '후픽',
     vlsiPersonal: !!fitOn(),
@@ -11503,11 +11741,13 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
     /* v4.39 검증용 노출 — 느슨한 폴백 소표본 상한·속도/행게 의존 전수·엘비라 투지 봉인 */
     caseSampleCap:caseSampleCap, tempoDep:tempoDep, tempoDepTable:tempoDepTable,
     fzDep:fzDep, fzDepTable:fzDepTable, fzVs1148:fzVs1148, fzWeak1148:fzWeak1148, mergedShare:mergedShare,
-    get DDP(){return DDP;}, ddOf:ddOf, get CTR_REAL(){return {minN:CTR_REAL_MIN_N, full:CTR_REAL_FULL, zero:CTR_REAL_ZERO};}};
+    get DDP(){return DDP;}, ddOf:ddOf, get CTR_REAL(){return {minN:CTR_REAL_MIN_N, full:CTR_REAL_FULL, zero:CTR_REAL_ZERO};},
+    dataEvidence:dataEvidence, theoryCap:theoryCap, slotRoleFit:slotRoleFit, banResilience:banResilience, planBOf:planBOf, THEO_K:THEO_K, THEO_N_FULL:THEO_N_FULL};
 })();
 </script>
 </body>
 </html>
+<!-- build: v4.40 2026-12-07 (v4.40: 2026-12-07 01:03 선픽 패배 판 전수 교정 — ① 실전 표본 게이트(dataEvidence·theoryCap): 4픽 1위 아룬카(23.8)가 전체 30,950판 등장 0판인데도 태그·역할·시너지 보정만으로 상위에 올랐다(딜러 확보 bal +9.8·케어 축 axis +6.0·공식 시너지 syn +6.6·역할 arch +3.6·조합 cond +2.3·스킬 skx +2.3). v4.13~v4.39에서 조합 밸런스·시너지·스킬·세팅 축이 계속 늘었고 상당수가 tanh 압축(±8) 밖 hard 버킷이라 표본과 무관하게 선형으로 더해졌으며, v4.39 caseSampleCap은 이긴 덱 한 축만 상한을 걸었다. 이제 이론 보정(태그·축·시너지·스킬·세팅·밸런스)의 순기여분에 표본 비례 상한을 둔다(0픽 7.5 · 12픽 11 · 40픽 16 · 120픽 무제한). ② 픽 슬롯 역할 적합도(slotRoleFit): 3픽 전용(64.5%)인 후미르가 5픽 1위(자리 45위·점유 3.5%)로 오고 하르세티에 548판 63.3%인 라스가 2위로 밀렸다 — 1~3픽 전용 카드가 마지막 자리에 오면 감점. ③ 역할군 공백 승률: 최종 밴으로 탱이 잘려 탱·힐 0명인 4인에 55.3%가 떴다 — compMatchup에 역할 축(화력 0 -3.0 / 탱·힐 0 -2.6 / 케어 0 -1.8 / 탱 0 -1.0)과 표시 확률 상한. ④ 최종 밴 내성(banResilience) + 플랜 B: 밴률 15% 이상이면서 내 조합의 축(캐리 딜·힐·케어·탱·오프너)을 혼자 담당하는 카드를 감점하고, 1순위 밴률이 22% 이상이면 잘렸을 때 대안 1장을 카드에 표시(🅱️). 기록 저장 버전 표기도 v4.40.)-->
 <!-- build: v4.39 2026-12-05 (v4.39: 2026-12-05 16:42 패배 판 교정 — ① 느슨한 폴백 소표본 상한(caseSampleCap): 상대 4명 일치 판이 3판 미만이라 '상대 3명 일치' 59판 폴백으로 넘어간 4픽에서, 그중 5판만 나온 후미르가 case 21.35로 1위(42.89), 5픽에서도 5판짜리 리디카가 case 15.77로 1위(32.40)였다. 엄격 일치(strictN)가 없거나 상대 전원이 안 겹치는 폴백에서는 그 카드가 이긴 덱에서 실제로 쓰인 횟수(cntRaw 5판 6.1·9판 16.7·16판 34)만큼만 상한을 열고 게이트도 0.84 이하로 낮춰, 우연한 5판이 실전 지표(디에네 32.91/29.56)를 뒤집지 않게 했다. ② 속도·행게 의존 전수(tempoDep): 역할·태그가 선턴/오프너인 카드만 보던 harsSpeedDep를 392명 전수로 넓혀 '2·3스로 아군 행게를 올려 첫 전개를 여는' 카드(리디카 S3 행게 25%·스킬 무효)까지 잡고, 상대 하르세티(속도 90% 상한·자기 턴 행게 봉인)와 미폴(3스 강화 전부 해제·쿨 +1) 앞에서 감점·경고한다. ③ 엘비라(c1148) 투지 봉인: 패시브 '적 투지 획득량 100% 감소' × 투지 의존 392명 전수를 판정해 추천·4:4 조합(compMatchup fz)·최종 밴에 반영하되, 실전 우위 카드(유피네 53.2%·406판)는 감점하지 않고 60판 이상 48% 미만(벨로나 43.8%·89판)만 감점. ④ 최종 밴 조합 붕괴 축: 하르세티·미폴(내 속도·행게 의존 n명)·엘비라(투지 열세 n명)를 포화 밖 가산으로 올려 14.6점 꼴찌로 살려주던 문제 교정. 기록 저장 버전 표기도 v4.39로 정리.)-->
 <!-- build: v4.38 2026-12-05 (v4.38: 2026-12-05 01:25 선픽 판 교정 — ① 프리밴 가용률(pbAvail): 상대가 거의 매 판 프리밴하는 카드(리제트 후픽 팀 84.7%)는 등장·픽 횟수가 구조적으로 깎여 픽률·픽순서 점수에서 손해를 봤다(리제트 1픽 점유 7.2% vs 천칭 23.9% → 1픽 12.5점 역전). 살아 있을 확률 (1-선픽 팀 프리밴율)x(1-후픽 팀 프리밴율)로 픽률·자리 점유를 되돌리고(0.10 하한), 프리밴 해제 가치는 양 팀 중 높은 프리밴율로 계산. ② 카운터 실전 게이트(ctrRealScale): 카운터 표에 적혀 있어도 실전 맞대결 48% 미만(120판 이상)이면 가산을 그만큼만 — 메이린은 유피네 35.0%(277판)·리제트 44.8%(531판)인데 1순위 카운터로 +6.5·+3.8을 받았다. ③ 이긴 덱 근거 게이트(caseGate 확장): 이 상대 조합에 실제로 지고 있으면(42% 미만 0.40·46% 미만 0.62·48.5% 미만 0.84) 8판 표본 빈도를 근거로 쓰지 않는다(카웨릭 40.6%). ④ 최종 밴에 '내 픽 다수 열세'(teamWideWeak) 축 추가 — 내 픽 2명 이상이 45% 이하로 열세인 카드를 밴 우선순위로. 기록 저장 버전 표기도 v4.38로 정리.)-->
 <!-- build: v4.36 2026-12-04 (v4.36: 파도의 균열 엘비라(c2148) 상성·카운터 보완 — 28,225판 실측에서 실제 열세(45.5% 이하: 레노아 34.3·도미니엘 36.2·루트비히 38.6·슈니엘 40.5·카웨릭 41.7·빈트레드 42.9·바사르 43.3·리디카 43.5·로앤나 44.1·하루 44.1·지오 44.2·벨로나 44.7·아룬카 44.9·루엘 45.0·율하 45.3)와 강세(52% 이상: 천칭의 주인 59.5·리제트 57.1·이세리아 56.2·콜리 56.2·모로 55.9·페이라 55.8·릴리아스 55.0·디에네 54.2·태유 53.8)를 추천에 반영. ctrOff(c2148)에 잘못 들어 있던 율하·아룬카·지오·에스텔 삭제 → 강세 3장(c6005·c2186·c2024)으로 교체하고, 공식 하드 카운터가 실전 45.5% 이하로 뒤집히면 하드 카운터로 치지 않는 전수 게이트 추가(전체 392명 감사 44쌍 → 120판 이상 31쌍 제외, 200판+ 24쌍). 조합 상성(compMatchup)에 엘비라 전용 축(열세 카드 1명 -1.1 / 2명 -2.7 / 3명 -3.4) + 최종 밴 우선도(내 열세 2명 이상) + 3초 브리핑 ‘주의·금기’와 🎮 따라하기에 1스 2턴 봉인·뒤틀린 일격(공포)·패시브 관통·정화 우선·투지 봉인(c1148과 혼동 금지) 표시. 이전 v4.35: 월간 공식 통계표 의존 제거 — 매일 23시 갱신되는 recent-db(RMDB)+match-db(MDB) 28,225판에서 모든 영웅의 픽률·승률·표본을 그 자리에서 집계(DST)해 value·1~5픽 추천·카드 표시에 반영. 신캐 바니걸 메이드 세실리아(c5002)는 공식 표 [0,50,0,999]였지만 실전 854픽·승률 51.9%·최근 픽률 4.86%로 정상 반영. 공식 표는 두 표에 표본이 전혀 없는 카드의 폴백만. 이전 v4.34: 상대 패시브 회피 — 달토끼 도미니엘(c6037)처럼 적의 추가 턴에 반응하는 패시브 앞에서 오프닝 추가턴 스킬(심미르 2스)을 빼고 은신·보호막(3스)부터, 🎮 바로 따라 하기 ③ 스킬 순서·봉인 신설(추가 턴·비공격·추가타/반격 세 축을 392명 전수 판정, 해당 시만 표시), 3초 브리핑 행 구성 불변. 이전 v4.33: 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 이전 v4.32: 조합 단위 치명 상성(전수 판정·28,225판 실측) + 상대가 앞으로 낼 카운터 각(노출 리스크) + MU↔실전 맞대결 교정(MU 원값 MAE 8.02→2.89%p) + 표시 승률 상단 과장 완화(70.8%→60.9%) + 최종 밴을 조합을 막는 카드(화영·헤카테) 우선 + MDB 19,438판 + RMDB 8,787판 조회 시점 합산(승리 팀 기준 유지, 이긴 조합 근거 최대 +22%). 이전 v4.31: 공식 하드 카운터(ctrOff) 가중 교정 — 병합 5~7번째로 밀려 -2.31만 깎이던 것을 1순위(가중 1.0, -5.5/+6.5)로 전수 교정. 이전 v4.30: 이바나 불사 해제 × 불사 의존 하드 감점 + 천칭의 주인 전열(제물) 최우선. 이전 v4.29: 개전·쿨밀·소멸 정정. 이전 v4.28: 장비 24세트·아티팩트 294종 전수 학습.)-->
