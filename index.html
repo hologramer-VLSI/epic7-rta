@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.40 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 0표본 카드 표본 게이트·픽 자리 적합도·탱힐 공백 승률·밴 내성/플랜 B 교정</title>
+<title>에픽세븐 실레나 밴픽 v4.41 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 화력 등급 단일화·5픽 최종 밴 이후 4:4·부활 봉쇄 감점</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1269,7 +1269,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.40</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.41</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -2038,7 +2038,7 @@ function dotGateOf(code, foe){
   return out;
 }
 function compMatchup(mine, foe){
-  const out = {pen:0, msgs:[], parts:{rev:0, elem:0, spd:0, elv:0, hgt:0, fz:0, brf:0, role:0}, codes:{rev:null, elem:null, spd:null, elv:null, hgt:null, fz:null, brf:null, role:null}};
+  const out = {pen:0, msgs:[], parts:{rev:0, elem:0, spd:0, elv:0, hgt:0, fz:0, brf:0, role:0, dps:0}, codes:{rev:null, elem:null, spd:null, elv:null, hgt:null, fz:null, brf:null, role:null, dps:null}};
   const M = (mine||[]).filter(function(c){ return !!H[c]; });
   const F = (foe||[]).filter(function(c){ return !!H[c]; });
   if(!M.length || !F.length) return out;
@@ -2155,45 +2155,47 @@ function compMatchup(mine, foe){
           + wk.slice(0,3).map(function(c){ return esc(H[c].name)+' '+pc(elvVs(c).wr)+'%'; }).join('·')+')이 스킬을 잠기고 관통딜을 그대로 맞습니다'});
     }
   }
-  /* ⑤ v4.37 : 화력 공백 — 내 4인에 캐리 딜(누커·딜러)이 1명 이하면 상대 유지력을 뚫지 못한다
+  /* ⑤ v4.37·v4.41 : 화력 공백 — 픽 단계(bal)와 같은 등급(fireComp)으로 판정한다
      2026-12-04 22:58: 에스텔·하루·슈니엘·목디에네(디에네 1딜 3탱/서포터) vs 유피네·이세리아·
-     비브리스·후미르 — 조합 감점 0으로 예상 50.1%가 떴지만 실제로 딜이 모자랐다. */
+     비브리스·후미르 — 조합 감점 0으로 예상 50.1%가 떴지만 실제로 딜이 모자랐다.
+     2026-12-07 09:41: 5픽 추천이 살로메(브루저)를 '딜러 확보'로 1위에 올렸는데, 살로메가
+     들어간 4:4는 캐리 딜 1명으로 43.7%가 났다 — 이제 같은 등급으로 한 곳에서 판정한다.
+     · 캐리 딜 1.0 · 브루저 0.5, 목표 2.0 → 부족분에 비례해 -3.0/점(최대 -4.6)
+     · 상대 유지력(회복·보호막·탱·힐) 2명 이상이면 +0.8 */
   if(M.length >= 4){
-    const mainD = M.filter(mainFire);
-    const supN = M.filter(function(c){ const r = roleOf(H[c]); return r==='탱' || r==='힐'; }).length;
-    if(mainD.length <= 1 && supN >= 2){
+    const fc = fireComp(M);
+    out.fire = fc;
+    if(fc.deficit > 0){
       const sus = F.filter(function(c){
         const hh = H[c]; if(!hh) return false;
         return tagHas(hh,'회복') || tagHas(hh,'보호막') || roleOf(hh)==='탱' || roleOf(hh)==='힐';
       });
-      const pen = (mainD.length ? 3.0 : 4.6) + (sus.length >= 2 ? 0.8 : 0);
-      out.pen -= pen; out.parts.dps = pen; out.codes.dps = sus.length ? sus[0] : null;
+      const base = fc.deficit >= 2 ? 4.6 : 3.0 * fc.deficit;
+      const pen = base + (sus.length >= 2 ? 0.8 : 0);
+      out.pen -= pen; out.parts.dps = Math.round(pen*100)/100; out.codes.dps = sus.length ? sus[0] : null;
+      const carries = M.filter(function(c){ return fireGrade(c)===2; });
+      const brus = M.filter(function(c){ return fireGrade(c)===1; });
       out.msgs.push({kind:'dps', code:(sus[0]||null), pen:pen,
-        t:'<b>화력 공백</b> — 캐리 딜 <b>'+mainD.length+'명</b>'
-          + (mainD.length ? '('+mainD.map(function(c){ return esc(H[c].name); }).join('·')+')' : '')
+        t:'<b>화력 공백</b> — 캐리 딜 <b>'+fc.carry+'명</b>'
+          + (carries.length ? '('+carries.map(function(c){ return esc(H[c].name); }).join('·')+')' : '')
+          + (fc.bru ? ' + 브루저 '+fc.bru+'명' : '')
           + '뿐인 4인 조합 — 상대 유지력 <b>'+sus.length+'명</b>('
           + sus.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·')
           + ')을 뚫을 딜이 부족합니다'});
     }
   }
-  /* ⑥ v4.40 : 역할군 공백 — 탱·힐 0명 / 케어 0명 / 캐리 딜 0명
-     2026-12-07 01:03 판: 상대 최종 밴으로 천칭의 주인(탱)이 잘려 내 4인이
-     아룬카·프리렌·루나·후미르가 됐는데도 예상 55.3%가 떴다. 1:1 맞대결·조합 동반
-     승률은 '역할군이 비었을 때 실제로 무너지는 것'을 못 본다 → 조합 상성에 직접 축으로 넣는다. */
+  /* ⑥ v4.40 : 역할군 공백 — 탱·힐 0명 / 케어 0명 (화력 공백은 위 ⑤에서 단일 판정) */
   if(M.length >= 4){
+    const fc6 = out.fire || fireComp(M);
     const rl = M.map(function(c){ return roleOf(H[c]); });
     const tankN = rl.filter(function(r){ return r==='탱'; }).length;
     const healN = rl.filter(function(r){ return r==='힐'; }).length;
-    const careN = M.filter(function(c){ return isCareCard(H[c]); }).length;
-    const dpsN  = M.filter(mainFire).length;
+    const careN = fc6.care;
     const addRole = function(pen, msg){
       out.pen -= pen;
       out.parts.role = Math.round(((out.parts.role||0) + pen)*100)/100;
       out.msgs.push({kind:'role', code:null, pen:pen, t:msg});
     };
-    if(!dpsN){
-      addRole(3.0, '<b>화력 공백</b> — 내 4인에 캐리 딜이 <b>0명</b>입니다. 상대 회복·보호막을 벗길 딜이 없습니다');
-    }
     if(tankN === 0 && healN === 0){
       addRole(2.6, '<b>탱·힐 0명</b> — 내 4인이 전열을 받아줄 탱커도, 회복·해제 힐러도 없이 딜러진만 남았습니다'
         + ' ('+M.slice(0,4).map(function(c){ return esc(H[c].name); }).join('·')+'의 역할: '
@@ -3853,20 +3855,28 @@ function fireStatus(){
   const picks = S.my || [];
   const nonGuard = [];
   picks.forEach(function(c,i){ if(c && i!==2) nonGuard.push(c); });
-  const fires = nonGuard.filter(function(c){ return fireOf(H[c]); });
-  const guardFire = (picks[2] && fireOf(H[picks[2]])) ? 1 : 0;
-  const firstFire = !!(picks[0] && fireOf(H[picks[0]]));
-  const banHit = !!(S.oppBan && S.oppBan!==picks[2] && picks.indexOf(S.oppBan)>=0 && fireOf(H[S.oppBan]));
-  const lost = banHit ? 1 : (firstFire ? 1 : 0);      // 상대 최종 밴 1명
-  const guaranteed = Math.max(0, Math.min(4, fires.length - lost + guardFire));
-  /* v4.13 : 최악 기준 — 상대 최종 밴 1명이 (밴가드가 아닌) 내 딜러에게 반드시 들어오는 경우.
-     4~5픽에서는 '최종 밴 뒤에도 남는 딜러'가 2명인지로 판정한다.
-     (예: 카웨릭=3픽 밴가드 보호 · 불디카=밴 1순위 후보 → 남는 화력 1명 → 딜러 필요) */
-  const worst = Math.max(0, Math.min(3, fires.length - 1)) + guardFire;
-  const final = myFinal4().filter(function(c){ return !!fireOf(H[c]); }).length;
+  /* v4.41 : 점수로 센다 — 캐리 딜 1.0 · 브루저 0.5 (fireComp와 같은 등급) */
+  const grd = nonGuard.map(fireGrade);
+  const carries = grd.filter(function(g){ return g===2; }).length;
+  const brus    = grd.filter(function(g){ return g===1; }).length;
+  const fires = nonGuard.filter(function(c){ return fireOf(H[c]); });   // 화면·호환용(브루저 포함)
+  const g2 = picks[2] ? fireGrade(picks[2]) : 0;
+  const guardPts = g2 === 2 ? 1 : (g2 === 1 ? 0.5 : 0);
+  const guardFire = guardPts > 0 ? 1 : 0;
+  const firstFire = !!(picks[0] && fireGrade(picks[0]) > 0);
+  const banHit = !!(S.oppBan && S.oppBan!==picks[2] && picks.indexOf(S.oppBan)>=0 && fireGrade(S.oppBan) > 0);
+  const pts = carries + 0.5*brus;
+  const lost = banHit ? (fireGrade(S.oppBan) === 2 ? 1 : 0.5) : (firstFire ? 1 : 0);   // 상대 최종 밴 1명
+  const guaranteed = Math.max(0, pts - lost) + guardPts;
+  /* v4.13 : 최악 기준 — 상대 최종 밴 1명이 (밴가드가 아닌) 내 화력에 반드시 들어오는 경우.
+     4~5픽에서는 '최종 밴 뒤에도 화력 2.0점이 남는가'로 판정한다. */
+  const worst = Math.max(0, pts - 1) + guardPts;
+  const final = myFinal4().filter(function(c){ return fireGrade(c) === 2; }).length;
+  const r2 = function(v){ return Math.round(v*100)/100; };
   return {fires:fires.length, guardFire:guardFire, firstFire:firstFire, banHit:banHit,
-          guaranteed:guaranteed, deficit:Math.max(0, 2-guaranteed),
-          worst:worst, deficitWorst:Math.max(0, 2-worst), final:final};
+          carry:carries, bru:brus, pts:r2(pts), guardPts:r2(guardPts),
+          guaranteed:r2(guaranteed), deficit:r2(Math.max(0, FIRE_TARGET-guaranteed)),
+          worst:r2(worst), deficitWorst:r2(Math.max(0, FIRE_TARGET-worst)), final:final};
 }
 /* ── v4.19 : 메인 딜러 / 벽 파훼 기믹 / 상대 기믹 벽 ────────────────────────
    전투 #92552529 : 상대 `조장 아룬카`(인왕서기 — 나를 제외한 아군 단일 지정 불가)
@@ -3875,10 +3885,41 @@ function fireStatus(){
    그런 판은 1:1 승률이나 소표본 덱 점수가 아니라
    (1) 실제로 벽을 뚫는 기믹(봉인·비반격·강화해제·고정피해·관통)을 가진 메인 딜러와
    (2) 최종 밴 1명이 들어와도 파훼 메인 딜러가 2명 남는 조합으로 판단한다. */
-function mainFire(code){
-  const h = H[code]; if(!h) return false;
-  const r = h.role || '';
-  return r.indexOf('누커') >= 0 || r.indexOf('딜러') >= 0;   // 브루저·탱·힐·서포터는 메인 딜러가 아니다
+/* ══ v4.41 : 화력 등급 — 픽 단계(bal)와 4:4 화력 공백(dps)이 같은 함수를 쓴다 ══════════
+   2026-12-07 09:41 패배 : 5픽 추천에서 살로메(브루저)가 '딜러 확보' bal +9.8을 받아
+   1위(28.4)에 올랐는데, 살로메를 뽑고 디에네가 밴당한 4:4는 '화력 공백 — 캐리 딜
+   1명(심해의 눈 후미르)뿐'(-3.8)으로 43.7%가 났다(엘비라 55.9%).
+   원인은 두 판정이 서로 다른 함수를 쓴 것 :
+     · 픽 단계 fireStatus() → fireOf()  = 브루저도 '화력 1명'으로 센다(살로메가 딜러 확보)
+     · 4:4 compMatchup()   → mainFire() = 누커·딜러만 '캐리 딜'로 센다(살로메는 화력 공백)
+   → 392명 전원을 '캐리 딜 2(누커·딜러) / 브루저 1(화력 보조·0.5점) / 그 외 0'의 단일
+     등급으로 통일하고, 목표 화력 2.0점을 두 판정이 함께 쓴다. 브루저는 딜을 보태지만
+     1딜 3탱/서포터를 메우지는 못한다(2026-12-04 22:58 하루 브루저가 화력으로 세어져
+     디에네 1딜 조합이 50.1%로 나온 판). */
+const FIRE_TARGET = 2.0;
+function fireGrade(code){
+  const h = H[code]; if(!h) return 0;
+  const r = String(h.role || '');
+  if(r.indexOf('누커') >= 0 || r.indexOf('딜러') >= 0) return 2;      // 캐리 딜
+  if(r.indexOf('브루저') >= 0) return 1;                              // 화력 보조(0.5점)
+  return 0;
+}
+function mainFire(code){ return fireGrade(code) === 2; }   // 브루저·탱·힐·서포터는 캐리 딜이 아니다
+/* 조합의 화력 구성 — 픽 단계·4:4 판정·표시가 모두 이 함수를 쓴다 */
+function fireComp(codes){
+  const arr = (codes || []).filter(function(c){ return c && H[c]; });
+  let carry = 0, bru = 0, sup = 0, care = 0;
+  arr.forEach(function(c){
+    const g = fireGrade(c);
+    if(g === 2) carry++; else if(g === 1) bru++;
+    const r = roleOf(H[c]);
+    if(r === '탱' || r === '힐') sup++;
+    if(isCareCard(H[c])) care++;
+  });
+  const score = carry + 0.5*bru;
+  return {carry:carry, bru:bru, sup:sup, care:care, n:arr.length,
+          score:Math.round(score*100)/100,
+          deficit:Math.round(Math.max(0, FIRE_TARGET - score)*100)/100};
 }
 /* 이 카드가 상대 벽을 뚫는 기믹 — 없으면 ''
    v4.19 : 소멸은 '부활' 상대에게만 의미가 있다(인왕서기·반격은 못 깨다) — 상대를 넘겨 판정. */
@@ -4651,10 +4692,22 @@ function value(h){
   return v;
 }
 function roleOf(h){
-  const t=h.tag, r=h.role;
-  if(t.indexOf('회복')>=0||t.indexOf('부활')>=0||r.indexOf('힐')>=0||r.indexOf('서포터')>=0) return '힐';
-  if(r.indexOf('오프너')>=0||r.indexOf('선턴')>=0) return '오프너';
-  if(t.indexOf('피해분배')>=0||t.indexOf('보호막')>=0||r.indexOf('탱커')>=0||r.indexOf('탱')>=0) return '탱';
+  const t=h.tag, r=String(h.role||'');
+  /* v4.41 : 역할 판정 1차 기준을 role 문자열로 옮겼다.
+     태그 우선이던 기존 규칙은 태그 하나로 몸통 역할을 덮어써서
+       · 빌트레드(암살 누커)·메이린(누커) → '힐'   (태그 부활·회복)
+       · 후미르(디버프 마법딜러)       → '탱'   (태그 보호막)
+       · 헤카테(브루저)·아키(브루저)    → '힐', 이세리아(브루저) → '탱'
+     으로 분류됐다. 그래서 4:4 '탱·힐 0명'·'화력 공백' 판정과 픽 단계 '딜러 확보(bal)'가
+     같은 조합을 서로 다르게 봤다(2026-12-07 09:41 살로메 vs 엘비라).
+     role 문자열에 아무 정보가 없을 때만 태그로 돌아간다. */
+  if(r.indexOf('누커')>=0 || r.indexOf('딜러')>=0) return '딜러';
+  if(r.indexOf('탱커')>=0 || r.indexOf('기사')>=0 || r.indexOf('방어')>=0) return '탱';   /* '브루저·탱커'는 전열을 서는 탱으로 */
+  if(r.indexOf('브루저')>=0) return '브루저';
+  if(r.indexOf('힐')>=0 || r.indexOf('서포터')>=0 || r.indexOf('정령사')>=0) return '힐';
+  if(r.indexOf('오프너')>=0 || r.indexOf('속도')>=0) return '오프너';
+  if(t.indexOf('회복')>=0||t.indexOf('부활')>=0) return '힐';
+  if(t.indexOf('피해분배')>=0||t.indexOf('보호막')>=0) return '탱';
   if(t.indexOf('봉인')>=0||t.indexOf('기절')>=0||t.indexOf('수면')>=0||t.indexOf('도발')>=0||t.indexOf('침묵')>=0||t.indexOf('회복불가')>=0) return '디버퍼';
   return '딜러';
 }
@@ -4790,7 +4843,7 @@ const THEO_K = {syn:1, syn2:1, arch:1, plan:1, oppNx:1, deny:1, dbl:1, form:1, c
                 role:1, preban:1, art:1, exp:1, el:1, skill:1, eq:1, counter:1,
                 hars:1, hgt:1, elv:1, dot:1, fz:1, brf:1, tempo:1, wall:1, comp:1,
                 banrisk:1, imm:1, exp2:1, bal:1, axis:1, anti:1, weak:1, dps:1,
-                fire:1, skx:1, bres:1, slotfit:1};
+                fire:1, skx:1, bres:1, slotfit:1, revb:1};
 /* 이 카드가 실제로 몇 판 등장했는가 — 최근 누적·14일 창·공식 픽률 환산 중 최댓값 */
 function dataEvidence(code){
   const h = H[code]; if(!h) return 0;
@@ -4854,7 +4907,8 @@ function banResilience(code){
     if(!arr.some(mainFire)) n++;
     if(!arr.some(function(c){ return roleOf(H[c])==='힐'; })) n++;
     if(!arr.some(function(c){ return isCareCard(H[c]); })) n++;
-    if(!arr.some(function(c){ return roleOf(H[c])==='탱'; })) n++;
+    /* v4.41 : 전열 축 = 탱 또는 브루저(역할 등급 통일에 맞춤) */
+    if(!arr.some(function(c){ const r=roleOf(H[c]); return r==='탱'||r==='브루저'; })) n++;
     if(!arr.some(function(c){ return isOpenerCard(c) || roleOf(H[c])==='오프너'; })) n++;
     return n;
   };
@@ -4863,7 +4917,7 @@ function banResilience(code){
   const v = -(1.1 + 1.1*d) * Math.min(1, b/40);
   return {v:v, ban:b, axes:d,
     t:'<b>최종 밴 내성</b> — 이 카드는 밴률 <b>'+pc(b)+'%</b>이고, 내 조합에서 '
-      + d + '개 축(캐리 딜·힐·케어·탱·오프너)을 혼자 담당합니다. 밴 1장으로 지워지면 그 축이 빕니다'};
+      + d + '개 축(캐리 딜·힐·케어·전열·오프너)을 혼자 담당합니다. 밴 1장으로 지워지면 그 축이 빕니다'};
 }
 function scorePick(code, opts){
   opts = opts || {};
@@ -5356,18 +5410,27 @@ function scorePick(code, opts){
      슈니엘이 4픽 1위로 뽑혀 최종 4인이 목디에네 1딜 3탱/서포터가 됐다 — fireOf 는 하루를
      화력으로 세므로 딜러 공백이 보이지 않았다. 최종 4인에 캐리 딜 2명이 남도록 채운다. */
   if(step && step.t==='pick' && step.s==='my' && step.i>=2){
-    const mMain = (S.my||[]).filter(function(c){ return c && c!==code && mainFire(c); }).length;
-    const gap = 2 - mMain;
+    const prePicks = (S.my||[]).filter(function(c){ return c && c!==code; });
+    const mPts = prePicks.reduce(function(a,c){ return a + (fireGrade(c)===2 ? 1 : fireGrade(c)===1 ? 0.5 : 0); }, 0);
+    const mCarry = prePicks.filter(function(c){ return fireGrade(c)===2; }).length;
+    const mBru = prePicks.filter(function(c){ return fireGrade(c)===1; }).length;
+    const gap = FIRE_TARGET - mPts;
     const lateSt = step.i >= 3;
-    if(gap > 0 && mainFire(code)){
+    const gNow = fireGrade(code);                                   /* v4.41 : 캐리 2 · 브루저 1 */
+    if(gap > 0 && gNow === 2){
       add('dps', lateSt ? 2.2 : 1.4);
       why.push({w:4.8, hot:1, dps:1,
-        t:'<b>화력 보강</b> — 캐리 딜(누커·딜러)이 내 픽에 <b>'+mMain+'명</b>뿐입니다'
+        t:'<b>화력 보강</b> — 캐리 딜(누커·딜러)이 내 픽에 <b>'+mCarry+'명</b>('+mPts+'점/2)뿐입니다'
           + (lateSt ? ' · 최종 밴 1명이 들어와도 딜러 2명이 남아야 상대 유지력을 뚫습니다' : '')});
+    } else if(gap > 0 && gNow === 1){
+      add('dps', lateSt ? 1.1 : 0.7);
+      why.push({w:3.4, dps:1,
+        t:'<b>화력 보강(브루저)</b> — 캐리 딜 <b>'+mCarry+'명</b>'
+          + (mBru ? '·브루저 '+mBru+'명' : '')+'('+mPts+'점/2)이라 브루저 0.5점으로는 공백을 다 메우지 못합니다'});
     } else if(gap > 0 && lateSt && roleOf(h)==='힐'){
       add('dps', -3.0);
       why.push({w:5.2, warn:1, dps:1,
-        t:'<b>화력 공백</b> — 캐리 딜 <b>'+mMain+'명</b>뿐인데 힐·서포터를 한 장 더 얹으면 '
+        t:'<b>화력 공백</b> — 캐리 딜 <b>'+mPts+'점</b>/2뿐인데 힐·서포터를 한 장 더 얹으면 '
           + '최종 4인이 <b>1딜 3탱/서포터</b>가 됩니다 (상대 회복·보호막을 뚫을 딜이 없습니다)'});
     }
   }
@@ -5761,6 +5824,42 @@ function scorePick(code, opts){
     }
   }
 
+  /* ══ v4.41 : 전역 부활·불사 봉쇄(헤카테 등) × 내 부활 의존 ═══════════════
+     2026-12-07 09:41 : 5픽에서 집행관 빌트레드(부활 패시브 의존)가 comp −2.42만 받고
+     3위(22.0)에 남았고, 실제 4:4(헤카테 5픽·디에네 밴)에서도 −1.1로 끝나 47.9%로 졌다.
+     불사 해제(immDep)는 전용 블록으로 크게 깎고 있는데, 전장 단위 '부활·불사 봉쇄'는
+     조합 상성 델타(×2.2)에만 기대고 있어 부활 의존 카드가 거의 그대로 추천됐다.
+     · 대상은 392명 전수 — revDep>0 (부활 스킬·사망 시 부활·신성한 약속 등)
+     · 상대 봉쇄 강도 globalReviveBlock : 2.0(부활+불사 모두) / 1.4 / 1.0
+     · 밴가드(3픽)는 최종 밴으로 못 지우니 풀가중, 나머지는 0.85 */
+  if(foe.length){
+    const dep = revDep(code);
+    if(dep > 0){
+      let worst = null;
+      foe.forEach(function(e, fi){
+        const gr = globalReviveBlock(e); if(!gr) return;
+        const kk = (fi === 2) ? 1.0 : 0.85;
+        const pen = (1.4 + 2.0*dep) * (gr >= 1.4 ? 1.25 : 1.0) * kk;
+        if(!worst || pen > worst.pen) worst = {code:e, pen:pen, guard:(fi===2), gr:gr};
+      });
+      if(worst){
+        add('revb', -worst.pen);
+        /* '이 상대를 이긴 과거 덱' 중에는 부활이 살아 있던 판이 섞여 있다 — 그 근거를 깎는다 */
+        const caseBefore = P['case'] || 0;
+        if(caseBefore > 0){
+          P['case'] = Math.round(caseBefore * (1 - 0.30*Math.min(1, dep)) * 100) / 100;
+          if(caseBefore >= 4) why.push({w:3.2, warn:1, case:1,
+            t:'이 상대를 이긴 과거 덱은 <b>부활이 살아 있던 판</b> — 상대 '+esc(H[worst.code].name)+' 부활 봉쇄 앞에서는 그대로 쓸 수 없습니다'});
+        }
+        why.push({w: 4.4 + worst.pen, warn:1, ctr:1,
+          t:'상대 <b>'+esc(H[worst.code].name)+'</b>'+(worst.guard?'(3픽 밴가드)':'')
+            +josa(H[worst.code].name,'이','가').slice(H[worst.code].name.length)
+            +' <b>전장 부활·불사 봉쇄</b>(패시브) — <b>'+esc(h.name)+'</b>'+(dep>=1?'가':'(부활 의존도 '+dep+')가')
+            +' 부활이 아예 발생하지 않습니다 · 부활 생존·부활 조건 효과가 전부 무효'});
+      }
+    }
+  }
+
   /* ══ v4.32 : 조합 단위 치명 상성 + 상대가 앞으로 낼 카운터 각(노출 리스크) ══
      사용자 지시(2026-12-04) : "상대가 카운터 낼 것도 고려를 항상 해서 픽 추천해주고 조합도 항상 잘 고려해줘".
      2026-12-04 02:12 패배 : 상대 헤카테(전역 부활·불사 봉쇄)가 이미 나온 4픽에서
@@ -5773,8 +5872,10 @@ function scorePick(code, opts){
     const compNow = compMatchup(withMe, foe);
     const compBefore = compMatchup(mineState().filter(function(c){ return c && c!==code; }), foe);
     /* v4.37 : '화력 공백'(dps)은 이 카드가 딜러냐로 갈리는 축이라 조합 상성 델타에서 빼고
-       픽 단계의 dps 축에서 따로 계산한다(같은 감점을 두 번 주지 않는다) */
-    const dComp = (compNow.pen + (compNow.parts.dps||0) + (compNow.parts.role||0)) - compBefore.pen;   // 이 카드가 더한 위험만(parts 는 양수 크기)
+       픽 단계의 dps 축에서 따로 계산한다(같은 감점을 두 번 주지 않는다).
+       v4.41 : '전역 부활 봉쇄'(rev)도 위 전용 블록이 맡는다 — 여기서는 빼고 센다. */
+    const dComp = (compNow.pen + (compNow.parts.dps||0) + (compNow.parts.role||0) + (compNow.parts.rev||0))
+                - (compBefore.pen + (compBefore.parts.rev||0));   // 이 카드가 더한 위험만(parts 는 양수 크기)
     if(dComp < -0.2){
       add('comp', dComp*2.2);
       const m0 = (compNow.msgs||[]).filter(function(m){ return m.pen > 0 && m.kind !== 'dps'; })[0];
@@ -5888,21 +5989,32 @@ function scorePick(code, opts){
     /* 4~5픽의 조합 균형은 메타 압축(MK) 밖에서 계산한다 — 압축되면 -14 감점이 -3으로 줄어
        탱커가 여전히 1~2순위에 남는다(사용자 5픽 에스텔 버그). */
     const FK = lateSc ? 'bal' : 'fire';
-    if(fireOf(h)){
-      needFire = true;
+    const g = fireGrade(code);                    /* v4.41 : 캐리 딜 2 · 브루저 1 */
+    if(g > 0){
       const base = lateSc ? 7.4 : (REACT?5.5:8.0);
-      add(FK, base + (lateSc?2.4:1.8)*Math.min(2, needCnt));
-      why.push({w: lateSc?5.6:4.4, hot:1, fire:1,
-        t:'<b>딜러 확보</b> — '+(lateSc
-          ? '최종 밴 1명이 내 딜러에게 들어와도 화력이 남아야 합니다 (지금 확실한 화력 <b>'+fst.worst+'명</b>)'
-          : '1픽이 밴당해도 화력을 유지하려면 딜러/브루저가 한 명 더 필요합니다')});
+      const full = base + (lateSc?2.4:1.8)*Math.min(2, needCnt);
+      /* v4.41 : 브루저는 '딜러 확보'가 아니라 화력 보조(0.5점) — 4:4 화력 공백 판정과 같은 척도.
+         살로메(브루저)가 bal +9.8로 엘비라(캐리 딜)를 제치던 2026-12-07 09:41 판 교정. */
+      if(g === 2){
+        needFire = true;
+        add(FK, full);
+        why.push({w: lateSc?5.6:4.4, hot:1, fire:1,
+          t:'<b>딜러 확보</b> — '+(lateSc
+            ? '최종 밴 1명이 내 딜러에게 들어와도 화력이 남아야 합니다 (지금 확실한 화력 <b>'+fst.worst+'점</b>/2)'
+            : '1픽이 밴당해도 화력을 유지하려면 딜러/브루저가 한 명 더 필요합니다')});
+      } else {
+        add(FK, full*0.5);
+        why.push({w: lateSc?3.4:2.6, fire:1,
+          t:'<b>브루저 화력 보조</b> — 캐리 딜(누커·딜러)은 아니지만 4:4 화력에 0.5점을 보탭니다'
+            + ' (지금 화력 <b>'+fst.worst+'점</b>/2 · 캐리 딜이 '+fst.carry+'명이라 딜러 자리는 따로 남습니다)'});
+      }
     } else if(roleOf(h)==='탱' || roleOf(h)==='힐'){
       /* 이미 탱·힐이 2명 이상인데 화력이 1명뿐이면 한 장 더 얹는 건 조합을 버리는 선택 */
       const supN = mine.filter(function(c){ const r=roleOf(H[c]); return r==='탱'||r==='힐'; }).length;
       add(FK, lateSc ? (-9.0 - 2.5*supN) : (REACT?-3.5:-6.0));
       why.push({w: lateSc?3.2:0.6, warn: lateSc?1:0,
         t: lateSc
-          ? '<b>탱·힐·서폿 추가는 손해</b> — 확실한 화력이 <b>'+fst.worst+'명</b>뿐입니다. 최종 밴 1명이 들어오면 딜러 1명으로 말라붙습니다 (탱·힐 이미 '+supN+'명)'
+          ? '<b>탱·힐·서폿 추가는 손해</b> — 확실한 화력이 <b>'+fst.worst+'점</b>/2뿐입니다. 최종 밴 1명이 들어오면 캐리 딜 1명으로 말라붙습니다 (탱·힐 이미 '+supN+'명)'
           : '지금은 탱·서폿보다 <b>딜러/브루저</b>가 급합니다'});
     } else {
       add(FK, lateSc ? -3.0 : (REACT?-1.5:-2.5));
@@ -6033,7 +6145,7 @@ function scorePick(code, opts){
     Object.keys(P).forEach(function(k){
       const v = P[k]; if(!v || k==='case') return;
       const theo = !!THEO_K[k];
-      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall' || k==='banrisk' || k==='imm' || k==='comp' || k==='exp2' || k==='elv' || k==='dot' || k==='dps' || k==='hgt' || k==='fz' || k==='brf' || k==='bres' || k==='slotfit'){
+      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall' || k==='banrisk' || k==='imm' || k==='revb' || k==='comp' || k==='exp2' || k==='elv' || k==='dot' || k==='dps' || k==='hgt' || k==='fz' || k==='brf' || k==='bres' || k==='slotfit'){
         const hv = (v < 0) ? v : v*0.55;             // 밸런스·안티 시너지·불사 해제·조합 상성(v4.32) 감점은 그대로
         hard += hv;
         if(theo && hv > 0) hardT += hv;
@@ -6118,8 +6230,8 @@ function sortWhy(list){
   // v4.12 : '이 카드는 상대 조건에 무력화' 경고는 항상 맨 위에 남긴다.
   return list.slice().sort((a,b)=>(b.warn?1:0)-(a.warn?1:0) || (b.hot?1:0)-(a.hot?1:0) || (b.gold?1:0)-(a.gold?1:0) || (b.w||0)-(a.w||0)).slice(0,8);
 }
-function roleLabel(r){ return {힐:'힐러·서포터',오프너:'오프너',탱:'탱커',디버퍼:'디버퍼',딜러:'딜러'}[r]||r; }
-function roleShort(r){ return {힐:'힐',오프너:'오프너',탱:'탱',디버퍼:'디버퍼',딜러:'딜러'}[r]||r; }
+function roleLabel(r){ return {힐:'힐러·서포터',오프너:'오프너',탱:'탱커',디버퍼:'디버퍼',딜러:'딜러',브루저:'브루저'}[r]||r; }
+function roleShort(r){ return {힐:'힐',오프너:'오프너',탱:'탱',디버퍼:'디버퍼',딜러:'딜러',브루저:'브루저'}[r]||r; }
 let TOP40=null;
 function topCounters(code){
   if(!TOP40) TOP40 = LIST.slice(0,45).map(h=>h.code);
@@ -6591,8 +6703,9 @@ function computeRecs(){
     arr = banCandidates(step.s).map(banToRec);
   } else if(kind==='pick'){
     arr = candidates({step:step}).map(h=>scorePick(h.code,{step:step}));
-    /* v4.27 : 4·5픽은 '이 카드 하나'가 아니라 '5명 완성 + 상대 최종 밴을 견딘 4:4'로 줄을 세운다 */
-    if(step && step.i >= 3) arr = blendFinalEst(arr, step);
+    /* v4.27 : 4·5픽은 '이 카드 하나'가 아니라 '5명 완성 + 상대 최종 밴을 견딘 4:4'로 줄을 세운다
+       v4.41 : 5픽은 한 걸음 더 — '최종 밴 이후 4:4'(postBanEstOf)로 줄을 세운다 */
+    if(step && step.i >= 3) arr = (step.i === 4) ? blendPostBan(arr, step) : blendFinalEst(arr, step);
   } else if(kind==='oppPick'){
     arr = candidates({step:step, ignoreMissing:true}).map(h=>scoreOppPick(h.code, step));
   }
@@ -6672,9 +6785,99 @@ function blendFinalEst(arr, step){
   return arr;
 }
 
+/* ─────────────────────────────────────────────────────────────────────
+   v4.41 : 5픽 — '최종 밴 이후 4:4'로 줄을 세운다
+   2026-12-07 09:41 : 내 1~4픽에 디에네(밴률 39.7%)가 있었는데 5픽 후보는 '5명이 다 살아
+   있는 5v5'(blendFinalEst)로만 비교됐다. 그래서 살로메 28.4가 1위가 됐지만, 디에네가 잘린
+   4:4는 43.7%(화력 공백 −3.8)였고 엘비라를 뽑으면 55.9%였다.
+   → 5픽에서는 (내 5명 − 상대가 밴할 가장 유력한 1명) vs (상대 픽 − 내가 밴할 1명)의
+     실제 4:4 예상 승률을 계산해 후보 평균 대비 기여를 점수에 반영하고,
+     밴 뒤 화력·케어가 붕괴하면 따로 더 깎고 경고한다.
+   특정 판·영웅 하드코딩 없음 — 모든 판의 모든 5픽 후보에 같은 식을 쓴다.
+   ───────────────────────────────────────────────────────────────────── */
+const _PB_CACHE = {};
+function postBanEstOf(code, step){
+  try{
+    if(!step || step.t!=='pick' || step.s!=='my' || step.i !== 4) return null;
+    const mine5 = S.my.map(function(c,i){ return i===step.i ? code : (c || null); }).filter(Boolean);
+    const opp5 = S.opp.filter(Boolean);
+    if(mine5.length < 5 || opp5.length < 4) return null;
+    /* ① 상대가 밴할 가장 유력한 내 카드 — 밴률·위협(banThreat) 최고, 밴가드(3픽) 제외 */
+    let banMine = null, vMine = -1;
+    mine5.forEach(function(c, i){
+      if(i === 2) return;
+      const t = banThreat('opp', c);
+      const v = (t && t.total ? t.total : 0) + 0.05*recentBanPct(H[c]);
+      if(v > vMine){ vMine = v; banMine = c; }
+    });
+    /* ② 내가 밴할 가장 유력한 상대 카드 — 밴가드(상대 3픽) 제외.
+       상대 5픽이 아직 없으면(내 5픽 차례) 내 밴은 그 미지의 5픽으로 보내고,
+       지금 보이는 상대 4인은 그대로 둔다 — 실제 4:4도 그 4인이 중심이다. */
+    let banFoe = null, vFoe = -1;
+    if(opp5.length >= 5){
+      opp5.forEach(function(c, i){
+        if(i === 2) return;
+        const t = banThreat('my', c);
+        const v = (t && t.total ? t.total : 0);
+        if(v > vFoe){ vFoe = v; banFoe = c; }
+      });
+    }
+    const m4 = mine5.filter(function(c){ return c !== banMine; });
+    const f4 = banFoe ? opp5.filter(function(c){ return c !== banFoe; }) : opp5;
+    if(m4.length < 4 || f4.length < 4) return null;
+    const key = m4.join(',')+'|'+f4.join(',');
+    if(_PB_CACHE[key] !== undefined) return _PB_CACHE[key];
+    const e = setEstimate(m4, f4);
+    const cd = calDisplay(e.est, e.h2h, e.mySyn);
+    let cal = cd.p;
+    /* teamEstimate와 같은 역할 공백 상한(탱·힐·케어가 빈 4:4는 h2h에서 공백 폭만큼 빼고 위로 안 올린다) */
+    const rg = (e.comp && e.comp.parts && e.comp.parts.role) ? e.comp.parts.role : 0;
+    if(rg > 0.2){
+      const anchor = (e.h2h != null && isFinite(e.h2h)) ? e.h2h : e.est;
+      const hi = Math.min(98, anchor - rg*0.6);
+      if(cal > hi) cal = Math.max(2, hi);
+    }
+    const fc = fireComp(m4);
+    const v = {cal:Math.round(cal*10)/10, est:Math.round(e.est*10)/10,
+               h2h:(e.h2h==null?null:Math.round(e.h2h*10)/10),
+               banMine:banMine, banFoe:banFoe, fire:fc, roleGap:rg,
+               dps:(e.comp && e.comp.parts) ? (e.comp.parts.dps||0) : 0};
+    _PB_CACHE[key] = v;
+    return v;
+  }catch(err){ return null; }
+}
+function blendPostBan(arr, step){
+  if(!step || step.t!=='pick' || step.s!=='my' || step.i !== 4) return arr;
+  const pool = arr.slice().sort(function(a,b){ return b.sc-a.sc; }).slice(0, 14);
+  const vals = [];
+  pool.forEach(function(r){ r._pb = postBanEstOf(r.code, step); if(r._pb) vals.push(r._pb.cal); });
+  if(vals.length < 5) return blendFinalEst(arr, step);        /* 상대 픽이 덜 찼으면 기존 방식 */
+  const mean = vals.reduce(function(a,b){ return a+b; }, 0) / vals.length;
+  const nmOf = function(c){ return (c && H[c]) ? H[c].name : ''; };
+  pool.forEach(function(r){
+    if(!r._pb) return;
+    let d = Math.max(-5, Math.min(5, (r._pb.cal - mean) * 0.85));
+    /* 밴 뒤에 무너지는 카드는 승률과 별도로 한 번 더 — 사용자: "밴 맞고 망하는 픽보다 밴 후에도 이기는 픽" */
+    const f = r._pb.fire, collapse = [];
+    if(f.carry === 0){ d -= 1.0; collapse.push('캐리 딜 0명'); }
+    else if(f.deficit > 0){ d -= 0.6; collapse.push('화력 '+(f.carry + 0.5*f.bru)+'점/2'); }
+    if(f.care === 0){ d -= 0.6; collapse.push('케어 0명'); }
+    d = Math.round(d*10)/10;
+    if(Math.abs(d) < 0.05) return;
+    r.sc += d; r._pbdelta = d;
+    r.why = (r.why || []).concat([{w: Math.abs(d)+2.0, fe:1, warn: d<0?1:0,
+      t:'<b>최종 밴 이후 4:4</b> — 상대 <b>'+esc(nmOf(r._pb.banMine))+'</b> 밴'
+        + (r._pb.banFoe ? ' · 내 <b>'+esc(nmOf(r._pb.banFoe))+'</b> 밴' : ' · 상대 5픽은 아직 미지')
+        + ' 구도에서 예상 <b>'+pc(r._pb.cal)+'%</b>'
+        + (collapse.length ? ' ('+collapse.join('·')+')' : '')
+        + (d>0 ? ' · 조합에 <b>+</b>' : ' · 조합에 −')}]);
+  });
+  arr.sort(function(a,b){ return b.sc-a.sc; });
+  return arr;
+}
+
 function banMini(rows, side){
-  return '<div class="mini2" data-banmini="'+side+'">'+rows.map(function(r,i){
-    const h=H[r.code];
+  return '<div class="mini2" data-banmini="'+side+'">'+rows.map(function(r,i){    const h=H[r.code];
     const tag = side==='my'
       ? '<b>'+pc(banShowPct(r))+'%</b>'
       : '<b class="dn">'+pc(banShowPct(r))+'%</b>';
@@ -11502,7 +11705,7 @@ async function ghApi(method, path, pat, body){
 function logPayload(){
   const nm = c => (c && H[c]) ? H[c].name : null;
   const out = {
-    version: 'v4.40',
+    version: 'v4.41',
     savedAt: new Date().toISOString(),
     mode: S.first==='me' ? '선픽' : '후픽',
     vlsiPersonal: !!fitOn(),
@@ -11742,11 +11945,15 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
     caseSampleCap:caseSampleCap, tempoDep:tempoDep, tempoDepTable:tempoDepTable,
     fzDep:fzDep, fzDepTable:fzDepTable, fzVs1148:fzVs1148, fzWeak1148:fzWeak1148, mergedShare:mergedShare,
     get DDP(){return DDP;}, ddOf:ddOf, get CTR_REAL(){return {minN:CTR_REAL_MIN_N, full:CTR_REAL_FULL, zero:CTR_REAL_ZERO};},
-    dataEvidence:dataEvidence, theoryCap:theoryCap, slotRoleFit:slotRoleFit, banResilience:banResilience, planBOf:planBOf, THEO_K:THEO_K, THEO_N_FULL:THEO_N_FULL};
+    dataEvidence:dataEvidence, theoryCap:theoryCap, slotRoleFit:slotRoleFit, banResilience:banResilience, planBOf:planBOf, THEO_K:THEO_K, THEO_N_FULL:THEO_N_FULL,
+    /* v4.41 검증용 노출 — 화력 등급 단일화·5픽 최종 밴 이후 4:4·부활 봉쇄 */
+    fireGrade:fireGrade, fireComp:fireComp, FIRE_TARGET:FIRE_TARGET,
+    postBanEstOf:postBanEstOf, blendPostBan:blendPostBan, roleShort:roleShort, roleLabel:roleLabel};
 })();
 </script>
 </body>
 </html>
+<!-- build: v4.41 2026-12-07 (v4.41: 2026-12-07 09:41 폰 선픽 패배 판 교정 — ① 화력 등급 단일화(fireGrade·fireComp): 5픽 추천에서 살로메(브루저)가 '딜러 확보' bal +9.8로 1위(28.4)에 올랐는데, 살로메를 뽑아 디에네가 밴당한 4:4는 '화력 공백 — 캐리 딜 1명(후미르)뿐'(-3.8)로 43.7%였고 엘비라를 뽑으면 55.9%였다. 원인은 픽 단계 fireStatus()가 fireOf()(브루저 포함)로, 4:4 compMatchup()이 mainFire()(누커·딜러만)로 서로 다르게 세던 것 — 392명 전원을 캐리 딜 2(누커·딜러)/브루저 1(화력 보조 0.5점)/그 외 0의 단일 등급으로 통일하고 목표 화력 2.0점을 픽 단계 bal과 4:4 화력 공백이 함께 쓴다. 부수적으로 역할 판정(roleOf)의 태그 우선 규칙이 빌트레드(암살 누커)·메이린(누커)을 '힐', 후미르(마법딜러)를 '탱', 헤카테·아키(브루저)를 '힐'로 잘못 분류해 같은 조합을 다르게 보던 것을 role 문자열 1차 기준으로 교정(탱커·기사는 탱, 브루저는 브루저 — '딜러'는 캐리 딜만). ② 5픽 최종 밴 이후 4:4(postBanEstOf·blendPostBan): 내 1~4픽에 디에네(밴률 39.7%)가 있어도 5픽 후보는 '5명이 다 살아 있는 5v5'로만 비교됐다 — 5픽에서는 (내 5명 − 상대가 밴할 가장 유력한 1명) vs (상대 픽 − 내가 밴할 1명)의 실제 4:4 예상 승률을 후보 평균과 비교해 ±5점 반영하고, 밴 뒤 캐리 딜/케어 0명이면 추가 감점·경고한다(09:41 판: 엘비라 48.9 vs 살로메 40.2 → 엘비라 1위 31.2, 살로메 3위 21.5). ③ 부활 봉쇄 × 부활 의존(revb): 불사 해제(immDep)는 전용 블록으로 크게 깎는데 전장 단위 '부활·불사 봉쇄'(헤카테 2.0·잿빛 이세리아 1.4)는 조합 상성 델타(×2.2)에만 기대어, 헤카테가 확정된 4픽에서도 부활 의존 라스가 1순위(23.2)로 남았다 — revDep 392명 전수로 부활 의존도 비례 감점(-1.4-2.0×dep, 밴가드 풀가중)과 이긴 덱 근거 축소(1-0.30×dep)를 넣는다(헤카테 확정 시 라스 9위 14.7·빌트레드 11위 13.5). 최종 밴 내성의 전열 축은 탱·브루저로 확장. 기록 저장 버전 표기도 v4.41.)-->
 <!-- build: v4.40 2026-12-07 (v4.40: 2026-12-07 01:03 선픽 패배 판 전수 교정 — ① 실전 표본 게이트(dataEvidence·theoryCap): 4픽 1위 아룬카(23.8)가 전체 30,950판 등장 0판인데도 태그·역할·시너지 보정만으로 상위에 올랐다(딜러 확보 bal +9.8·케어 축 axis +6.0·공식 시너지 syn +6.6·역할 arch +3.6·조합 cond +2.3·스킬 skx +2.3). v4.13~v4.39에서 조합 밸런스·시너지·스킬·세팅 축이 계속 늘었고 상당수가 tanh 압축(±8) 밖 hard 버킷이라 표본과 무관하게 선형으로 더해졌으며, v4.39 caseSampleCap은 이긴 덱 한 축만 상한을 걸었다. 이제 이론 보정(태그·축·시너지·스킬·세팅·밸런스)의 순기여분에 표본 비례 상한을 둔다(0픽 7.5 · 12픽 11 · 40픽 16 · 120픽 무제한). ② 픽 슬롯 역할 적합도(slotRoleFit): 3픽 전용(64.5%)인 후미르가 5픽 1위(자리 45위·점유 3.5%)로 오고 하르세티에 548판 63.3%인 라스가 2위로 밀렸다 — 1~3픽 전용 카드가 마지막 자리에 오면 감점. ③ 역할군 공백 승률: 최종 밴으로 탱이 잘려 탱·힐 0명인 4인에 55.3%가 떴다 — compMatchup에 역할 축(화력 0 -3.0 / 탱·힐 0 -2.6 / 케어 0 -1.8 / 탱 0 -1.0)과 표시 확률 상한. ④ 최종 밴 내성(banResilience) + 플랜 B: 밴률 15% 이상이면서 내 조합의 축(캐리 딜·힐·케어·탱·오프너)을 혼자 담당하는 카드를 감점하고, 1순위 밴률이 22% 이상이면 잘렸을 때 대안 1장을 카드에 표시(🅱️). 기록 저장 버전 표기도 v4.40.)-->
 <!-- build: v4.39 2026-12-05 (v4.39: 2026-12-05 16:42 패배 판 교정 — ① 느슨한 폴백 소표본 상한(caseSampleCap): 상대 4명 일치 판이 3판 미만이라 '상대 3명 일치' 59판 폴백으로 넘어간 4픽에서, 그중 5판만 나온 후미르가 case 21.35로 1위(42.89), 5픽에서도 5판짜리 리디카가 case 15.77로 1위(32.40)였다. 엄격 일치(strictN)가 없거나 상대 전원이 안 겹치는 폴백에서는 그 카드가 이긴 덱에서 실제로 쓰인 횟수(cntRaw 5판 6.1·9판 16.7·16판 34)만큼만 상한을 열고 게이트도 0.84 이하로 낮춰, 우연한 5판이 실전 지표(디에네 32.91/29.56)를 뒤집지 않게 했다. ② 속도·행게 의존 전수(tempoDep): 역할·태그가 선턴/오프너인 카드만 보던 harsSpeedDep를 392명 전수로 넓혀 '2·3스로 아군 행게를 올려 첫 전개를 여는' 카드(리디카 S3 행게 25%·스킬 무효)까지 잡고, 상대 하르세티(속도 90% 상한·자기 턴 행게 봉인)와 미폴(3스 강화 전부 해제·쿨 +1) 앞에서 감점·경고한다. ③ 엘비라(c1148) 투지 봉인: 패시브 '적 투지 획득량 100% 감소' × 투지 의존 392명 전수를 판정해 추천·4:4 조합(compMatchup fz)·최종 밴에 반영하되, 실전 우위 카드(유피네 53.2%·406판)는 감점하지 않고 60판 이상 48% 미만(벨로나 43.8%·89판)만 감점. ④ 최종 밴 조합 붕괴 축: 하르세티·미폴(내 속도·행게 의존 n명)·엘비라(투지 열세 n명)를 포화 밖 가산으로 올려 14.6점 꼴찌로 살려주던 문제 교정. 기록 저장 버전 표기도 v4.39로 정리.)-->
 <!-- build: v4.38 2026-12-05 (v4.38: 2026-12-05 01:25 선픽 판 교정 — ① 프리밴 가용률(pbAvail): 상대가 거의 매 판 프리밴하는 카드(리제트 후픽 팀 84.7%)는 등장·픽 횟수가 구조적으로 깎여 픽률·픽순서 점수에서 손해를 봤다(리제트 1픽 점유 7.2% vs 천칭 23.9% → 1픽 12.5점 역전). 살아 있을 확률 (1-선픽 팀 프리밴율)x(1-후픽 팀 프리밴율)로 픽률·자리 점유를 되돌리고(0.10 하한), 프리밴 해제 가치는 양 팀 중 높은 프리밴율로 계산. ② 카운터 실전 게이트(ctrRealScale): 카운터 표에 적혀 있어도 실전 맞대결 48% 미만(120판 이상)이면 가산을 그만큼만 — 메이린은 유피네 35.0%(277판)·리제트 44.8%(531판)인데 1순위 카운터로 +6.5·+3.8을 받았다. ③ 이긴 덱 근거 게이트(caseGate 확장): 이 상대 조합에 실제로 지고 있으면(42% 미만 0.40·46% 미만 0.62·48.5% 미만 0.84) 8판 표본 빈도를 근거로 쓰지 않는다(카웨릭 40.6%). ④ 최종 밴에 '내 픽 다수 열세'(teamWideWeak) 축 추가 — 내 픽 2명 이상이 45% 이하로 열세인 카드를 밴 우선순위로. 기록 저장 버전 표기도 v4.38로 정리.)-->
