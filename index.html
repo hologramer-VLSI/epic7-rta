@@ -7621,8 +7621,9 @@ function renderRecs(){
     dw.style.display = show? '' : 'none';
     if(show) dw.innerHTML = '🔥 <b>딜러 확보 필수</b> — '+(fsw.firstFire && S.my[0]
       ? '1픽 <b>'+esc(H[S.my[0]].name)+'</b>이(가) 밴당하면 ' : '')
-      + '4:4에 남는 딜러/브루저가 <b>'+fsw.guaranteed+'명</b>(캐리 딜 <b>'
-      + (S.my.filter(Boolean).filter(mainFire).length)+'명</b>)입니다. 지금 화력을 채우세요.';
+      + '4:4에 남는 화력이 <b>'+fsw.guaranteed+'점/2</b>(캐리 딜 <b>'
+      + (S.my.filter(Boolean).filter(mainFire).length)+'명</b>'
+      + (fsw.bru ? '·브루저 '+fsw.bru+'명' : '')+')입니다. 지금 캐리 딜을 채우세요.';
   }
   syncRecHead();
   if(rec.kind==='done'){
@@ -7700,6 +7701,8 @@ function recCard(r, idx, rec){
           if(r.thin>=0.60) tg.push('<span class="pb skthin">📐 유사 판 부족 → 스킬·수치 기준</span>');
           if(r.needFire) tg.push('<span class="pb warn">🔥 딜러 확보 필수</span>');
           if(r.parts && r.parts.banrisk <= -3) tg.push('<span class="pb bad">⚠ 최종 밴 취약</span>');
+          /* v4.41 : 5픽 — 이 카드를 뽓았을 때 '최종 밴 이후 4:4' 예상(모바일 3초 판독용 첫줄 정보) */
+          if(r._pb) tg.push('<span class="pb '+(r._pb.cal < 50 ? 'bad' : 'case')+'" title="상대가 '+esc(H[r._pb.banMine]?H[r._pb.banMine].name:'')+' 밴 후 4:4 예상">🛡️ 밴 후 '+r._pb.cal.toFixed(1)+'%</span>');
           if(r.ace && !isGuard) tg.push('<span class="pb ace">🛡️ 밴가드 보호</span>');   // 3픽은 위의 밴가드 태그로 충분
           if(r.rm) tg.push('<span class="pb rm">🏅 롤모델 시너지</span>');
           if(r.caseM>=2) tg.push('<span class="pb case">🏆 실전 유사 덱 '+r.caseM+'회</span>');
