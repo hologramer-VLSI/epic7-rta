@@ -12,7 +12,7 @@
   `formation-data` · `equip-data` · `player-data` · `patch-data` · `order-data` · `opp-preplan` ·
   `match-data` · `match-db` · `recent-data` · `recent-db`
 - `build.json`: 앱이 폴링하는 버전 표지(아래 5·6절)
-- 현재 버전: **v4.42** — 이 문서의 버전 표기는 배포할 때 함께 고칩니다.
+- 현재 버전: **v4.43** — 이 문서의 버전 표기는 배포할 때 함께 고칩니다.
 
 ## 2. 역할 분담
 
@@ -39,7 +39,7 @@
 
 ```bash
 gh issue create -R hologramer-VLSI/epic7-rta --label loss-report \
-  --title "[LOSS] 2026-12-08 23:40 · v4.42 · 후픽 · 디에네·하르세티·미폴" \
+  --title "[LOSS] 2026-12-09 01:32 · v4.42 · 선픽 · 신월의 루나·파도의 균열 엘비라·하르세티" \
   --body-file trace.json
 ```
 
@@ -84,7 +84,7 @@ gh issue create -R hologramer-VLSI/epic7-rta --label loss-report \
 ## 5. 업데이트 받는 방법
 
 - `https://hologramer-vlsi.github.io/epic7-rta/build.json` →
-  `{"v":"4.42","seq":1,"built":"2026-12-08T23:40:00+09:00","kind":"logic","notes":"한 줄 요약"}`
+  `{"v":"4.43","seq":3,"built":"2026-12-09T01:53:00+09:00","kind":"logic","notes":"한 줄 요약"}`
 - 앱은 **열 때 · 5분마다 · 탭 복귀 시** 이 파일을 확인하고, `v`가 내장 `APP_VERSION`과 다르면 헤더에
   점멸하는 `🔄 업데이트` 배지를 띄웁니다. 배지를 누르면 `?v=<타임스탬프>`로 캐시 없이 새로고침됩니다.
 - 배지를 누를 수 없는 자동화는 같은 일을 직접 하면 됩니다:
