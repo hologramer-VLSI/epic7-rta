@@ -1282,9 +1282,10 @@ button{font-family:inherit}
   #trOv .modal{max-height:92vh}
 }
 @media (max-width:420px){
-  .top .chip.tr,.top .chip.upd{font-size:0;padding:0 5px}
+  /* 배지는 폰에서 아이콘만 — 3초 브리핑 화면을 가리지 않게(특이도 우선) */
+  .top .chip.tr,.top .chip.upd,.top .chip.upd.show{font-size:0;padding:0 5px}
   .top .chip.tr::before{content:'📤';font-size:12px}
-  .top .chip.upd::before{content:'🔄';font-size:12px}
+  .top .chip.upd::before,.top .chip.upd.show::before{content:'🔄';font-size:12px}
 }
 </style>
 </head>
