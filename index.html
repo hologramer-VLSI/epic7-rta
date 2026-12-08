@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.41 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 화력 등급 단일화·5픽 최종 밴 이후 4:4·부활 봉쇄 감점</title>
+<title>에픽세븐 실레나 밴픽 v4.42 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 패배 보완 요청 루프·업데이트 배지</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1262,6 +1262,31 @@ button{font-family:inherit}
   .chip.log .lg,.chip.log .sm{display:none}
 }
 </style>
+<style id="v442-style">
+/* v4.42 : 📤 패배 보고 · 🔄 업데이트 배지 — 새 UI 요소만 (기존 규칙은 건드리지 않는다) */
+.chip.tr{color:#ffd9a1;border-color:#5b4420;background:#221a0d}
+.chip.tr .lb{font-size:9px;color:#ffd45c;font-weight:800;margin-left:2px}
+.chip.upd{display:none;color:#fff;border-color:#2f6bff;background:linear-gradient(135deg,#2f6bff,#6a5bff)}
+.chip.upd.show{display:inline-flex}
+@keyframes rtaBadgeBlink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(47,107,255,.50)}50%{opacity:.5;box-shadow:0 0 12px 2px rgba(47,107,255,.80)}}
+.chip.upd.blink{animation:rtaBadgeBlink 1.15s ease-in-out infinite}
+#trOv .trModal{max-width:560px}
+#trOv .trSum{font-size:11px;line-height:1.65;color:#c3d3ea;background:#0b1424;border:1px solid #223252;border-radius:10px;padding:8px 10px;margin-bottom:8px}
+#trOv .trSum b{color:#e9effc}
+#trOv .body .logBtns{margin-top:8px}
+#trOv .btn[disabled]{opacity:.55;cursor:default}
+@media (max-width:920px){
+  /* v4.42 : 폰에서 헤더 칸이 모자라면 줄을 바꿔 쓴다(가로 넘침 방지) */
+  .app > .top{min-width:0}
+  .top .chip.tr,.top .chip.upd.show{display:inline-flex!important;height:24px;padding:0 6px;font-size:11px;margin-left:2px}
+  #trOv .modal{max-height:92vh}
+}
+@media (max-width:420px){
+  .top .chip.tr,.top .chip.upd{font-size:0;padding:0 5px}
+  .top .chip.tr::before{content:'📤';font-size:12px}
+  .top .chip.upd::before{content:'🔄';font-size:12px}
+}
+</style>
 </head>
 <body data-tab="board">
 <div class="app" id="app">
@@ -1269,7 +1294,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.41</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.42</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -11708,7 +11733,7 @@ async function ghApi(method, path, pat, body){
 function logPayload(){
   const nm = c => (c && H[c]) ? H[c].name : null;
   const out = {
-    version: 'v4.41',
+    version: 'v4.42',
     savedAt: new Date().toISOString(),
     mode: S.first==='me' ? '선픽' : '후픽',
     vlsiPersonal: !!fitOn(),
@@ -11954,8 +11979,599 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
     postBanEstOf:postBanEstOf, blendPostBan:blendPostBan, roleShort:roleShort, roleLabel:roleLabel};
 })();
 </script>
+<script id="v442-trace">
+/* ════════════════════════════════════════════════════════════════════════════
+   v4.42 : 패배 → 보완 요청 자동 연결 루프 (앱 쪽 절반)
+   사용자 요청(2026-12-08): "패배해서 링크에 패배 보내기 버튼이 있으면 그 버튼을 통해
+     너에게 연락이 가고 네가 반응해서 무슨 원인인지 파악하고 다시 코드를 수정해주는거지
+     그리고 업데이트가 되면 그 링크에 업데이트 표시가 반짝이게 해주면"
+   · A) 판단 로그 자동 저장 — 각 픽 단계의 추천 1~5순위·근거·표본·승률·밴 후 승률을
+        localStorage 링 버퍼(epic7_trace_v1, 최근 20판)에 남긴다. 버튼 없이도 항상 쌓인다.
+   · B) 📤 패배 보고 — 그 판 트레이스 + 한 줄 메모를 GitHub 이슈(labels=loss-report)로.
+        URL이 8KB를 넘으면 대표값만 남기고, 항상 클립보드에도 복사한다(폰·미로그인 대비).
+   · C) 업데이트 배지 — build.json을 열 때·5분마다·탭 복귀 때 확인해 v가 다르면 점멸.
+   · 기존 추천 로직(fireGrade·fireComp·postBanEstOf …)은 건드리지 않는다. 계측과 UI만.
+   · 인게임 자동 조작·매크로 없음 — 브라우저 안에서 도는 밴픽 도우미일 뿐.
+   ════════════════════════════════════════════════════════════════════════════ */
+(function(){
+"use strict";
+
+var APP_VERSION = '4.42';
+var TRACE_KEY = 'epic7_trace_v1';
+var TRACE_MAX = 20;
+var TRACE_BYTES = 200 * 1024;
+var ISSUE_REPO = 'hologramer-VLSI/epic7-rta';
+var ISSUE_LABEL = 'loss-report';
+var URL_SOFT_LIMIT = 7800;
+var BUILD_POLL_MS = 5 * 60 * 1000;
+
+var API = window.__app;
+if(!API) return;
+var H = API.H;
+var ORDER = ['A','B','B','A','A','B','B','A','A','B'];   /* 실제 밴픽 순서(선픽 A) */
+
+/* ── 작은 도움들 ─────────────────────────────────────────────────────── */
+function nm(c){ return (c && H[c]) ? H[c].name : null; }
+function r1(x){ return (x == null || !isFinite(x)) ? null : Math.round(x * 10) / 10; }
+function nowISO(){ return new Date().toISOString(); }
+function codeName(c){ return {code:c, name:nm(c)}; }
+function stripTags(s){ return String(s == null ? '' : s).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); }
+function fmtKST(iso){
+  try{ return new Date(iso).toLocaleString('sv-SE', {timeZone:'Asia/Seoul'}).slice(0, 16); }
+  catch(e){ return String(iso || '').replace('T', ' ').slice(0, 16); }
+}
+var toastT = null;
+function toast(msg){
+  try{
+    var t = document.getElementById('toast'); if(!t) return;
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }catch(e){}
+}
+
+/* ═══════════ A) 판단 로그 — localStorage 링 버퍼 ═══════════ */
+function readStore(){
+  try{
+    var raw = localStorage.getItem(TRACE_KEY);
+    if(!raw) return [];
+    var j = JSON.parse(raw);
+    return Array.isArray(j) ? j.filter(function(x){ return x && typeof x === 'object' && x.matchId; }) : [];
+  }catch(e){ return []; }
+}
+function writeStore(list){
+  try{
+    var arr = (list || []).slice(-TRACE_MAX);
+    var s = JSON.stringify(arr);
+    while(arr.length > 1 && s.length > TRACE_BYTES){ arr = arr.slice(1); s = JSON.stringify(arr); }
+    localStorage.setItem(TRACE_KEY, s);
+    return true;
+  }catch(e){ return false; }        /* 용량 초과·localStorage 차단 — 앱은 그대로 돈다 */
+}
+function mergeStore(m){
+  var list = readStore().filter(function(x){ return x.matchId !== m.matchId; });
+  list.push(m);
+  list.sort(function(a, b){ return String(a.startedAt || '').localeCompare(String(b.startedAt || '')); });
+  return list.slice(-TRACE_MAX);
+}
+function boardSig(){
+  var s = API.S;
+  return [s.first, s.myPre.join(','), s.oppPre.join(','), s.my.join(','), s.opp.join(','),
+          s.myBan || '', s.oppBan || ''].join('|');
+}
+function boardEmpty(){
+  var s = API.S;
+  return !s.myPre.some(Boolean) && !s.oppPre.some(Boolean) &&
+         !s.my.some(Boolean) && !s.opp.some(Boolean) && !s.myBan && !s.oppBan;
+}
+function modeOf(s){ return s.first === 'me' ? 'first' : 'second'; }   /* first=선픽 · second=후픽 */
+function modeKo(m){ return m && m.mode === 'second' ? '후픽' : '선픽'; }
+function newMatch(){
+  var s = API.S;
+  return {
+    matchId: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    startedAt: nowISO(),
+    appVersion: APP_VERSION,
+    mode: modeOf(s),
+    prebans: {my:[], opp:[]},
+    bans: {my:null, opp:null},
+    myPicks: [null, null, null, null, null],
+    oppPicks: [null, null, null, null, null],
+    steps: [],
+    result: 'loss',
+    sent: false
+  };
+}
+function syncBoard(){
+  if(!cur) return;
+  var s = API.S;
+  cur.mode = modeOf(s);
+  cur.prebans = {my: s.myPre.filter(Boolean).map(codeName), opp: s.oppPre.filter(Boolean).map(codeName)};
+  cur.bans = {my: s.myBan ? codeName(s.myBan) : null, opp: s.oppBan ? codeName(s.oppBan) : null};
+  cur.myPicks = s.my.map(function(c){ return c || null; });
+  cur.oppPicks = s.opp.map(function(c){ return c || null; });
+}
+/* 그 픽 차례 '직전'까지 상대가 이미 낸 픽 수 (선픽/후픽 순서표에서 센다) */
+function oppPicksBefore(index){
+  var meFirst = API.S.first === 'me';
+  var myIdx = -1, opp = 0;
+  for(var k = 0; k < ORDER.length; k++){
+    var side = ((ORDER[k] === 'A') === meFirst) ? 'my' : 'opp';
+    if(side === 'my'){ myIdx++; if(myIdx === index) return opp; }
+    else opp++;
+  }
+  return opp;
+}
+function cardStat(code){
+  var h = H[code] || {};
+  var dp = null, dw = null, ban = null;
+  try{ dp = API.dstPick(code); }catch(e){}
+  try{ dw = API.dstWin(code); }catch(e){}
+  try{ ban = API.recentBanPct(h); }catch(e){}
+  var n = (dp && dp.n) ? dp.n : 0;
+  if(!n){ try{ n = API.dataEvidence(code) || 0; }catch(e){ n = 0; } }
+  var wr = (dw && dw.pct != null) ? r1(dw.pct) : null;
+  if(wr == null){ try{ var w = API.recentWin(h); wr = (w == null) ? null : r1(w); }catch(e){} }
+  return {n:n, wr:wr, ban:r1(ban)};
+}
+function whyLine(x){
+  if(!x || !x.why || !x.why.length) return '';
+  return stripTags(x.why[0].t).slice(0, 110);
+}
+/* 그 픽 차례에 앱이 화면에 낸 추천 그대로 — 앱과 같은 함수(computeRecsAt)를 쓴다 */
+function snapshotStep(k){
+  try{
+    var rec = API.histRecs({t:'pick', s:'my', i:k});
+    if(!rec || !rec.arr || !rec.arr.length) return null;
+    var top = rec.arr.slice(0, 5).map(function(x, j){
+      var st = cardStat(x.code);
+      var row = {rank: j + 1, code: x.code, name: nm(x.code), sc: r1(x.sc), n: st.n, wr: st.wr, ban: st.ban};
+      if(x._pb && x._pb.cal != null) row.post = r1(x._pb.cal);          /* 최종 밴 이후 4:4 (5픽) */
+      if(x._fe != null) row.finalEst = r1(x._fe);                        /* 밴 전 5v5 예상 (4·5픽) */
+      var w = whyLine(x); if(w) row.why = w;
+      return row;
+    });
+    var chosen = API.S.my[k] || null;
+    var hit = null;
+    for(var i = 0; i < top.length; i++){ if(top[i].code === chosen){ hit = top[i]; break; } }
+    var st2 = {
+      step: k + 1, at: nowISO(), oppSeen: oppPicksBefore(k),
+      chosen: chosen, chosenName: nm(chosen),
+      top1: top[0] ? top[0].code : null, top1Name: top[0] ? top[0].name : null, top1Sc: top[0] ? top[0].sc : null,
+      chosenRank: hit ? hit.rank : null,
+      diverged: !!(top[0] && chosen && top[0].code !== chosen),
+      top: top
+    };
+    if(rec.planB && k === 4) st2.planB = {code: rec.planB.code, name: rec.planB.name, ban: r1(rec.planB.ban)};
+    return st2;
+  }catch(e){ return null; }
+}
+
+var cur = null;          /* 지금 진행 중인 판 */
+var lastSig = '';
+function sync(){
+  var g = boardSig();
+  if(g === lastSig) return;
+  lastSig = g;
+  if(boardEmpty()){
+    if(cur && ((cur.myPicks || []).some(Boolean) || (cur.oppPicks || []).some(Boolean) ||
+               ((cur.prebans.my || []).length + (cur.prebans.opp || []).length))){
+      cur.finalizedAt = nowISO();
+      writeStore(mergeStore(cur));        /* 새 판 시작 — 이전 판 확정 */
+    }
+    cur = null;
+    renderPanel();
+    return;
+  }
+  if(!cur) cur = newMatch();
+  syncBoard();
+  for(var k = 0; k < 5; k++){
+    if(!cur.myPicks[k]) continue;
+    var done = false;
+    for(var i = 0; i < cur.steps.length; i++){ if(cur.steps[i].step === k + 1){ done = true; break; } }
+    if(done) continue;
+    var snap = snapshotStep(k);
+    if(snap){ cur.steps.push(snap); }
+  }
+  cur.steps.sort(function(a, b){ return a.step - b.step; });
+  writeStore(mergeStore(cur));
+  renderPanel();
+}
+
+/* ═══════════ B) 📤 패배 보고 — GitHub 이슈 URL + 클립보드 ═══════════ */
+function picksLine(arr){
+  var out = [];
+  (arr || []).forEach(function(c, i){ if(c) out.push((i + 1) + ' ' + (nm(c) || c)); });
+  return out.length ? out.join(' → ') : '—';
+}
+function preLine(arr){
+  var out = (arr || []).map(function(x){ return x && x.name; }).filter(Boolean);
+  return out.length ? out.join('·') : '—';
+}
+function oppSummary(m){
+  var list = (m.oppPicks || []).filter(Boolean).map(nm).filter(Boolean);
+  if(list.length) return list.slice(0, 3).join('·');
+  var pre = (m.prebans.opp || []).map(function(x){ return x.name; }).filter(Boolean);
+  return pre.length ? '상대 프리밴 ' + pre.join('·') : '상대 미상';
+}
+function titleOf(m){
+  return '[LOSS] ' + fmtKST(m.startedAt) + ' · v' + m.appVersion + ' · ' + modeKo(m) + ' · ' + oppSummary(m);
+}
+function preList(o){ return ['my', 'opp'].reduce(function(a, k){
+  return a.concat(((o || {})[k] || []).map(function(x){ return x && x.name ? x.name : String(x || ''); }).filter(Boolean));
+}, []); }
+/* CLAUDE.md 계약 스키마 — 클로드 코드도 같은 형식으로 이슈를 만든다 */
+function recOut(x, compact){
+  var o = {hero: x.name || x.code, code: x.code, rank: x.rank,
+           winrate: (x.wr == null ? null : x.wr), sample: (x.n == null ? 0 : x.n),
+           postBan: (x.post == null ? null : x.post)};
+  if(!compact){
+    o.score = (x.sc == null ? null : x.sc);
+    if(x.why) o.basis = x.why;
+  }
+  return o;
+}
+function issueJSON(m, memo, compact){
+  return {
+    matchId: m.matchId,
+    startedAt: m.startedAt,
+    appVersion: m.appVersion,
+    mode: m.mode,
+    prebans: preList(m.prebans),
+    bans: [m.bans && m.bans.my ? m.bans.my.name : null, m.bans && m.bans.opp ? m.bans.opp.name : null].filter(Boolean),
+    myPicks: (m.myPicks || []).map(function(c){ return c ? (nm(c) || c) : null; }),
+    oppPicks: (m.oppPicks || []).map(function(c){ return c ? (nm(c) || c) : null; }),
+    steps: (m.steps || []).map(function(s){
+      var recs = (s.top || []).map(function(x){ return recOut(x, compact); });
+      if(compact) recs = recs.slice(0, 1);
+      return {pick: s.step, oppSeen: s.oppSeen,
+              recommended: recs,
+              chosen: s.chosenName || null, chosenRank: s.chosenRank, diverged: !!s.diverged,
+              top1: s.top1Name || null};
+    }),
+    result: 'loss',
+    memo: memo || ''
+  };
+}
+function condOf(m, memo){
+  return issueJSON(m, memo, true);
+}
+function bodyOf(m, memo, opts){
+  var condensed = !!(opts && opts.condensed);
+  var noJson = !!(opts && opts.noJson);
+  var L = [];
+  L.push('### 패배 보완 요청 — ' + fmtKST(m.startedAt) + ' (v' + m.appVersion + ' · ' + modeKo(m) + ')');
+  L.push('');
+  L.push('- **내 픽**: ' + picksLine(m.myPicks));
+  L.push('- **상대 픽**: ' + picksLine(m.oppPicks));
+  L.push('- **프리밴**: 내 ' + preLine(m.prebans.my) + ' / 상대 ' + preLine(m.prebans.opp));
+  L.push('- **최종 밴**: 내→' + (m.bans.my ? m.bans.my.name : '—') + ' / 상대→' + (m.bans.opp ? m.bans.opp.name : '—'));
+  if(memo) L.push('- **메모**: ' + memo);
+  L.push('');
+  L.push('#### 단계별 추천 vs 실제 픽');
+  L.push('');
+  var steps = (m.steps || []).slice().sort(function(a, b){ return a.step - b.step; });
+  if(!steps.length) L.push('_(기록된 픽 단계가 없습니다)_');
+  steps.forEach(function(s){
+    if(condensed){
+      /* URL 8KB 대응 — 한 단계 한 줄로 접는다(사람이 읽는 순서는 그대로) */
+      var t = (s.top && s.top[0]) ? s.top[0] : null;
+      var c1 = '**' + s.step + '픽** → **' + (s.chosenName || '—') + '**';
+      if(t){
+        c1 += ' · 추천1위 ' + t.name + ' ' + t.sc;
+        var b1 = [];
+        if(t.n) b1.push(t.n + '픽');
+        if(t.wr != null) b1.push(t.wr + '%');
+        if(t.post != null) b1.push('밴후 ' + t.post + '%');
+        if(b1.length) c1 += ' (' + b1.join(' · ') + ')';
+      }
+      if(s.diverged) c1 += ' ⚠';
+      L.push(c1);
+      return;
+    }
+    var head = '**' + s.step + '픽** (상대 ' + s.oppSeen + '픽 상태) — 실제 **' + (s.chosenName || '—') + '**';
+    if(s.diverged) head += ' · ⚠ 추천 1위 **' + (s.top1Name || '?') + ' ' + (s.top1Sc == null ? '' : s.top1Sc) + '** 와 어긋남';
+    else if(s.chosen && s.top1) head += ' · 추천 1위와 일치';
+    L.push(head);
+    var rows = (s.top || []).slice(0, 3);
+    rows.forEach(function(x){
+      var line = '  ' + x.rank + '. ' + x.name + ' ' + x.sc;
+      var bits = [];
+      if(x.n) bits.push('표본 ' + x.n.toLocaleString() + '픽');
+      if(x.wr != null) bits.push('승률 ' + x.wr + '%');
+      if(x.post != null) bits.push('밴 후 4:4 ' + x.post + '%');
+      if(x.finalEst != null) bits.push('5v5 ' + x.finalEst + '%');
+      if(bits.length) line += ' · ' + bits.join(' · ');
+      L.push(line);
+      if(x.why) L.push('     - ' + x.why);
+    });
+    if(s.planB) L.push('  🅱️ 플랜 B: ' + s.planB.name + (s.planB.ban != null ? ' (밴률 ' + s.planB.ban + '%)' : ''));
+    L.push('');
+  });
+  if(!noJson){
+    L.push('<details><summary>원본 판단 로그 (JSON' + (condensed ? ' · URL 길이 때문에 1순위만' : '') + ')</summary>');
+    L.push('');
+    L.push('```json');
+    /* URL은 한글 1자에 9바이트 — 압축 단계에서는 줄바꿈·들여쓰기 없이 붙여 쓴다 */
+    try{ L.push(condensed ? JSON.stringify(condOf(m, memo)) : JSON.stringify(issueJSON(m, memo), null, 1)); }catch(e){ L.push('{}'); }
+    L.push('```');
+    L.push('</details>');
+  }else{
+    L.push('_URL 길이 때문에 요약은 생략했습니다 — 사람이 읽는 전체 로그는 클립보드에 복사됨_');
+  }
+  return L.join('\n');
+}
+/* 마지막 폴백 — 자동화가 읽는 JSON을 남기고 사람용 요약을 접는다 */
+function jsonOnly(m, memo){
+  var L = [];
+  L.push('### 패배 보완 요청 — ' + fmtKST(m.startedAt) + ' (v' + m.appVersion + ' · ' + modeKo(m) + ')');
+  L.push('');
+  L.push('_URL 길이 때문에 요약은 생략했습니다 — 사람이 읽는 전체 로그는 클립보드에 복사됨_');
+  L.push('');
+  L.push('```json');
+  try{ L.push(JSON.stringify(condOf(m, memo))); }catch(e){ L.push('{}'); }
+  L.push('```');
+  return L.join('\n');
+}
+function urlOf(title, body){
+  return 'https://github.com/' + ISSUE_REPO + '/issues/new?labels=' + encodeURIComponent(ISSUE_LABEL)
+    + '&title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+}
+function makeIssue(m, memo){
+  var title = titleOf(m);
+  var body = bodyOf(m, memo, {condensed:false});
+  var url = urlOf(title, body);
+  if(url.length <= URL_SOFT_LIMIT) return {url:url, title:title, body:body, condensed:false, len:url.length};
+  body = bodyOf(m, memo, {condensed:true});
+  url = urlOf(title, body);
+  if(url.length <= URL_SOFT_LIMIT) return {url:url, title:title, body:body, condensed:true, len:url.length};
+  /* 마지막 폴백 — 사람이 읽는 요약을 남기고 JSON은 클립보드로 보낸다 */
+  body = bodyOf(m, memo, {condensed:true, noJson:true});
+  url = urlOf(title, body);
+  return {url:url, title:title, body:body, condensed:true, jsonOnly:true, len:url.length};
+}
+function copyText(t){
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t)['catch'](function(){ fallbackCopy(t); });
+      return true;
+    }
+  }catch(e){}
+  return fallbackCopy(t);
+}
+function fallbackCopy(t){
+  try{
+    var ta = document.createElement('textarea');
+    ta.value = t;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, t.length);
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+
+/* ═══════════ C) 🔄 업데이트 배지 — build.json 폴링 ═══════════ */
+var lastPoll = 0;
+function setBadge(show, kind, remote){
+  var b = document.getElementById('updBadge');
+  if(!b) return;
+  if(!show){ b.classList.remove('show', 'blink'); b.textContent = '🔄 업데이트'; return; }
+  var blink = (kind !== 'data');       /* kind:"data"(야간 데이터만) 는 조용히 — 점멸하지 않는다 */
+  b.classList.add('show');
+  b.classList.toggle('blink', blink);
+  b.textContent = blink ? '🔄 업데이트' : '🔄 새 데이터';
+  b.title = '새 버전이 있습니다' + (remote && remote.v ? ' (v' + remote.v + ')' : '') + ' — 눌러서 새로고침';
+}
+function checkBuild(){
+  lastPoll = Date.now();
+  try{
+    if(!/^https?:$/.test(location.protocol)){        /* file:// 로 열었으면 조용히 넘어간다 */
+      window.__RTA_BUILD = {current: APP_VERSION, remote: null, error: 'not-http:' + location.protocol, at: Date.now()};
+      return;
+    }
+    fetch('./build.json?_=' + Date.now(), {cache:'no-store'})
+      .then(function(res){
+        if(!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(j){
+        window.__RTA_BUILD = {current: APP_VERSION, remote: j || null, at: Date.now()};
+        var rv = (j && j.v != null) ? String(j.v) : null;
+        if(rv && rv !== APP_VERSION) setBadge(true, String(j.kind || 'logic'), j);
+        else setBadge(false);
+      })
+      ['catch'](function(e){
+        /* file:// 로 열었거나 오프라인 — 조용히 무시 */
+        window.__RTA_BUILD = {current: APP_VERSION, remote: null, error: String((e && e.message) || e), at: Date.now()};
+      });
+  }catch(e){
+    window.__RTA_BUILD = {current: APP_VERSION, remote: null, error: String((e && e.message) || e), at: Date.now()};
+  }
+}
+
+/* ═══════════ 패널 · 배지 UI (기존 마크업은 그대로, 새 요소만 붙인다) ═══════════ */
+function mkNode(html){
+  var d = document.createElement('div');
+  d.innerHTML = String(html).trim();
+  return d.firstElementChild;
+}
+function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function summaryHTML(m){
+  if(!m || !((m.myPicks || []).some(Boolean) || (m.steps || []).length)){
+    return '<div><b>아직 기록된 판이 없습니다</b></div>'
+         + '<div class="sub" style="font-size:10.5px">밴픽을 하면 단계마다 추천이 자동으로 쌓입니다(최근 20판 보관).</div>';
+  }
+  var diverged = (m.steps || []).filter(function(s){ return s.diverged; }).length;
+  var L = [];
+  L.push('<div><b>' + esc(modeKo(m)) + ' · v' + esc(m.appVersion) + '</b> · ' + esc(fmtKST(m.startedAt))
+       + ' 시작 · 기록 <b>' + (m.steps || []).length + '/5픽</b>'
+       + (diverged ? ' (추천과 어긋남 ' + diverged + ')' : '') + '</div>');
+  L.push('<div>내 픽: ' + esc(picksLine(m.myPicks)) + '</div>');
+  L.push('<div>상대 픽: ' + esc(picksLine(m.oppPicks)) + '</div>');
+  L.push('<div>프리밴: 내 ' + esc(preLine(m.prebans.my)) + ' / 상대 ' + esc(preLine(m.prebans.opp)) + '</div>');
+  L.push('<div>최종 밴: 내→' + esc(m.bans.my ? m.bans.my.name : '—') + ' / 상대→' + esc(m.bans.opp ? m.bans.opp.name : '—') + '</div>');
+  if(m.sent) L.push('<div style="color:#3ee08a">보냄 ✓ ' + esc(m.sentAt ? fmtKST(m.sentAt) : '') + '</div>');
+  return L.join('');
+}
+function renderPanel(){
+  var badge = document.getElementById('trChipN');
+  if(badge) badge.textContent = (cur && (cur.steps || []).length) ? String(cur.steps.length) : '';
+  var box = document.getElementById('trSum');
+  if(box) box.innerHTML = summaryHTML(cur);
+  var sendBtn = document.getElementById('trSend');
+  if(sendBtn){
+    if(cur && cur.sent){ sendBtn.textContent = '보냈어요 ✓'; sendBtn.disabled = true; }
+    else { sendBtn.textContent = '패배 보내기'; sendBtn.disabled = false; }
+  }
+}
+function msg(t, cls){
+  var el = document.getElementById('trMsg');
+  if(el){ el.textContent = t || ''; el.className = 'logMsg' + (cls ? ' ' + cls : ''); }
+}
+function openPanel(){
+  var ov = document.getElementById('trOv');
+  if(!ov) return;
+  renderPanel();
+  msg('');
+  ov.classList.add('show');
+}
+function closePanel(){
+  var ov = document.getElementById('trOv');
+  if(ov) ov.classList.remove('show');
+}
+function doSend(){
+  var m = cur;
+  if(!m || !(m.steps || []).length){
+    msg('아직 기록된 판이 없습니다 — 밴픽을 하면 단계마다 자동으로 쌓입니다.');
+    return;
+  }
+  if(m.sent){
+    msg('이미 보낸 판이에요 — 같은 판을 두 번 보내지 않습니다. 필요하면 [복사만]으로 복사하세요.');
+    return;
+  }
+  var memoEl = document.getElementById('trMemo');
+  var memo = memoEl ? String(memoEl.value || '').trim().slice(0, 200) : '';
+  var pack = makeIssue(m, memo);
+  var full = pack.title + '\n\n' + bodyOf(m, memo, {condensed:false});
+  var copied = copyText(full);
+  m.sent = true; m.sentAt = nowISO(); m.sentVia = 'issue-url';
+  writeStore(mergeStore(m));
+  renderPanel();
+  msg((copied ? '복사했어요 — 채팅에 붙여넣어도 됩니다. ' : '')
+      + '열린 GitHub 이슈 화면에서 [Submit new issue]를 누르면 전송됩니다.'
+      + (pack.condensed ? ' (URL 길이 때문에 단계별 추천은 1순위만 실었습니다)' : ''), 'ok');
+  toast(copied ? '복사했어요 — 채팅에 붙여넣어도 됩니다' : '이슈 화면을 엽니다 — 전송은 GitHub에서');
+  window.__RTA_LAST_ISSUE = {url:pack.url, len:pack.len, title:pack.title, condensed:pack.condensed, at:nowISO()};
+  try{ window.open(pack.url, '_blank'); }catch(e){}
+}
+function doCopy(){
+  var m = cur;
+  if(!m || !(m.steps || []).length){
+    msg('아직 기록된 판이 없습니다 — 밴픽을 하면 단계마다 자동으로 쌓입니다.');
+    return;
+  }
+  var memoEl = document.getElementById('trMemo');
+  var memo = memoEl ? String(memoEl.value || '').trim().slice(0, 200) : '';
+  var pack = makeIssue(m, memo);
+  var full = pack.title + '\n\n' + bodyOf(m, memo, {condensed:false});
+  var ok = copyText(full);
+  window.__RTA_LAST_ISSUE = {url:pack.url, len:pack.len, title:pack.title, condensed:pack.condensed, copied:ok, at:nowISO()};
+  msg(ok ? '복사했어요 — 채팅에 붙여넣어도 됩니다' : '복사가 막혔습니다 — 브라우저 권한을 확인해 주세요', ok ? 'ok' : 'err');
+  toast(ok ? '복사했어요 — 채팅에 붙여넣어도 됩니다' : '복사 실패');
+}
+
+function buildUI(){
+  var top = document.querySelector('.top');
+  var logBtn = document.getElementById('btnLog');
+  var chip = mkNode('<button class="chip tr" id="trChip" title="패배 보고 — 이 판의 판단 로그를 피클에게 보냅니다">📤 패배 보고<span class="lb" id="trChipN"></span></button>');
+  var upd = mkNode('<button class="chip upd" id="updBadge" title="새 버전이 있습니다 — 눌러서 새로고침">🔄 업데이트</button>');
+  if(logBtn && logBtn.parentNode){
+    logBtn.parentNode.insertBefore(upd, logBtn);
+    logBtn.parentNode.insertBefore(chip, upd);
+  }else if(top){
+    top.insertBefore(chip, top.querySelector('.spacer'));
+    top.insertBefore(upd, chip);
+  }
+  var ov = mkNode(
+    '<div class="overlay" id="trOv">'
+    + '<div class="modal trModal">'
+    + '<h3>📤 패배 보고 <span class="sub" style="font-weight:600">— 이 판의 판단 로그를 피클에게</span></h3>'
+    + '<div class="body">'
+    + '<div class="trSum" id="trSum"></div>'
+    + '<div class="logRow"><label>한 줄 메모 (선택 — 예: 5픽 직후 디에네 밴 맞고 무너짐)</label>'
+    + '<input id="trMemo" type="text" maxlength="200" placeholder="그 판에서 기억나는 한 줄" autocomplete="off" spellcheck="false"></div>'
+    + '<div class="logBtns">'
+    + '<button class="btn pri" id="trSend">패배 보내기</button>'
+    + '<button class="btn" id="trCopy">복사만</button>'
+    + '<button class="btn ghost" id="trClose">닫기</button>'
+    + '</div>'
+    + '<div class="logMsg" id="trMsg"></div>'
+    + '<div class="sub" style="font-size:10.5px">GitHub에 로그인돼 있지 않은 브라우저(폰 등)에서는 [복사만]으로 복사한 내용을 채팅에 붙여넣으면 됩니다.</div>'
+    + '</div></div></div>');
+  document.body.appendChild(ov);
+
+  var chipEl = document.getElementById('trChip');
+  if(chipEl) chipEl.addEventListener('click', openPanel);
+  var closeEl = document.getElementById('trClose');
+  if(closeEl) closeEl.addEventListener('click', closePanel);
+  ov.addEventListener('click', function(e){ if(e.target === ov) closePanel(); });
+  var sendEl = document.getElementById('trSend');
+  if(sendEl) sendEl.addEventListener('click', doSend);
+  var copyEl = document.getElementById('trCopy');
+  if(copyEl) copyEl.addEventListener('click', doCopy);
+  var ub = document.getElementById('updBadge');
+  if(ub) ub.addEventListener('click', function(){
+    try{ location.href = location.pathname + '?v=' + Date.now(); }
+    catch(e){ try{ location.reload(); }catch(e2){} }
+  });
+  renderPanel();
+}
+
+/* ── 부팅 ────────────────────────────────────────────────────────────── */
+buildUI();
+
+/* 단계 전환 감지 — 보드 칸의 변화만 본다(추천 로직은 그대로) */
+(function watchBoard(){
+  var ids = ['myPickBox', 'oppPickBox', 'myPreBox', 'oppPreBox'];
+  var mo = null;
+  try{
+    mo = new MutationObserver(function(){ sync(); });
+    ids.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) mo.observe(el, {childList:true, subtree:true, attributes:true, attributeFilter:['data-code', 'class']});
+    });
+  }catch(e){}
+  setInterval(function(){ sync(); }, 1200);            /* 폴백 — 관찰이 막힌 환경 */
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) sync(); });
+})();
+sync();
+
+/* build.json 확인 — 열 때 · 5분마다 · 탭 복귀 때 */
+setTimeout(checkBuild, 1500);
+setInterval(checkBuild, BUILD_POLL_MS);
+document.addEventListener('visibilitychange', function(){
+  if(!document.hidden && (Date.now() - lastPoll) > 60000) checkBuild();
+});
+
+/* 자동화(클로드 코드·검증)가 읽는 상태 */
+window.__RTA_TRACE = {
+  version: APP_VERSION,
+  get match(){ return cur; },
+  get store(){ return readStore(); },
+  get lastIssue(){ return window.__RTA_LAST_ISSUE || null; },
+  titleOf: titleOf, bodyOf: bodyOf, makeIssue: makeIssue, issueJSON: issueJSON, condOf: condOf,
+  summaries: summaryHTML, refresh: sync, checkBuild: checkBuild,
+  clearStore: function(){ try{ localStorage.removeItem(TRACE_KEY); }catch(e){} },
+  badge: function(){ var b = document.getElementById('updBadge'); return b ? {shown: b.classList.contains('show'), blink: b.classList.contains('blink'), text: b.textContent} : null; },
+  send: doSend, copy: doCopy, open: openPanel, close: closePanel
+};
+})();
+</script>
 </body>
 </html>
+<!-- build: v4.42 2026-12-08 (v4.42: 패배 → 보완 요청 자동 연결 루프(앱 쪽 절반) — ① 판단 로그 자동 저장: 각 픽 단계에 앱이 화면에 낸 추천 1~5순위(점수·근거·실전 표본·승률·밴 후 4:4)와 실제 고른 카드·상대 프리밴/밴·선픽/후픽 상태를 localStorage 링 버퍼(epic7_trace_v1, 최근 20판)에 남긴다. 추천과 실제 픽이 다르면 diverged. 버튼 없이도 항상 쌓이고, 단계 전환 시에만 쓰며 try/catch로 용량·차단 환경에서도 앱이 죽지 않는다. ② 📤 패배 보고: 그 판 트레이스 + 한 줄 메모를 GitHub 이슈(labels=loss-report)로 넘긴다. URL 8KB 초과 시 단계별 추천은 1순위만 남기고, 항상 클립보드에도 복사(폰·미로그인 대비). 같은 판은 sent 표시로 두 번 보내지 않는다. ③ 🔄 업데이트 배지: build.json을 열 때·5분마다·탭 복귀 때 확인해 내장 APP_VERSION과 v가 다르면 점멸 배지, kind:"data"는 점멸 없이 조용히. 누르면 ?v=타임스탬프로 캐시 없이 새로고침. window.__RTA_BUILD·window.__RTA_TRACE 노출. 추천 로직(fireGrade·fireComp·postBanEstOf 등)은 그대로 — 계측과 UI만 추가. 데이터 블록 16종 무손상. CLAUDE.md(역할 계약) 함께 추가. 기록 저장 버전 표기도 v4.42.)-->
 <!-- build: v4.41 2026-12-07 (v4.41: 2026-12-07 09:41 폰 선픽 패배 판 교정 — ① 화력 등급 단일화(fireGrade·fireComp): 5픽 추천에서 살로메(브루저)가 '딜러 확보' bal +9.8로 1위(28.4)에 올랐는데, 살로메를 뽑아 디에네가 밴당한 4:4는 '화력 공백 — 캐리 딜 1명(후미르)뿐'(-3.8)로 43.7%였고 엘비라를 뽑으면 55.9%였다. 원인은 픽 단계 fireStatus()가 fireOf()(브루저 포함)로, 4:4 compMatchup()이 mainFire()(누커·딜러만)로 서로 다르게 세던 것 — 392명 전원을 캐리 딜 2(누커·딜러)/브루저 1(화력 보조 0.5점)/그 외 0의 단일 등급으로 통일하고 목표 화력 2.0점을 픽 단계 bal과 4:4 화력 공백이 함께 쓴다. 부수적으로 역할 판정(roleOf)의 태그 우선 규칙이 빌트레드(암살 누커)·메이린(누커)을 '힐', 후미르(마법딜러)를 '탱', 헤카테·아키(브루저)를 '힐'로 잘못 분류해 같은 조합을 다르게 보던 것을 role 문자열 1차 기준으로 교정(탱커·기사는 탱, 브루저는 브루저 — '딜러'는 캐리 딜만). ② 5픽 최종 밴 이후 4:4(postBanEstOf·blendPostBan): 내 1~4픽에 디에네(밴률 39.7%)가 있어도 5픽 후보는 '5명이 다 살아 있는 5v5'로만 비교됐다 — 5픽에서는 (내 5명 − 상대가 밴할 가장 유력한 1명) vs (상대 픽 − 내가 밴할 1명)의 실제 4:4 예상 승률을 후보 평균과 비교해 ±5점 반영하고, 밴 뒤 캐리 딜/케어 0명이면 추가 감점·경고한다(09:41 판: 엘비라 48.9 vs 살로메 40.2 → 엘비라 1위 31.2, 살로메 3위 21.5). ③ 부활 봉쇄 × 부활 의존(revb): 불사 해제(immDep)는 전용 블록으로 크게 깎는데 전장 단위 '부활·불사 봉쇄'(헤카테 2.0·잿빛 이세리아 1.4)는 조합 상성 델타(×2.2)에만 기대어, 헤카테가 확정된 4픽에서도 부활 의존 라스가 1순위(23.2)로 남았다 — revDep 392명 전수로 부활 의존도 비례 감점(-1.4-2.0×dep, 밴가드 풀가중)과 이긴 덱 근거 축소(1-0.30×dep)를 넣는다(헤카테 확정 시 라스 9위 14.7·빌트레드 11위 13.5). 최종 밴 내성의 전열 축은 탱·브루저로 확장. 기록 저장 버전 표기도 v4.41.)-->
 <!-- build: v4.40 2026-12-07 (v4.40: 2026-12-07 01:03 선픽 패배 판 전수 교정 — ① 실전 표본 게이트(dataEvidence·theoryCap): 4픽 1위 아룬카(23.8)가 전체 30,950판 등장 0판인데도 태그·역할·시너지 보정만으로 상위에 올랐다(딜러 확보 bal +9.8·케어 축 axis +6.0·공식 시너지 syn +6.6·역할 arch +3.6·조합 cond +2.3·스킬 skx +2.3). v4.13~v4.39에서 조합 밸런스·시너지·스킬·세팅 축이 계속 늘었고 상당수가 tanh 압축(±8) 밖 hard 버킷이라 표본과 무관하게 선형으로 더해졌으며, v4.39 caseSampleCap은 이긴 덱 한 축만 상한을 걸었다. 이제 이론 보정(태그·축·시너지·스킬·세팅·밸런스)의 순기여분에 표본 비례 상한을 둔다(0픽 7.5 · 12픽 11 · 40픽 16 · 120픽 무제한). ② 픽 슬롯 역할 적합도(slotRoleFit): 3픽 전용(64.5%)인 후미르가 5픽 1위(자리 45위·점유 3.5%)로 오고 하르세티에 548판 63.3%인 라스가 2위로 밀렸다 — 1~3픽 전용 카드가 마지막 자리에 오면 감점. ③ 역할군 공백 승률: 최종 밴으로 탱이 잘려 탱·힐 0명인 4인에 55.3%가 떴다 — compMatchup에 역할 축(화력 0 -3.0 / 탱·힐 0 -2.6 / 케어 0 -1.8 / 탱 0 -1.0)과 표시 확률 상한. ④ 최종 밴 내성(banResilience) + 플랜 B: 밴률 15% 이상이면서 내 조합의 축(캐리 딜·힐·케어·탱·오프너)을 혼자 담당하는 카드를 감점하고, 1순위 밴률이 22% 이상이면 잘렸을 때 대안 1장을 카드에 표시(🅱️). 기록 저장 버전 표기도 v4.40.)-->
 <!-- build: v4.39 2026-12-05 (v4.39: 2026-12-05 16:42 패배 판 교정 — ① 느슨한 폴백 소표본 상한(caseSampleCap): 상대 4명 일치 판이 3판 미만이라 '상대 3명 일치' 59판 폴백으로 넘어간 4픽에서, 그중 5판만 나온 후미르가 case 21.35로 1위(42.89), 5픽에서도 5판짜리 리디카가 case 15.77로 1위(32.40)였다. 엄격 일치(strictN)가 없거나 상대 전원이 안 겹치는 폴백에서는 그 카드가 이긴 덱에서 실제로 쓰인 횟수(cntRaw 5판 6.1·9판 16.7·16판 34)만큼만 상한을 열고 게이트도 0.84 이하로 낮춰, 우연한 5판이 실전 지표(디에네 32.91/29.56)를 뒤집지 않게 했다. ② 속도·행게 의존 전수(tempoDep): 역할·태그가 선턴/오프너인 카드만 보던 harsSpeedDep를 392명 전수로 넓혀 '2·3스로 아군 행게를 올려 첫 전개를 여는' 카드(리디카 S3 행게 25%·스킬 무효)까지 잡고, 상대 하르세티(속도 90% 상한·자기 턴 행게 봉인)와 미폴(3스 강화 전부 해제·쿨 +1) 앞에서 감점·경고한다. ③ 엘비라(c1148) 투지 봉인: 패시브 '적 투지 획득량 100% 감소' × 투지 의존 392명 전수를 판정해 추천·4:4 조합(compMatchup fz)·최종 밴에 반영하되, 실전 우위 카드(유피네 53.2%·406판)는 감점하지 않고 60판 이상 48% 미만(벨로나 43.8%·89판)만 감점. ④ 최종 밴 조합 붕괴 축: 하르세티·미폴(내 속도·행게 의존 n명)·엘비라(투지 열세 n명)를 포화 밖 가산으로 올려 14.6점 꼴찌로 살려주던 문제 교정. 기록 저장 버전 표기도 v4.39로 정리.)-->
