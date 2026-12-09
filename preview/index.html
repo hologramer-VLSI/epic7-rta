@@ -5818,6 +5818,23 @@ function scorePick(code, opts){
     }
     P.caseGate = Math.round(gate.f*100)/100;
     add('case', caseV);
+    /* ══ v4.48 : '이 상대를 이긴 덱'에 없고 실전에서도 안 쓰이는 카드는 1순위가 되지 않는다 ══
+       이슈 #9(2026-12-10 00:21 선픽) : 4픽 방랑자 실크(픽률 1.27% · 이긴 덱 7판 중 0회)가 1위(15.2),
+       5픽 한낮의 유영 플랑(1.01% · 0회)이 1위 — 픽률 11.4% 이세리아·6.2% 살로메·5.7% 후미르는 5~8위였다.
+       상대를 이긴 덱 표본이 7판으로 얇아 case 만으로는 판별이 안 되는데, 화력·역할 하드 버킷
+       (bal +11 등)과 얇은 1:1(mu)·조합 추정(blend)이 그 자리를 채우면서 순위가 뒤집혔다.
+       → 이긴 덱에 한 번도 없고 최근 픽률 2% 미만이면 '이 상대에게 이긴 조합의 카드가 아니다'로
+         보고 표본 두께에 비례해 최대 −3.2점. 픽률 높은 주력 카드(2% 이상)는 이 감점 대상이 아니다. */
+    {
+      const _cRaw = (cs.cntRaw && cs.cntRaw[code]) || 0;
+      const _pp0 = recentPickPct(h);
+      if(_cRaw === 0 && _pp0 != null && _pp0 < 2.0 && (cs.n||0) >= 4){
+        const pv0 = -3.2 * Math.min(1, (cs.n||0)/6);
+        add('nodeck', pv0);
+        if(pv0 <= -1.6) why.push({w:4.2, warn:1, nodeck:1,
+          t:'이 상대를 이긴 덱에 <b>없음</b> — 그 <b>'+(cs.n||0)+'판</b>에서 이 카드는 한 번도 쓰이지 않았고, 최근 실전 픽률도 <b>'+pc(_pp0)+'%</b>뿐입니다'});
+      }
+    }
     /* v4.47 : 근거 줄과 '🏆 실전 근거' 패널의 말을 맞춘다.
        caseDraft 의 표본은 '상대 N명 중 lvl명이 겹친 판'인데 근거 줄은 상대 3명을 모두 이긴 판처럼 적었다
        (이슈 #8 · 2026-12-09 17:08 후픽 5픽: 상대 5명 중 1명만 겹친 4,852판을
@@ -6443,7 +6460,7 @@ function scorePick(code, opts){
     Object.keys(P).forEach(function(k){
       const v = P[k]; if(!v || k==='case') return;
       const theo = !!THEO_K[k];
-      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall' || k==='banrisk' || k==='imm' || k==='revb' || k==='comp' || k==='exp2' || k==='elv' || k==='dot' || k==='dps' || k==='hgt' || k==='fz' || k==='brf' || k==='bres' || k==='slotfit'){
+      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall' || k==='banrisk' || k==='imm' || k==='revb' || k==='comp' || k==='exp2' || k==='elv' || k==='dot' || k==='dps' || k==='hgt' || k==='fz' || k==='brf' || k==='bres' || k==='slotfit' || k==='nodeck'){
         const hv = (v < 0) ? v : v*0.55;             // 밸런스·안티 시너지·불사 해제·조합 상성(v4.32) 감점은 그대로
         hard += hv;
         if(theo && hv > 0) hardT += hv;
