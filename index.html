@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.46 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 패배 보완 요청 루프·업데이트 배지</title>
+<title>에픽세븐 실레나 밴픽 v4.47 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 패배 보완 요청 루프·업데이트 배지</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1358,7 +1358,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.46</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.47</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -5794,7 +5794,19 @@ function scorePick(code, opts){
     }
     P.caseGate = Math.round(gate.f*100)/100;
     add('case', caseV);
-    const fn = cs.foe.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·');
+    /* v4.47 : 근거 줄과 '🏆 실전 근거' 패널의 말을 맞춘다.
+       caseDraft 의 표본은 '상대 N명 중 lvl명이 겹친 판'인데 근거 줄은 상대 3명을 모두 이긴 판처럼 적었다
+       (이슈 #8 · 2026-12-09 17:08 후픽 5픽: 상대 5명 중 1명만 겹친 4,852판을
+        '에스텔·루시·대장 퍼지스 상대를 이긴 4,852판'으로 표시 — 패널은 같은 판에서 '(상대 1명 일치)'라고 적고 있었다).
+       상대 전원이 겹치지 않은 표본이면 '에스텔 등 상대 5명 중 1명이 겹친 4,852판'처럼 겹친 인원을 먼저 적는다. */
+    const foeN = (cs.foe || []).length || 1;
+    const selN = (cs.lvl != null) ? Math.min(foeN, cs.lvl) : foeN;
+    const partial = foeN > 1 && selN < foeN;
+    const fn = partial
+      ? (esc(H[cs.foe[0]].name) + ' 등')
+      : cs.foe.slice(0,3).map(function(c){ return esc(H[c].name); }).join('·');
+    const cscope = partial ? ('상대 ' + foeN + '명 중 ' + selN + '명이 겹친 ' + cs.n + '판 중 ')
+                           : ('상대를 이긴 ' + cs.n + '판 중 ');
     if(gate.f <= 0.6 && gate.rev){
       why.push({w:8.4, warn:1, case:1,
         t:'<b>실전 이긴 덱 근거 축소</b> — 상대 <b>'+esc(H[gate.rev].name)+'</b>의 <b>공식 하드 카운터 대상</b>인 카드입니다'
@@ -5805,14 +5817,16 @@ function scorePick(code, opts){
       const lfTxt = (cs.lift[code] || 1) >= 1.25 ? ' · 이 상대에게 <b>x'+pc(cs.lift[code])+'</b> 자주 등장'
                   : ((cs.lift[code] || 1) <= 0.8 ? ' · 이 상대엔 평소보다 적음' : '');
       why.push({w:10.0, hot:1, case:1,
-        t:'<b>실전 이긴 덱</b> — <b>'+fn+'</b> 상대를 이긴 '+cs.n+'판 중 <b>'+(cs.cntRaw[code]||0)+'회</b> 선택('
+        t:'<b>실전 이긴 덱</b> — <b>'+fn+'</b> '+cscope+'<b>'+(cs.cntRaw[code]||0)+'회</b> 선택('
           + Math.round(100*(cs.cntRaw[code]||0)/Math.max(1,cs.n)) + '%)'+lfTxt
           + (cs.n < 6 ? ' <b>· 표본 '+cs.n+'판 — 참고</b>' : '')
           + (cs.mine.length ? ' · 내 픽 동반 가중' : '')
           + (P.caseSlot != null ? ' <b>· 이 자리 비중 '+Math.round(P.caseSlot*100)+'%만 반영</b>' : '')});
     } else if(caseV <= -2.5){
       why.push({w:9.0, warn:1, case:1,
-        t:'<b>이 상대를 이긴 덱에 없음</b> — <b>'+fn+'</b> 조합을 이긴 실전 '+cs.n+'판에 이 카드는 한 번도 나오지 않았습니다'});
+        t:'<b>이 상대를 이긴 덱에 없음</b> — <b>'+fn+'</b> '
+          +(partial ? ('상대 '+foeN+'명 중 '+selN+'명이 겹친 실전 '+cs.n+'판') : ('조합을 이긴 실전 '+cs.n+'판'))
+          +'에 이 카드는 한 번도 나오지 않았습니다'});
     }
   }
   /* ── v4.22 : 3~5픽 — 이 카드까지 채운 내 팀이 지금 상대 픽을 이기는 실전 승률.
@@ -7112,7 +7126,10 @@ function postBanEstOf(code, step){
     const m4 = mine5.filter(function(c){ return c !== banMine; });
     const f4 = banFoe ? opp5.filter(function(c){ return c !== banFoe; }) : opp5;
     if(m4.length < 4 || f4.length < 4) return null;
-    const key = m4.join(',')+'|'+f4.join(',');
+    /* v4.47 : 후보 코드를 키에 넣는다 — 5픽 후보가 그 자체로 최고 밴 위협이면 밴 뒤 4:4 가
+       후보끼리 같은 4인이라, 캐시가 앞 후보의 banMine 을 그대로 돌려줘
+       '상대 <다른 후보> 밴 구도'가 찍혔다(이슈 #8 5픽 루나·디에네 둘 다 51.4). */
+    const key = code+'|'+m4.join(',')+'|'+f4.join(',');
     if(_PB_CACHE[key] !== undefined) return _PB_CACHE[key];
     const e = setEstimate(m4, f4);
     const cd = calDisplay(e.est, e.h2h, e.mySyn);
@@ -12001,7 +12018,7 @@ async function ghApi(method, path, pat, body){
 function logPayload(){
   const nm = c => (c && H[c]) ? H[c].name : null;
   const out = {
-    version: 'v4.46',
+    version: 'v4.47',
     savedAt: new Date().toISOString(),
     mode: S.first==='me' ? '선픽' : '후픽',
     vlsiPersonal: !!fitOn(),
@@ -12844,7 +12861,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.46';
+var APP_VERSION = '4.47';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;

@@ -1,1 +1,1 @@
-{"v": "4.46", "seq": 7, "built": "2026-12-09T17:45:00+09:00", "kind": "logic", "notes": "v4.46 자리 모순 교정(자리 부적합 카드 1순위 금지·이긴 덱 증거 자리 반영) + 추천 카드 owned·search·aliases·slotFit·ownedTop 내보내기 + out.json uncertain + 업데이트 배지 변경 내역 패널(data/changelog.json)"}
+{"v": "4.47", "seq": 8, "built": "2026-12-09T17:55:00+09:00", "kind": "logic", "notes": "v4.47 근거 문구 정합 — '상대 N명 중 M명이 겹친 판'으로 표본 범위 표기(이슈 #8) · 5픽 밴 후 4:4 캐시가 다른 후보의 밴 카드명을 재사용하던 표기 수정"}
