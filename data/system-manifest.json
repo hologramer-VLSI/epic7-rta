@@ -1,0 +1,201 @@
+{
+ "schema": 1,
+ "app": "epic7-rta 밴픽 도우미",
+ "site": "https://hologramer-vlsi.github.io/epic7-rta/",
+ "repo": "hologramer-VLSI/epic7-rta",
+ "writtenAt": "2026-12-10T03:08:48+09:00",
+ "version": "4.50",
+ "seq": 13,
+ "kind": "logic",
+ "built": "2026-12-10T03:08:37+09:00",
+ "notes": "5장 조합·판별 프리밴 — 양 팀 5장·프리밴 2/2·최종 밴까지 맞는 42,494판에서 이긴 5장 조합으로 추천, 없으면 4장 폴백",
+ "schemas": {
+  "deckDetail": 1,
+  "heroes": 1,
+  "changelog": 1,
+  "manifest": 1
+ },
+ "files": {
+  "app": {
+   "path": "index.html",
+   "note": "앱 전체(단일 파일). 데이터 블록은 <script id=... type=application/json>"
+  },
+  "build": {
+   "path": "build.json",
+   "fields": [
+    "v",
+    "seq",
+    "built",
+    "kind",
+    "notes"
+   ],
+   "note": "5분마다 폴링. v가 내장 APP_VERSION과 다르면 업데이트 배지. kind=data 는 데이터만 갱신"
+  },
+  "changelog": {
+   "path": "data/changelog.json",
+   "schema": 1,
+   "note": "entries[0] 이 최신. summary·details·issues"
+  },
+  "heroes": {
+   "path": "data/heroes.json",
+   "schema": 1,
+   "records": 392,
+   "note": "영웅 code↔name·속성·역할·검색어·기본 보유. byName(이름→코드) 포함"
+  },
+  "deckDetailIndex": {
+   "path": "index.html#deck-detail-index",
+   "schema": 1,
+   "records": 42494,
+   "months": 3
+  },
+  "generator": {
+   "deckDetail": "work/build_deck_detail.py (야간 23:00 epic7_rta_recent_update.py 가 --incr --write 로 호출)",
+   "heroes": "tools/build_heroes_json.py",
+   "manifest": "work/build_system_manifest.py"
+  },
+  "deckDetailMonths": {
+   "path": "data/decks-YYYY-MM.json",
+   "schema": 1,
+   "files": [
+    {
+     "file": "data/decks-2026-10.json",
+     "month": "2026-10",
+     "records": 157,
+     "from": "2026-10-27 18:39",
+     "to": "2026-10-31 23:59",
+     "bytes": 6752,
+     "schema": 1
+    },
+    {
+     "file": "data/decks-2026-11.json",
+     "month": "2026-11",
+     "records": 32157,
+     "from": "2026-11-01 00:04",
+     "to": "2026-11-30 23:59",
+     "bytes": 1192490,
+     "schema": 1
+    },
+    {
+     "file": "data/decks-2026-12.json",
+     "month": "2026-12",
+     "records": 10180,
+     "from": "2026-12-01 00:00",
+     "to": "2026-12-07 23:59",
+     "bytes": 378869,
+     "schema": 1
+    }
+   ],
+   "note": "한 판 = 양 팀 5장(픽순서)·양 팀 프리밴 2장·양 팀 최종 밴 1장·승/패·날짜·선픽 팀"
+  }
+ },
+ "deckDetailSchema": {
+  "schema": 1,
+  "recordCount": 42494,
+  "encoding": "rows 는 37글자/판 고정 길이 문자열. 값은 36진수(0-9a-z). 순서: [0:3]=baseDay로부터 일수, [3]=선픽 팀(0=A,1=B,2=모름), [4]=A 승(1/0), [5:2]=A 프리밴1, [7:2]=A 프리밴2, [9:2]=A 최종밴, [11:10]=A 픽1~5(픽순서), [21:2]=B 프리밴1, [23:2]=B 프리밴2, [25:2]=B 최종밴, [27:10]=B 픽1~5",
+  "codeIndex": "codes 배열의 1번부터. 0 은 '빈 칸'. hero 코드는 data/heroes.json 의 code",
+  "baseDay": "2026-01-01",
+  "months": [
+   {
+    "file": "data/decks-2026-10.json",
+    "month": "2026-10",
+    "records": 157,
+    "from": "2026-10-27 18:39",
+    "to": "2026-10-31 23:59",
+    "bytes": 6752,
+    "schema": 1
+   },
+   {
+    "file": "data/decks-2026-11.json",
+    "month": "2026-11",
+    "records": 32157,
+    "from": "2026-11-01 00:04",
+    "to": "2026-11-30 23:59",
+    "bytes": 1192490,
+    "schema": 1
+   },
+   {
+    "file": "data/decks-2026-12.json",
+    "month": "2026-12",
+    "records": 10180,
+    "from": "2026-12-01 00:00",
+    "to": "2026-12-07 23:59",
+    "bytes": 378869,
+    "schema": 1
+   }
+  ]
+ },
+ "endpoints": {
+  "read_recommendations": {
+   "path": "live/out.json",
+   "repo": "hologramer-VLSI/epic7-rta-logs",
+   "private": true,
+   "fields": [
+    "seq",
+    "appVersion",
+    "mode",
+    "state",
+    "board",
+    "step",
+    "recs[0..4]",
+    "brief",
+    "deck{level,sample,exact,preHit,ladder,decks[]}"
+   ],
+   "note": "앱이 상태를 적용한 뒤 1.5초 디바운스로 1회 되쓴다. deck.level='5' 면 5장 조합, '4' 면 기록 한계로 4장"
+  },
+  "write_state": {
+   "path": "live/state.json",
+   "repo": "hologramer-VLSI/epic7-rta-logs",
+   "private": true,
+   "fields": [
+    "seq",
+    "updatedAt",
+    "mode",
+    "prebans{my[2],opp[2]}",
+    "bans{my,opp}",
+    "myPicks[5]",
+    "oppPicks[5]",
+    "note"
+   ],
+   "note": "페이지가 3초마다 폴링(ETag). seq 가 지난번보다 클 때만 적용. 사람이 손으로 픽을 바꾸면 자동 입력이 꺼진다"
+  },
+  "in_page_hook": {
+   "global": "window.E7",
+   "methods": [
+    "getState",
+    "setPick",
+    "clearPick",
+    "setPreban",
+    "setBan",
+    "applyState",
+    "reset",
+    "onChange"
+   ],
+   "note": "같은 브라우저·같은 탭이면 이것. 픽·밴 검증은 앱이 한다(잘못된 입력은 상태를 바꾸지 않음)"
+  },
+  "deck_debug_hook": {
+   "global": "window.__RTA_DECK5",
+   "members": [
+    "status",
+    "n",
+    "months",
+    "build",
+    "load",
+    "rebuild",
+    "raw",
+    "probe"
+   ],
+   "note": "검증용. build() 는 지금 상태 기준 5장 조합 계산 결과를 그대로 돌려준다"
+  }
+ },
+ "pickCodes": {
+  "format": "c<숫자> (예: c2181) · 일부 m<숫자>",
+  "accept": "window.E7 계열은 코드와 이름 둘 다 받는다. live/state.json 도 둘 다 가능",
+  "empty": "null 또는 \"\""
+ },
+ "lossReport": {
+  "label": "loss-report",
+  "repo": "hologramer-VLSI/epic7-rta",
+  "note": "관찰·수집·보고만. 원인 판정·수정 방향 제안은 하지 않는다(2026-12-10 사용자 지시)"
+ },
+ "emptyDataPolicy": "deck-detail 색인 블록이 없거나, data/decks-YYYY-MM.json 이 404 거나 rows 가 비면 앱은 DD=null 로 두고 추천을 4장 조합(기존 로직)으로 내린다. 이때도 오류가 아니며 live/out.json 의 deck.level 은 '4' 다. '데이터 없음'을 실패로 보지 말 것."
+}
