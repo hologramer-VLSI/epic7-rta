@@ -1,4 +1,4 @@
-# CLAUDE.md — epic7-rta 연동 명세 (v4.50)
+# CLAUDE.md — epic7-rta 연동 명세 (v4.51)
 
 이 저장소는 **에픽세븐 실레나 밴픽 도우미**입니다. 이 문서는 앱과 다른 자동화(클로드 코드 등)가
 **같은 파일을 서로 덮지 않고** 붙기 위한 연결 명세서입니다. 앱을 고치기 전에 1·2절을 먼저 읽으세요.
@@ -7,8 +7,10 @@
 - 앱은 `index.html` **단일 파일**(CSS·JS·데이터 인라인)입니다.
 - 기계가 읽는 요약본: **`data/system-manifest.json`** — 버전·데이터 파일·엔드포인트·스키마 번호.
   사람용 문서를 파싱하지 말고 이 파일을 읽으세요.
-- **스키마 번호**: `system-manifest.json` 의 `schemas`(`deckDetail`·`heroes`·`changelog`·`manifest`).
+- **스키마 번호**: `system-manifest.json` 의 `schemas`(`deckDetail`·`heroes`·`changelog`·`manifest`·`equip`).
   데이터 모양을 바꾸면 그 번호를 올리고 이 문서를 함께 고칩니다. 현재 모두 **1**.
+- **v4.51**: 패배 보고에 `myEquip`(관찰한 세트·아티팩트·속도)을 **선택 필드**로 넣고, 앱이
+  `equipGap`(표준 빌드 대비 차이)과 `cause`(원인 추정: 조합/세팅)를 계산해 함께 싣습니다.
 
 ## 1. 역할 (2026-12-10 사용자 지시)
 
@@ -26,7 +28,7 @@
 ```bash
 # ① 버전·seq·종류
 curl -s https://hologramer-vlsi.github.io/epic7-rta/build.json
-# {"v":"4.50","seq":13,"built":"...","kind":"logic","notes":"..."}
+# {"v":"4.51","seq":15,"built":"...","kind":"logic","notes":"..."}
 
 # ② 이번에 뭐가 바뀌었나
 curl -s https://hologramer-vlsi.github.io/epic7-rta/data/changelog.json | jq '.entries[0]'
@@ -84,6 +86,7 @@ E7.applyState({mode:'second', prebans:{my:['리제트'], opp:['헤카테']},
 | `deck.sample` / `deck.exact` / `deck.preHit` | 그 구도 표본 / 상대 전원 일치 판 / 양 팀 프리밴 2/2 일치 판 |
 | `deck.ladder` | 근거 사다리 한 줄 (예: `5장 조합 · 상대 3장 · 한쪽 프리밴 일치`) |
 | `deck.decks[0..2]` | `cards`(5장, 픽 순서) · `win`/`lose`/`matches` · `prebanMatch` · `next`(이번에 뽑을 카드) |
+| `equipGap` | **v4.51** 내 세팅과 표준 빌드의 차이 요약. `{filled,total,diffs[{hero,setDiff,artDiff,txt,detail}],speedRisk[{std,mine}],unknown,note}` — 세팅을 하나도 입력하지 않았으면 **`null`** |
 
 ```bash
 gh api repos/hologramer-VLSI/epic7-rta-logs/contents/live/out.json -H "Accept: application/vnd.github.raw" \
@@ -98,6 +101,7 @@ gh api repos/hologramer-VLSI/epic7-rta-logs/contents/live/out.json -H "Accept: a
 | `data/system-manifest.json` | `manifest: 1` | 버전·seq·kind·파일 목록·스키마 번호·엔드포인트 |
 | `data/heroes.json` | `heroes: 1` | 392명 `code`↔`name`·속성·역할·검색어, `byName` |
 | `data/changelog.json` | `changelog: 1` | 버전별 변경 내역(`entries[0]` 이 최신) |
+| `index.html#equip-data` | `equip: 1` | 장비 24세트·아티팩트 294종의 효과 원문 + 274명 실전 빌드(세트 TOP3·아티팩트 TOP3·표본·승률). `h[code]={n, eq:[[세트조합, 건수, 승률]…], ar:[[아티, 건수, 승률]…], fx}` |
 
 - `decks-*.json` 인코딩: `rows` 는 **37글자/판** 고정, 36진수. `codes` 배열의 **1번부터**가 영웅 코드(0=빈 칸).
   자세한 오프셋은 `system-manifest.json` 의 `deckDetailSchema.encoding` 참고.
@@ -135,6 +139,41 @@ gh issue create -R hologramer-VLSI/epic7-rta --label loss-report \
 
 - `steps[].recommended[]`: 그 픽 차례에 앱이 화면에 낸 추천. `result` 는 진 판이므로 `"loss"`.
 - 본문이 8KB를 넘으면 `steps` 는 1순위만 남깁니다(전체 로그는 앱이 클립보드에 복사).
+
+### 5.1 장비(세팅) — v4.51 선택 필드
+
+앱은 `myEquip`·`equipGap`·`cause` 를 **스스로 계산해** 싣습니다. 클로드 코드가 이슈를 직접 만들 때도
+**관찰한 값만** 같은 모양으로 넣어 주세요. 없는 값은 `null` 또는 `"미상"` 이고, **추론해서 채우지 않습니다.**
+
+```json
+"myEquip": {
+  "보건교사 율하": {"set": ["속도", "면역"], "art": "비급-뇌천일검", "speed": 214},
+  "기원의 라스":  {"set": ["파멸", "격류"], "art": "신성한 희생", "speed": null},
+  "방랑자 실크":  "미상"
+},
+"equipGap": {"filled": 2, "total": 5,
+  "diffs": [{"hero": "보건교사 율하", "setDiff": true, "artDiff": false,
+             "txt": "세트 다름 — 표준 속도4+면역2(3,633건)", "detail": "내 세트 속도4 · 빠짐 면역2"}],
+  "speedRisk": [{"std": "보건교사 율하>바니걸 마피아 유피네", "mine": "바니걸 마피아 유피네>보건교사 율하"}],
+  "unknown": ["방랑자 실크"], "note": "장비 정보가 없는 영웅은 판정하지 않습니다 — 세팅 탓으로 단정하지 않습니다"},
+"cause": {"verdict": "setting", "head": "원인 추정: 세팅 가능성 — 조합 아님", "lines": ["…"]}
+```
+
+| 필드 | 뜻 |
+|---|---|
+| `myEquip[영웅]` | 그 판에서 **실제로 낀** 세트(2~3칸, 짧은 이름)·아티팩트·속도. 모르면 `"미상"` |
+| `myEquip` 압축 판 | URL 8KB 판에서는 `{"영웅": "표준"}` / `{"영웅": "세트 방어2 / 아티 X / 속도 214"}` 처럼 **표준과 다른 값만** 문자열로 적고, 픽·프리밴·밴은 **코드**로 적습니다(이름은 `data/heroes.json`) |
+| `equipGap.diffs[]` | 표준 빌드(실전 1위 세트·아티팩트)와 다른 점. `setDiff`/`artDiff` 는 bool |
+| `equipGap.speedRisk[]` | 세트 보정 때문에 턴 순서가 뒤집힌 쌍(표준 순서 vs 내 순서) |
+| `cause.verdict` | `setting`(세팅 가능성) · `standard`(둘 다 표준=운영/변수) · `equip-unknown`(조합 아님·세팅 미상) · `pick`(추천 이탈) · `comp`(조합 근거 약함) · `thin`(판단 보류) |
+
+- **장비 정보가 없으면 세팅 탓으로 단정하지 않습니다**(2026-12-10 사용자 지시). `myEquip` 이 비었거나
+  일부만 있으면 `cause.verdict` 는 `equip-unknown`/`thin` 이고, 본문에도 그렇게 적힙니다.
+- 클로드 코드는 **원인 판정·수정 방향 제안을 하지 않습니다**(1절 역할). 세트·아티팩트·속도는
+  결과 화면에서 **본 것만** 적고, 안 보이면 `"미상"` 으로 둡니다.
+- URL 8KB 를 넘으면 ① 압축 판의 영웅 표기를 **코드**(`c7016`, `data/heroes.json` 으로 이름 변환)로 바꾸고,
+  ② 그래도 넘으면 `myEquip` 값만 빼고 `equipGap`·`cause`·단계 로그를 남기며, ③ 그래도 넘으면 메모를 줄입니다.
+  전문(이름·전체 로그)은 항상 클립보드에 복사됩니다.
 
 ## 6. 버전·배포 규칙
 

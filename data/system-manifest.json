@@ -3,17 +3,18 @@
  "app": "epic7-rta 밴픽 도우미",
  "site": "https://hologramer-vlsi.github.io/epic7-rta/",
  "repo": "hologramer-VLSI/epic7-rta",
- "writtenAt": "2026-12-10T03:11:31+09:00",
- "version": "4.50",
- "seq": 14,
+ "writtenAt": "2026-12-10T04:30:54+09:00",
+ "version": "4.51",
+ "seq": 15,
  "kind": "logic",
- "built": "2026-12-10T03:11:31+09:00",
- "notes": "5장 조합·판별 프리밴 — 양 팀 5장·프리밴 2/2·최종 밴까지 맞는 42,494판에서 이긴 5장 조합으로 추천, 없으면 4장 폴백",
+ "built": "2026-12-10T04:30:47+09:00",
+ "notes": "내 세팅(장비) 진단 — 표준 빌드 대비 세트·아티팩트 차이와 속도 순서 위험을 표시하고, 패배 원인을 조합/세팅으로 구분(장비 미입력이면 세팅 탓으로 단정하지 않음)",
  "schemas": {
   "deckDetail": 1,
   "heroes": 1,
   "changelog": 1,
-  "manifest": 1
+  "manifest": 1,
+  "equip": 1
  },
  "files": {
   "app": {
@@ -47,6 +48,15 @@
    "schema": 1,
    "records": 42494,
    "months": 3
+  },
+  "equip": {
+   "path": "index.html#equip-data",
+   "schema": 1,
+   "records": 274,
+   "sets": 24,
+   "arts": 294,
+   "built": "2026-11-30",
+   "note": "장비 24세트·아티팩트 294종 효과 원문 + 274명 실전 빌드(세트/아티팩트 TOP3·건수·승률)"
   },
   "generator": {
    "deckDetail": "work/build_deck_detail.py (야간 23:00 epic7_rta_recent_update.py 가 --incr --write 로 호출)",
@@ -138,7 +148,8 @@
     "step",
     "recs[0..4]",
     "brief",
-    "deck{level,sample,exact,preHit,ladder,decks[]}"
+    "deck{level,sample,exact,preHit,ladder,decks[]}",
+    "equipGap{filled,total,diffs[],speedRisk[],unknown,note}"
    ],
    "note": "앱이 상태를 적용한 뒤 1.5초 디바운스로 1회 되쓴다. deck.level='5' 면 5장 조합, '4' 면 기록 한계로 4장"
   },
@@ -192,10 +203,44 @@
   "accept": "window.E7 계열은 코드와 이름 둘 다 받는다. live/state.json 도 둘 다 가능",
   "empty": "null 또는 \"\""
  },
+ "equipSchema": {
+  "schema": 1,
+  "standard": "equip-data.h[code].eq[0] = 실전 빈도 1위 세트 조합(+건수·승률), .ar[0] = 1위 아티팩트(+건수·승률)",
+  "myEquip": {
+   "형식": "{영웅이름: {set:[짧은 세트 이름 2~3], art:아티팩트 이름|null, speed:숫자|null} 또는 \"미상\"",
+   "저장": "앱 localStorage 'e7rta.myEquip' (영웅 코드별). live/state.json 으로는 받지 않는다",
+   "없을 때": "미상 — 추론하지 않는다"
+  },
+  "equipGap": [
+   "filled",
+   "total",
+   "diffs[{hero,setDiff,artDiff,txt,detail}]",
+   "speedRisk[{std,mine}]",
+   "unknown",
+   "note"
+  ],
+  "cause": {
+   "verdict": [
+    "setting",
+    "standard",
+    "equip-unknown",
+    "pick",
+    "comp",
+    "thin"
+   ],
+   "뜻": "setting=세팅 가능성(조합 아님) · standard=조합·세팅 모두 표준 · equip-unknown=조합 아님·세팅 미상 · pick=추천 이탈 · comp=조합 근거 약함 · thin=판단 보류"
+  },
+  "rule": "장비 정보가 없으면 세팅 탓으로 단정하지 않는다(2026-12-10 사용자 지시). 클로드 코드는 본 것만 적고 판정·제안은 하지 않는다."
+ },
  "lossReport": {
   "label": "loss-report",
   "repo": "hologramer-VLSI/epic7-rta",
-  "note": "관찰·수집·보고만. 원인 판정·수정 방향 제안은 하지 않는다(2026-12-10 사용자 지시)"
+  "optionalFields": [
+   "myEquip",
+   "equipGap",
+   "cause"
+  ],
+  "note": "관찰·수집·보고만. 원인 판정·수정 방향 제안은 하지 않는다(2026-12-10 사용자 지시). 장비는 본 것만(myEquip) 적고, 없으면 미상 — 세팅 탓으로 단정하지 않는다"
  },
  "emptyDataPolicy": "deck-detail 색인 블록이 없거나, data/decks-YYYY-MM.json 이 404 거나 rows 가 비면 앱은 DD=null 로 두고 추천을 4장 조합(기존 로직)으로 내린다. 이때도 오류가 아니며 live/out.json 의 deck.level 은 '4' 다. '데이터 없음'을 실패로 보지 말 것."
 }
