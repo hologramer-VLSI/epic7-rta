@@ -12408,11 +12408,13 @@ function e7OutPayload(){
 }
 function e7SchedulePublish(){
   if(!e7Active()) return;
+  if(!E7S.lastInput || !(E7S.seq > 0)) return;   /* 원격 상태를 적용한 뒤에만 되쓴다 */
   if(E7_PUB.timer) clearTimeout(E7_PUB.timer);
   E7_PUB.timer = setTimeout(function(){ E7_PUB.timer = null; e7PublishNow(); }, 1500);
 }
 function e7PublishNow(){
   if(!e7Active()) return {ok:false, error:'sync-off'};
+  if(!E7S.lastInput || !(E7S.seq > 0)) return {ok:false, error:'no-remote-state'};
   var cfg, rp;
   try{ cfg = logCfg(); rp = logRepoParts(cfg.repo); }catch(e){ return {ok:false, error:'config'}; }
   if(!cfg.pat || !rp) return {ok:false, error:'no-token'};
