@@ -3,7 +3,7 @@
 이 저장소는 **에픽세븐 실레나 밴픽 도우미**입니다. 이 파일은 같은 앱을 두 주체(클로드 코드와 피클)가
 동시에 고치지 않도록 역할과 규칙을 못 박아 둡니다. 앱이나 로직을 고치기 전에 이 문서를 먼저 읽으세요.
 
-**v4.45 부터는 페이지를 열지 않아도 됩니다.** 4절의 통로로 상태를 읽고 넣으면, 화면에 떠 있는
+**v4.45 부터는 페이지를 열지 않아도 됩니다**(v4.46 에서 추천 카드의 보유·검색어·자리 적합 정보까지 붙였습니다). 4절의 통로로 상태를 읽고 넣으면, 화면에 떠 있는
 페이지가 3초 안에 그 입력을 반영해 보드·초상화·추천을 다시 그리고, 앱이 계산한 추천 결과를
 `live/out.json` 에 되돌려 씁니다(클릭 없이 양방향).
 
@@ -16,10 +16,12 @@
   `formation-data` · `equip-data` · `player-data` · `patch-data` · `order-data` · `opp-preplan` ·
   `match-data` · `match-db` · `recent-data` · `recent-db`
 - `build.json`: 앱이 폴링하는 버전 표지(6·7절)
-- `data/heroes.json`: 영웅 392명의 **코드·이름·속성·역할** 목록(v4.45). `index.html` 의 `meta-data`
+- `data/heroes.json`: 영웅 392명의 **코드·이름·속성·역할 + 검색어(`search`·`searchShort`·`aliases`)·기본 보유(`owned`)** 목록(v4.46). `index.html` 의 `meta-data`
   에서 만들며, `index.html`(특히 `meta-data`)을 고친 뒤 다시 돌립니다:
   `python3 tools/build_heroes_json.py`
-- 현재 버전: **v4.45** — 이 문서의 버전 표기는 배포할 때 함께 고칩니다.
+- `data/changelog.json`: **버전별 변경 내역**(`entries[]` — v·seq·built·kind·summary·details·issues). 🔄 업데이트 배지가 읽어 '이번에 바뀐 것'을 보여 주고,
+  클로드 코드도 같은 파일로 무엇이 바뀌었는지 파악합니다(8절).
+- 현재 버전: **v4.46** — 이 문서의 버전 표기는 배포할 때 함께 고칩니다.
 
 ## 2. 역할 분담
 
@@ -51,7 +53,8 @@
 | 무엇 | 어디 | 내용 |
 |---|---|---|
 | 버전 | `https://hologramer-vlsi.github.io/epic7-rta/build.json` | `{"v":"4.45","seq":6,"kind":"logic",…}` |
-| 영웅 목록 | `…/epic7-rta/data/heroes.json` | 392명 `code`·`name`·`element(Ko)`·`job(Ko)`·`role`·`tags` + `byName`(이름→코드) |
+| 영웅 목록 | `…/epic7-rta/data/heroes.json` | 392명 `code`·`name`·`element(Ko)`·`job(Ko)`·`role`·`tags` + `search`·`searchShort`·`aliases`·`searchAmbiguous`·`owned`(기본값) + `byName`(이름→코드) |
+| 변경 내역 | `…/epic7-rta/data/changelog.json` | 버전별 `summary`·`details`·`issues` — 8절 |
 | 이번 판 결과 | `epic7-rta-logs` 저장소의 **`live/out.json`** | 앱이 적용한 입력 + 이 단계 추천 1~5순위 + 3초 브리핑 (4.4) |
 | 화면 그대로 | 같은 탭의 `window.E7.getState()` | 아래 4.2 |
 
@@ -251,3 +254,47 @@ gh issue create -R hologramer-VLSI/epic7-rta --label loss-report \
 - `index.html` 의 `meta-data`(영웅 표)가 바뀌면 `python3 tools/build_heroes_json.py` 로
   `data/heroes.json` 도 같이 갱신합니다.
 - 배포 후 확인: 라이브 HTTP 200 · `vtag` · md5 3자 일치(`work/`·`downloads/`·라이브).
+
+## 8. 업데이트 확인 절차 (v4.46)
+
+배포가 나가면 페이지는 5분마다(그리고 열 때·탭 복귀 때) `build.json` 을 확인해 `🔄 업데이트` 배지를 띄웁니다.
+**클로드 코드는 배지를 누를 수 없으므로 같은 순서를 직접 밟습니다.**
+
+1. **버전·seq** — `build.json`
+   ```bash
+   curl -s https://hologramer-vlsi.github.io/epic7-rta/build.json
+   # {"v":"4.46","seq":7,"built":"2026-12-09T17:45:00+09:00","kind":"logic","notes":"…"}
+   ```
+   `seq` 가 지난번보다 커졌으면 새 배포입니다(`kind:"data"` 는 데이터만 갱신 — 추천 로직 동일).
+2. **무엇이 바뀌었는지** — `data/changelog.json` 의 `entries[0]`(최신) 을 읽습니다.
+   ```bash
+   curl -s https://hologramer-vlsi.github.io/epic7-rta/data/changelog.json \
+     | jq '.entries[0] | {v, seq, built, kind, summary, details, issues}'
+   ```
+   `details` 가 이번 변경 목록, `issues` 는 관련 GitHub 이슈 번호입니다.
+3. **새로고침(필요하면)** — 페이지를 조종할 수 있으면 캐시버스터를 붙입니다.
+   ```js
+   location.href = location.pathname + '?v=' + Date.now();   // ?sync=1 등 기존 파라미터는 보존
+   ```
+   🤖 자동 입력·보드 상태는 `localStorage` 에 있어 새로고침해도 유지됩니다.
+4. **확인** — `window.__RTA_BUILD = {current, remote}` 로 내장 버전과 원격 버전을 비교합니다.
+   `current` 가 새 `v` 와 같아지면 반영 완료입니다.
+
+사람이 보는 같은 내용은 헤더의 `🔄 업데이트` 배지를 누르면 열리는 패널입니다(버전·시각·details·이슈 링크·[지금 새로고침]).
+**배포할 때**: `data/changelog.json` 의 `entries` 맨 앞에 새 항목(`v`·`seq`·`built`·`kind`·`summary`·`details`·`issues`)을 넣고 `updatedAt` 을 고칩니다.
+
+### 8.1 추천 카드에 실리는 정보 (v4.46) — `live/out.json`
+
+`recs[]` 각 항목: `rank`·`hero`·`code`·`score`·`winrate`·`sample`·`basis` 에 더해
+
+| 필드 | 뜻 |
+|---|---|
+| `owned` | 내 보유 여부(`false` 면 게임 영웅함에서 안 나올 수 있음) |
+| `search` | 게임 검색창에 넣을 **이름 원형** |
+| `searchShort` | 마지막 어절(짧은 검색어) — `searchAmbiguous:true` 면 다른 영웅과 겹치므로 `search` 로 |
+| `aliases` | 검색 변형(공백 제거·별칭) |
+| `slotFit` | `{share, ownShare, rank, bestSlot, bestShare, n, tot, wrong}` — 이 자리 실전 비중 |
+| `gated` | `true` 면 '이 자리에 쓰지 않는 카드'라 1순위 자격 게이트로 내려간 카드(`scoreBeforeGate` 참고) |
+
+최상위: `ownedTop`(보유 카드 중 최고 순위 — 미보유 1순위 대신 바로 집을 카드), `missingTop`, `gated`.
+`board.uncertain` 은 `live/state.json` 에 `"uncertain":[{"slot":"상대 2픽","note":"인식 불확실"}]` 처럼 넣으면 그대로 되돌아옵니다.

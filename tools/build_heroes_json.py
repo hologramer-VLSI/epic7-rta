@@ -36,6 +36,26 @@ def load_block(html: str, block_id: str):
     return json.loads(m.group(1))
 
 
+def search_info(name: str):
+    """게임 영웅함 검색창 대응 — 이름 원형·공백 제거·마지막 어절(짧은 검색어)·애칭 변형.
+
+    v4.46 : 이슈 #4 "추천 1위가 내 보유/검색에서 안 잡힘" — 자동화가 이름을 그대로 입력했다가
+    못 찾는 경우를 줄이기 위해, 어떤 문자열을 넣으면 되는지 데이터로 같이 내보낸다.
+    """
+    toks = [t for t in str(name).split() if t]
+    short = toks[-1] if toks else str(name)
+    al = [name, "".join(toks)]
+    if len(toks) > 1:
+        al.append(short)
+    if len(toks) > 2:
+        al.append(" ".join(toks[1:]))
+    out = []
+    for a in al:
+        if a and a not in out:
+            out.append(a)
+    return {"search": name, "searchShort": short, "aliases": out}
+
+
 def main() -> None:
     html = SRC.read_text(encoding="utf-8")
     meta = load_block(html, "meta-data")
@@ -43,6 +63,15 @@ def main() -> None:
     bj = ROOT / "build.json"
     if bj.exists():
         build = json.loads(bj.read_text(encoding="utf-8"))
+    # 앱의 DEFAULT_UNOWNED (기본값 기준 보유 여부) — 실제 보유는 live/out.json 의 recs[].owned 가 최신이다
+    m = re.search(r"const DEFAULT_UNOWNED = \[([^\]]*)\]", html)
+    default_unowned = [x.strip().strip("'\"") for x in m.group(1).split(",") if x.strip()] if m else []
+    # 같은 마지막 어절을 쓰는 영웅(나락의 세실리아 / 바니걸 메이드 세실리아 등) — 짧은 검색어가 모호한 카드 표시
+    base_count = {}
+    for row in meta.get("heroes", []):
+        toks = [t for t in str(row[1]).split() if t]
+        if len(toks) > 1:
+            base_count[toks[-1]] = base_count.get(toks[-1], 0) + 1
 
     heroes = []
     by_name = {}
@@ -51,6 +80,9 @@ def main() -> None:
         rarity = row[4] if len(row) > 4 else None
         role = row[5] if len(row) > 5 else ""
         tags = row[6] if len(row) > 6 else ""
+        si = search_info(name)
+        toks = [t for t in str(name).split() if t]
+        amb = len(toks) > 1 and base_count.get(toks[-1], 0) > 1
         h = {
             "code": code,
             "name": name,
@@ -61,6 +93,11 @@ def main() -> None:
             "rarity": rarity,
             "role": role,
             "tags": [t for t in str(tags).split(",") if t],
+            "search": si["search"],
+            "searchShort": si["searchShort"],
+            "aliases": si["aliases"],
+            "searchAmbiguous": amb,
+            "owned": code not in default_unowned,
         }
         heroes.append(h)
         by_name[name] = code
@@ -73,6 +110,8 @@ def main() -> None:
         "count": len(heroes),
         "element": EL,
         "job": JOB,
+        "ownedNote": "owned 는 앱 기본값(DEFAULT_UNOWNED) 기준입니다 — 내 실제 보유는 live/out.json 의 recs[].owned · ownedTop 을 보세요.",
+        "searchNote": "게임 영웅함 검색창에는 search(이름 원형) 또는 searchShort(마지막 어절)를 넣습니다. searchAmbiguous=true 면 searchShort 가 다른 영웅과 겹치므로 이름 원형으로 검색하세요.",
         "heroes": heroes,
         "byName": by_name,
     }

@@ -1,1 +1,1 @@
-{"v":"4.45","seq":6,"built":"2026-12-09T17:02:00+09:00","kind":"logic","notes":"v4.45 외부 입력·읽기 통로 — window.E7(읽기·쓰기) + live/state.json 폴링(seq·ETag·자동입력 토글) + live/out.json 되쓰기(추천·브리핑) + data/heroes.json"}
+{"v": "4.46", "seq": 7, "built": "2026-12-09T17:45:00+09:00", "kind": "logic", "notes": "v4.46 자리 모순 교정(자리 부적합 카드 1순위 금지·이긴 덱 증거 자리 반영) + 추천 카드 owned·search·aliases·slotFit·ownedTop 내보내기 + out.json uncertain + 업데이트 배지 변경 내역 패널(data/changelog.json)"}

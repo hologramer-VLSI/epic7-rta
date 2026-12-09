@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.45 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 패배 보완 요청 루프·업데이트 배지</title>
+<title>에픽세븐 실레나 밴픽 v4.46 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 패배 보완 요청 루프·업데이트 배지</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -718,6 +718,27 @@ button{font-family:inherit}
 .rmStrip .rl button:hover{background:#3a2f0d;color:#fff}
 .rmStrip .rl span{color:#cbb98a}
 .pb.case{color:#bfe9ff;border-color:#1f5b78;background:linear-gradient(135deg,rgba(11,44,58,.9),rgba(6,22,30,.8))}
+/* v4.46 : 게임 영웅함 검색어 칩 — 자동화·사용자가 그대로 입력 */
+.pb.srch{color:#cfe0ff;border-color:#2f4a7c;background:rgba(47,107,255,.10);font-weight:800;letter-spacing:.1px}
+/* v4.46 : 업데이트 변경 내역 패널 (모바일 390×420 에서도 읽히게) */
+.clModal{width:min(620px,100%)}
+.clHead{font-size:12px;line-height:1.5;color:#e9effc;padding-bottom:2px;border-bottom:1px solid var(--line)}
+.clHead b{font-size:13.5px;color:#fff}
+.clEntry{border:1px solid #22345a;border-radius:10px;padding:8px 9px;background:linear-gradient(180deg,rgba(24,38,66,.82),rgba(13,21,37,.92));display:grid;gap:5px;margin-top:7px}
+.clEntry.fresh{border-color:#2f5f8f;background:linear-gradient(180deg,rgba(16,44,72,.9),rgba(10,22,38,.95))}
+.clTop{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:#cfe0ff}
+.clTop b{font-size:13px;color:#fff}
+.clSum{font-size:11.5px;line-height:1.5;color:#e9effc;font-weight:700}
+.clList{margin:0;padding-left:15px;display:grid;gap:3px;font-size:11px;line-height:1.5;color:#c3d2ea}
+.clList li::marker{color:#6f8fc0}
+.clIss{display:flex;gap:6px;flex-wrap:wrap;font-size:10.5px}
+.clIss a{color:#8fc0ff;text-decoration:none;border:1px solid #2b4470;border-radius:5px;padding:0 5px;background:rgba(47,107,255,.10)}
+.clPrev{font-size:10.5px;font-weight:900;color:#7f93b5;margin-top:10px;letter-spacing:.3px}
+@media (max-width:560px){
+  .clEntry{padding:7px 8px}
+  .clSum{font-size:11px}
+  .clList{font-size:10.5px}
+}
 .caseStrip{display:grid;gap:3px;font-size:9.5px;line-height:1.4;color:#bfe8ff;padding:5px 7px;border:1px solid #1f5b78;
   border-radius:8px;background:linear-gradient(90deg,rgba(8,34,45,.85),rgba(6,16,24,.6));margin-top:5px}
 .caseStrip .ch{font-size:9.5px;font-weight:900;color:#7fd4ff}
@@ -1337,7 +1358,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.45</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.46</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -4984,6 +5005,127 @@ function slotRoleFit(code, idx){
   }
   return null;
 }
+/* ══ v4.46 : '그 자리에 실전에서 쓰지 않는 카드' 판정 — 점수·게이트 공용 ══════════
+   이슈 #5(2026-12-09 16:00) : 5픽 화면이 "자리 부적합 — 1픽 전용(79.0%) · 5픽 자리는 1.7% ·
+   이 자리 54위"라고 스스로 적은 카드를 그 자리 1순위(40.3)로 올렸다. 문구와 순위가 모순.
+   원인은 감점 스케일이 아니라 '이긴 덱(case)' 증거가 자리와 무관하게 압축 밖에서 통째로
+   더해지기 때문이다 — 유피네는 어느 상대 조합을 이긴 덱에서나 case +34를 받아
+   자리 부적합 -6을 이기고 모든 자리 1위에 올랐다(이슈 #4 2·3·4·5픽, #5 2·3·4·5픽 실측).
+   → (1) 같은 판정 함수 하나를 쓰고(slotWrong), (2) 그 증거는 '이 자리에서 그 카드가 실제로
+     쓰이는 비중'만큼만 인정하며(caseSlotScale), (3) 1위 자체도 내준다(applyPickGate). */
+function slotWrong(code, idx){
+  if(idx == null || idx < 0 || !code || !H[code]) return null;
+  const po = pickOrderFit(code, idx);
+  if(!po || !po.tot || po.tot < 200) return null;
+  if(po.bestSlot < 0 || idx === po.bestSlot) return null;
+  /* 두 신호는 같은 말이다 — ① 내 등장의 5~6% 미만이 이 자리(사실상 전용 자리 카드)
+     ② 그 카드의 최다 자리가 55% 이상인 전용 카드의 다른 자리. ①이 ②를 포함한다. */
+  const lim = (idx >= 3) ? 0.06 : 0.05;
+  if(po.ownShare > lim) return null;
+  /* 이 자리에서 '드물게' 쓰이는 것과 '거의 안 쓰는' 것은 다르다 — 자리 점유(1위 대비)·순위를 함께 본다.
+     2026-12-09 후픽 3픽 에스텔: 내 등장의 4.9%로 임계선에 닿았지만 이 자리 293판·승률 54.6%로
+     실제 쓰이는 카드다 — 자리 점유 20%(1위 대비)·상위권이면 부적합으로 보지 않는다. */
+  const weakHere = (po.rank == null || po.rank >= 25) || po.share <= 0.10;
+  if(!weakHere) return null;
+  return {po:po, own:po.ownShare, best:po.bestShare, lim:lim, slot:idx};
+}
+/* 이 자리에서 쓰이지 않는 카드의 '이긴 덱' 증거를 그 자리 비중만큼으로 줄인다.
+   이 자리 비중 / 최다 자리 비중 = 그 자리로 옮겨도 증거가 전이되는 비율. */
+function caseSlotScale(code, idx){
+  const sw = slotWrong(code, idx);
+  if(!sw) return 1;
+  const rel = sw.own / Math.max(0.01, sw.best);
+  return Math.max(0.15, Math.min(1, 0.15 + 0.85*rel));
+}
+/* ══ v4.46 : 자동화가 스스로 판단할 수 있는 카드 정보 — 보유·검색어·별칭 ══════
+   이슈 #4 : 추천 1위를 네 번, #7에서 한 번 "내 보유/검색에서 안 잡힘"으로 못 집었다.
+   앱은 392명 전체 풀에서 추천하므로(사용자 지시: 내 보유 풀은 생각하지 말 것) 순위는 그대로 두고,
+   '이 카드가 내 보유인가 / 게임 영웅함 검색창에 무엇을 넣어야 하는가'를 데이터로 내보낸다. */
+var NOOWN = (function(){ try{ return JSON.parse(localStorage.getItem('e7rta.noown') || '{}') || {}; }catch(e){ return {}; } })();
+function heroOwned(code){
+  if(!code || !H[code]) return null;
+  /* 자동화·사용자가 '게임에서 못 집었다'고 알려 온 카드(추천 풀은 건드리지 않는다) */
+  try{ if(NOOWN[code]) return false; }catch(e){}
+  try{ return !isMissing(code); }catch(e){ return null; }
+}
+function markNoOwn(codes){
+  if(!codes) return 0;
+  if(!Array.isArray(codes)) codes = [codes];
+  var n = 0;
+  codes.forEach(function(x){
+    var c = null;
+    try{ c = e7CodeOf(x); }catch(e){ c = null; }
+    if(!c && H[x]) c = x;
+    if(c && H[c] && !NOOWN[c]){ NOOWN[c] = 1; n++; }
+  });
+  try{ localStorage.setItem('e7rta.noown', JSON.stringify(NOOWN)); }catch(e){}
+  return n;
+}
+const _SRCH_CACHE = {};
+function heroSearchInfo(code){
+  if(_SRCH_CACHE[code]) return _SRCH_CACHE[code];
+  const h = H[code]; if(!h) return null;
+  const nm = String(h.name || '');
+  const toks = nm.split(/\s+/).filter(Boolean);
+  const short = toks.length ? toks[toks.length-1] : nm;
+  const al = [nm, nm.replace(/\s+/g,'')];
+  if(toks.length > 1) al.push(short);
+  if(toks.length > 2) al.push(toks.slice(1).join(' '));
+  const seen = {}, aliases = [];
+  al.forEach(function(a){ if(a && !seen[a]){ seen[a] = 1; aliases.push(a); } });
+  /* 마지막 어절이 다른 영웅과 겹치면(예: 나락의 세실리아 / 바니걸 메이드 세실리아) 그대로 알린다 */
+  let hits = [];
+  if(toks.length > 1){
+    hits = LIST.filter(function(x){
+      if(x.code === code) return false;
+      const t = String(x.name || '').split(/\s+/);
+      return t.length > 1 && t[t.length-1] === short;
+    }).map(function(x){ return x.name; });
+  }
+  const info = {search:nm, short:short, aliases:aliases, shortHits:hits, ambiguous:hits.length > 0};
+  _SRCH_CACHE[code] = info;
+  return info;
+}
+function slotFitOf(code, idx){
+  const po = pickOrderFit(code, idx);
+  if(!po) return null;
+  return {share:Math.round(po.share*1000)/10, ownShare:Math.round(po.ownShare*1000)/10,
+          rank:po.rank || null, bestSlot:(po.bestSlot >= 0 ? po.bestSlot+1 : null),
+          bestShare:Math.round(po.bestShare*100)/100, n:po.on, tot:po.tot || 0,
+          wrong:!!slotWrong(code, idx)};
+}
+/* ══ v4.46 : 1순위 자격 게이트 — 문구가 '이 자리에 부적합'이라고 말하는 카드는 1순위에 두지 않는다
+   1위가 자리 부적합이면 '자리 적합 카드 중 최고점' 바로 아래로 내리고, 왜 내렸는지 근거를 남긴다.
+   자리 적합 후보가 하나도 없으면(전 후보 부적합) 아무것도 바꾸지 않는다. */
+function applyPickGate(arr, step){
+  if(!arr || arr.length < 2) return arr;
+  const k = (step && step.t === 'pick') ? step.i : -1;
+  if(k < 0) return arr;
+  const bad = arr.map(function(r){ return !!slotWrong(r.code, k) || !!(r.parts && r.parts.caseUnfit); });
+  if(!bad[0]) return arr;
+  let bestClean = null, altCode = null;
+  for(let i=0;i<arr.length;i++){
+    if(bad[i]) continue;
+    if(!(arr[i].sc > 0)) continue;
+    bestClean = arr[i].sc; altCode = arr[i].code; break;
+  }
+  if(bestClean == null) return arr;
+  let demoted = 0;
+  arr.forEach(function(r, i){
+    if(!bad[i]) return;
+    if(r.sc < bestClean) return;
+    r.scGate = Math.round(r.sc*10)/10;
+    r.sc = Math.round((bestClean - 0.1 - 0.1*demoted)*100)/100;
+    r.gated = true;
+    demoted++;
+    r.why = (r.why || []).concat([{w:9.9, warn:1, gate:1,
+      t:'<b>1순위 자격</b> — '+(r.parts && r.parts.caseUnfit ? '이 상대에게는 이 카드의 \'이긴 덱\' 근거를 쓸 수 없다고 판단해' : '이 자리에 실전에서 쓰지 않는 카드라')+' 1순위에서 내렸습니다 '
+        + '(근거 점수 <b>'+r.scGate.toFixed(1)+'</b> · 자격 있는 1순위 <b>'+esc(H[altCode] ? H[altCode].name : altCode)
+        + '</b> '+Math.round(bestClean*10)/10+')'}]);
+  });
+  arr.sort(function(a,b){ return b.sc - a.sc; });
+  return arr;
+}
 /* ══ v4.40 : 최종 밴 내성 — 밴률이 높은 한 장을 잃어도 4:4가 버티는가 ══════════
    사용자 지적: "내가 1위로 내놓던 것들이 다 밴된다". 앱 stats의 밴률(공식 전적검색과
    1~2%p 내 일치: 디에네 40.5 · 루트비히 35.4 · 리제트 34.8 · 벨리안 32.9)로,
@@ -5638,6 +5780,13 @@ function scorePick(code, opts){
   if(cs){
     const gate = caseGate(code, foe, cs.n, cs);
     let caseV = caseScoreOf(code, cs) * (idx===0 ? 0.9 : 1) * gate.f;
+    /* v4.46 : 이 자리에 실전에서 쓰지 않는 카드면 '이긴 덱' 증거도 그 자리 비중만큼만 인정한다.
+       이슈 #5 5픽(유피네 40.3 1위) · #4 4·5픽: case +34가 자리 부적합 -6을 이기고 모든 자리 1위였다. */
+    const _css = caseSlotScale(code, idx);
+    if(_css < 1){
+      caseV *= _css;
+      P.caseSlot = Math.round(_css*100)/100;
+    }
     /* v4.39 : 느슨한 폴백에서 표본이 얇은 카드의 '이긴 덱' 가산은 상한까지만(12판 이상만). */
     {
       const cap = caseSampleCap(code, cs);
@@ -5659,7 +5808,8 @@ function scorePick(code, opts){
         t:'<b>실전 이긴 덱</b> — <b>'+fn+'</b> 상대를 이긴 '+cs.n+'판 중 <b>'+(cs.cntRaw[code]||0)+'회</b> 선택('
           + Math.round(100*(cs.cntRaw[code]||0)/Math.max(1,cs.n)) + '%)'+lfTxt
           + (cs.n < 6 ? ' <b>· 표본 '+cs.n+'판 — 참고</b>' : '')
-          + (cs.mine.length ? ' · 내 픽 동반 가중' : '')});
+          + (cs.mine.length ? ' · 내 픽 동반 가중' : '')
+          + (P.caseSlot != null ? ' <b>· 이 자리 비중 '+Math.round(P.caseSlot*100)+'%만 반영</b>' : '')});
     } else if(caseV <= -2.5){
       why.push({w:9.0, warn:1, case:1,
         t:'<b>이 상대를 이긴 덱에 없음</b> — <b>'+fn+'</b> 조합을 이긴 실전 '+cs.n+'판에 이 카드는 한 번도 나오지 않았습니다'});
@@ -5947,7 +6097,11 @@ function scorePick(code, opts){
         /* '이 상대를 이긴 과거 덱' 중에는 부활이 살아 있던 판이 섞여 있다 — 그 근거를 깎는다 */
         const caseBefore = P['case'] || 0;
         if(caseBefore > 0){
+          /* v4.46 : 문구가 '그대로 쓸 수 없습니다'라고 말하는데 case 가 +26 으로 남아 1위가 되던 유형
+             (전수 조사 400단계 중 2건) — 감점 계수는 그대로 두고(기존 30%),
+             1순위 자격 게이트에만 함께 걸어 자리·근거 부적합을 같은 규칙으로 다룬다. */
           P['case'] = Math.round(caseBefore * (1 - 0.30*Math.min(1, dep)) * 100) / 100;
+          P.caseUnfit = 1;
           if(caseBefore >= 4) why.push({w:3.2, warn:1, case:1,
             t:'이 상대를 이긴 과거 덱은 <b>부활이 살아 있던 판</b> — 상대 '+esc(H[worst.code].name)+' 부활 봉쇄 앞에서는 그대로 쓸 수 없습니다'});
         }
@@ -6816,8 +6970,35 @@ function computeRecs(){
     arr = candidates({step:step, ignoreMissing:true}).map(h=>scoreOppPick(h.code, step));
   }
   if(kind!=='ban') arr.sort((a,b)=>b.sc-a.sc);
+  /* v4.46 : 1순위 자격 게이트 — '이 자리에 실전에서 쓰지 않는 카드'가 1순위에 남지 않게.
+     (점수 상한이 아니라 순위 자체를 내림 — 문구·경고와 실제 1순위가 어갓나는 유형의 마지막 그리) */
+  if(kind==='pick') arr = applyPickGate(arr, step);
   const rec = {kind:kind, label:ctx.label, step:step, arr:arr, opp:opp,
           prePartner:(kind==='pre' ? myPrePartner(step) : null)};
+  /* v4.46 : 바깥 자동화(클로드 코드)가 바로 쓸 수 있게 카드별 정보를 붙인다 —
+     owned(보유)·search(게임 검색어 원형)·aliases(검색 변형)·slotFit(그 자리 실전 비중).
+     순위 체계는 그대로 — 미보유라서 뒤로 밀거나 추천에서 빼지 않는다(전체 풀 추천 유지). */
+  if(kind==='pick' && step && step.t==='pick'){
+    arr.forEach(function(r){
+      r.owned = heroOwned(r.code);
+      const si = heroSearchInfo(r.code);
+      if(si){ r.search = si.search; r.searchShort = si.short; r.aliases = si.aliases;
+              r.searchAmbiguous = si.ambiguous; r.searchHits = si.shortHits; }
+      r.slotFit = slotFitOf(r.code, step.i);
+    });
+    for(let i=0;i<arr.length;i++){
+      if(arr[i].owned){ rec.ownedTop = {rank:i+1, code:arr[i].code, hero:H[arr[i].code] ? H[arr[i].code].name : arr[i].code,
+                               score:Math.round(arr[i].sc*10)/10}; break; }
+    }
+    rec.missingTop = (rec.ownedTop && rec.ownedTop.rank > 1) ? arr.slice(0, rec.ownedTop.rank-1).map(function(r){
+      return {rank:arr.indexOf(r)+1, code:r.code, hero:H[r.code] ? H[r.code].name : r.code,
+              score:Math.round(r.sc*10)/10, search:(r.searchShort || (H[r.code] ? H[r.code].name : ''))};
+    }) : [];
+    rec.gated = arr.filter(function(r){ return r.gated; }).map(function(r){
+      return {rank:arr.indexOf(r)+1, code:r.code, hero:H[r.code] ? H[r.code].name : r.code,
+              score:Math.round(r.sc*10)/10, scoreBeforeGate:r.scGate};
+    });
+  }
   /* v4.40 : 플랜 B — 1순위 카드의 밴률이 높으면, 그 카드가 최종 밴으로 잘렸을 때
      같은 축을 맡을 대안 1장을 함께 보여준다(사용자: "1위로 내놓던 것들이 다 밴된다"). */
   if(kind==='pick' && arr.length){
@@ -7803,6 +7984,11 @@ function recCard(r, idx, rec){
         }
         if(myTurn){
           const pb=playerBadge(h.code); if(pb) tg.push(pb);
+          /* v4.46 : 자동화·사용자가 바로 집을 수 있게 — 보유 여부와 게임 영웅함 검색어 */
+          if(r.owned === false) tg.push('<span class="pb bad" title="내 보유 목록에 없습니다 — 게임 영웅함에서 검색해도 나오지 않을 수 있습니다. 대신 보유 1순위를 보세요">🚫 미보유</span>');
+          if(r.searchShort && (idx < 3 || r.owned === false)){
+            tg.push('<span class="pb srch" title="게임 영웅함 검색어: '+esc((r.aliases||[]).join(' / '))+(r.searchAmbiguous?(' — \''+esc(r.searchShort)+'\'는 '+esc((r.searchHits||[]).slice(0,2).join('·'))+'와 겹칩니다. 원래 이름으로 검색'):'')+'">🔎 '+esc(r.searchShort)+(r.searchAmbiguous?' ⚠':'')+'</span>');
+          }
           /* v4.23 : 데이터에 없는 조합 — 수치·스킬 기준으로 판단 중임을 표시 */
           if(r.thin>=0.60) tg.push('<span class="pb skthin">📐 유사 판 부족 → 스킬·수치 기준</span>');
           if(r.needFire) tg.push('<span class="pb warn">🔥 딜러 확보 필수</span>');
@@ -11815,7 +12001,7 @@ async function ghApi(method, path, pat, body){
 function logPayload(){
   const nm = c => (c && H[c]) ? H[c].name : null;
   const out = {
-    version: 'v4.45',
+    version: 'v4.46',
     savedAt: new Date().toISOString(),
     mode: S.first==='me' ? '선픽' : '후픽',
     vlsiPersonal: !!fitOn(),
@@ -12090,6 +12276,11 @@ function e7State(){
     bans: {my:e7Pair(S.myBan), opp:e7Pair(S.oppBan), noOppBan:!!S.noOppBan},
     myPicks: S.my.map(e7Pair),
     oppPicks: S.opp.map(e7Pair),
+    /* v4.46 : 바깥 자동화가 '이 칸 인식 불확실'을 알려 올 수 있다(live/state.json 의 uncertain).
+       앱은 그것을 로그·out.json 에 그대로 되돌려 남긴다 — 이슈 #4 "상대 픽 인식 불확실 2건". */
+    uncertain: (E7S.lastInput && Array.isArray(E7S.lastInput.uncertain)) ? E7S.lastInput.uncertain.slice(0, 10) : [],
+    note: (E7S.lastInput && E7S.lastInput.note) ? String(E7S.lastInput.note).slice(0, 400) : '',
+    unowned: (function(){ try{ return Object.keys(NOOWN).map(function(c){ return H[c] ? H[c].name : c; }).slice(0, 60); }catch(e){ return []; } })(),
     seq: E7S.seq,
     updatedAt: E7S.at,
     sync: {on:!!E7S.on, active:e7Active(), hasToken:e7HasToken(), repo:E7S.repo,
@@ -12228,6 +12419,9 @@ function e7Commit(obj, strict){
     S.noOppBan = (noOppBan && !oppBan);
     ACTIVE = null; e7CloseHist();
     try{ save(); }catch(e){}
+    /* v4.46 : 자동화가 '이 카드는 내가 못 집었다(미보유·검색 불일치)'를 알려 오면 학습한다
+       — 추천 순위는 건드리지 않고 owned/ownedTop 으로만 반영한다. */
+    try{ if(Array.isArray(obj.unowned) && obj.unowned.length) markNoOwn(obj.unowned); }catch(e){}
     renderAll();
   } finally { window.__E7_PROG = false; }
   return bad.length ? {ok:true, warnings:bad, state:e7State()} : {ok:true, state:e7State()};
@@ -12389,10 +12583,23 @@ function e7OutPayload(){
       out.recCount = rec.arr.length;
       out.recs = rec.arr.slice(0,5).map(function(x,j){
         var st = e7CardStat(x.code);
-        return {rank:j+1, hero:(H[x.code] ? H[x.code].name : String(x.code)), code:x.code,
+        var o = {rank:j+1, hero:(H[x.code] ? H[x.code].name : String(x.code)), code:x.code,
                 score:Math.round(x.sc*10)/10, winrate:st.wr, sample:st.n,
                 basis: e7Plain(x.basis || e7WhyLine(x))};
+        /* v4.46 : 자동화가 스스로 판단할 정보 — 보유·검색어·자리 적합 */
+        if(x.owned !== undefined && x.owned !== null) o.owned = !!x.owned;
+        if(x.search) o.search = x.search;
+        if(x.searchShort) o.searchShort = x.searchShort;
+        if(x.aliases) o.aliases = x.aliases;
+        if(x.searchAmbiguous !== undefined) o.searchAmbiguous = !!x.searchAmbiguous;
+        if(x.searchHits && x.searchHits.length) o.searchHits = x.searchHits;
+        if(x.slotFit) o.slotFit = x.slotFit;
+        if(x.gated){ o.gated = true; o.scoreBeforeGate = x.scGate; }
+        return o;
       });
+      if(rec.ownedTop) out.ownedTop = rec.ownedTop;
+      if(rec.missingTop && rec.missingTop.length) out.missingTop = rec.missingTop;
+      if(rec.gated && rec.gated.length) out.gated = rec.gated;
     }
   }catch(e){}
   try{
@@ -12611,6 +12818,10 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
     fzDep:fzDep, fzDepTable:fzDepTable, fzVs1148:fzVs1148, fzWeak1148:fzWeak1148, mergedShare:mergedShare,
     get DDP(){return DDP;}, ddOf:ddOf, get CTR_REAL(){return {minN:CTR_REAL_MIN_N, full:CTR_REAL_FULL, zero:CTR_REAL_ZERO};},
     dataEvidence:dataEvidence, theoryCap:theoryCap, slotRoleFit:slotRoleFit, banResilience:banResilience, planBOf:planBOf, THEO_K:THEO_K, THEO_N_FULL:THEO_N_FULL,
+    /* v4.46 검증용 노출 — 자리 부적합 판정·자리 게이트·보유/검색 정보·out.json 빌더 */
+    slotWrong:slotWrong, caseSlotScale:caseSlotScale, applyPickGate:applyPickGate,
+    heroOwned:heroOwned, heroSearchInfo:heroSearchInfo, slotFitOf:slotFitOf, markNoOwn:markNoOwn, get NOOWN(){return NOOWN;},
+    e7OutPayload:(typeof e7OutPayload==='function'?e7OutPayload:null), computeRecs:computeRecs,
     /* v4.41 검증용 노출 — 화력 등급 단일화·5픽 최종 밴 이후 4:4·부활 봉쇄 */
     fireGrade:fireGrade, fireComp:fireComp, FIRE_TARGET:FIRE_TARGET,
     postBanEstOf:postBanEstOf, blendPostBan:blendPostBan, roleShort:roleShort, roleLabel:roleLabel};
@@ -12633,7 +12844,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.45';
+var APP_VERSION = '4.46';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
@@ -13110,6 +13321,113 @@ function checkBuild(){
   }
 }
 
+/* ═══════════ D) v4.46 : 이번에 뭐가 바뀌었는지 — 🔄 배지를 누르면 열리는 패널 ═══════════
+   사용자 요청(2026-12-09) : "업데이트 누르면 지금 네가 반영한 걸 알 수 있도록 해놨니?"
+   · data/changelog.json (버전별 summary·details·issues) 을 읽어 배지 패널에 보여준다.
+   · 같은 내용을 바깥 자동화도 읽는다 — build.json(seq) → data/changelog.json → 필요하면 ?v=<seq> 로 새로고침.
+   · ?sync=1·🤖 자동 입력은 새로고침 후에도 유지된다(localStorage). URL의 나머지 파라미터도 보존한다. */
+var CL = {state:'idle', data:null, err:null, at:null};
+var CL_PATH = 'data/changelog.json';
+function clVer(v){ return v == null ? '' : String(v); }
+function loadChangelog(force){
+  if(!force && CL.state === 'ready') return Promise.resolve(CL.data);
+  CL.state = 'loading';
+  return fetch('./' + CL_PATH + '?_=' + Date.now(), {cache:'no-store'})
+    .then(function(res){ if(!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    .then(function(j){
+      CL.data = j || null; CL.err = null; CL.state = 'ready';
+      CL.at = (j && j.updatedAt) ? j.updatedAt : null;
+      return CL.data;
+    })
+    ['catch'](function(e){
+      CL.state = 'error'; CL.err = String((e && e.message) || e); CL.data = null;
+      return null;
+    });
+}
+function clEntries(){
+  var j = CL.data;
+  if(!j || !Array.isArray(j.entries)) return [];
+  return j.entries.slice();
+}
+function clFind(v){
+  var list = clEntries();
+  for(var i=0;i<list.length;i++){ if(clVer(list[i].v) === clVer(v)) return list[i]; }
+  return null;
+}
+function clReloadURL(){
+  try{
+    var sp = new URLSearchParams(location.search);
+    sp['delete']('v');
+    sp.set('v', String(Date.now()));
+    return location.pathname + '?' + sp.toString();
+  }catch(e){ return location.pathname + '?v=' + Date.now(); }
+}
+function clEntryHTML(e, fresh){
+  if(!e) return '';
+  var det = Array.isArray(e.details) ? e.details : [];
+  var iss = Array.isArray(e.issues) ? e.issues : [];
+  var h = '<div class="clEntry' + (fresh ? ' fresh' : '') + '">';
+  h += '<div class="clTop"><b>v' + esc(clVer(e.v)) + '</b>'
+     + (e.built ? '<span class="sub">' + esc(String(e.built).replace('T', ' ').replace(/\+09:00$/, '')) + '</span>' : '')
+     + (e.kind === 'data' ? '<span class="pb mid">데이터</span>' : '<span class="pb warn">로직</span>')
+     + (fresh ? '<span class="pb good">지금 새 버전</span>' : '') + '</div>';
+  if(e.summary) h += '<div class="clSum">' + esc(e.summary) + '</div>';
+  if(det.length){
+    h += '<ul class="clList">' + det.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  }
+  if(iss.length){
+    h += '<div class="clIss">' + iss.map(function(n){
+      var num = (typeof n === 'object' && n) ? n.number : n;
+      var url = (typeof n === 'object' && n && n.url) ? n.url
+              : 'https://github.com/hologramer-VLSI/epic7-rta/issues/' + num;
+      return '<a href="' + esc(url) + '" target="_blank" rel="noopener">#' + esc(String(num)) + '</a>';
+    }).join(' ') + '</div>';
+  }
+  return h + '</div>';
+}
+function renderChangelogPanel(){
+  var head = document.getElementById('clHead'), list = document.getElementById('clList');
+  if(!head || !list) return;
+  var remote = (window.__RTA_BUILD && window.__RTA_BUILD.remote) ? window.__RTA_BUILD.remote : null;
+  var rv = remote && remote.v != null ? String(remote.v) : null;
+  var cur = APP_VERSION;
+  var target = (rv && rv !== cur) ? rv : cur;
+  if(CL.state === 'loading' || CL.state === 'idle'){
+    head.innerHTML = '<b>v' + esc(target) + '</b> <span class="sub">변경 내역을 불러오는 중…</span>';
+    list.innerHTML = '';
+    return;
+  }
+  if(CL.state === 'error'){
+    head.innerHTML = '<b>v' + esc(target) + '</b> <span class="sub">변경 내역을 읽지 못했습니다 (' + esc(CL.err || '') + ')</span>';
+    list.innerHTML = '<div class="sub" style="font-size:11px">' + esc(CL_PATH) + ' 를 열 수 없을 때도 새로고침은 그대로 됩니다.</div>';
+    return;
+  }
+  var list0 = clEntries();
+  var fresh = clFind(target);
+  head.innerHTML = '<b>v' + esc(target) + '</b>'
+    + (fresh && fresh.built ? ' <span class="sub">' + esc(String(fresh.built).replace('T', ' ').replace(/\+09:00$/, '')) + '</span>' : '')
+    + ' <span class="sub">— ' + (rv && rv !== cur ? ('지금 쓰고 있는 v' + esc(cur) + ' → 새 v' + esc(rv)) : ('지금 쓰고 있는 v' + esc(cur) + ' (최신)')) + '</span>';
+  var html = '';
+  if(fresh) html += clEntryHTML(fresh, true);
+  else html += '<div class="sub" style="font-size:11px">v' + esc(target) + ' 내역이 ' + esc(CL_PATH) + ' 에 아직 없습니다 — build.json 의 notes 를 보세요.</div>';
+  var rest = list0.filter(function(e){ return clVer(e.v) !== clVer(target); }).slice(0, 5);
+  if(rest.length){
+    html += '<div class="clPrev">이전 버전</div>' + rest.map(function(e){ return clEntryHTML(e, false); }).join('');
+  }
+  list.innerHTML = html;
+}
+function openChangelog(){
+  var ov = document.getElementById('clOv');
+  if(!ov) return;
+  ov.classList.add('show');
+  renderChangelogPanel();
+  loadChangelog(false).then(function(){ renderChangelogPanel(); });
+}
+function closeChangelog(){
+  var ov = document.getElementById('clOv');
+  if(ov) ov.classList.remove('show');
+}
+
 /* ═══════════ 패널 · 배지 UI (기존 마크업은 그대로, 새 요소만 붙인다) ═══════════ */
 function mkNode(html){
   var d = document.createElement('div');
@@ -13246,11 +13564,28 @@ function buildUI(){
   if(sendEl) sendEl.addEventListener('click', doSend);
   var copyEl = document.getElementById('trCopy');
   if(copyEl) copyEl.addEventListener('click', doCopy);
-  var ub = document.getElementById('updBadge');
-  if(ub) ub.addEventListener('click', function(){
-    try{ location.href = location.pathname + '?v=' + Date.now(); }
+  /* v4.46 : 🔄 배지 = 이번에 뭐가 바뀌었는지 패널 → [지금 새로고침] */
+  var clOv = mkNode(
+    '<div class="overlay" id="clOv">'
+    + '<div class="modal clModal">'
+    + '<h3>🔄 업데이트 <span class="sub" style="font-weight:600">— 이번에 바뀐 것</span></h3>'
+    + '<div class="body"><div class="clHead" id="clHead"></div><div id="clList"></div></div>'
+    + '<div class="foot clFoot">'
+    + '<button class="btn pri" id="clGo">지금 새로고침</button>'
+    + '<button class="btn ghost" id="clClose">닫기</button>'
+    + '<div class="sub" id="clHint" style="flex:1 1 100%;font-size:10.5px">새로고침해도 🤖 자동 입력·보드 상태는 그대로 유지됩니다.</div>'
+    + '</div></div></div>');
+  document.body.appendChild(clOv);
+  clOv.addEventListener('click', function(e){ if(e.target === clOv) closeChangelog(); });
+  var clGo = document.getElementById('clGo');
+  if(clGo) clGo.addEventListener('click', function(){
+    try{ location.href = clReloadURL(); }
     catch(e){ try{ location.reload(); }catch(e2){} }
   });
+  var clClose = document.getElementById('clClose');
+  if(clClose) clClose.addEventListener('click', closeChangelog);
+  var ub = document.getElementById('updBadge');
+  if(ub) ub.addEventListener('click', function(){ openChangelog(); });
   renderPanel();
 }
 
@@ -13305,3 +13640,4 @@ window.__RTA_TRACE = {
 <!-- build: v4.38 2026-12-05 (v4.38: 2026-12-05 01:25 선픽 판 교정 — ① 프리밴 가용률(pbAvail): 상대가 거의 매 판 프리밴하는 카드(리제트 후픽 팀 84.7%)는 등장·픽 횟수가 구조적으로 깎여 픽률·픽순서 점수에서 손해를 봤다(리제트 1픽 점유 7.2% vs 천칭 23.9% → 1픽 12.5점 역전). 살아 있을 확률 (1-선픽 팀 프리밴율)x(1-후픽 팀 프리밴율)로 픽률·자리 점유를 되돌리고(0.10 하한), 프리밴 해제 가치는 양 팀 중 높은 프리밴율로 계산. ② 카운터 실전 게이트(ctrRealScale): 카운터 표에 적혀 있어도 실전 맞대결 48% 미만(120판 이상)이면 가산을 그만큼만 — 메이린은 유피네 35.0%(277판)·리제트 44.8%(531판)인데 1순위 카운터로 +6.5·+3.8을 받았다. ③ 이긴 덱 근거 게이트(caseGate 확장): 이 상대 조합에 실제로 지고 있으면(42% 미만 0.40·46% 미만 0.62·48.5% 미만 0.84) 8판 표본 빈도를 근거로 쓰지 않는다(카웨릭 40.6%). ④ 최종 밴에 '내 픽 다수 열세'(teamWideWeak) 축 추가 — 내 픽 2명 이상이 45% 이하로 열세인 카드를 밴 우선순위로. 기록 저장 버전 표기도 v4.38로 정리.)-->
 <!-- build: v4.36 2026-12-04 (v4.36: 파도의 균열 엘비라(c2148) 상성·카운터 보완 — 28,225판 실측에서 실제 열세(45.5% 이하: 레노아 34.3·도미니엘 36.2·루트비히 38.6·슈니엘 40.5·카웨릭 41.7·빈트레드 42.9·바사르 43.3·리디카 43.5·로앤나 44.1·하루 44.1·지오 44.2·벨로나 44.7·아룬카 44.9·루엘 45.0·율하 45.3)와 강세(52% 이상: 천칭의 주인 59.5·리제트 57.1·이세리아 56.2·콜리 56.2·모로 55.9·페이라 55.8·릴리아스 55.0·디에네 54.2·태유 53.8)를 추천에 반영. ctrOff(c2148)에 잘못 들어 있던 율하·아룬카·지오·에스텔 삭제 → 강세 3장(c6005·c2186·c2024)으로 교체하고, 공식 하드 카운터가 실전 45.5% 이하로 뒤집히면 하드 카운터로 치지 않는 전수 게이트 추가(전체 392명 감사 44쌍 → 120판 이상 31쌍 제외, 200판+ 24쌍). 조합 상성(compMatchup)에 엘비라 전용 축(열세 카드 1명 -1.1 / 2명 -2.7 / 3명 -3.4) + 최종 밴 우선도(내 열세 2명 이상) + 3초 브리핑 ‘주의·금기’와 🎮 따라하기에 1스 2턴 봉인·뒤틀린 일격(공포)·패시브 관통·정화 우선·투지 봉인(c1148과 혼동 금지) 표시. 이전 v4.35: 월간 공식 통계표 의존 제거 — 매일 23시 갱신되는 recent-db(RMDB)+match-db(MDB) 28,225판에서 모든 영웅의 픽률·승률·표본을 그 자리에서 집계(DST)해 value·1~5픽 추천·카드 표시에 반영. 신캐 바니걸 메이드 세실리아(c5002)는 공식 표 [0,50,0,999]였지만 실전 854픽·승률 51.9%·최근 픽률 4.86%로 정상 반영. 공식 표는 두 표에 표본이 전혀 없는 카드의 폴백만. 이전 v4.34: 상대 패시브 회피 — 달토끼 도미니엘(c6037)처럼 적의 추가 턴에 반응하는 패시브 앞에서 오프닝 추가턴 스킬(심미르 2스)을 빼고 은신·보호막(3스)부터, 🎮 바로 따라 하기 ③ 스킬 순서·봉인 신설(추가 턴·비공격·추가타/반격 세 축을 392명 전수 판정, 해당 시만 표시), 3초 브리핑 행 구성 불변. 이전 v4.33: 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 이전 v4.32: 조합 단위 치명 상성(전수 판정·28,225판 실측) + 상대가 앞으로 낼 카운터 각(노출 리스크) + MU↔실전 맞대결 교정(MU 원값 MAE 8.02→2.89%p) + 표시 승률 상단 과장 완화(70.8%→60.9%) + 최종 밴을 조합을 막는 카드(화영·헤카테) 우선 + MDB 19,438판 + RMDB 8,787판 조회 시점 합산(승리 팀 기준 유지, 이긴 조합 근거 최대 +22%). 이전 v4.31: 공식 하드 카운터(ctrOff) 가중 교정 — 병합 5~7번째로 밀려 -2.31만 깎이던 것을 1순위(가중 1.0, -5.5/+6.5)로 전수 교정. 이전 v4.30: 이바나 불사 해제 × 불사 의존 하드 감점 + 천칭의 주인 전열(제물) 최우선. 이전 v4.29: 개전·쿨밀·소멸 정정. 이전 v4.28: 장비 24세트·아티팩트 294종 전수 학습.)-->
 <!-- build: v4.45 2026-12-09 (v4.45: 🔌 외부 입력·읽기 통로 — 클릭 없이 양방향. ① window.E7: 같은 탭에서 상태를 읽고(getState) 쓰는(setPick·clearPick·setPreban·setBan·reset·applyState·onChange·heroes) 창구. 쓰기는 기존 UI 경로(snapshot→slotSet→save→renderAll)를 그대로 타서 보드·초상화·배지·추천이 손으로 누른 것과 같게 갱신된다. 영웅은 코드(c2181)와 이름(노토스) 둘 다 받고, 못 찾으면 {ok:false,error}로 상태를 바꾸지 않는다. ② live/state.json: 비공개 로그 저장소의 파일을 화면이 보일 때만 3초마다 ETag로 확인해 seq가 커졌을 때만 적용(되돌림 방지). 토글 🤖 자동 입력/?sync=1, localStorage 기억. 토큰이 없으면 조용히 꺼지고 '토큰 필요'만 안내. 적용되면 헤더에 '🤖 클로드 코드 입력 반영 HH:MM:SS' 배지. ③ live/out.json 되쓰기: 적용한 상태로 앱이 계산한 이 단계 추천 1~5순위(점수·근거·표본·승률)+3초 브리핑을 1.5초 디바운스로 1회 PUT → 클로드 코드가 페이지를 열지 않고 결과를 읽는다. ④ 수동 조작(save 경로) 시 자동 입력 자동 해제 + 한 줄 안내. ⑤ data/heroes.json(code·이름·속성·역할) 생성 스크립트(tools/build_heroes_json.py). 인게임 자동 조작·매크로 없음. 데이터 블록 16종 무손상.) -->
+<!-- build: v4.46 2026-12-09 (v4.46: 2026-12-09 15:48~16:16 패배 4판(이슈 #4~#7) 일괄 진단 — ① 자리 모순 교정(이슈 #5): 화면이 "자리 부적합 — 1픽 전용(79.0%) · 5픽 자리는 1.7% · 이 자리 54위"라고 스스로 적은 카드를 그 자리 1순위(40.3)로 올렸다. 원인은 감점 폭이 아니라 '이긴 덱'(case, 최대 +34·압축 밖)이 자리와 무관하게 통째로 더해져 자리 감점(-2.6~-6)을 이기던 스케일 불균형이다 — 유피네가 #4 2·3·4·5픽, #5 2·3·4·5픽에서 같은 이유로 1위였다. slotWrong() 하나로 판정을 통일하고, 그 자리에서 쓰이지 않는 카드는 '이 자리 비중/최다 자리 비중'만큼만 이긴 덱 증거를 인정(caseSlotScale)하며, 그래도 1위가 되면 1순위 자격 게이트(applyPickGate)가 자리 적합 후보 바로 아래로 내리고 근거 점수와 이유를 남긴다. 전수 조사: 경고 문구 41곳을 훑어 '문구는 위험/부적합인데 점수·순위에 반영되지 않는 유형'을 자리 계열로 특정(자리 부적합·다른 자리 전용), 나머지 경고는 이미 감점 축(anti -6.4·weak·comp·exp2·bres 등)에 들어 있음을 확인. ② 이슈 #4 "보유/검색에서 안 잡힘": 추천 카드에 owned(보유)·search(이름 원형)·searchShort(마지막 어절)·aliases(공백 제거·별칭)·slotFit(그 자리 실전 비중)를 붙이고 화면에 '🚫 미보유'·'🔎 검색어' 칩, live/out.json에 ownedTop(보유 카드 중 최고 순위)·missingTop·gated를 실었다 — 추천 순위 자체는 그대로(전체 풀 추천 유지). ③ live/out.json: recs[] 확장 + state/board에 자동화가 알려 온 uncertain(인식 불확실)을 되돌려 남긴다(이슈 #4 상대 픽 인식 불확실). ④ 🔄 업데이트 배지를 누르면 data/changelog.json 기반 '이번에 바뀐 것' 패널(버전·시각·details·관련 이슈 링크·[지금 새로고침]·닫기)이 열린다 — 모바일 390×420 대응, 새로고침 URL은 기존 파라미터(?sync=1)를 보존하고 ?v=캐시버스터를 붙인다. 인게임 자동 조작·매크로 없음. 데이터 블록 16종 무손상.) -->

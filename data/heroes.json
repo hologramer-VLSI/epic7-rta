@@ -1,7 +1,7 @@
 {
- "v": "4.45",
- "appVersion": "4.45",
- "generatedAt": "2026-12-09T16:56:38+09:00",
+ "v": "4.46",
+ "appVersion": "4.46",
+ "generatedAt": "2026-12-09T17:17:41+09:00",
  "source": "index.html#meta-data",
  "count": 392,
  "element": {
@@ -19,6 +19,8 @@
   "mage": "마법사",
   "manauser": "정령사"
  },
+ "ownedNote": "owned 는 앱 기본값(DEFAULT_UNOWNED) 기준입니다 — 내 실제 보유는 live/out.json 의 recs[].owned · ownedTop 을 보세요.",
+ "searchNote": "게임 영웅함 검색창에는 search(이름 원형) 또는 searchShort(마지막 어절)를 넣습니다. searchAmbiguous=true 면 searchShort 가 다른 영웅과 겹치므로 이름 원형으로 검색하세요.",
  "heroes": [
   {
    "code": "c1183",
@@ -32,7 +34,14 @@
    "tags": [
     "tank",
     "support"
-   ]
+   ],
+   "search": "에스텔",
+   "searchShort": "에스텔",
+   "aliases": [
+    "에스텔"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2131",
@@ -47,7 +56,16 @@
     "heal",
     "support",
     "speed"
-   ]
+   ],
+   "search": "보건교사 율하",
+   "searchShort": "율하",
+   "aliases": [
+    "보건교사 율하",
+    "보건교사율하",
+    "율하"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2007",
@@ -61,7 +79,16 @@
    "tags": [
     "nuker",
     "speed"
-   ]
+   ],
+   "search": "집행관 빌트레드",
+   "searchShort": "빌트레드",
+   "aliases": [
+    "집행관 빌트레드",
+    "집행관빌트레드",
+    "빌트레드"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c6005",
@@ -75,7 +102,16 @@
    "tags": [
     "support",
     "control"
-   ]
+   ],
+   "search": "천칭의 주인",
+   "searchShort": "주인",
+   "aliases": [
+    "천칭의 주인",
+    "천칭의주인",
+    "주인"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2124",
@@ -89,7 +125,16 @@
    "tags": [
     "bruiser",
     "tank"
-   ]
+   ],
+   "search": "조장 아룬카",
+   "searchShort": "아룬카",
+   "aliases": [
+    "조장 아룬카",
+    "조장아룬카",
+    "아룬카"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2185",
@@ -102,7 +147,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "리안나 루시엘라",
+   "searchShort": "루시엘라",
+   "aliases": [
+    "리안나 루시엘라",
+    "리안나루시엘라",
+    "루시엘라"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5154",
@@ -116,7 +170,16 @@
    "tags": [
     "heal",
     "support"
-   ]
+   ],
+   "search": "조향사 비브리스",
+   "searchShort": "비브리스",
+   "aliases": [
+    "조향사 비브리스",
+    "조향사비브리스",
+    "비브리스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5147",
@@ -130,7 +193,17 @@
    "tags": [
     "control",
     "nuker"
-   ]
+   ],
+   "search": "심해의 눈 후미르",
+   "searchShort": "후미르",
+   "aliases": [
+    "심해의 눈 후미르",
+    "심해의눈후미르",
+    "후미르",
+    "눈 후미르"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1192",
@@ -144,7 +217,14 @@
    "tags": [
     "bruiser",
     "protect"
-   ]
+   ],
+   "search": "하루",
+   "searchShort": "하루",
+   "aliases": [
+    "하루"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1133",
@@ -158,7 +238,14 @@
    "tags": [
     "opener",
     "nuker"
-   ]
+   ],
+   "search": "지오",
+   "searchShort": "지오",
+   "aliases": [
+    "지오"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5069",
@@ -172,7 +259,17 @@
    "tags": [
     "opener",
     "speed"
-   ]
+   ],
+   "search": "여명의 서곡 루트비히",
+   "searchShort": "루트비히",
+   "aliases": [
+    "여명의 서곡 루트비히",
+    "여명의서곡루트비히",
+    "루트비히",
+    "서곡 루트비히"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2076",
@@ -185,7 +282,17 @@
    "role": "마법 누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "어둠의 목자 디에네",
+   "searchShort": "디에네",
+   "aliases": [
+    "어둠의 목자 디에네",
+    "어둠의목자디에네",
+    "디에네",
+    "목자 디에네"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2001",
@@ -199,7 +306,16 @@
    "tags": [
     "bruiser",
     "tank"
-   ]
+   ],
+   "search": "기원의 라스",
+   "searchShort": "라스",
+   "aliases": [
+    "기원의 라스",
+    "기원의라스",
+    "라스"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1176",
@@ -213,7 +329,14 @@
    "tags": [
     "counter",
     "bruiser"
-   ]
+   ],
+   "search": "설화",
+   "searchShort": "설화",
+   "aliases": [
+    "설화"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2071",
@@ -226,7 +349,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "일편고월 벨로나",
+   "searchShort": "벨로나",
+   "aliases": [
+    "일편고월 벨로나",
+    "일편고월벨로나",
+    "벨로나"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1168",
@@ -240,7 +372,14 @@
    "tags": [
     "opener",
     "speed"
-   ]
+   ],
+   "search": "리나크",
+   "searchShort": "리나크",
+   "aliases": [
+    "리나크"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1153",
@@ -254,7 +393,14 @@
    "tags": [
     "nuker",
     "control"
-   ]
+   ],
+   "search": "하르세티",
+   "searchShort": "하르세티",
+   "aliases": [
+    "하르세티"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2186",
@@ -268,7 +414,14 @@
    "tags": [
     "support",
     "revive"
-   ]
+   ],
+   "search": "리제트",
+   "searchShort": "리제트",
+   "aliases": [
+    "리제트"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1117",
@@ -282,7 +435,14 @@
    "tags": [
     "counter",
     "tank"
-   ]
+   ],
+   "search": "벨리안",
+   "searchShort": "벨리안",
+   "aliases": [
+    "벨리안"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c6037",
@@ -296,7 +456,16 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "달토끼 도미니엘",
+   "searchShort": "도미니엘",
+   "aliases": [
+    "달토끼 도미니엘",
+    "달토끼도미니엘",
+    "도미니엘"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2148",
@@ -309,7 +478,17 @@
    "role": "마법 누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "파도의 균열 엘비라",
+   "searchShort": "엘비라",
+   "aliases": [
+    "파도의 균열 엘비라",
+    "파도의균열엘비라",
+    "엘비라",
+    "균열 엘비라"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1178",
@@ -322,7 +501,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "헤카테",
+   "searchShort": "헤카테",
+   "aliases": [
+    "헤카테"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1172",
@@ -335,7 +521,14 @@
    "role": "마법 누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "프리렌",
+   "searchShort": "프리렌",
+   "aliases": [
+    "프리렌"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2181",
@@ -349,7 +542,14 @@
    "tags": [
     "tank",
     "support"
-   ]
+   ],
+   "search": "노토스",
+   "searchShort": "노토스",
+   "aliases": [
+    "노토스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c6024",
@@ -362,7 +562,17 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "보검의 군주 이세리아",
+   "searchShort": "이세리아",
+   "aliases": [
+    "보검의 군주 이세리아",
+    "보검의군주이세리아",
+    "이세리아",
+    "군주 이세리아"
+   ],
+   "searchAmbiguous": true,
+   "owned": false
   },
   {
    "code": "c2066",
@@ -375,7 +585,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "신월의 루나",
+   "searchShort": "루나",
+   "aliases": [
+    "신월의 루나",
+    "신월의루나",
+    "루나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1060",
@@ -389,7 +608,14 @@
    "tags": [
     "support",
     "protect"
-   ]
+   ],
+   "search": "슈니엘",
+   "searchShort": "슈니엘",
+   "aliases": [
+    "슈니엘"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1193",
@@ -402,7 +628,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "레노아",
+   "searchShort": "레노아",
+   "aliases": [
+    "레노아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2079",
@@ -416,7 +649,16 @@
    "tags": [
     "counter",
     "bruiser"
-   ]
+   ],
+   "search": "사자왕 체르미아",
+   "searchShort": "체르미아",
+   "aliases": [
+    "사자왕 체르미아",
+    "사자왕체르미아",
+    "체르미아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1073",
@@ -430,7 +672,14 @@
    "tags": [
     "opener",
     "nuker"
-   ]
+   ],
+   "search": "카웨릭",
+   "searchShort": "카웨릭",
+   "aliases": [
+    "카웨릭"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5033",
@@ -444,7 +693,16 @@
    "tags": [
     "opener",
     "control"
-   ]
+   ],
+   "search": "전술형 콜리",
+   "searchShort": "콜리",
+   "aliases": [
+    "전술형 콜리",
+    "전술형콜리",
+    "콜리"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2024",
@@ -457,7 +715,17 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "잿빛 숲의 이세리아",
+   "searchShort": "이세리아",
+   "aliases": [
+    "잿빛 숲의 이세리아",
+    "잿빛숲의이세리아",
+    "이세리아",
+    "숲의 이세리아"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1104",
@@ -471,7 +739,14 @@
    "tags": [
     "bruiser",
     "tank"
-   ]
+   ],
+   "search": "모르트",
+   "searchShort": "모르트",
+   "aliases": [
+    "모르트"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2184",
@@ -484,7 +759,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "살로메",
+   "searchShort": "살로메",
+   "aliases": [
+    "살로메"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1103",
@@ -497,7 +779,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "셀린",
+   "searchShort": "셀린",
+   "aliases": [
+    "셀린"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5190",
@@ -511,7 +800,14 @@
    "tags": [
     "opener",
     "support"
-   ]
+   ],
+   "search": "오브",
+   "searchShort": "오브",
+   "aliases": [
+    "오브"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2103",
@@ -524,7 +820,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "영안의 셀린",
+   "searchShort": "셀린",
+   "aliases": [
+    "영안의 셀린",
+    "영안의셀린",
+    "셀린"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2127",
@@ -538,7 +843,16 @@
    "tags": [
     "bruiser",
     "nuker"
-   ]
+   ],
+   "search": "후계자 태유",
+   "searchShort": "태유",
+   "aliases": [
+    "후계자 태유",
+    "후계자태유",
+    "태유"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5112",
@@ -551,7 +865,17 @@
    "role": "오프너",
    "tags": [
     "opener"
-   ]
+   ],
+   "search": "미지의 개척자 폴리티스",
+   "searchShort": "폴리티스",
+   "aliases": [
+    "미지의 개척자 폴리티스",
+    "미지의개척자폴리티스",
+    "폴리티스",
+    "개척자 폴리티스"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1177",
@@ -564,7 +888,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "사르미아",
+   "searchShort": "사르미아",
+   "aliases": [
+    "사르미아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1191",
@@ -577,7 +908,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "메이린",
+   "searchShort": "메이린",
+   "aliases": [
+    "메이린"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2112",
@@ -590,7 +928,17 @@
    "role": "오프너",
    "tags": [
     "opener"
-   ]
+   ],
+   "search": "바다의 유령 폴리티스",
+   "searchShort": "폴리티스",
+   "aliases": [
+    "바다의 유령 폴리티스",
+    "바다의유령폴리티스",
+    "폴리티스",
+    "유령 폴리티스"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2113",
@@ -604,7 +952,16 @@
    "tags": [
     "support",
     "tank"
-   ]
+   ],
+   "search": "창공의 일리나브",
+   "searchShort": "일리나브",
+   "aliases": [
+    "창공의 일리나브",
+    "창공의일리나브",
+    "일리나브"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1162",
@@ -618,7 +975,16 @@
    "tags": [
     "heal",
     "support"
-   ]
+   ],
+   "search": "어린 셰나",
+   "searchShort": "셰나",
+   "aliases": [
+    "어린 셰나",
+    "어린셰나",
+    "셰나"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c5175",
@@ -632,7 +998,14 @@
    "tags": [
     "heal",
     "support"
-   ]
+   ],
+   "search": "아람",
+   "searchShort": "아람",
+   "aliases": [
+    "아람"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1171",
@@ -646,7 +1019,14 @@
    "tags": [
     "nuker",
     "counter"
-   ]
+   ],
+   "search": "토라미",
+   "searchShort": "토라미",
+   "aliases": [
+    "토라미"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5128",
@@ -659,7 +1039,17 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "은빛 해일 화영",
+   "searchShort": "화영",
+   "aliases": [
+    "은빛 해일 화영",
+    "은빛해일화영",
+    "화영",
+    "해일 화영"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c5110",
@@ -672,7 +1062,17 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "한낮의 유영 플랑",
+   "searchShort": "플랑",
+   "aliases": [
+    "한낮의 유영 플랑",
+    "한낮의유영플랑",
+    "플랑",
+    "유영 플랑"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2009",
@@ -686,7 +1086,17 @@
    "tags": [
     "bruiser",
     "nuker"
-   ]
+   ],
+   "search": "어린 여왕 샬롯",
+   "searchShort": "샬롯",
+   "aliases": [
+    "어린 여왕 샬롯",
+    "어린여왕샬롯",
+    "샬롯",
+    "여왕 샬롯"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1007",
@@ -700,7 +1110,14 @@
    "tags": [
     "nuker",
     "speed"
-   ]
+   ],
+   "search": "빌트레드",
+   "searchShort": "빌트레드",
+   "aliases": [
+    "빌트레드"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c6050",
@@ -713,7 +1130,17 @@
    "role": "디버퍼",
    "tags": [
     "control"
-   ]
+   ],
+   "search": "호반의 마녀 테네브리아",
+   "searchShort": "테네브리아",
+   "aliases": [
+    "호반의 마녀 테네브리아",
+    "호반의마녀테네브리아",
+    "테네브리아",
+    "마녀 테네브리아"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1182",
@@ -726,7 +1153,14 @@
    "role": "서포터",
    "tags": [
     "support"
-   ]
+   ],
+   "search": "이바나",
+   "searchShort": "이바나",
+   "aliases": [
+    "이바나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1022",
@@ -740,7 +1174,16 @@
    "tags": [
     "heal",
     "support"
-   ]
+   ],
+   "search": "빛의 루엘",
+   "searchShort": "루엘",
+   "aliases": [
+    "빛의 루엘",
+    "빛의루엘",
+    "루엘"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2049",
@@ -754,7 +1197,16 @@
    "tags": [
     "heal",
     "support"
-   ]
+   ],
+   "search": "메이드 클로에",
+   "searchShort": "클로에",
+   "aliases": [
+    "메이드 클로에",
+    "메이드클로에",
+    "클로에"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2129",
@@ -767,7 +1219,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "풍기위원 아리아",
+   "searchShort": "아리아",
+   "aliases": [
+    "풍기위원 아리아",
+    "풍기위원아리아",
+    "아리아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2053",
@@ -781,7 +1242,17 @@
    "tags": [
     "heal",
     "support"
-   ]
+   ],
+   "search": "사막의 보석 바사르",
+   "searchShort": "바사르",
+   "aliases": [
+    "사막의 보석 바사르",
+    "사막의보석바사르",
+    "바사르",
+    "보석 바사르"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2012",
@@ -795,7 +1266,16 @@
    "tags": [
     "bruiser",
     "nuker"
-   ]
+   ],
+   "search": "어둠의 코르부스",
+   "searchShort": "코르부스",
+   "aliases": [
+    "어둠의 코르부스",
+    "어둠의코르부스",
+    "코르부스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2128",
@@ -808,7 +1288,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "방관자 화영",
+   "searchShort": "화영",
+   "aliases": [
+    "방관자 화영",
+    "방관자화영",
+    "화영"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2187",
@@ -821,7 +1310,17 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "바니걸 명탐정 모로",
+   "searchShort": "모로",
+   "aliases": [
+    "바니걸 명탐정 모로",
+    "바니걸명탐정모로",
+    "모로",
+    "명탐정 모로"
+   ],
+   "searchAmbiguous": false,
+   "owned": false
   },
   {
    "code": "c5089",
@@ -834,7 +1333,17 @@
    "role": "오프너",
    "tags": [
     "opener"
-   ]
+   ],
+   "search": "밤의 연회 릴리아스",
+   "searchShort": "릴리아스",
+   "aliases": [
+    "밤의 연회 릴리아스",
+    "밤의연회릴리아스",
+    "릴리아스",
+    "연회 릴리아스"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1143",
@@ -847,7 +1356,14 @@
    "role": "서포터",
    "tags": [
     "support"
-   ]
+   ],
+   "search": "아미드",
+   "searchShort": "아미드",
+   "aliases": [
+    "아미드"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2125",
@@ -860,7 +1376,17 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "고독한 늑대 페이라",
+   "searchShort": "페이라",
+   "aliases": [
+    "고독한 늑대 페이라",
+    "고독한늑대페이라",
+    "페이라",
+    "늑대 페이라"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2080",
@@ -873,7 +1399,16 @@
    "role": "딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "사령관 파벨",
+   "searchShort": "파벨",
+   "aliases": [
+    "사령관 파벨",
+    "사령관파벨",
+    "파벨"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1046",
@@ -886,7 +1421,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "리디카",
+   "searchShort": "리디카",
+   "aliases": [
+    "리디카"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1163",
@@ -899,7 +1441,14 @@
    "role": "서포터",
    "tags": [
     "support"
-   ]
+   ],
+   "search": "프리다",
+   "searchShort": "프리다",
+   "aliases": [
+    "프리다"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1034",
@@ -912,7 +1461,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "스트라제스",
+   "searchShort": "스트라제스",
+   "aliases": [
+    "스트라제스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1091",
@@ -926,7 +1482,14 @@
    "tags": [
     "heal",
     "support"
-   ]
+   ],
+   "search": "엘레나",
+   "searchShort": "엘레나",
+   "aliases": [
+    "엘레나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5072",
@@ -940,7 +1503,17 @@
    "tags": [
     "opener",
     "speed"
-   ]
+   ],
+   "search": "쾌속의 기수 세크레트",
+   "searchShort": "세크레트",
+   "aliases": [
+    "쾌속의 기수 세크레트",
+    "쾌속의기수세크레트",
+    "세크레트",
+    "기수 세크레트"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c4123",
@@ -953,7 +1526,16 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "은결의 크리스티",
+   "searchShort": "크리스티",
+   "aliases": [
+    "은결의 크리스티",
+    "은결의크리스티",
+    "크리스티"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1055",
@@ -966,7 +1548,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "제뉴아",
+   "searchShort": "제뉴아",
+   "aliases": [
+    "제뉴아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1076",
@@ -979,7 +1568,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "디에네",
+   "searchShort": "디에네",
+   "aliases": [
+    "디에네"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5111",
@@ -992,7 +1588,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "축제의 에다",
+   "searchShort": "에다",
+   "aliases": [
+    "축제의 에다",
+    "축제의에다",
+    "에다"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2046",
@@ -1005,7 +1610,16 @@
    "role": "딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "불신자 리디카",
+   "searchShort": "리디카",
+   "aliases": [
+    "불신자 리디카",
+    "불신자리디카",
+    "리디카"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1131",
@@ -1018,7 +1632,14 @@
    "role": "탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "율하",
+   "searchShort": "율하",
+   "aliases": [
+    "율하"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2106",
@@ -1031,7 +1652,17 @@
    "role": "탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "용의 반려 셰나",
+   "searchShort": "셰나",
+   "aliases": [
+    "용의 반려 셰나",
+    "용의반려셰나",
+    "셰나",
+    "반려 셰나"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2062",
@@ -1044,7 +1675,16 @@
    "role": "서포터",
    "tags": [
     "support"
-   ]
+   ],
+   "search": "죄악의 안젤리카",
+   "searchShort": "안젤리카",
+   "aliases": [
+    "죄악의 안젤리카",
+    "죄악의안젤리카",
+    "안젤리카"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2110",
@@ -1057,7 +1697,17 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "해적 선장 플랑",
+   "searchShort": "플랑",
+   "aliases": [
+    "해적 선장 플랑",
+    "해적선장플랑",
+    "플랑",
+    "선장 플랑"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2082",
@@ -1070,7 +1720,17 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "최강 모델 루루카",
+   "searchShort": "루루카",
+   "aliases": [
+    "최강 모델 루루카",
+    "최강모델루루카",
+    "루루카",
+    "모델 루루카"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1179",
@@ -1083,7 +1743,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "아키",
+   "searchShort": "아키",
+   "aliases": [
+    "아키"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2101",
@@ -1096,7 +1763,17 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "도시의 그림자 슈",
+   "searchShort": "슈",
+   "aliases": [
+    "도시의 그림자 슈",
+    "도시의그림자슈",
+    "슈",
+    "그림자 슈"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2002",
@@ -1109,7 +1786,16 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "나락의 세실리아",
+   "searchShort": "세실리아",
+   "aliases": [
+    "나락의 세실리아",
+    "나락의세실리아",
+    "세실리아"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1126",
@@ -1122,7 +1808,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "루아",
+   "searchShort": "루아",
+   "aliases": [
+    "루아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4004",
@@ -1135,7 +1828,16 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "자유기사 아로웰",
+   "searchShort": "아로웰",
+   "aliases": [
+    "자유기사 아로웰",
+    "자유기사아로웰",
+    "아로웰"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1148",
@@ -1148,7 +1850,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "엘비라",
+   "searchShort": "엘비라",
+   "aliases": [
+    "엘비라"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c6017",
@@ -1162,7 +1871,17 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "미지의 가능성 아카테스",
+   "searchShort": "아카테스",
+   "aliases": [
+    "미지의 가능성 아카테스",
+    "미지의가능성아카테스",
+    "아카테스",
+    "가능성 아카테스"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2011",
@@ -1175,7 +1894,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "혈검 카린",
+   "searchShort": "카린",
+   "aliases": [
+    "혈검 카린",
+    "혈검카린",
+    "카린"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1160",
@@ -1189,7 +1917,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "비르기타",
+   "searchShort": "비르기타",
+   "aliases": [
+    "비르기타"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2132",
@@ -1203,7 +1938,16 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "용왕 샤룬",
+   "searchShort": "샤룬",
+   "aliases": [
+    "용왕 샤룬",
+    "용왕샤룬",
+    "샤룬"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2102",
@@ -1216,7 +1960,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "진혼의 로앤나",
+   "searchShort": "로앤나",
+   "aliases": [
+    "진혼의 로앤나",
+    "진혼의로앤나",
+    "로앤나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2090",
@@ -1230,7 +1983,17 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "죽음의 탐구자 레이",
+   "searchShort": "레이",
+   "aliases": [
+    "죽음의 탐구자 레이",
+    "죽음의탐구자레이",
+    "레이",
+    "탐구자 레이"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2089",
@@ -1243,7 +2006,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "지배자 릴리아스",
+   "searchShort": "릴리아스",
+   "aliases": [
+    "지배자 릴리아스",
+    "지배자릴리아스",
+    "릴리아스"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c4144",
@@ -1256,7 +2028,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "구원자 아딘",
+   "searchShort": "아딘",
+   "aliases": [
+    "구원자 아딘",
+    "구원자아딘",
+    "아딘"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2074",
@@ -1269,7 +2050,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "잔영의 비올레토",
+   "searchShort": "비올레토",
+   "aliases": [
+    "잔영의 비올레토",
+    "잔영의비올레토",
+    "비올레토"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4158",
@@ -1282,7 +2072,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "전승의 아미키",
+   "searchShort": "아미키",
+   "aliases": [
+    "전승의 아미키",
+    "전승의아미키",
+    "아미키"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2023",
@@ -1295,7 +2094,17 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "뒤틀린 망령 카일론",
+   "searchShort": "카일론",
+   "aliases": [
+    "뒤틀린 망령 카일론",
+    "뒤틀린망령카일론",
+    "카일론",
+    "망령 카일론"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2048",
@@ -1308,7 +2117,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "백은칼날의 아라민타",
+   "searchShort": "아라민타",
+   "aliases": [
+    "백은칼날의 아라민타",
+    "백은칼날의아라민타",
+    "아라민타"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4025",
@@ -1321,7 +2139,17 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "카오스교 도끼 대장군",
+   "searchShort": "대장군",
+   "aliases": [
+    "카오스교 도끼 대장군",
+    "카오스교도끼대장군",
+    "대장군",
+    "도끼 대장군"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1142",
@@ -1334,7 +2162,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "엘리고스",
+   "searchShort": "엘리고스",
+   "aliases": [
+    "엘리고스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2070",
@@ -1347,7 +2182,17 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "라스트 라이더 크라우",
+   "searchShort": "크라우",
+   "aliases": [
+    "라스트 라이더 크라우",
+    "라스트라이더크라우",
+    "크라우",
+    "라이더 크라우"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1118",
@@ -1360,7 +2205,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "란",
+   "searchShort": "란",
+   "aliases": [
+    "란"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1112",
@@ -1373,7 +2225,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "폴리티스",
+   "searchShort": "폴리티스",
+   "aliases": [
+    "폴리티스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5046",
@@ -1386,7 +2245,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "화원의 리디카",
+   "searchShort": "리디카",
+   "aliases": [
+    "화원의 리디카",
+    "화원의리디카",
+    "리디카"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2016",
@@ -1399,7 +2267,16 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "심연의 유피네",
+   "searchShort": "유피네",
+   "aliases": [
+    "심연의 유피네",
+    "심연의유피네",
+    "유피네"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2069",
@@ -1412,7 +2289,17 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "영겁의 표류자 루트비히",
+   "searchShort": "루트비히",
+   "aliases": [
+    "영겁의 표류자 루트비히",
+    "영겁의표류자루트비히",
+    "루트비히",
+    "표류자 루트비히"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1083",
@@ -1425,7 +2312,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "제노",
+   "searchShort": "제노",
+   "aliases": [
+    "제노"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5149",
@@ -1438,7 +2332,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "레테",
+   "searchShort": "레테",
+   "aliases": [
+    "레테"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2126",
@@ -1451,7 +2352,16 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "소악마 루아",
+   "searchShort": "루아",
+   "aliases": [
+    "소악마 루아",
+    "소악마루아",
+    "루아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5004",
@@ -1464,7 +2374,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "마신의 그림자",
+   "searchShort": "그림자",
+   "aliases": [
+    "마신의 그림자",
+    "마신의그림자",
+    "그림자"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2004",
@@ -1477,7 +2396,16 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "방랑자 실크",
+   "searchShort": "실크",
+   "aliases": [
+    "방랑자 실크",
+    "방랑자실크",
+    "실크"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c6020",
@@ -1490,7 +2418,17 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "서풍의 처형자 슈리",
+   "searchShort": "슈리",
+   "aliases": [
+    "서풍의 처형자 슈리",
+    "서풍의처형자슈리",
+    "슈리",
+    "처형자 슈리"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2019",
@@ -1503,7 +2441,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "화란의 라비",
+   "searchShort": "라비",
+   "aliases": [
+    "화란의 라비",
+    "화란의라비",
+    "라비"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5009",
@@ -1516,7 +2463,17 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "여름 방학 샬롯",
+   "searchShort": "샬롯",
+   "aliases": [
+    "여름 방학 샬롯",
+    "여름방학샬롯",
+    "샬롯",
+    "방학 샬롯"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2015",
@@ -1529,7 +2486,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "현자 바알&세잔",
+   "searchShort": "바알&세잔",
+   "aliases": [
+    "현자 바알&세잔",
+    "현자바알&세잔",
+    "바알&세잔"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2099",
@@ -1542,7 +2508,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "설계자 라이카",
+   "searchShort": "라이카",
+   "aliases": [
+    "설계자 라이카",
+    "설계자라이카",
+    "라이카"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1023",
@@ -1555,7 +2530,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "카일론",
+   "searchShort": "카일론",
+   "aliases": [
+    "카일론"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c6062",
@@ -1568,7 +2550,17 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "빛의 천사 안젤리카",
+   "searchShort": "안젤리카",
+   "aliases": [
+    "빛의 천사 안젤리카",
+    "빛의천사안젤리카",
+    "안젤리카",
+    "천사 안젤리카"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1173",
@@ -1581,7 +2573,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "페른",
+   "searchShort": "페른",
+   "aliases": [
+    "페른"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2165",
@@ -1594,7 +2593,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "전학생 아딘",
+   "searchShort": "아딘",
+   "aliases": [
+    "전학생 아딘",
+    "전학생아딘",
+    "아딘"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c5024",
@@ -1607,7 +2615,16 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "남국의 이세리아",
+   "searchShort": "이세리아",
+   "aliases": [
+    "남국의 이세리아",
+    "남국의이세리아",
+    "이세리아"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2013",
@@ -1620,7 +2637,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "암살자 카르투하",
+   "searchShort": "카르투하",
+   "aliases": [
+    "암살자 카르투하",
+    "암살자카르투하",
+    "카르투하"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1150",
@@ -1633,7 +2659,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "베로니카",
+   "searchShort": "베로니카",
+   "aliases": [
+    "베로니카"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2088",
@@ -1646,7 +2679,17 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "숲의 현자 비비안",
+   "searchShort": "비비안",
+   "aliases": [
+    "숲의 현자 비비안",
+    "숲의현자비비안",
+    "비비안",
+    "현자 비비안"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1102",
@@ -1660,7 +2703,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "로앤나",
+   "searchShort": "로앤나",
+   "aliases": [
+    "로앤나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2039",
@@ -1674,7 +2724,17 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "적월의 귀족 헤이스트",
+   "searchShort": "헤이스트",
+   "aliases": [
+    "적월의 귀족 헤이스트",
+    "적월의귀족헤이스트",
+    "헤이스트",
+    "귀족 헤이스트"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1009",
@@ -1687,7 +2747,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "샬롯",
+   "searchShort": "샬롯",
+   "aliases": [
+    "샬롯"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1014",
@@ -1700,7 +2767,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "시더",
+   "searchShort": "시더",
+   "aliases": [
+    "시더"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2095",
@@ -1713,7 +2787,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "디자이너 릴리벳",
+   "searchShort": "릴리벳",
+   "aliases": [
+    "디자이너 릴리벳",
+    "디자이너릴리벳",
+    "릴리벳"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2047",
@@ -1726,7 +2809,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "무투가 켄",
+   "searchShort": "켄",
+   "aliases": [
+    "무투가 켄",
+    "무투가켄",
+    "켄"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2085",
@@ -1739,7 +2831,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "광염의 카와주",
+   "searchShort": "카와주",
+   "aliases": [
+    "광염의 카와주",
+    "광염의카와주",
+    "카와주"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1158",
@@ -1752,7 +2853,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "펜리스",
+   "searchShort": "펜리스",
+   "aliases": [
+    "펜리스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2109",
@@ -1765,7 +2873,17 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "해군 대령 랑디",
+   "searchShort": "랑디",
+   "aliases": [
+    "해군 대령 랑디",
+    "해군대령랑디",
+    "랑디",
+    "대령 랑디"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2038",
@@ -1778,7 +2896,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "실험체 세즈",
+   "searchShort": "세즈",
+   "aliases": [
+    "실험체 세즈",
+    "실험체세즈",
+    "세즈"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2020",
@@ -1791,7 +2918,16 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "주시자 슈리",
+   "searchShort": "슈리",
+   "aliases": [
+    "주시자 슈리",
+    "주시자슈리",
+    "슈리"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1119",
@@ -1804,7 +2940,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "자하크",
+   "searchShort": "자하크",
+   "aliases": [
+    "자하크"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1159",
@@ -1817,7 +2960,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "라이아",
+   "searchShort": "라이아",
+   "aliases": [
+    "라이아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2027",
@@ -1830,7 +2980,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "종결자 찰스",
+   "searchShort": "찰스",
+   "aliases": [
+    "종결자 찰스",
+    "종결자찰스",
+    "찰스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2111",
@@ -1843,7 +3002,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "설국의 솔리타리아",
+   "searchShort": "솔리타리아",
+   "aliases": [
+    "설국의 솔리타리아",
+    "설국의솔리타리아",
+    "솔리타리아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1037",
@@ -1856,7 +3024,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "도미니엘",
+   "searchShort": "도미니엘",
+   "aliases": [
+    "도미니엘"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5071",
@@ -1869,7 +3044,16 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "해변의 벨로나",
+   "searchShort": "벨로나",
+   "aliases": [
+    "해변의 벨로나",
+    "해변의벨로나",
+    "벨로나"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2008",
@@ -1882,7 +3066,16 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "홍염의 아밍",
+   "searchShort": "아밍",
+   "aliases": [
+    "홍염의 아밍",
+    "홍염의아밍",
+    "아밍"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2073",
@@ -1895,7 +3088,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "조율자 카웨릭",
+   "searchShort": "카웨릭",
+   "aliases": [
+    "조율자 카웨릭",
+    "조율자카웨릭",
+    "카웨릭"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5082",
@@ -1909,7 +3111,17 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "바다 향기 루루카",
+   "searchShort": "루루카",
+   "aliases": [
+    "바다 향기 루루카",
+    "바다향기루루카",
+    "루루카",
+    "향기 루루카"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1109",
@@ -1922,7 +3134,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "랑디",
+   "searchShort": "랑디",
+   "aliases": [
+    "랑디"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1038",
@@ -1935,7 +3154,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "세즈",
+   "searchShort": "세즈",
+   "aliases": [
+    "세즈"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c6003",
@@ -1949,7 +3175,16 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "비탄의 로제",
+   "searchShort": "로제",
+   "aliases": [
+    "비탄의 로제",
+    "비탄의로제",
+    "로제"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1151",
@@ -1962,7 +3197,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "낙월",
+   "searchShort": "낙월",
+   "aliases": [
+    "낙월"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1141",
@@ -1975,7 +3217,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "비후",
+   "searchShort": "비후",
+   "aliases": [
+    "비후"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1020",
@@ -1988,7 +3237,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "슈리",
+   "searchShort": "슈리",
+   "aliases": [
+    "슈리"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2091",
@@ -2001,7 +3257,17 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "별의 신탁 엘레나",
+   "searchShort": "엘레나",
+   "aliases": [
+    "별의 신탁 엘레나",
+    "별의신탁엘레나",
+    "엘레나",
+    "신탁 엘레나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2042",
@@ -2014,7 +3280,16 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "야심가 타이윈",
+   "searchShort": "타이윈",
+   "aliases": [
+    "야심가 타이윈",
+    "야심가타이윈",
+    "타이윈"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1180",
@@ -2027,7 +3302,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "루이자",
+   "searchShort": "루이자",
+   "aliases": [
+    "루이자"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1147",
@@ -2040,7 +3322,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "후미르",
+   "searchShort": "후미르",
+   "aliases": [
+    "후미르"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2006",
@@ -2053,7 +3342,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "심판자 키세",
+   "searchShort": "키세",
+   "aliases": [
+    "심판자 키세",
+    "심판자키세",
+    "키세"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1099",
@@ -2066,7 +3364,16 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "지휘형 라이카",
+   "searchShort": "라이카",
+   "aliases": [
+    "지휘형 라이카",
+    "지휘형라이카",
+    "라이카"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c5070",
@@ -2079,7 +3386,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "호위대장 크라우",
+   "searchShort": "크라우",
+   "aliases": [
+    "호위대장 크라우",
+    "호위대장크라우",
+    "크라우"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c2072",
@@ -2092,7 +3408,16 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "오퍼레이터 세크레트",
+   "searchShort": "세크레트",
+   "aliases": [
+    "오퍼레이터 세크레트",
+    "오퍼레이터세크레트",
+    "세크레트"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1144",
@@ -2105,7 +3430,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "아비게일",
+   "searchShort": "아비게일",
+   "aliases": [
+    "아비게일"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c6011",
@@ -2118,7 +3450,17 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "라스트 피스 카린",
+   "searchShort": "카린",
+   "aliases": [
+    "라스트 피스 카린",
+    "라스트피스카린",
+    "카린",
+    "피스 카린"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1146",
@@ -2131,7 +3473,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "베니마루",
+   "searchShort": "베니마루",
+   "aliases": [
+    "베니마루"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5016",
@@ -2144,7 +3493,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "바캉스 유피네",
+   "searchShort": "유피네",
+   "aliases": [
+    "바캉스 유피네",
+    "바캉스유피네",
+    "유피네"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c5001",
@@ -2157,7 +3515,16 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "모험가 라스",
+   "searchShort": "라스",
+   "aliases": [
+    "모험가 라스",
+    "모험가라스",
+    "라스"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1129",
@@ -2170,7 +3537,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "아리아",
+   "searchShort": "아리아",
+   "aliases": [
+    "아리아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1111",
@@ -2183,7 +3557,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "에다",
+   "searchShort": "에다",
+   "aliases": [
+    "에다"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3002",
@@ -2196,7 +3577,16 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "타라노르 왕궁병사",
+   "searchShort": "왕궁병사",
+   "aliases": [
+    "타라노르 왕궁병사",
+    "타라노르왕궁병사",
+    "왕궁병사"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1100",
@@ -2209,7 +3599,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "알렌시아",
+   "searchShort": "알렌시아",
+   "aliases": [
+    "알렌시아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1134",
@@ -2222,7 +3619,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "에드워드 엘릭",
+   "searchShort": "엘릭",
+   "aliases": [
+    "에드워드 엘릭",
+    "에드워드엘릭",
+    "엘릭"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1154",
@@ -2235,7 +3641,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "비브리스",
+   "searchShort": "비브리스",
+   "aliases": [
+    "비브리스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1089",
@@ -2248,7 +3661,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "릴리아스",
+   "searchShort": "릴리아스",
+   "aliases": [
+    "릴리아스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2031",
@@ -2261,7 +3681,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "보조형 랏츠",
+   "searchShort": "랏츠",
+   "aliases": [
+    "보조형 랏츠",
+    "보조형랏츠",
+    "랏츠"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1130",
@@ -2274,7 +3703,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "잭 오",
+   "searchShort": "오",
+   "aliases": [
+    "잭 오",
+    "잭오",
+    "오"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3094",
@@ -2287,7 +3725,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "이튼",
+   "searchShort": "이튼",
+   "aliases": [
+    "이튼"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1174",
@@ -2300,7 +3745,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "슈타르크",
+   "searchShort": "슈타르크",
+   "aliases": [
+    "슈타르크"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1121",
@@ -2313,7 +3765,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "리무루",
+   "searchShort": "리무루",
+   "aliases": [
+    "리무루"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1128",
@@ -2326,7 +3785,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "화영",
+   "searchShort": "화영",
+   "aliases": [
+    "화영"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1127",
@@ -2339,7 +3805,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "태유",
+   "searchShort": "태유",
+   "aliases": [
+    "태유"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1157",
@@ -2352,7 +3825,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "샤르티아",
+   "searchShort": "샤르티아",
+   "aliases": [
+    "샤르티아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4035",
@@ -2365,7 +3845,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "지휘관 로리나",
+   "searchShort": "로리나",
+   "aliases": [
+    "지휘관 로리나",
+    "지휘관로리나",
+    "로리나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c5050",
@@ -2378,7 +3867,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "메르헨 테네브리아",
+   "searchShort": "테네브리아",
+   "aliases": [
+    "메르헨 테네브리아",
+    "메르헨테네브리아",
+    "테네브리아"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1110",
@@ -2391,7 +3889,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "플랑",
+   "searchShort": "플랑",
+   "aliases": [
+    "플랑"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2022",
@@ -2405,7 +3910,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "데스티나",
+   "searchShort": "데스티나",
+   "aliases": [
+    "데스티나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2043",
@@ -2418,7 +3930,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "자애의 로만",
+   "searchShort": "로만",
+   "aliases": [
+    "자애의 로만",
+    "자애의로만",
+    "로만"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1096",
@@ -2431,7 +3952,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "멜리사",
+   "searchShort": "멜리사",
+   "aliases": [
+    "멜리사"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c6014",
@@ -2444,7 +3972,17 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "떠돌이 왕자 시더",
+   "searchShort": "시더",
+   "aliases": [
+    "떠돌이 왕자 시더",
+    "떠돌이왕자시더",
+    "시더",
+    "왕자 시더"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1016",
@@ -2457,7 +3995,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "유피네",
+   "searchShort": "유피네",
+   "aliases": [
+    "유피네"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2037",
@@ -2470,7 +4015,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "도전자 도미니엘",
+   "searchShort": "도미니엘",
+   "aliases": [
+    "도전자 도미니엘",
+    "도전자도미니엘",
+    "도미니엘"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1161",
@@ -2483,7 +4037,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "불사형 오공",
+   "searchShort": "오공",
+   "aliases": [
+    "불사형 오공",
+    "불사형오공",
+    "오공"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1065",
@@ -2496,7 +4059,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "수린",
+   "searchShort": "수린",
+   "aliases": [
+    "수린"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1170",
@@ -2510,7 +4080,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "페네",
+   "searchShort": "페네",
+   "aliases": [
+    "페네"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2050",
@@ -2523,7 +4100,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "환영의 테네브리아",
+   "searchShort": "테네브리아",
+   "aliases": [
+    "환영의 테네브리아",
+    "환영의테네브리아",
+    "테네브리아"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1169",
@@ -2536,7 +4122,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "로빈",
+   "searchShort": "로빈",
+   "aliases": [
+    "로빈"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1122",
@@ -2549,7 +4142,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "밀림",
+   "searchShort": "밀림",
+   "aliases": [
+    "밀림"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1114",
@@ -2562,7 +4162,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "렘",
+   "searchShort": "렘",
+   "aliases": [
+    "렘"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1006",
@@ -2575,7 +4182,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "키세",
+   "searchShort": "키세",
+   "aliases": [
+    "키세"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1050",
@@ -2588,7 +4202,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "테네브리아",
+   "searchShort": "테네브리아",
+   "aliases": [
+    "테네브리아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1106",
@@ -2601,7 +4222,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "셰나",
+   "searchShort": "셰나",
+   "aliases": [
+    "셰나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1125",
@@ -2614,7 +4242,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "페이라",
+   "searchShort": "페이라",
+   "aliases": [
+    "페이라"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1027",
@@ -2627,7 +4262,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "찰스",
+   "searchShort": "찰스",
+   "aliases": [
+    "찰스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1067",
@@ -2641,7 +4283,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "타마린느",
+   "searchShort": "타마린느",
+   "aliases": [
+    "타마린느"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c6065",
@@ -2654,7 +4303,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "봉안의 수린",
+   "searchShort": "수린",
+   "aliases": [
+    "봉안의 수린",
+    "봉안의수린",
+    "수린"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1156",
@@ -2667,7 +4325,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "알베도",
+   "searchShort": "알베도",
+   "aliases": [
+    "알베도"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1070",
@@ -2680,7 +4345,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "크라우",
+   "searchShort": "크라우",
+   "aliases": [
+    "크라우"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1019",
@@ -2693,7 +4365,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "라비",
+   "searchShort": "라비",
+   "aliases": [
+    "라비"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1139",
@@ -2706,7 +4385,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "ae-윈터",
+   "searchShort": "ae-윈터",
+   "aliases": [
+    "ae-윈터"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3064",
@@ -2719,7 +4405,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "셀레스트",
+   "searchShort": "셀레스트",
+   "aliases": [
+    "셀레스트"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1155",
@@ -2732,7 +4425,17 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "아인즈 울 고운",
+   "searchShort": "고운",
+   "aliases": [
+    "아인즈 울 고운",
+    "아인즈울고운",
+    "고운",
+    "울 고운"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2014",
@@ -2745,7 +4448,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "암살자 시더",
+   "searchShort": "시더",
+   "aliases": [
+    "암살자 시더",
+    "암살자시더",
+    "시더"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c4005",
@@ -2758,7 +4470,16 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "흑기사 필리스",
+   "searchShort": "필리스",
+   "aliases": [
+    "흑기사 필리스",
+    "흑기사필리스",
+    "필리스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1137",
@@ -2771,7 +4492,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "ae-카리나",
+   "searchShort": "ae-카리나",
+   "aliases": [
+    "ae-카리나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4051",
@@ -2784,7 +4512,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "연구자 캐롯",
+   "searchShort": "캐롯",
+   "aliases": [
+    "연구자 캐롯",
+    "연구자캐롯",
+    "캐롯"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1095",
@@ -2797,7 +4534,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "릴리벳",
+   "searchShort": "릴리벳",
+   "aliases": [
+    "릴리벳"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4042",
@@ -2811,7 +4555,16 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "수호천사 몽모랑시",
+   "searchShort": "몽모랑시",
+   "aliases": [
+    "수호천사 몽모랑시",
+    "수호천사몽모랑시",
+    "몽모랑시"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1074",
@@ -2824,7 +4577,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "비올레토",
+   "searchShort": "비올레토",
+   "aliases": [
+    "비올레토"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3135",
@@ -2837,7 +4597,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "하솔",
+   "searchShort": "하솔",
+   "aliases": [
+    "하솔"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1039",
@@ -2850,7 +4617,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "헤이스트",
+   "searchShort": "헤이스트",
+   "aliases": [
+    "헤이스트"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2065",
@@ -2863,7 +4637,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "풍운의 수린",
+   "searchShort": "수린",
+   "aliases": [
+    "풍운의 수린",
+    "풍운의수린",
+    "수린"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c4105",
@@ -2877,7 +4660,16 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "제2형 아이노스",
+   "searchShort": "아이노스",
+   "aliases": [
+    "제2형 아이노스",
+    "제2형아이노스",
+    "아이노스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4103",
@@ -2890,7 +4682,16 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "자경단장 글렌",
+   "searchShort": "글렌",
+   "aliases": [
+    "자경단장 글렌",
+    "자경단장글렌",
+    "글렌"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1069",
@@ -2903,7 +4704,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "루트비히",
+   "searchShort": "루트비히",
+   "aliases": [
+    "루트비히"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c0002",
@@ -2916,7 +4724,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "메르세데스",
+   "searchShort": "메르세데스",
+   "aliases": [
+    "메르세데스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1140",
@@ -2930,7 +4745,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "ae-닝닝",
+   "searchShort": "ae-닝닝",
+   "aliases": [
+    "ae-닝닝"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1079",
@@ -2943,7 +4765,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "체르미아",
+   "searchShort": "체르미아",
+   "aliases": [
+    "체르미아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1080",
@@ -2956,7 +4785,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "파벨",
+   "searchShort": "파벨",
+   "aliases": [
+    "파벨"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1088",
@@ -2969,7 +4805,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "비비안",
+   "searchShort": "비비안",
+   "aliases": [
+    "비비안"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1066",
@@ -2982,7 +4825,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "루나",
+   "searchShort": "루나",
+   "aliases": [
+    "루나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2010",
@@ -2995,7 +4845,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "승부의 제라토",
+   "searchShort": "제라토",
+   "aliases": [
+    "승부의 제라토",
+    "승부의제라토",
+    "제라토"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1145",
@@ -3008,7 +4867,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "브리그",
+   "searchShort": "브리그",
+   "aliases": [
+    "브리그"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1008",
@@ -3021,7 +4887,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "아밍",
+   "searchShort": "아밍",
+   "aliases": [
+    "아밍"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1113",
@@ -3034,7 +4907,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "일리나브",
+   "searchShort": "일리나브",
+   "aliases": [
+    "일리나브"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1132",
@@ -3048,7 +4928,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "샤룬",
+   "searchShort": "샤룬",
+   "aliases": [
+    "샤룬"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c6008",
@@ -3061,7 +4948,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "배드캣 아밍",
+   "searchShort": "아밍",
+   "aliases": [
+    "배드캣 아밍",
+    "배드캣아밍",
+    "아밍"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1135",
@@ -3074,7 +4970,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "로이 머스탱",
+   "searchShort": "머스탱",
+   "aliases": [
+    "로이 머스탱",
+    "로이머스탱",
+    "머스탱"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1049",
@@ -3087,7 +4992,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "클로에",
+   "searchShort": "클로에",
+   "aliases": [
+    "클로에"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1115",
@@ -3100,7 +5012,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "람",
+   "searchShort": "람",
+   "aliases": [
+    "람"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1030",
@@ -3113,7 +5032,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "유나",
+   "searchShort": "유나",
+   "aliases": [
+    "유나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1021",
@@ -3126,7 +5052,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "딩고",
+   "searchShort": "딩고",
+   "aliases": [
+    "딩고"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1138",
@@ -3139,7 +5072,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "ae-지젤",
+   "searchShort": "ae-지젤",
+   "aliases": [
+    "ae-지젤"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1101",
@@ -3152,7 +5092,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "슈",
+   "searchShort": "슈",
+   "aliases": [
+    "슈"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1054",
@@ -3166,7 +5113,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "링",
+   "searchShort": "링",
+   "aliases": [
+    "링"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1094",
@@ -3179,7 +5133,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "디지",
+   "searchShort": "디지",
+   "aliases": [
+    "디지"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1047",
@@ -3192,7 +5153,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "켄",
+   "searchShort": "켄",
+   "aliases": [
+    "켄"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2028",
@@ -3205,7 +5173,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "고양이 클라릿사",
+   "searchShort": "클라릿사",
+   "aliases": [
+    "고양이 클라릿사",
+    "고양이클라릿사",
+    "클라릿사"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1124",
@@ -3218,7 +5195,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "아룬카",
+   "searchShort": "아룬카",
+   "aliases": [
+    "아룬카"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2017",
@@ -3232,7 +5216,16 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "슈팅스타 아카테스",
+   "searchShort": "아카테스",
+   "aliases": [
+    "슈팅스타 아카테스",
+    "슈팅스타아카테스",
+    "아카테스"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c1024",
@@ -3245,7 +5238,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "이세리아",
+   "searchShort": "이세리아",
+   "aliases": [
+    "이세리아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3124",
@@ -3258,7 +5258,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "카밀라",
+   "searchShort": "카밀라",
+   "aliases": [
+    "카밀라"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1081",
@@ -3271,7 +5278,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "세리스",
+   "searchShort": "세리스",
+   "aliases": [
+    "세리스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4023",
@@ -3284,7 +5298,17 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "자유로운 용병 헬가",
+   "searchShort": "헬가",
+   "aliases": [
+    "자유로운 용병 헬가",
+    "자유로운용병헬가",
+    "헬가",
+    "용병 헬가"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2036",
@@ -3297,7 +5321,16 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "무법자 크로제",
+   "searchShort": "크로제",
+   "aliases": [
+    "무법자 크로제",
+    "무법자크로제",
+    "크로제"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3157",
@@ -3310,7 +5343,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "에즈라",
+   "searchShort": "에즈라",
+   "aliases": [
+    "에즈라"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1042",
@@ -3323,7 +5363,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "타이윈",
+   "searchShort": "타이윈",
+   "aliases": [
+    "타이윈"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2021",
@@ -3337,7 +5384,16 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "열화의 딩고",
+   "searchShort": "딩고",
+   "aliases": [
+    "열화의 딩고",
+    "열화의딩고",
+    "딩고"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2035",
@@ -3350,7 +5406,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "대장 퍼지스",
+   "searchShort": "퍼지스",
+   "aliases": [
+    "대장 퍼지스",
+    "대장퍼지스",
+    "퍼지스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1044",
@@ -3363,7 +5428,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "뮤이",
+   "searchShort": "뮤이",
+   "aliases": [
+    "뮤이"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1123",
@@ -3377,7 +5449,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "슈나",
+   "searchShort": "슈나",
+   "aliases": [
+    "슈나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3160",
@@ -3390,7 +5469,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "레브나",
+   "searchShort": "레브나",
+   "aliases": [
+    "레브나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3075",
@@ -3404,7 +5490,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "레퀴엠로어",
+   "searchShort": "레퀴엠로어",
+   "aliases": [
+    "레퀴엠로어"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1072",
@@ -3417,7 +5510,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "세크레트",
+   "searchShort": "세크레트",
+   "aliases": [
+    "세크레트"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1002",
@@ -3430,7 +5530,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "세실리아",
+   "searchShort": "세실리아",
+   "aliases": [
+    "세실리아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2054",
@@ -3443,7 +5550,17 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "초승달 무희 링",
+   "searchShort": "링",
+   "aliases": [
+    "초승달 무희 링",
+    "초승달무희링",
+    "링",
+    "무희 링"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1004",
@@ -3456,7 +5573,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "실크",
+   "searchShort": "실크",
+   "aliases": [
+    "실크"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1071",
@@ -3469,7 +5593,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "벨로나",
+   "searchShort": "벨로나",
+   "aliases": [
+    "벨로나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2032",
@@ -3482,7 +5613,16 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "전투형 마야",
+   "searchShort": "마야",
+   "aliases": [
+    "전투형 마야",
+    "전투형마야",
+    "마야"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4013",
@@ -3495,7 +5635,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "의적 루지드",
+   "searchShort": "루지드",
+   "aliases": [
+    "의적 루지드",
+    "의적루지드",
+    "루지드"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3125",
@@ -3508,7 +5657,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "페넬로페",
+   "searchShort": "페넬로페",
+   "aliases": [
+    "페넬로페"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1152",
@@ -3521,7 +5677,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "케인",
+   "searchShort": "케인",
+   "aliases": [
+    "케인"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1107",
@@ -3535,7 +5698,16 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "키즈나 아이",
+   "searchShort": "아이",
+   "aliases": [
+    "키즈나 아이",
+    "키즈나아이",
+    "아이"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3006",
@@ -3548,7 +5720,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "바스크",
+   "searchShort": "바스크",
+   "aliases": [
+    "바스크"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2018",
@@ -3561,7 +5740,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "구도자 아이테르",
+   "searchShort": "아이테르",
+   "aliases": [
+    "구도자 아이테르",
+    "구도자아이테르",
+    "아이테르"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3026",
@@ -3574,7 +5762,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "여일의 디에리아",
+   "searchShort": "디에리아",
+   "aliases": [
+    "여일의 디에리아",
+    "여일의디에리아",
+    "디에리아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1048",
@@ -3587,7 +5784,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "아라민타",
+   "searchShort": "아라민타",
+   "aliases": [
+    "아라민타"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2087",
@@ -3600,7 +5804,16 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "균형의 퓨리우스",
+   "searchShort": "퓨리우스",
+   "aliases": [
+    "균형의 퓨리우스",
+    "균형의퓨리우스",
+    "퓨리우스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3014",
@@ -3613,7 +5826,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "미르사",
+   "searchShort": "미르사",
+   "aliases": [
+    "미르사"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1082",
@@ -3626,7 +5846,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "루루카",
+   "searchShort": "루루카",
+   "aliases": [
+    "루루카"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4001",
@@ -3639,7 +5866,16 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "카오스교 도살추적자",
+   "searchShort": "도살추적자",
+   "aliases": [
+    "카오스교 도살추적자",
+    "카오스교도살추적자",
+    "도살추적자"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3123",
@@ -3652,7 +5888,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "크리스티",
+   "searchShort": "크리스티",
+   "aliases": [
+    "크리스티"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4044",
@@ -3666,7 +5909,16 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "마법학자 도리스",
+   "searchShort": "도리스",
+   "aliases": [
+    "마법학자 도리스",
+    "마법학자도리스",
+    "도리스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1108",
@@ -3679,7 +5931,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "에르발렌",
+   "searchShort": "에르발렌",
+   "aliases": [
+    "에르발렌"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3164",
@@ -3692,7 +5951,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "랑발드",
+   "searchShort": "랑발드",
+   "aliases": [
+    "랑발드"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1029",
@@ -3705,7 +5971,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "레오",
+   "searchShort": "레오",
+   "aliases": [
+    "레오"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1035",
@@ -3718,7 +5991,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "퍼지스",
+   "searchShort": "퍼지스",
+   "aliases": [
+    "퍼지스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3043",
@@ -3731,7 +6011,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "아들라이",
+   "searchShort": "아들라이",
+   "aliases": [
+    "아들라이"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3134",
@@ -3744,7 +6031,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "윤령",
+   "searchShort": "윤령",
+   "aliases": [
+    "윤령"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3165",
@@ -3757,7 +6051,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "페닐라",
+   "searchShort": "페닐라",
+   "aliases": [
+    "페닐라"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3163",
@@ -3770,7 +6071,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "레아",
+   "searchShort": "레아",
+   "aliases": [
+    "레아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1116",
@@ -3784,7 +6092,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "에밀리아",
+   "searchShort": "에밀리아",
+   "aliases": [
+    "에밀리아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3162",
@@ -3798,7 +6113,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "버나드",
+   "searchShort": "버나드",
+   "aliases": [
+    "버나드"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3074",
@@ -3811,7 +6133,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "글루미레인",
+   "searchShort": "글루미레인",
+   "aliases": [
+    "글루미레인"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1092",
@@ -3824,7 +6153,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "솔",
+   "searchShort": "솔",
+   "aliases": [
+    "솔"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3155",
@@ -3837,7 +6173,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "스단",
+   "searchShort": "스단",
+   "aliases": [
+    "스단"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4041",
@@ -3851,7 +6194,16 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "마스코트 헤이즐",
+   "searchShort": "헤이즐",
+   "aliases": [
+    "마스코트 헤이즐",
+    "마스코트헤이즐",
+    "헤이즐"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1097",
@@ -3864,7 +6216,16 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "폭격형 카논",
+   "searchShort": "카논",
+   "aliases": [
+    "폭격형 카논",
+    "폭격형카논",
+    "카논"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2005",
@@ -3877,7 +6238,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "외우주의 메르세데스",
+   "searchShort": "메르세데스",
+   "aliases": [
+    "외우주의 메르세데스",
+    "외우주의메르세데스",
+    "메르세데스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1086",
@@ -3890,7 +6260,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "카와나",
+   "searchShort": "카와나",
+   "aliases": [
+    "카와나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1015",
@@ -3903,7 +6280,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "바알&세잔",
+   "searchShort": "바알&세잔",
+   "aliases": [
+    "바알&세잔"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4003",
@@ -3916,7 +6300,16 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "매사냥꾼 쿠루리",
+   "searchShort": "쿠루리",
+   "aliases": [
+    "매사냥꾼 쿠루리",
+    "매사냥꾼쿠루리",
+    "쿠루리"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4034",
@@ -3929,7 +6322,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "선봉대장 리코리스",
+   "searchShort": "리코리스",
+   "aliases": [
+    "선봉대장 리코리스",
+    "선봉대장리코리스",
+    "리코리스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1105",
@@ -3942,7 +6344,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "엘페르트",
+   "searchShort": "엘페르트",
+   "aliases": [
+    "엘페르트"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2033",
@@ -3955,7 +6364,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "암살자 콜리",
+   "searchShort": "콜리",
+   "aliases": [
+    "암살자 콜리",
+    "암살자콜리",
+    "콜리"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c4071",
@@ -3968,7 +6386,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "전도자 카마인로즈",
+   "searchShort": "카마인로즈",
+   "aliases": [
+    "전도자 카마인로즈",
+    "전도자카마인로즈",
+    "카마인로즈"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1018",
@@ -3982,7 +6409,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "아이테르",
+   "searchShort": "아이테르",
+   "aliases": [
+    "아이테르"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3153",
@@ -3995,7 +6429,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "릴카",
+   "searchShort": "릴카",
+   "aliases": [
+    "릴카"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3133",
@@ -4008,7 +6449,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "오르테",
+   "searchShort": "오르테",
+   "aliases": [
+    "오르테"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1028",
@@ -4021,7 +6469,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "클라릿사",
+   "searchShort": "클라릿사",
+   "aliases": [
+    "클라릿사"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1032",
@@ -4034,7 +6489,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "마야",
+   "searchShort": "마야",
+   "aliases": [
+    "마야"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3156",
@@ -4047,7 +6509,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "클라우디아",
+   "searchShort": "클라우디아",
+   "aliases": [
+    "클라우디아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3022",
@@ -4060,7 +6529,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "에노트",
+   "searchShort": "에노트",
+   "aliases": [
+    "에노트"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1040",
@@ -4073,7 +6549,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "세릴라",
+   "searchShort": "세릴라",
+   "aliases": [
+    "세릴라"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4065",
@@ -4086,7 +6569,17 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "만능 해결사 완다",
+   "searchShort": "완다",
+   "aliases": [
+    "만능 해결사 완다",
+    "만능해결사완다",
+    "완다",
+    "해결사 완다"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3102",
@@ -4099,7 +6592,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "이안",
+   "searchShort": "이안",
+   "aliases": [
+    "이안"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3012",
@@ -4112,7 +6612,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "알렉사",
+   "searchShort": "알렉사",
+   "aliases": [
+    "알렉사"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4073",
@@ -4125,7 +6632,17 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "인형 제작가 펄호라이즌",
+   "searchShort": "펄호라이즌",
+   "aliases": [
+    "인형 제작가 펄호라이즌",
+    "인형제작가펄호라이즌",
+    "펄호라이즌",
+    "제작가 펄호라이즌"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1087",
@@ -4138,7 +6655,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "퓨리우스",
+   "searchShort": "퓨리우스",
+   "aliases": [
+    "퓨리우스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1166",
@@ -4151,7 +6675,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "빅토리카",
+   "searchShort": "빅토리카",
+   "aliases": [
+    "빅토리카"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1011",
@@ -4164,7 +6695,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "카린",
+   "searchShort": "카린",
+   "aliases": [
+    "카린"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2003",
@@ -4177,7 +6715,16 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "그림자 로제",
+   "searchShort": "로제",
+   "aliases": [
+    "그림자 로제",
+    "그림자로제",
+    "로제"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c3015",
@@ -4190,7 +6737,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "스벤",
+   "searchShort": "스벤",
+   "aliases": [
+    "스벤"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4052",
@@ -4203,7 +6757,16 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "인도자 제나",
+   "searchShort": "제나",
+   "aliases": [
+    "인도자 제나",
+    "인도자제나",
+    "제나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1093",
@@ -4216,7 +6779,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "바이켄",
+   "searchShort": "바이켄",
+   "aliases": [
+    "바이켄"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1017",
@@ -4230,7 +6800,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "아카테스",
+   "searchShort": "아카테스",
+   "aliases": [
+    "아카테스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1090",
@@ -4244,7 +6821,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "레이",
+   "searchShort": "레이",
+   "aliases": [
+    "레이"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3131",
@@ -4257,7 +6841,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "자누타",
+   "searchShort": "자누타",
+   "aliases": [
+    "자누타"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1053",
@@ -4270,7 +6861,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "바사르",
+   "searchShort": "바사르",
+   "aliases": [
+    "바사르"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3113",
@@ -4284,7 +6882,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "루시",
+   "searchShort": "루시",
+   "aliases": [
+    "루시"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3084",
@@ -4297,7 +6902,16 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "키키라트 V.2",
+   "searchShort": "V.2",
+   "aliases": [
+    "키키라트 V.2",
+    "키키라트V.2",
+    "V.2"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3011",
@@ -4310,7 +6924,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "쥬디스",
+   "searchShort": "쥬디스",
+   "aliases": [
+    "쥬디스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1136",
@@ -4323,7 +6944,16 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "리자 호크아이",
+   "searchShort": "호크아이",
+   "aliases": [
+    "리자 호크아이",
+    "리자호크아이",
+    "호크아이"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3031",
@@ -4336,7 +6966,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "아젤리아",
+   "searchShort": "아젤리아",
+   "aliases": [
+    "아젤리아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3025",
@@ -4349,7 +6986,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "일리오스교 도끼병",
+   "searchShort": "도끼병",
+   "aliases": [
+    "일리오스교 도끼병",
+    "일리오스교도끼병",
+    "도끼병"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3132",
@@ -4362,7 +7008,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "무위",
+   "searchShort": "무위",
+   "aliases": [
+    "무위"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3013",
@@ -4375,7 +7028,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "루지드",
+   "searchShort": "루지드",
+   "aliases": [
+    "루지드"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1062",
@@ -4389,7 +7049,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "안젤리카",
+   "searchShort": "안젤리카",
+   "aliases": [
+    "안젤리카"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3122",
@@ -4402,7 +7069,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "헬렌",
+   "searchShort": "헬렌",
+   "aliases": [
+    "헬렌"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3055",
@@ -4415,7 +7089,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "휴라두",
+   "searchShort": "휴라두",
+   "aliases": [
+    "휴라두"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1043",
@@ -4428,7 +7109,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "로만",
+   "searchShort": "로만",
+   "aliases": [
+    "로만"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3154",
@@ -4441,7 +7129,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "탈리아",
+   "searchShort": "탈리아",
+   "aliases": [
+    "탈리아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3063",
@@ -4454,7 +7149,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "키리스",
+   "searchShort": "키리스",
+   "aliases": [
+    "키리스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3021",
@@ -4467,7 +7169,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "디에리아",
+   "searchShort": "디에리아",
+   "aliases": [
+    "디에리아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2086",
@@ -4480,7 +7189,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "대족장 카와나",
+   "searchShort": "카와나",
+   "aliases": [
+    "대족장 카와나",
+    "대족장카와나",
+    "카와나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1033",
@@ -4493,7 +7211,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "콜리",
+   "searchShort": "콜리",
+   "aliases": [
+    "콜리"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3052",
@@ -4506,7 +7231,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "제나",
+   "searchShort": "제나",
+   "aliases": [
+    "제나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3054",
@@ -4520,7 +7252,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "엘슨",
+   "searchShort": "엘슨",
+   "aliases": [
+    "엘슨"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3032",
@@ -4533,7 +7272,16 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "타라노르 근위부대원",
+   "searchShort": "근위부대원",
+   "aliases": [
+    "타라노르 근위부대원",
+    "타라노르근위부대원",
+    "근위부대원"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3092",
@@ -4546,7 +7294,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "레나",
+   "searchShort": "레나",
+   "aliases": [
+    "레나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3095",
@@ -4559,7 +7314,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "바터스",
+   "searchShort": "바터스",
+   "aliases": [
+    "바터스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3044",
@@ -4573,7 +7335,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "도리스",
+   "searchShort": "도리스",
+   "aliases": [
+    "도리스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3152",
@@ -4586,7 +7355,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "탈라즈",
+   "searchShort": "탈라즈",
+   "aliases": [
+    "탈라즈"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3024",
@@ -4599,7 +7375,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "군터",
+   "searchShort": "군터",
+   "aliases": [
+    "군터"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4012",
@@ -4612,7 +7395,17 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "여름의 제자 알렉사",
+   "searchShort": "알렉사",
+   "aliases": [
+    "여름의 제자 알렉사",
+    "여름의제자알렉사",
+    "알렉사",
+    "제자 알렉사"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3101",
@@ -4625,7 +7418,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "갓마더",
+   "searchShort": "갓마더",
+   "aliases": [
+    "갓마더"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3103",
@@ -4638,7 +7438,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "글렌",
+   "searchShort": "글렌",
+   "aliases": [
+    "글렌"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3104",
@@ -4652,7 +7459,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "소니아",
+   "searchShort": "소니아",
+   "aliases": [
+    "소니아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3151",
@@ -4665,7 +7479,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "쥬니",
+   "searchShort": "쥬니",
+   "aliases": [
+    "쥬니"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3062",
@@ -4678,7 +7499,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "리마",
+   "searchShort": "리마",
+   "aliases": [
+    "리마"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1003",
@@ -4691,7 +7519,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "로제",
+   "searchShort": "로제",
+   "aliases": [
+    "로제"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3065",
@@ -4704,7 +7539,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "완다",
+   "searchShort": "완다",
+   "aliases": [
+    "완다"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3033",
@@ -4717,7 +7559,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "무카차",
+   "searchShort": "무카차",
+   "aliases": [
+    "무카차"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3051",
@@ -4730,7 +7579,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "캐롯",
+   "searchShort": "캐롯",
+   "aliases": [
+    "캐롯"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3072",
@@ -4743,7 +7599,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "미스티체인",
+   "searchShort": "미스티체인",
+   "aliases": [
+    "미스티체인"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1012",
@@ -4756,7 +7619,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "코르부스",
+   "searchShort": "코르부스",
+   "aliases": [
+    "코르부스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3034",
@@ -4769,7 +7639,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "리코리스",
+   "searchShort": "리코리스",
+   "aliases": [
+    "리코리스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4141",
@@ -4782,7 +7659,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "성염의 아딘",
+   "searchShort": "아딘",
+   "aliases": [
+    "성염의 아딘",
+    "성염의아딘",
+    "아딘"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c3023",
@@ -4795,7 +7681,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "헬가",
+   "searchShort": "헬가",
+   "aliases": [
+    "헬가"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3073",
@@ -4808,7 +7701,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "펄호라이즌",
+   "searchShort": "펄호라이즌",
+   "aliases": [
+    "펄호라이즌"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1031",
@@ -4822,7 +7722,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "랏츠",
+   "searchShort": "랏츠",
+   "aliases": [
+    "랏츠"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3121",
@@ -4835,7 +7742,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "멜라니",
+   "searchShort": "멜라니",
+   "aliases": [
+    "멜라니"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3004",
@@ -4848,7 +7762,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "아로웰",
+   "searchShort": "아로웰",
+   "aliases": [
+    "아로웰"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4062",
@@ -4861,7 +7782,16 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "뮤즈 리마",
+   "searchShort": "리마",
+   "aliases": [
+    "뮤즈 리마",
+    "뮤즈리마",
+    "리마"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3143",
@@ -4874,7 +7804,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "아딘",
+   "searchShort": "아딘",
+   "aliases": [
+    "아딘"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3071",
@@ -4887,7 +7824,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "카마인로즈",
+   "searchShort": "카마인로즈",
+   "aliases": [
+    "카마인로즈"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3053",
@@ -4901,7 +7845,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "제크토",
+   "searchShort": "제크토",
+   "aliases": [
+    "제크토"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3105",
@@ -4915,7 +7866,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "아이노스",
+   "searchShort": "아이노스",
+   "aliases": [
+    "아이노스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4143",
@@ -4928,7 +7886,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "신록의 아딘",
+   "searchShort": "아딘",
+   "aliases": [
+    "신록의 아딘",
+    "신록의아딘",
+    "아딘"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c3045",
@@ -4941,7 +7908,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "오틸리어",
+   "searchShort": "오틸리어",
+   "aliases": [
+    "오틸리어"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3158",
@@ -4954,7 +7928,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "아미키",
+   "searchShort": "아미키",
+   "aliases": [
+    "아미키"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3001",
@@ -4967,7 +7948,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "도살부대원",
+   "searchShort": "도살부대원",
+   "aliases": [
+    "도살부대원"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3061",
@@ -4980,7 +7968,14 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "네무나스",
+   "searchShort": "네무나스",
+   "aliases": [
+    "네무나스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1010",
@@ -4993,7 +7988,14 @@
    "role": "마법 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "제라토",
+   "searchShort": "제라토",
+   "aliases": [
+    "제라토"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3003",
@@ -5006,7 +8008,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "쿠루리",
+   "searchShort": "쿠루리",
+   "aliases": [
+    "쿠루리"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c4142",
@@ -5019,7 +8028,16 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "청현의 아딘",
+   "searchShort": "아딘",
+   "aliases": [
+    "청현의 아딘",
+    "청현의아딘",
+    "아딘"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c3093",
@@ -5032,7 +8050,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "에인즈",
+   "searchShort": "에인즈",
+   "aliases": [
+    "에인즈"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3042",
@@ -5046,7 +8071,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "몽모랑시",
+   "searchShort": "몽모랑시",
+   "aliases": [
+    "몽모랑시"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1085",
@@ -5059,7 +8091,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "카와주",
+   "searchShort": "카와주",
+   "aliases": [
+    "카와주"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3091",
@@ -5072,7 +8111,14 @@
    "role": "누커",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "하탄",
+   "searchShort": "하탄",
+   "aliases": [
+    "하탄"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1001",
@@ -5085,7 +8131,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "라스",
+   "searchShort": "라스",
+   "aliases": [
+    "라스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1013",
@@ -5098,7 +8151,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "카르투하",
+   "searchShort": "카르투하",
+   "aliases": [
+    "카르투하"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c1036",
@@ -5111,7 +8171,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "크로제",
+   "searchShort": "크로제",
+   "aliases": [
+    "크로제"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3005",
@@ -5124,7 +8191,14 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "필리스",
+   "searchShort": "필리스",
+   "aliases": [
+    "필리스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3041",
@@ -5138,7 +8212,14 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "헤이즐",
+   "searchShort": "헤이즐",
+   "aliases": [
+    "헤이즐"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c2029",
@@ -5151,7 +8232,17 @@
    "role": "원거리 딜러",
    "tags": [
     "nuker"
-   ]
+   ],
+   "search": "방랑 용사 레오",
+   "searchShort": "레오",
+   "aliases": [
+    "방랑 용사 레오",
+    "방랑용사레오",
+    "레오",
+    "용사 레오"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c3035",
@@ -5164,7 +8255,14 @@
    "role": "브루저",
    "tags": [
     "bruiser"
-   ]
+   ],
+   "search": "로리나",
+   "searchShort": "로리나",
+   "aliases": [
+    "로리나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
   },
   {
    "code": "c7016",
@@ -5177,7 +8275,17 @@
    "role": "기사·탱커",
    "tags": [
     "tank"
-   ]
+   ],
+   "search": "바니걸 마피아 유피네",
+   "searchShort": "유피네",
+   "aliases": [
+    "바니걸 마피아 유피네",
+    "바니걸마피아유피네",
+    "유피네",
+    "마피아 유피네"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
    "code": "c5002",
@@ -5191,7 +8299,17 @@
    "tags": [
     "support",
     "heal"
-   ]
+   ],
+   "search": "바니걸 메이드 세실리아",
+   "searchShort": "세실리아",
+   "aliases": [
+    "바니걸 메이드 세실리아",
+    "바니걸메이드세실리아",
+    "세실리아",
+    "메이드 세실리아"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
   }
  ],
  "byName": {
