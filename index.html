@@ -12933,16 +12933,20 @@ function e7Commit(obj, strict){
 
   var myBan = null, oppBan = null, noOppBan = false;
   if(obj.bans && typeof obj.bans === 'object'){
-    if(obj.bans.my != null && obj.bans.my !== ''){
-      var bm = e7CodeOf(obj.bans.my);
-      if(!bm) bad.push('unknown hero in bans.my: '+obj.bans.my);
+    /* v4.50 : bans.my/opp 에 빈 배열([])을 보내도 '밴 없음'으로 받는다 —
+       live/state.json 예시({"bans":{"my":[],"opp":[]}})가 그대로 동작해야 한다. */
+    var bmv = Array.isArray(obj.bans.my) ? (obj.bans.my.length ? obj.bans.my[0] : null) : obj.bans.my;
+    var bov = Array.isArray(obj.bans.opp) ? (obj.bans.opp.length ? obj.bans.opp[0] : null) : obj.bans.opp;
+    if(bmv != null && bmv !== ''){
+      var bm = e7CodeOf(bmv);
+      if(!bm) bad.push('unknown hero in bans.my: '+bmv);
       else if(out.opp.indexOf(bm) < 0 || out.opp.indexOf(bm) === 2)
         bad.push('bans.my must be an opponent pick that is not the 3rd: '+H[bm].name);
       else myBan = bm;
     }
-    if(obj.bans.opp != null && obj.bans.opp !== ''){
-      var bo = e7CodeOf(obj.bans.opp);
-      if(!bo) bad.push('unknown hero in bans.opp: '+obj.bans.opp);
+    if(bov != null && bov !== ''){
+      var bo = e7CodeOf(bov);
+      if(!bo) bad.push('unknown hero in bans.opp: '+bov);
       else if(out.my.indexOf(bo) < 0 || out.my.indexOf(bo) === 2)
         bad.push('bans.opp must be one of my picks that is not the 3rd: '+H[bo].name);
       else oppBan = bo;
