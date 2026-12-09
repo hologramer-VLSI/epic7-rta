@@ -5471,7 +5471,8 @@ function applyPickGate(arr, step){
     if(!r.deckTop) return;
     const sw = slotWrong(r.code, k);
     if(sw) r.why = (r.why || []).concat([{w:8.8, hot:1, deck:1,
-      t:'<b>자리 규칙 예외</b> — 이 자리 실전 비중은 낮지만('+esc(sw.t || '')+'), '
+      t:'<b>자리 규칙 예외</b> — 이 자리 실전 비중은 <b>'+Math.round((sw.own||0)*1000)/10+'%</b>'
+        + (sw.po && sw.po.rank ? ' · 이 자리 '+sw.po.rank+'위' : '')+', '
         + '이 구도에서 이긴 조합이 이 카드를 요구합니다 — 1순위 자격을 유지합니다'}]);
   });
   const bad = arr.map(function(r){ return (!!slotWrong(r.code, k) || !!(r.parts && r.parts.caseUnfit)) && !r.deckTop; });
