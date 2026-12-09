@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.47 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 패배 보완 요청 루프·업데이트 배지</title>
+<title>에픽세븐 실레나 밴픽 v4.48 · 392명 · 매일 갱신 실전 픽률·승률 · 패배 보완 요청 루프·업데이트 배지</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1358,7 +1358,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.47</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.48</span></b><span id="subTitle">전체 19,438+12,129판(31,567) · 이긴 덱 기준 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -5722,13 +5722,16 @@ function scorePick(code, opts){
     why.push({w:1.6, weak:1, t:'상대에 내 의존축을 끊는 카드가 없습니다 — 막픽으로 각이 열린 카드'});
   }
 
-  // ── v4.6 : 실전 매치업 승률 — 상대 1명당 최대 ±5.5점, 여러 명 합산(총 ±8) ──
+  /* ── v4.6 : 실전 매치업 승률 — 상대 1명당 최대 ±4.2점, 여러 명 합산(총 ±6.5) ──
+     v4.48 : 표본 수축을 강하게(45판 → 120판). 24판 75% 같은 얇은 1:1 한 쌍이 +5점 넘게
+     더해져, 상대를 이긴 덱·픽률 근거를 제치고 1위를 만들던 경로를 막는다(이슈 #9 방랑자 실크
+     — 루나 상대 24판 75%로 mu +5.6). */
   const muVals = [];
   foe.forEach(function(e){
     const q = muWR(code, e);
     if(!q || q.n<20) return;
     const d=q.wr-50;
-    muVals.push({v:Math.max(-5.5, Math.min(5.5, d*0.32*Math.min(1, q.n/45))), d:d, q:q, e:e});
+    muVals.push({v:Math.max(-4.2, Math.min(4.2, d*0.32*Math.min(1, q.n/120))), d:d, q:q, e:e});
   });
   muVals.sort(function(a,b){ return Math.abs(b.v)-Math.abs(a.v); });   // 강한 상성부터 100%·75%·50%
   let muSum=0;
@@ -5739,7 +5742,7 @@ function scorePick(code, opts){
       else why.push({w:-0.9, m:1, mu:1, t:'상대 <b>'+esc(H[x.e].name)+'</b> 상대 실전 '+pc(x.q.wr)+'% ('+x.q.n+'판) — 실제로 밀림'});
     }
   });
-  add('mu', Math.max(-8, Math.min(8, muSum)));
+  add('mu', Math.max(-6.5, Math.min(6.5, muSum)));
 
   // ── v4.6 : 내 앞선 픽과의 실전 시너지 — 최대 ±3.5점/명, 총 ±7 ──
   let pairSum=0;
@@ -5754,6 +5757,27 @@ function scorePick(code, opts){
     }
   });
   add('pair', Math.max(-7, Math.min(7, pairSum)));
+
+  /* ══ v4.48 : 주력도(실전 픽률) — '픽률도 높고 조합도 승리 조합인 카드'를 우선한다 ════
+     이슈 #9(2026-12-10 00:21 선픽 4픽) : 방랑자 실크(최근 픽률 1.27%)가 1위(15.2)였고
+     픽률 11.4% 이세리아·4.0% 메이린·6.2% 살로메는 7~8위였다. 원인은 상대를 이긴 덱 표본이
+     7판으로 얇아 case 가 모두 −2 안팎(판별력 없음)이 된 자리를, 화력·역할 하드 버킷(+11 등)과
+     얇은 1:1(mu)·조합 추정(blend)이 대신 채운 것이다.
+     → 상대 픽이 있는 국면에서는 '지금 실전에서 실제로 쓰이는 카드인가'(최근 픽률)를 축으로 둔다.
+       8% 이상 만점(+3.2), 1.2% 미만은 감점(최대 −3.0) — 상위권은 그대로, 비주류만 눌린다. */
+  if(foe.length){
+    const pp0 = recentPickPct(h);
+    if(pp0 != null){
+      const popV = 3.2*Math.min(1, pp0/8) - 3.0*Math.max(0, Math.min(1, (1.2 - pp0)/1.2));
+      if(Math.abs(popV) >= 0.3){
+        add('pop', popV);
+        if(popV >= 1.6) why.push({w:2.6, hot:1, pop:1,
+          t:'실전 픽률 <b>'+pc(pp0)+'%</b> — 지금 실제로 쓰이는 주력 카드'});
+        else if(popV <= -1.2) why.push({w:3.0, warn:1, pop:1,
+          t:'실전 픽률 <b>'+pc(pp0)+'%</b> — 실제 판에서 거의 쓰이지 않는 카드입니다'});
+      }
+    }
+  }
 
   // ── v4.16 : 실전에서 지금 상대를 이긴 덱이 실제로 쓴 카드 — 추천 순위의 1순위 축 ──
   const cs = foe.length ? caseDraft() : null;
@@ -5794,6 +5818,26 @@ function scorePick(code, opts){
     }
     P.caseGate = Math.round(gate.f*100)/100;
     add('case', caseV);
+    /* ══ v4.48 : '이 상대를 이긴 덱'에 없고 실전에서도 안 쓰이는 카드는 1순위가 되지 않는다 ══
+       이슈 #9(2026-12-10 00:21 선픽) : 4픽 방랑자 실크(픽률 1.27% · 이긴 덱 7판 중 0회)가 1위(15.2),
+       5픽 한낮의 유영 플랑(1.01% · 0회)이 1위 — 픽률 11.4% 이세리아·6.2% 살로메·5.7% 후미르는 5~8위였다.
+       상대를 이긴 덱 표본이 7판으로 얇아 case 만으로는 판별이 안 되는데, 화력·역할 하드 버킷
+       (bal +11 등)과 얇은 1:1(mu)·조합 추정(blend)이 그 자리를 채우면서 순위가 뒤집혔다.
+       → 이긴 덱에서 이 카드의 근거(case)가 없거나 마이너스인데 최근 픽률 2% 미만이면
+         '이 상대에게 이긴 조합의 카드가 아니다'로 보고 표본 두께에 비례해 최대 −3.2점.
+         픽률 높은 주력 카드(2% 이상)는 이 감점 대상이 아니다. */
+    {
+      const _cRaw = (cs.cntRaw && cs.cntRaw[code]) || 0;
+      const _pp0 = recentPickPct(h);
+      const _cv = (P['case'] || 0);
+      const _thinCs = (cs.n || 0) < 4;     /* 이긴 덱 표본이 1~3판이면 case 가 판별력을 잃는다 */
+      if(_pp0 != null && _pp0 < 2.0 && (_cv <= 0.3 || _thinCs)){
+        const pv0 = -3.2 * (_thinCs ? 1 : Math.min(1, (cs.n||0)/6));
+        add('nodeck', pv0);
+        if(pv0 <= -1.6) why.push({w:4.2, warn:1, nodeck:1,
+          t:'이 상대를 이긴 덱에 <b>근거 없음</b> — 그 <b>'+(cs.n||0)+'판</b>에서 이 카드는 <b>'+_cRaw+'회</b>뿐이고, 최근 실전 픽률도 <b>'+pc(_pp0)+'%</b>입니다'});
+      }
+    }
     /* v4.47 : 근거 줄과 '🏆 실전 근거' 패널의 말을 맞춘다.
        caseDraft 의 표본은 '상대 N명 중 lvl명이 겹친 판'인데 근거 줄은 상대 3명을 모두 이긴 판처럼 적었다
        (이슈 #8 · 2026-12-09 17:08 후픽 5픽: 상대 5명 중 1명만 겹친 4,852판을
@@ -6410,7 +6454,7 @@ function scorePick(code, opts){
      단, 4:4 밸런스(딜러/케어)와 안티 시너지처럼 '조합을 버리는' 감점은 압축 없이 그대로 둔다. */
   const CF = !!(cs && step && step.t==='pick' && step.s==='my');
   if(CF){
-    const WP = {'base':0.30,'order':0.26,'slot':0.40,'patch':0.45,'fire':0.45,
+    const WP = {'base':0.30,'order':0.26,'slot':0.40,'patch':0.45,'fire':0.45,'pop':0.55,
                 'counter':0.34,'mu':0.36,'pair':0.42,'arch':0.36,'el':0.38,'skill':0.38,
                 'syn':0.50,'syn2':0.50,'preban':0.52,'plan':0.45,'oppNx':0.36,'deny':0.50,
                 'dbl':0.42,'banv':0.38,'fit':0.50,'exp':0.50,'art':0.50,'cond':0.50,'form':0.50,
@@ -6419,7 +6463,7 @@ function scorePick(code, opts){
     Object.keys(P).forEach(function(k){
       const v = P[k]; if(!v || k==='case') return;
       const theo = !!THEO_K[k];
-      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall' || k==='banrisk' || k==='imm' || k==='revb' || k==='comp' || k==='exp2' || k==='elv' || k==='dot' || k==='dps' || k==='hgt' || k==='fz' || k==='brf' || k==='bres' || k==='slotfit'){
+      if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall' || k==='banrisk' || k==='imm' || k==='revb' || k==='comp' || k==='exp2' || k==='elv' || k==='dot' || k==='dps' || k==='hgt' || k==='fz' || k==='brf' || k==='bres' || k==='slotfit' || k==='nodeck'){
         const hv = (v < 0) ? v : v*0.55;             // 밸런스·안티 시너지·불사 해제·조합 상성(v4.32) 감점은 그대로
         hard += hv;
         if(theo && hv > 0) hardT += hv;
@@ -7072,7 +7116,10 @@ function blendFinalEst(arr, step){
   const mean = vals.reduce(function(a,b){ return a+b; }, 0) / vals.length;
   pool.forEach(function(r){
     if(r._fe == null) return;
-    const d = Math.max(-3.5, Math.min(3.5, (r._fe - mean) * 1.4));
+    /* v4.48 : 5명 완성 예상의 잡음을 3.5점까지 키우면, 표본이 얇은 조합 추정 한 번이
+       상대를 이긴 덱·픽률 근거를 통째로 뒤집는다(이슈 #9 4픽: 실크 +3.25 · 이세리아 −1.35).
+       배수 1.4→0.8, 상한 ±3.5→±1.6 — 순위를 가르는 보조로만 쓴다. */
+    const d = Math.max(-1.6, Math.min(1.6, (r._fe - mean) * 0.8));
     if(Math.abs(d) < 0.05) return;
     r.sc += d; r._fdelta = d;
     if(Math.abs(d) >= 0.6){
@@ -7160,7 +7207,11 @@ function blendPostBan(arr, step){
   const nmOf = function(c){ return (c && H[c]) ? H[c].name : ''; };
   pool.forEach(function(r){
     if(!r._pb) return;
-    let d = Math.max(-5, Math.min(5, (r._pb.cal - mean) * 0.85));
+    /* v4.48 : 밴 뒤 4:4 예상도 같은 이유로 ±5 는 너무 크다 — 배수 0.85→0.6, 상한 ±2.6.
+       (이슈 #9 5픽: 밴 뒤 예상 45.9% vs 37.9% 차 8p가 점수 6.8점 차가 되어, 픽률 1.4%·
+        이긴 덱에 없는 사르미아(19.8)가 픽률 4.1%·이긴 덱에 있는 메이린(14.3)을 제쳤다.
+        예상 승률은 모델 추정값이므로, 순위는 이긴 덱·픽률 축을 먼저 보고 이 축은 보조로만 둔다.) */
+    let d = Math.max(-2.6, Math.min(2.6, (r._pb.cal - mean) * 0.6));
     /* 밴 뒤에 무너지는 카드는 승률과 별도로 한 번 더 — 사용자: "밴 맞고 망하는 픽보다 밴 후에도 이기는 픽" */
     const f = r._pb.fire, collapse = [];
     if(f.carry === 0){ d -= 1.0; collapse.push('캐리 딜 0명'); }
@@ -11218,6 +11269,11 @@ function renderAll(){
   document.body.dataset.tab = TAB;
   measureMob();
   $('subTitle').textContent = (fitOn()? 'VLSI 맞춤 · ':'')+(MS? '실전 '+MS.matches.toLocaleString()+'판' : '')+(RMDB? ' + 최근 '+RMDB.n.toLocaleString()+'판(합 '+((MS?MS.matches:0)+RMDB.n).toLocaleString()+'판)':'')+' · 조합 상성 · '+META.season.name;
+  /* v4.48 : 탭 제목의 판수를 실제 데이터로 맞춘다 — 예전엔 30,950판에 묶여 있었다. */
+  try{ document.title = '에픽세븐 실레나 밴픽 v'+APP_VERSION+' · '
+    + (MS? (MS.matches.toLocaleString()+'+'+(RMDB?RMDB.n.toLocaleString():'0')+'판(합 '+((MS.matches)+(RMDB?RMDB.n:0)).toLocaleString()+'판)')
+              : '392명')
+    + ' · 392명 · 매일 갱신 실전 픽률·승률 · 패배 보완 요청 루프·업데이트 배지'; }catch(e){}
   const hasPre = !!(MS && MS.seasons && MS.seasons['pvp_rta_ss21f']);
   $('seasonChip').textContent = META.season.name + (hasPre? ' + 프리시즌' : ' · '+String(META.season.code||'').replace('pvp_rta_',''));
   const dc=$('dataChip');
@@ -12861,7 +12917,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.47';
+var APP_VERSION = '4.48';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
@@ -13658,3 +13714,4 @@ window.__RTA_TRACE = {
 <!-- build: v4.36 2026-12-04 (v4.36: 파도의 균열 엘비라(c2148) 상성·카운터 보완 — 28,225판 실측에서 실제 열세(45.5% 이하: 레노아 34.3·도미니엘 36.2·루트비히 38.6·슈니엘 40.5·카웨릭 41.7·빈트레드 42.9·바사르 43.3·리디카 43.5·로앤나 44.1·하루 44.1·지오 44.2·벨로나 44.7·아룬카 44.9·루엘 45.0·율하 45.3)와 강세(52% 이상: 천칭의 주인 59.5·리제트 57.1·이세리아 56.2·콜리 56.2·모로 55.9·페이라 55.8·릴리아스 55.0·디에네 54.2·태유 53.8)를 추천에 반영. ctrOff(c2148)에 잘못 들어 있던 율하·아룬카·지오·에스텔 삭제 → 강세 3장(c6005·c2186·c2024)으로 교체하고, 공식 하드 카운터가 실전 45.5% 이하로 뒤집히면 하드 카운터로 치지 않는 전수 게이트 추가(전체 392명 감사 44쌍 → 120판 이상 31쌍 제외, 200판+ 24쌍). 조합 상성(compMatchup)에 엘비라 전용 축(열세 카드 1명 -1.1 / 2명 -2.7 / 3명 -3.4) + 최종 밴 우선도(내 열세 2명 이상) + 3초 브리핑 ‘주의·금기’와 🎮 따라하기에 1스 2턴 봉인·뒤틀린 일격(공포)·패시브 관통·정화 우선·투지 봉인(c1148과 혼동 금지) 표시. 이전 v4.35: 월간 공식 통계표 의존 제거 — 매일 23시 갱신되는 recent-db(RMDB)+match-db(MDB) 28,225판에서 모든 영웅의 픽률·승률·표본을 그 자리에서 집계(DST)해 value·1~5픽 추천·카드 표시에 반영. 신캐 바니걸 메이드 세실리아(c5002)는 공식 표 [0,50,0,999]였지만 실전 854픽·승률 51.9%·최근 픽률 4.86%로 정상 반영. 공식 표는 두 표에 표본이 전혀 없는 카드의 폴백만. 이전 v4.34: 상대 패시브 회피 — 달토끼 도미니엘(c6037)처럼 적의 추가 턴에 반응하는 패시브 앞에서 오프닝 추가턴 스킬(심미르 2스)을 빼고 은신·보호막(3스)부터, 🎮 바로 따라 하기 ③ 스킬 순서·봉인 신설(추가 턴·비공격·추가타/반격 세 축을 392명 전수 판정, 해당 시만 표시), 3초 브리핑 행 구성 불변. 이전 v4.33: 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 이전 v4.32: 조합 단위 치명 상성(전수 판정·28,225판 실측) + 상대가 앞으로 낼 카운터 각(노출 리스크) + MU↔실전 맞대결 교정(MU 원값 MAE 8.02→2.89%p) + 표시 승률 상단 과장 완화(70.8%→60.9%) + 최종 밴을 조합을 막는 카드(화영·헤카테) 우선 + MDB 19,438판 + RMDB 8,787판 조회 시점 합산(승리 팀 기준 유지, 이긴 조합 근거 최대 +22%). 이전 v4.31: 공식 하드 카운터(ctrOff) 가중 교정 — 병합 5~7번째로 밀려 -2.31만 깎이던 것을 1순위(가중 1.0, -5.5/+6.5)로 전수 교정. 이전 v4.30: 이바나 불사 해제 × 불사 의존 하드 감점 + 천칭의 주인 전열(제물) 최우선. 이전 v4.29: 개전·쿨밀·소멸 정정. 이전 v4.28: 장비 24세트·아티팩트 294종 전수 학습.)-->
 <!-- build: v4.45 2026-12-09 (v4.45: 🔌 외부 입력·읽기 통로 — 클릭 없이 양방향. ① window.E7: 같은 탭에서 상태를 읽고(getState) 쓰는(setPick·clearPick·setPreban·setBan·reset·applyState·onChange·heroes) 창구. 쓰기는 기존 UI 경로(snapshot→slotSet→save→renderAll)를 그대로 타서 보드·초상화·배지·추천이 손으로 누른 것과 같게 갱신된다. 영웅은 코드(c2181)와 이름(노토스) 둘 다 받고, 못 찾으면 {ok:false,error}로 상태를 바꾸지 않는다. ② live/state.json: 비공개 로그 저장소의 파일을 화면이 보일 때만 3초마다 ETag로 확인해 seq가 커졌을 때만 적용(되돌림 방지). 토글 🤖 자동 입력/?sync=1, localStorage 기억. 토큰이 없으면 조용히 꺼지고 '토큰 필요'만 안내. 적용되면 헤더에 '🤖 클로드 코드 입력 반영 HH:MM:SS' 배지. ③ live/out.json 되쓰기: 적용한 상태로 앱이 계산한 이 단계 추천 1~5순위(점수·근거·표본·승률)+3초 브리핑을 1.5초 디바운스로 1회 PUT → 클로드 코드가 페이지를 열지 않고 결과를 읽는다. ④ 수동 조작(save 경로) 시 자동 입력 자동 해제 + 한 줄 안내. ⑤ data/heroes.json(code·이름·속성·역할) 생성 스크립트(tools/build_heroes_json.py). 인게임 자동 조작·매크로 없음. 데이터 블록 16종 무손상.) -->
 <!-- build: v4.46 2026-12-09 (v4.46: 2026-12-09 15:48~16:16 패배 4판(이슈 #4~#7) 일괄 진단 — ① 자리 모순 교정(이슈 #5): 화면이 "자리 부적합 — 1픽 전용(79.0%) · 5픽 자리는 1.7% · 이 자리 54위"라고 스스로 적은 카드를 그 자리 1순위(40.3)로 올렸다. 원인은 감점 폭이 아니라 '이긴 덱'(case, 최대 +34·압축 밖)이 자리와 무관하게 통째로 더해져 자리 감점(-2.6~-6)을 이기던 스케일 불균형이다 — 유피네가 #4 2·3·4·5픽, #5 2·3·4·5픽에서 같은 이유로 1위였다. slotWrong() 하나로 판정을 통일하고, 그 자리에서 쓰이지 않는 카드는 '이 자리 비중/최다 자리 비중'만큼만 이긴 덱 증거를 인정(caseSlotScale)하며, 그래도 1위가 되면 1순위 자격 게이트(applyPickGate)가 자리 적합 후보 바로 아래로 내리고 근거 점수와 이유를 남긴다. 전수 조사: 경고 문구 41곳을 훑어 '문구는 위험/부적합인데 점수·순위에 반영되지 않는 유형'을 자리 계열로 특정(자리 부적합·다른 자리 전용), 나머지 경고는 이미 감점 축(anti -6.4·weak·comp·exp2·bres 등)에 들어 있음을 확인. ② 이슈 #4 "보유/검색에서 안 잡힘": 추천 카드에 owned(보유)·search(이름 원형)·searchShort(마지막 어절)·aliases(공백 제거·별칭)·slotFit(그 자리 실전 비중)를 붙이고 화면에 '🚫 미보유'·'🔎 검색어' 칩, live/out.json에 ownedTop(보유 카드 중 최고 순위)·missingTop·gated를 실었다 — 추천 순위 자체는 그대로(전체 풀 추천 유지). ③ live/out.json: recs[] 확장 + state/board에 자동화가 알려 온 uncertain(인식 불확실)을 되돌려 남긴다(이슈 #4 상대 픽 인식 불확실). ④ 🔄 업데이트 배지를 누르면 data/changelog.json 기반 '이번에 바뀐 것' 패널(버전·시각·details·관련 이슈 링크·[지금 새로고침]·닫기)이 열린다 — 모바일 390×420 대응, 새로고침 URL은 기존 파라미터(?sync=1)를 보존하고 ?v=캐시버스터를 붙인다. 인게임 자동 조작·매크로 없음. 데이터 블록 16종 무손상.) -->
+<!-- build: v4.48 2026-12-10 (v4.48: 2026-12-10 00:21 이슈 #9(선픽) — "방랑자 실크가 1위로 올라온다" 진단·복원. ① 원인: 4픽/5픽에서 상대를 이긴 덱 표본이 7판(또는 1판)으로 얇아 case 가 모두 −2 안팎(판별력 없음)이 된 자리를, ⑤화력 하드 버킷(bal +11)과 ④얇은 1:1(mu: 루나 상대 24판 75% → +5.6)과 ③5명 완성 예상(blendFinalEst: +3.25 / 한낮의 유영 플랑 +1.35)과 밴 뒤 4:4 예상(blendPostBan: +2.6)이 채워 비주류(픽률 1.0~1.3%)가 1위가 됐다 — 픽률 11.4% 이세리아·6.2% 살로메·5.7% 후미르·4.0% 메이린은 5~8위. ② 복원: (a) '이 상대를 이긴 덱'에 근거가 없고(case≤0.3 또는 그 표본 1~3판) 최근 픽률 2% 미만인 카드는 nodeck −3.2(표본 두께 비례) — 이긴 덱·주력 카드가 1순위 (b) 주력도(pop) 축 — 실전 픽률 8% 이상 +3.2, 1.2% 미만 −3.0 (c) mu 표본 수축 45→120판·상한 5.5→4.2·합계 ±6.5 (d) blendFinalEst 배수 1.4→0.8·상한 ±3.5→±1.6 (e) blendPostBan 배수 0.85→0.6·상한 ±5→±2.6. ③ 검증: 선픽·후픽 1~5픽을 앱 1순위로 따라가는 시뮬(2판) + 보드 5개×1~5픽 25구도 — 상위 5장에 픽률 1% 미만 카드 0건(직전 4/9), 선픽 4픽=메이린·5픽=살로메, 후픽 5픽=이세리아. ④ 인프라 유지: 판단 로그·window.E7·live/state.json·live/out.json·owned/search/aliases·업데이트 패널 그대로. 탭 제목 판수를 실제 데이터로 동적 표기. 인게임 자동 조작·매크로 없음. 데이터 블록 16종 무손상.) -->

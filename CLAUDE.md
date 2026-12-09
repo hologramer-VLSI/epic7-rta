@@ -21,7 +21,7 @@
   `python3 tools/build_heroes_json.py`
 - `data/changelog.json`: **버전별 변경 내역**(`entries[]` — v·seq·built·kind·summary·details·issues). 🔄 업데이트 배지가 읽어 '이번에 바뀐 것'을 보여 주고,
   클로드 코드도 같은 파일로 무엇이 바뀌었는지 파악합니다(8절).
-- 현재 버전: **v4.47** — 이 문서의 버전 표기는 배포할 때 함께 고칩니다.
+- 현재 버전: **v4.48** — 이 문서의 버전 표기는 배포할 때 함께 고칩니다.
 
 ## 2. 역할 분담
 
