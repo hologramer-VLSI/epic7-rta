@@ -1235,6 +1235,9 @@ button{font-family:inherit}
 #logOv .logRow label{font-size:10.5px;font-weight:800;color:#9fb4d6}
 #logOv .logRow input{height:32px;border-radius:9px;border:1px solid #26395c;background:#0a1322;color:var(--txt);padding:0 10px;font-size:12px;font-family:inherit;outline:none}
 #logOv .logRow input:focus{border-color:#3f6ab0;box-shadow:0 0 0 3px rgba(47,107,255,.15)}
+/* v4.44 : 패배 보고 메모를 여러 줄로 (분석 판정을 길게 적는 용도) */
+#trOv .logRow textarea{width:100%;min-height:86px;max-height:220px;resize:vertical;border-radius:9px;border:1px solid #26395c;background:#0a1322;color:var(--txt);padding:8px 10px;font-size:12px;line-height:1.5;font-family:inherit;outline:none}
+#trOv .logRow textarea:focus{border-color:#3f6ab0;box-shadow:0 0 0 3px rgba(47,107,255,.15)}
 #logOv .logTog{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11px;color:#c3d3ea}
 #logOv .logBtns{display:flex;gap:6px;flex-wrap:wrap}
 #logOv .logMsg{font-size:10.8px;line-height:1.5;color:#9fb4d6;min-height:15px;word-break:break-all}
@@ -1275,6 +1278,13 @@ button{font-family:inherit}
 #trOv .trSum b{color:#e9effc}
 #trOv .body .logBtns{margin-top:8px}
 #trOv .btn[disabled]{opacity:.55;cursor:default}
+/* v4.44 : 패배 보고 모달의 메모 줄·메시지 스타일 (로그 모달과 같은 모양) */
+#trOv .logRow{display:grid;gap:4px}
+#trOv .logRow label{font-size:10.5px;font-weight:800;color:#9fb4d6}
+#trOv .logMsg{font-size:10.8px;line-height:1.5;color:#9fb4d6;min-height:15px;word-break:break-word}
+#trOv .logMsg.err{color:#ff8095}
+#trOv .logMsg.ok{color:#3ee08a}
+#trOv .body{max-height:74vh;overflow:auto}
 @media (max-width:920px){
   /* v4.42 : 폰에서 헤더 칸이 모자라면 줄을 바꿔 쓴다(가로 넘침 방지) */
   .app > .top{min-width:0}
@@ -1475,7 +1485,7 @@ button{font-family:inherit}
         · <b>이 판의 프리밴 환경</b>: 내 프리밴·상대 프리밴 영웅이 승리 팀이나 패배 팀에 있는 과거 판은 <b>빼고</b> 셉니다. 프리밴된 영웅이 활약한 판의 덱은 지금 만들 수 없기 때문입니다(프리밴을 지킨 표본이 3판 미만일 때만 최소 폴백, 신뢰도 감점).<br>
         · <b>내 조합 + 상대 조합 동시</b>: <b>내가 이미 뽑은 픽까지 같이 쓴 승리 덱</b>은 1명당 가중(+0.9, 내 픽 전원이면 +1.2)하고, 내 픽 전원이 승리 팀에 있는 판의 점유율을 따로 섞습니다. 내 픽이 패배 팀에 섞인 판은 감점합니다.<br>
         · 1:1 매치업·카운터·속성/스킬 상성·3픽 밴가드 가치는 <b>동점·표본 부족을 가르는 보조 지표</b>로만 쓰이고, 상대를 이긴 덱에 한 번도 없는 카드는 경고와 함께 순위가 내려갑니다. 딜러/케어 확보처럼 조합을 버리는 선택은 예외로 그대로 감점합니다.</dd>
-        <dt>패배 리포트 정확도 (v4.44)</dt><dd><b>2026-12-09 15:40 후픽 패배</b> 보고에서 드러난 두 구멍을 고쳤습니다. ① 그 픽 차례의 추천을 <b>그 차례 자체</b>로 계산합니다 — 예전에는 &lsquo;지금 비어 있는 첫 칸&rsquo;을 기준으로 다시 계산해서, <b>상대 프리밴 두 번째 칸을 비워 둔 판</b>에서는 1~3픽 로그가 내 픽 추천이 아니라 <b>&lsquo;상대가 프리밴할 카드&rsquo; 추천</b>으로 채워졌습니다(화면에 보이던 추천과 로그가 달랐던 이유). ② 사용자가 <b>추천 5위 밖 카드</b>를 골라도 그 카드의 <b>이 단계 전체 순위·점수·이유</b>를 로그·이슈 JSON에 남깁니다 — 예전에는 <b>chosenRank: null</b> 로 비어 &ldquo;앱이 틀렸는지, 내가 추천을 벗어났는지&rdquo;를 사후에 판정할 수 없었습니다. 아군 안티 시너지 경고에는 <b>실제 반영된 감점</b>을 함께 적습니다(예: 이 카드 점수 -4.8 반영).</dd>
+        <dt>패배 리포트 정확도 (v4.44)</dt><dd><b>2026-12-09 15:40 후픽 패배</b> 보고에서 드러난 두 구멍을 고쳤습니다. ① 그 픽 차례의 추천을 <b>그 차례 자체</b>로 계산합니다 — 예전에는 &lsquo;지금 비어 있는 첫 칸&rsquo;을 기준으로 다시 계산해서, <b>상대 프리밴 두 번째 칸을 비워 둔 판</b>에서는 1~3픽 로그가 내 픽 추천이 아니라 <b>&lsquo;상대가 프리밴할 카드&rsquo; 추천</b>으로 채워졌습니다(화면에 보이던 추천과 로그가 달랐던 이유). ② 사용자가 <b>추천 5위 밖 카드</b>를 골라도 그 카드의 <b>이 단계 전체 순위·점수·이유</b>를 로그·이슈 JSON에 남깁니다 — 예전에는 <b>chosenRank: null</b> 로 비어 &ldquo;앱이 틀렸는지, 내가 추천을 벗어났는지&rdquo;를 사후에 판정할 수 없었습니다. 아군 안티 시너지 경고에는 <b>실제 반영된 감점</b>을 함께 적습니다(예: 이 카드 점수 -4.8 반영).<br><b>📤 패배 보고 메모</b>는 이제 <b>여러 줄 textarea(4,000자)</b>입니다 — 분석 판정을 길게 써도, 본문이 6,000자를 넘으면 이슈 본문에는 <b>앞부분만 + &ldquo;전문은 클립보드&rdquo; 안내</b>를 넣고 <b>전문은 클립보드에 그대로</b> 복사해 줍니다(모달에도 한 줄로 알려 줍니다).</dd>
         <dt>화력 코어 근거 게이트 (v4.43)</dt><dd><b>2026-12-09 01:32 선픽 패배</b>에서 5픽 1위가 <b>소악마 루아</b>(19.6)로 나왔는데, 그 점수의 절반이 <b>딜러 확보 bal +11.0</b>이었습니다. 역할 표기가 <b>원거리 딜러</b>라서 4:4 화력(캐리 딜 2명)이 채워진 것으로 계산됐지만, 실제 스킬은 <b>1스 도발 · 패시브 아군 행게증가·반격 부여 · 3스 아군 챌린지·적 공격력감소·도발</b>로 직접 딜 스킬이 없고 실전 세팅도 <b>속도·적중</b>(235판)에 전체 승률 <b>43.1%</b>·픽률 0.12%였습니다. 상대는 이 카드를 최종 밴으로 자른 뒤 내 4:4는 <b>1딜(후미르)+브루저 1명</b>이 됐습니다. 이제 역할이 딜러/누커여도 <b>실전 승률 46% 미만</b>이면 화력 코어 가산(<b>bal·dps</b>)을 <b>절반</b>만 주고 <b>⚠ 화력 코어 근거 약함</b>을 띄웁니다. 2026 폴 메타 픽률 0.5% 이상 딜러 표기 카드 중 46% 미만은 <b>0명</b>이라, 실전 근거가 없는 카드에만 걸립니다(392명 전수 확인).</dd><dt>4:4 실전 확률 (v4.22)</dt><dd>개인 68판 보정을 걷어내고 <b>전체 19,438판 실전 전적</b>만으로 확률을 냅니다. 19,438판을 짝수 판(학습)/홀수 판(평가)으로 나눠, 평가 절반 9,719판×양방향 <b>19,438행</b>에서 모델 예상치와 실제 승패를 비교해 캘리브레이션했습니다 — 구간표 est 47→실제 39.3%, 49→46.4%, 51→51.9%, 53→60.7%, 55→66.5%, 로지스틱 기울기 <b>0.1455</b>, Brier <b>0.2431</b>(보정 전 0.2467 · 50% 고정 0.2500). 랭커 인플레는 모델 안에서 이미 제거했고(상호 매치업 랭커 평균 차감), 저표본 조합은 50%로 수축합니다. 모델 원값은 밴 정렬·비교에만 씁니다.</dd>
         <dt>프리밴 기준 (v4.24)</dt><dd>프리밴은 <b>내 선픽/후픽 기준 랭커 프리밴율</b>이 1차 기준입니다. 선픽이면 선픽 랭커가 실제로 자르는 카드(<b>리안나 루시엘라 36.6% · 하르세티 30.3% · 천칭의 주인 29.7% · 노토스 29.7%</b>)가 위로 오고, 전체 픽 승률·최근 픽률 같은 보조 신호는 <b>합계 2.0점</b>까지만 더해져 순위를 뒤집지 못합니다. 반대로 <b>상대(반대 선후픽)가 먼저 자르는 카드</b>는 내 프리밴 칸이 중복이라 내려갑니다(선픽에서 후픽 랭커 프리밴 <b>리제트 84.7%</b>). 짝꿍 조합(두 장을 같이 자른 랭커 기록)은 별도로 더합니다.</dd><dt>최종 밴 취약 (v4.24)</dt><dd>최종 밴은 <b>3픽(밴가드)만 면제</b>됩니다. 상대 3픽이 <b>신월의 루나</b> 같은 선턴 오프너인데 내 4·5픽에서 그 오프너를 막는 <b>선턴 카드가 하나뿐</b>이면, 상대가 최종 밴으로 그 한 장을 지워 오프너를 풉니다. 그래서 4·5픽의 <b>단독 선턴 카운터</b>는 <b>⚠ 최종 밴 취약</b>으로 감점하고 이유에 경고를 띄웁니다(1~2픽·3픽 밴가드 자리에는 걸지 않음).</dd><dt>최종 밴·브리핑 기준 (v4.22)</dt><dd><b>최종 밴</b>은 상대 확정 조합에서 그 카드를 뺐을 때 <b>조합 동반 승률이 떨어지는 폭</b>(Δ%p)을 위협 점수에 더해 1순위를 정하고, 브리핑 <b>실전 위험</b> 줄이 같은 수치로 '상대 핵심 기여' 카드를 알려 줍니다. 내 개인 전적은 <b>👤 내 전적 맞춤</b>을 켰을 때만 더해집니다.</dd>
         <dt>3~5픽 완성 승률 (v4.22)</dt><dd>상대 픽이 있는 3~5픽에서는 '이 상대를 이긴 덱의 픽 빈도'에 더해, <b>이 카드까지 채운 내 팀이 지금 상대 픽을 이기는 실전 승률</b>(19,438판 팀 맞대결 + 조합 동반 승률)을 축으로 씁니다. 후반 픽에서 조합 완성도를 직접 보기 때문에, 이긴 덱 근거와 조합 완성도가 함께 높은 카드가 올라옵니다.</dd>
@@ -12263,7 +12273,8 @@ function recOut(x, compact){
   }
   return o;
 }
-function issueJSON(m, memo, compact){
+function issueJSON(m, memo, compact, jsonMemo){
+  var jm = (jsonMemo !== undefined) ? jsonMemo : memo;
   return {
     matchId: m.matchId,
     startedAt: m.startedAt,
@@ -12293,15 +12304,21 @@ function issueJSON(m, memo, compact){
       return o;
     }),
     result: 'loss',
-    memo: memo || ''
+    memo: jm || ''
   };
 }
-function condOf(m, memo){
-  return issueJSON(m, memo, true);
+function condOf(m, memo, jsonMemo){
+  return issueJSON(m, memo, true, jsonMemo);
 }
 function bodyOf(m, memo, opts){
   var condensed = !!(opts && opts.condensed);
   var noJson = !!(opts && opts.noJson);
+  /* v4.44 : 메모를 길게 쓰는 것을 전제로 한다.
+     · 여러 줄은 목록 항목 아래로 이어지게 들여쓴다.
+     · opts.memoNotice : 메모가 잘렸을 때 그 아래에 붙일 안내(전문은 클립보드) */
+  var memoNotice = (opts && opts.memoNotice) || '';
+  var noSteps = !!(opts && opts.noSteps);
+  var jsonMemo = (opts && opts.jsonMemo !== undefined) ? opts.jsonMemo : memo;
   var L = [];
   L.push('### 패배 보완 요청 — ' + fmtKST(m.startedAt) + ' (v' + m.appVersion + ' · ' + modeKo(m) + ')');
   L.push('');
@@ -12309,12 +12326,13 @@ function bodyOf(m, memo, opts){
   L.push('- **상대 픽**: ' + picksLine(m.oppPicks));
   L.push('- **프리밴**: 내 ' + preLine(m.prebans.my) + ' / 상대 ' + preLine(m.prebans.opp));
   L.push('- **최종 밴**: 내→' + (m.bans.my ? m.bans.my.name : '—') + ' / 상대→' + (m.bans.opp ? m.bans.opp.name : '—'));
-  if(memo) L.push('- **메모**: ' + memo);
+  if(memo) L.push('- **메모**: ' + String(memo).replace(/\r\n/g, '\n').replace(/\n/g, '\n  '));
+  if(memoNotice) L.push('  ' + memoNotice);
   L.push('');
   L.push('#### 단계별 추천 vs 실제 픽');
   L.push('');
-  var steps = (m.steps || []).slice().sort(function(a, b){ return a.step - b.step; });
-  if(!steps.length) L.push('_(기록된 픽 단계가 없습니다)_');
+  var steps = noSteps ? [] : (m.steps || []).slice().sort(function(a, b){ return a.step - b.step; });
+  if(!steps.length) L.push(noSteps ? '_(본문이 길어 단계별 로그는 클립보드에 있습니다)_' : '_(기록된 픽 단계가 없습니다)_');
   steps.forEach(function(s){
     if(condensed){
       /* URL 8KB 대응 — 한 단계 한 줄로 접는다(사람이 읽는 순서는 그대로) */
@@ -12364,7 +12382,7 @@ function bodyOf(m, memo, opts){
     L.push('');
     L.push('```json');
     /* URL은 한글 1자에 9바이트 — 압축 단계에서는 줄바꿈·들여쓰기 없이 붙여 쓴다 */
-    try{ L.push(condensed ? JSON.stringify(condOf(m, memo)) : JSON.stringify(issueJSON(m, memo), null, 1)); }catch(e){ L.push('{}'); }
+    try{ L.push(condensed ? JSON.stringify(condOf(m, jsonMemo, jsonMemo)) : JSON.stringify(issueJSON(m, jsonMemo), null, 1)); }catch(e){ L.push('{}'); }
     L.push('```');
     L.push('</details>');
   }else{
@@ -12380,7 +12398,7 @@ function jsonOnly(m, memo){
   L.push('_URL 길이 때문에 요약은 생략했습니다 — 사람이 읽는 전체 로그는 클립보드에 복사됨_');
   L.push('');
   L.push('```json');
-  try{ L.push(JSON.stringify(condOf(m, memo))); }catch(e){ L.push('{}'); }
+  try{ L.push(JSON.stringify(condOf(m, jsonMemo, jsonMemo))); }catch(e){ L.push('{}'); }
   L.push('```');
   return L.join('\n');
 }
@@ -12388,18 +12406,57 @@ function urlOf(title, body){
   return 'https://github.com/' + ISSUE_REPO + '/issues/new?labels=' + encodeURIComponent(ISSUE_LABEL)
     + '&title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
 }
+/* v4.44 : 메모(클로드 분석 판정 등)를 길게 써도 내용이 유실되지 않게 한다.
+   GitHub 새 이슈 prefill 은 URL 하나뿐이고 실질 한계가 8KB(URL_SOFT_LIMIT)다 — 한글은 URL 인코딩에서
+   한 글자가 9바이트라 본문 900자 남짓이면 한도에 닿는다. 그래서 본문이 넘치면:
+     ① 압축 본문(단계별 1순위만) → ② 메모 앞부분만(한도에 맞춰 자름) + '전문은 클립보드' 안내
+     → ③ 그것도 넘치면 JSON·단계 목록을 빼고 머리말+메모 앞부분만.
+   어느 경우든 메모 전문은 클립보드(doSend/doCopy 의 full)에 그대로 들어간다. */
+var MEMO_BODY_LIMIT = 6000;      /* 본문 글자수 기준 — 넘으면 메모를 줄여 잡는다 */
+var MEMO_CUT_NOTICE = '… (본문이 길어 메모는 앞부분만 실었습니다 · 전문은 클립보드에 있습니다 — 아래에 붙여넣으세요)';
+function bodyFits(m, title, memo, opts){
+  var b = bodyOf(m, memo, opts);
+  return {body:b, len:urlOf(title, b).length};
+}
+/* 한도 안에 들어오는 가장 긴 메모 앞부분 길이 (-1 = 머리말조차 안 들어감) */
+function fitMemoHead(m, title, memo, opts){
+  var lo = 0, hi = memo.length, best = -1;
+  while(lo <= hi){
+    var mid = (lo + hi) >> 1;
+    var t = bodyFits(m, title, memo.slice(0, mid), opts);
+    if(t.len <= URL_SOFT_LIMIT){ best = mid; lo = mid + 1; } else { hi = mid - 1; }
+  }
+  return best;
+}
 function makeIssue(m, memo){
   var title = titleOf(m);
-  var body = bodyOf(m, memo, {condensed:false});
-  var url = urlOf(title, body);
-  if(url.length <= URL_SOFT_LIMIT) return {url:url, title:title, body:body, condensed:false, len:url.length};
-  body = bodyOf(m, memo, {condensed:true});
-  url = urlOf(title, body);
-  if(url.length <= URL_SOFT_LIMIT) return {url:url, title:title, body:body, condensed:true, len:url.length};
-  /* 마지막 폴백 — 사람이 읽는 요약을 남기고 JSON은 클립보드로 보낸다 */
-  body = bodyOf(m, memo, {condensed:true, noJson:true});
-  url = urlOf(title, body);
-  return {url:url, title:title, body:body, condensed:true, jsonOnly:true, len:url.length};
+  var memoFull = String(memo || '');
+  var req = urlOf(title, bodyOf(m, memoFull, {condensed:false}));
+  if(req.length <= URL_SOFT_LIMIT){
+    return {url:req, title:title, body:bodyOf(m, memoFull, {condensed:false}), condensed:false, jsonOnly:false,
+            truncated:false, mode:'full', memoChars:memoFull.length, headChars:memoFull.length, len:req.length};
+  }
+  /* ① 압축 본문(단계별 1순위만) — 메모는 그대로 */
+  var c = bodyFits(m, title, memoFull, {condensed:true});
+  if(c.len <= URL_SOFT_LIMIT){
+    return {url:urlOf(title, c.body), title:title, body:c.body, condensed:true, jsonOnly:false,
+            truncated:false, mode:'condensed', memoChars:memoFull.length, headChars:memoFull.length, len:c.len};
+  }
+  /* ② 메모 앞부분만 — 한도에 맞춰 자르고 '전문은 클립보드' 안내 */
+  var k = fitMemoHead(m, title, memoFull, {condensed:true, memoNotice:MEMO_CUT_NOTICE, jsonMemo:memoFull.slice(0, 160)});
+  if(k >= 0){
+    var head = memoFull.slice(0, k);
+    var b2 = bodyOf(m, head, {condensed:true, memoNotice:MEMO_CUT_NOTICE, jsonMemo:head.slice(0, 160)});
+    return {url:urlOf(title, b2), title:title, body:b2, condensed:true, jsonOnly:false,
+            truncated:(k < memoFull.length), mode:'trim', memoChars:memoFull.length, headChars:k, len:urlOf(title, b2).length};
+  }
+  /* ③ JSON·단계 목록까지 빼고 머리말+메모 앞부분만 (전문·로그 JSON은 클립보드) */
+  var k2 = fitMemoHead(m, title, memoFull, {condensed:true, noJson:true, noSteps:true, memoNotice:MEMO_CUT_NOTICE});
+  if(k2 < 0) k2 = 0;
+  var head2 = memoFull.slice(0, k2);
+  var b3 = bodyOf(m, head2, {condensed:true, noJson:true, noSteps:true, memoNotice:MEMO_CUT_NOTICE});
+  return {url:urlOf(title, b3), title:title, body:b3, condensed:true, jsonOnly:true,
+          truncated:(k2 < memoFull.length), mode:'header', memoChars:memoFull.length, headChars:k2, len:urlOf(title, b3).length};
 }
 function copyText(t){
   try{
@@ -12524,18 +12581,22 @@ function doSend(){
     return;
   }
   var memoEl = document.getElementById('trMemo');
-  var memo = memoEl ? String(memoEl.value || '').trim().slice(0, 200) : '';
+  /* v4.44 : 메모를 길게(분석 판정 전문) 쓸 수 있게 4,000자까지 받는다 */
+  var memo = memoEl ? String(memoEl.value || '').trim().slice(0, 4000) : '';
   var pack = makeIssue(m, memo);
-  var full = pack.title + '\n\n' + bodyOf(m, memo, {condensed:false});
+  var full = pack.title + '\n\n' + bodyOf(m, memo, {condensed:false});   /* 클립보드 = 메모 전문 그대로 */
   var copied = copyText(full);
   m.sent = true; m.sentAt = nowISO(); m.sentVia = 'issue-url';
   writeStore(mergeStore(m));
   renderPanel();
-  msg((copied ? '복사했어요 — 채팅에 붙여넣어도 됩니다. ' : '')
+  msg(((pack.truncated || pack.mode === 'header') ? '본문이 길어 요약만 전송됩니다 · 전문(' + pack.memoChars + '자)은 클립보드에 복사됨. ' : '')
+      + (copied ? '복사했어요 — 채팅에 붙여넣어도 됩니다. ' : '')
       + '열린 GitHub 이슈 화면에서 [Submit new issue]를 누르면 전송됩니다.'
       + (pack.condensed ? ' (URL 길이 때문에 단계별 추천은 1순위만 실었습니다)' : ''), 'ok');
-  toast(copied ? '복사했어요 — 채팅에 붙여넣어도 됩니다' : '이슈 화면을 엽니다 — 전송은 GitHub에서');
-  window.__RTA_LAST_ISSUE = {url:pack.url, len:pack.len, title:pack.title, condensed:pack.condensed, at:nowISO()};
+  toast((pack.truncated || pack.mode === 'header') ? '본문은 요약만 · 전문은 클립보드에 복사했어요'
+    : (copied ? '복사했어요 — 채팅에 붙여넣어도 됩니다' : '이슈 화면을 엽니다 — 전송은 GitHub에서'));
+  window.__RTA_LAST_ISSUE = {url:pack.url, len:pack.len, title:pack.title, condensed:pack.condensed,
+                             truncated:!!pack.truncated, mode:pack.mode, memoChars:pack.memoChars, at:nowISO()};
   try{ window.open(pack.url, '_blank'); }catch(e){}
 }
 function doCopy(){
@@ -12545,12 +12606,14 @@ function doCopy(){
     return;
   }
   var memoEl = document.getElementById('trMemo');
-  var memo = memoEl ? String(memoEl.value || '').trim().slice(0, 200) : '';
+  var memo = memoEl ? String(memoEl.value || '').trim().slice(0, 4000) : '';
   var pack = makeIssue(m, memo);
   var full = pack.title + '\n\n' + bodyOf(m, memo, {condensed:false});
   var ok = copyText(full);
-  window.__RTA_LAST_ISSUE = {url:pack.url, len:pack.len, title:pack.title, condensed:pack.condensed, copied:ok, at:nowISO()};
-  msg(ok ? '복사했어요 — 채팅에 붙여넣어도 됩니다' : '복사가 막혔습니다 — 브라우저 권한을 확인해 주세요', ok ? 'ok' : 'err');
+  window.__RTA_LAST_ISSUE = {url:pack.url, len:pack.len, title:pack.title, condensed:pack.condensed,
+                             truncated:!!pack.truncated, mode:pack.mode, memoChars:pack.memoChars, copied:ok, at:nowISO()};
+  msg(((pack.truncated || pack.mode === 'header') ? '메모가 길어 이슈 본문은 요약으로 열립니다 — 전문(' + pack.memoChars + '자)은 방금 클립보드에 복사했습니다. ' : '')
+      + (ok ? '복사했어요 — 채팅에 붙여넣어도 됩니다' : '복사가 막혔습니다 — 브라우저 권한을 확인해 주세요'), ok ? 'ok' : 'err');
   toast(ok ? '복사했어요 — 채팅에 붙여넣어도 됩니다' : '복사 실패');
 }
 
@@ -12572,8 +12635,8 @@ function buildUI(){
     + '<h3>📤 패배 보고 <span class="sub" style="font-weight:600">— 이 판의 판단 로그를 피클에게</span></h3>'
     + '<div class="body">'
     + '<div class="trSum" id="trSum"></div>'
-    + '<div class="logRow"><label>한 줄 메모 (선택 — 예: 5픽 직후 디에네 밴 맞고 무너짐)</label>'
-    + '<input id="trMemo" type="text" maxlength="200" placeholder="그 판에서 기억나는 한 줄" autocomplete="off" spellcheck="false"></div>'
+    + '<div class="logRow"><label>분석 메모 (선택 — 길게 써도 됩니다. 본문이 너무 길면 앞부분만 이슈로 가고 전문은 클립보드에 복사됩니다)</label>'
+    + '<textarea id="trMemo" rows="4" maxlength="4000" placeholder="예: 전투 운영 원인 추정 — 밴픽은 추천대로였고 자동 전투에서 밀림 … (여러 줄 가능)" spellcheck="false"></textarea></div>'
     + '<div class="logBtns">'
     + '<button class="btn pri" id="trSend">패배 보내기</button>'
     + '<button class="btn" id="trCopy">복사만</button>'
@@ -12643,6 +12706,7 @@ window.__RTA_TRACE = {
 </script>
 </body>
 </html>
+<!-- build: v4.44 2026-12-09 (v4.44: 2026-12-09 15:40 후픽 패배(이슈 #3) 교정 — ① 판단 로그의 픽 단계 추천을 '그 차례 자체'로 계산(computeRecsAt ACTIVE=st). 예전에는 ACTIVE=null 로 두어 recContext 가 nextStep() 즉 '지금 비어 있는 첫 칸'을 잡았고, 상대 프리밴 두 번째 칸을 비워 둔 판에서는 1~3픽 로그가 '상대가 프리밴할 카드' 추천으로 채워졌다. ② chosenRank: null — 사용자가 top5 밖 카드를 고르면 순위·점수가 비었다. 이제 전체 후보에서 그 카드의 순위(chosenRank)·점수(chosenScore)·이유(chosenWhy)·전체 수(chosenOf)를 남기고, 이슈 본문에 '↳ 실제 픽 전체 순위 N/M위 · 점수' 줄을 찍는다. 이슈 JSON 에 prebansMy/prebansOpp·ctx 도 추가. ③ 아군 안티 시너지 경고에 실제 반영 감점(예 -4.8) 표기. ④ 📤 패배 보고 메모를 여러 줄 textarea(4,000자)로 — 본문 6,000자 초과 시 이슈 본문은 앞부분+클립보드 안내, 전문은 클립보드에 복사. ⑤ 데이터 블록 16종 무손상·딥스터디 블록 없음) -->
 <!-- build: v4.43 2026-12-09 (v4.43: 화력 코어 근거 게이트 — 2026-12-09 01:32 선픽 패배에서 5픽 1위가 소악마 루아(19.6)로 나왔는데, 역할 표기 '원거리 딜러' 하나로 '딜러 확보' bal +11.0을 받아 4:4 화력(캐리 딜 2명)이 채워진 것으로 계산됐다. 실제 루아의 스킬은 1스 도발 / 패시브 아군 행게증가·반격 / 3스 아군 챌린지·적 공격력감소·도발로 직접 딜 스킬이 없고, 실전 세팅도 속도·적중(n=235), 전체 승률 43.1%·픽률 0.12%였다. 상대는 그 카드를 최종 밴으로 잘라 1딜(후미르)+브루저 1명 4:4가 됐고, 앱의 밴 후 4:4는 '율하 밴' 분기만 봐서 50.0%로 남았다. → 역할이 딜러/누커라도 실전 승률 46% 미만이면 화력 코어 가산(bal·dps)을 절반만 준다(fireCoreWeak). 2026 폴 메타 픽률 0.5% 이상 딜러 표기 카드 중 46% 미만은 0명이라 실전 근거 없는 카드에만 걸린다(392명 전수 확인). 이 판 5픽은 루아 1위 → 한낮의 유영 플랑(18.7, 캐리딜) 1위·메이린 2위로 바뀐다. 데이터 블록 16종 무손상. -->
 <!-- build: v4.42 2026-12-08 (v4.42: 패배 → 보완 요청 자동 연결 루프(앱 쪽 절반) — ① 판단 로그 자동 저장: 각 픽 단계에 앱이 화면에 낸 추천 1~5순위(점수·근거·실전 표본·승률·밴 후 4:4)와 실제 고른 카드·상대 프리밴/밴·선픽/후픽 상태를 localStorage 링 버퍼(epic7_trace_v1, 최근 20판)에 남긴다. 추천과 실제 픽이 다르면 diverged. 버튼 없이도 항상 쌓이고, 단계 전환 시에만 쓰며 try/catch로 용량·차단 환경에서도 앱이 죽지 않는다. ② 📤 패배 보고: 그 판 트레이스 + 한 줄 메모를 GitHub 이슈(labels=loss-report)로 넘긴다. URL 8KB 초과 시 단계별 추천은 1순위만 남기고, 항상 클립보드에도 복사(폰·미로그인 대비). 같은 판은 sent 표시로 두 번 보내지 않는다. ③ 🔄 업데이트 배지: build.json을 열 때·5분마다·탭 복귀 때 확인해 내장 APP_VERSION과 v가 다르면 점멸 배지, kind:"data"는 점멸 없이 조용히. 누르면 ?v=타임스탬프로 캐시 없이 새로고침. window.__RTA_BUILD·window.__RTA_TRACE 노출. 추천 로직(fireGrade·fireComp·postBanEstOf 등)은 그대로 — 계측과 UI만 추가. 데이터 블록 16종 무손상. CLAUDE.md(역할 계약) 함께 추가. 기록 저장 버전 표기도 v4.42.)-->
 <!-- build: v4.41 2026-12-07 (v4.41: 2026-12-07 09:41 폰 선픽 패배 판 교정 — ① 화력 등급 단일화(fireGrade·fireComp): 5픽 추천에서 살로메(브루저)가 '딜러 확보' bal +9.8로 1위(28.4)에 올랐는데, 살로메를 뽑아 디에네가 밴당한 4:4는 '화력 공백 — 캐리 딜 1명(후미르)뿐'(-3.8)로 43.7%였고 엘비라를 뽑으면 55.9%였다. 원인은 픽 단계 fireStatus()가 fireOf()(브루저 포함)로, 4:4 compMatchup()이 mainFire()(누커·딜러만)로 서로 다르게 세던 것 — 392명 전원을 캐리 딜 2(누커·딜러)/브루저 1(화력 보조 0.5점)/그 외 0의 단일 등급으로 통일하고 목표 화력 2.0점을 픽 단계 bal과 4:4 화력 공백이 함께 쓴다. 부수적으로 역할 판정(roleOf)의 태그 우선 규칙이 빌트레드(암살 누커)·메이린(누커)을 '힐', 후미르(마법딜러)를 '탱', 헤카테·아키(브루저)를 '힐'로 잘못 분류해 같은 조합을 다르게 보던 것을 role 문자열 1차 기준으로 교정(탱커·기사는 탱, 브루저는 브루저 — '딜러'는 캐리 딜만). ② 5픽 최종 밴 이후 4:4(postBanEstOf·blendPostBan): 내 1~4픽에 디에네(밴률 39.7%)가 있어도 5픽 후보는 '5명이 다 살아 있는 5v5'로만 비교됐다 — 5픽에서는 (내 5명 − 상대가 밴할 가장 유력한 1명) vs (상대 픽 − 내가 밴할 1명)의 실제 4:4 예상 승률을 후보 평균과 비교해 ±5점 반영하고, 밴 뒤 캐리 딜/케어 0명이면 추가 감점·경고한다(09:41 판: 엘비라 48.9 vs 살로메 40.2 → 엘비라 1위 31.2, 살로메 3위 21.5). ③ 부활 봉쇄 × 부활 의존(revb): 불사 해제(immDep)는 전용 블록으로 크게 깎는데 전장 단위 '부활·불사 봉쇄'(헤카테 2.0·잿빛 이세리아 1.4)는 조합 상성 델타(×2.2)에만 기대어, 헤카테가 확정된 4픽에서도 부활 의존 라스가 1순위(23.2)로 남았다 — revDep 392명 전수로 부활 의존도 비례 감점(-1.4-2.0×dep, 밴가드 풀가중)과 이긴 덱 근거 축소(1-0.30×dep)를 넣는다(헤카테 확정 시 라스 9위 14.7·빌트레드 11위 13.5). 최종 밴 내성의 전열 축은 탱·브루저로 확장. 기록 저장 버전 표기도 v4.41.)-->

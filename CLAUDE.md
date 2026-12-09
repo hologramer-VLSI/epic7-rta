@@ -84,7 +84,7 @@ gh issue create -R hologramer-VLSI/epic7-rta --label loss-report \
 ## 5. 업데이트 받는 방법
 
 - `https://hologramer-vlsi.github.io/epic7-rta/build.json` →
-  `{"v":"4.44","seq":4,"built":"2026-12-09T16:20:00+09:00","kind":"logic","notes":"한 줄 요약"}`
+  `{"v":"4.44","seq":5,"built":"2026-12-09T16:42:00+09:00","kind":"logic","notes":"한 줄 요약"}`
 - 앱은 **열 때 · 5분마다 · 탭 복귀 시** 이 파일을 확인하고, `v`가 내장 `APP_VERSION`과 다르면 헤더에
   점멸하는 `🔄 업데이트` 배지를 띄웁니다. 배지를 누르면 `?v=<타임스탬프>`로 캐시 없이 새로고침됩니다.
 - 배지를 누를 수 없는 자동화는 같은 일을 직접 하면 됩니다:
