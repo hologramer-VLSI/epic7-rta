@@ -5830,8 +5830,9 @@ function scorePick(code, opts){
       const _cRaw = (cs.cntRaw && cs.cntRaw[code]) || 0;
       const _pp0 = recentPickPct(h);
       const _cv = (P['case'] || 0);
-      if(_pp0 != null && _pp0 < 2.0 && _cv <= 0.3 && (cs.n||0) >= 4){
-        const pv0 = -3.2 * Math.min(1, (cs.n||0)/6);
+      const _thinCs = (cs.n || 0) < 4;     /* 이긴 덱 표본이 1~3판이면 case 가 판별력을 잃는다 */
+      if(_pp0 != null && _pp0 < 2.0 && (_cv <= 0.3 || _thinCs)){
+        const pv0 = -3.2 * (_thinCs ? 1 : Math.min(1, (cs.n||0)/6));
         add('nodeck', pv0);
         if(pv0 <= -1.6) why.push({w:4.2, warn:1, nodeck:1,
           t:'이 상대를 이긴 덱에 <b>근거 없음</b> — 그 <b>'+(cs.n||0)+'판</b>에서 이 카드는 <b>'+_cRaw+'회</b>뿐이고, 최근 실전 픽률도 <b>'+pc(_pp0)+'%</b>입니다'});
