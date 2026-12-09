@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.43 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 패배 보완 요청 루프·업데이트 배지</title>
+<title>에픽세븐 실레나 밴픽 v4.44 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 패배 보완 요청 루프·업데이트 배지</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1295,7 +1295,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.43</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.44</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -1475,6 +1475,7 @@ button{font-family:inherit}
         · <b>이 판의 프리밴 환경</b>: 내 프리밴·상대 프리밴 영웅이 승리 팀이나 패배 팀에 있는 과거 판은 <b>빼고</b> 셉니다. 프리밴된 영웅이 활약한 판의 덱은 지금 만들 수 없기 때문입니다(프리밴을 지킨 표본이 3판 미만일 때만 최소 폴백, 신뢰도 감점).<br>
         · <b>내 조합 + 상대 조합 동시</b>: <b>내가 이미 뽑은 픽까지 같이 쓴 승리 덱</b>은 1명당 가중(+0.9, 내 픽 전원이면 +1.2)하고, 내 픽 전원이 승리 팀에 있는 판의 점유율을 따로 섞습니다. 내 픽이 패배 팀에 섞인 판은 감점합니다.<br>
         · 1:1 매치업·카운터·속성/스킬 상성·3픽 밴가드 가치는 <b>동점·표본 부족을 가르는 보조 지표</b>로만 쓰이고, 상대를 이긴 덱에 한 번도 없는 카드는 경고와 함께 순위가 내려갑니다. 딜러/케어 확보처럼 조합을 버리는 선택은 예외로 그대로 감점합니다.</dd>
+        <dt>패배 리포트 정확도 (v4.44)</dt><dd><b>2026-12-09 15:40 후픽 패배</b> 보고에서 드러난 두 구멍을 고쳤습니다. ① 그 픽 차례의 추천을 <b>그 차례 자체</b>로 계산합니다 — 예전에는 &lsquo;지금 비어 있는 첫 칸&rsquo;을 기준으로 다시 계산해서, <b>상대 프리밴 두 번째 칸을 비워 둔 판</b>에서는 1~3픽 로그가 내 픽 추천이 아니라 <b>&lsquo;상대가 프리밴할 카드&rsquo; 추천</b>으로 채워졌습니다(화면에 보이던 추천과 로그가 달랐던 이유). ② 사용자가 <b>추천 5위 밖 카드</b>를 골라도 그 카드의 <b>이 단계 전체 순위·점수·이유</b>를 로그·이슈 JSON에 남깁니다 — 예전에는 <b>chosenRank: null</b> 로 비어 &ldquo;앱이 틀렸는지, 내가 추천을 벗어났는지&rdquo;를 사후에 판정할 수 없었습니다. 아군 안티 시너지 경고에는 <b>실제 반영된 감점</b>을 함께 적습니다(예: 이 카드 점수 -4.8 반영).</dd>
         <dt>화력 코어 근거 게이트 (v4.43)</dt><dd><b>2026-12-09 01:32 선픽 패배</b>에서 5픽 1위가 <b>소악마 루아</b>(19.6)로 나왔는데, 그 점수의 절반이 <b>딜러 확보 bal +11.0</b>이었습니다. 역할 표기가 <b>원거리 딜러</b>라서 4:4 화력(캐리 딜 2명)이 채워진 것으로 계산됐지만, 실제 스킬은 <b>1스 도발 · 패시브 아군 행게증가·반격 부여 · 3스 아군 챌린지·적 공격력감소·도발</b>로 직접 딜 스킬이 없고 실전 세팅도 <b>속도·적중</b>(235판)에 전체 승률 <b>43.1%</b>·픽률 0.12%였습니다. 상대는 이 카드를 최종 밴으로 자른 뒤 내 4:4는 <b>1딜(후미르)+브루저 1명</b>이 됐습니다. 이제 역할이 딜러/누커여도 <b>실전 승률 46% 미만</b>이면 화력 코어 가산(<b>bal·dps</b>)을 <b>절반</b>만 주고 <b>⚠ 화력 코어 근거 약함</b>을 띄웁니다. 2026 폴 메타 픽률 0.5% 이상 딜러 표기 카드 중 46% 미만은 <b>0명</b>이라, 실전 근거가 없는 카드에만 걸립니다(392명 전수 확인).</dd><dt>4:4 실전 확률 (v4.22)</dt><dd>개인 68판 보정을 걷어내고 <b>전체 19,438판 실전 전적</b>만으로 확률을 냅니다. 19,438판을 짝수 판(학습)/홀수 판(평가)으로 나눠, 평가 절반 9,719판×양방향 <b>19,438행</b>에서 모델 예상치와 실제 승패를 비교해 캘리브레이션했습니다 — 구간표 est 47→실제 39.3%, 49→46.4%, 51→51.9%, 53→60.7%, 55→66.5%, 로지스틱 기울기 <b>0.1455</b>, Brier <b>0.2431</b>(보정 전 0.2467 · 50% 고정 0.2500). 랭커 인플레는 모델 안에서 이미 제거했고(상호 매치업 랭커 평균 차감), 저표본 조합은 50%로 수축합니다. 모델 원값은 밴 정렬·비교에만 씁니다.</dd>
         <dt>프리밴 기준 (v4.24)</dt><dd>프리밴은 <b>내 선픽/후픽 기준 랭커 프리밴율</b>이 1차 기준입니다. 선픽이면 선픽 랭커가 실제로 자르는 카드(<b>리안나 루시엘라 36.6% · 하르세티 30.3% · 천칭의 주인 29.7% · 노토스 29.7%</b>)가 위로 오고, 전체 픽 승률·최근 픽률 같은 보조 신호는 <b>합계 2.0점</b>까지만 더해져 순위를 뒤집지 못합니다. 반대로 <b>상대(반대 선후픽)가 먼저 자르는 카드</b>는 내 프리밴 칸이 중복이라 내려갑니다(선픽에서 후픽 랭커 프리밴 <b>리제트 84.7%</b>). 짝꿍 조합(두 장을 같이 자른 랭커 기록)은 별도로 더합니다.</dd><dt>최종 밴 취약 (v4.24)</dt><dd>최종 밴은 <b>3픽(밴가드)만 면제</b>됩니다. 상대 3픽이 <b>신월의 루나</b> 같은 선턴 오프너인데 내 4·5픽에서 그 오프너를 막는 <b>선턴 카드가 하나뿐</b>이면, 상대가 최종 밴으로 그 한 장을 지워 오프너를 풉니다. 그래서 4·5픽의 <b>단독 선턴 카운터</b>는 <b>⚠ 최종 밴 취약</b>으로 감점하고 이유에 경고를 띄웁니다(1~2픽·3픽 밴가드 자리에는 걸지 않음).</dd><dt>최종 밴·브리핑 기준 (v4.22)</dt><dd><b>최종 밴</b>은 상대 확정 조합에서 그 카드를 뺐을 때 <b>조합 동반 승률이 떨어지는 폭</b>(Δ%p)을 위협 점수에 더해 1순위를 정하고, 브리핑 <b>실전 위험</b> 줄이 같은 수치로 '상대 핵심 기여' 카드를 알려 줍니다. 내 개인 전적은 <b>👤 내 전적 맞춤</b>을 켰을 때만 더해집니다.</dd>
         <dt>3~5픽 완성 승률 (v4.22)</dt><dd>상대 픽이 있는 3~5픽에서는 '이 상대를 이긴 덱의 픽 빈도'에 더해, <b>이 카드까지 채운 내 팀이 지금 상대 픽을 이기는 실전 승률</b>(19,438판 팀 맞대결 + 조합 동반 승률)을 축으로 씁니다. 후반 픽에서 조합 완성도를 직접 보기 때문에, 이긴 덱 근거와 조합 완성도가 함께 높은 카드가 올라옵니다.</dd>
@@ -3689,7 +3690,13 @@ function computeRecsAt(st){
   if(!st) return null;
   const prevS=S, prevA=ACTIVE;
   let rec=null;
-  try{ S=stateBeforeStep(st); ACTIVE=null; rec=computeRecs(); }
+  /* v4.44 : 그 '차례 자체'를 기준으로 계산한다(ACTIVE=st).
+     예전에는 ACTIVE=null 로 두고 computeRecs() 를 불러, recContext() 가 nextStep() — 즉
+     '지금 비어 있는 첫 칸' — 을 기준으로 잡았다. 이슈 #3(2026-12-09 15:40)처럼 상대 프리밴
+     두 번째 칸을 비워 둔 판에서는, 1~3픽이 끝난 뒤 기록되는 판단 로그가 내 픽 추천이 아니라
+     '상대가 프리밴할 카드' 추천으로 채워졌다(그래서 로그의 추천 1위가 실제 화면과 달랐다).
+     복기(슬롯 클릭)도 같은 함수를 쓰므로 함께 바로잡힌다. */
+  try{ S=stateBeforeStep(st); ACTIVE=st; rec=computeRecs(); }
   catch(e){ rec=null; }
   S=prevS; ACTIVE=prevA;
   return rec;
@@ -5510,7 +5517,9 @@ function scorePick(code, opts){
   const asg = antiSynergy(code, mine);
   if(asg){
     add('anti', asg.v);
-    why.push({w:4.6, warn:1, anti:1, t:'<b>아군 안티 시너지</b> — '+asg.t});
+    /* v4.44 : 감점이 실제로 얼마 들어갔는지 카드에 같이 적는다 — '경고만 하고 1위'로 보이지 않게. */
+    why.push({w:4.6, warn:1, anti:1, t:'<b>아군 안티 시너지</b> — '+asg.t
+      +' <span class="sub">(이 카드 점수 <b>'+asg.v.toFixed(1)+'</b> 반영 · 감점은 압축 없이 그대로)</span>'});
   }
   /* ── v4.13 : 의존축 × 상대 대응 (프리렌 등 약점이 뚜렷한 카드 과대 추천 방지) ── */
   /* 내 픽이 하나도 없으면 조합 맥락이 없다 — 약점 감점은 조합이 잡힌 뒤에만 */
@@ -11761,7 +11770,7 @@ async function ghApi(method, path, pat, body){
 function logPayload(){
   const nm = c => (c && H[c]) ? H[c].name : null;
   const out = {
-    version: 'v4.43',
+    version: 'v4.44',
     savedAt: new Date().toISOString(),
     mode: S.first==='me' ? '선픽' : '후픽',
     vlsiPersonal: !!fitOn(),
@@ -12024,7 +12033,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.43';
+var APP_VERSION = '4.44';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
@@ -12161,11 +12170,27 @@ function snapshotStep(k){
     var chosen = API.S.my[k] || null;
     var hit = null;
     for(var i = 0; i < top.length; i++){ if(top[i].code === chosen){ hit = top[i]; break; } }
+    /* v4.44 : 사용자가 top5 밖 카드를 골라도 그 카드의 '이 단계 전체 순위·점수'를 남긴다.
+       예전에는 top5 안에서만 찾아 chosenRank 가 null 이 됐고, 그래서 사후에
+       "앱이 틀렸는지 / 사용자가 추천을 벗어난 것인지"를 판정할 수 없었다(이슈 #3). */
+    var full = null;
+    if(chosen){
+      for(var j = 0; j < rec.arr.length; j++){
+        if(rec.arr[j].code === chosen){
+          full = {rank: j + 1, sc: r1(rec.arr[j].sc), why: whyLine(rec.arr[j]), n: rec.arr.length};
+          break;
+        }
+      }
+    }
     var st2 = {
-      step: k + 1, at: nowISO(), oppSeen: oppPicksBefore(k),
+      step: k + 1, at: nowISO(), oppSeen: oppPicksBefore(k), ctx: rec.kind,
       chosen: chosen, chosenName: nm(chosen),
       top1: top[0] ? top[0].code : null, top1Name: top[0] ? top[0].name : null, top1Sc: top[0] ? top[0].sc : null,
-      chosenRank: hit ? hit.rank : null,
+      chosenRank: full ? full.rank : null,
+      chosenSc: full ? full.sc : null,
+      chosenWhy: full ? (full.why || '') : '',
+      chosenOf: full ? full.n : 0,
+      chosenTop5: !!hit,
       diverged: !!(top[0] && chosen && top[0].code !== chosen),
       top: top
     };
@@ -12245,16 +12270,27 @@ function issueJSON(m, memo, compact){
     appVersion: m.appVersion,
     mode: m.mode,
     prebans: preList(m.prebans),
+    /* v4.44 : 프리밴을 진영별로도 남긴다 — 예전 평면 배열만으로는 내/상대 구분이 사라져
+       판을 그대로 재현할 수 없었다(이슈 #3 재현 때 확인). */
+    prebansMy: (m.prebans.my || []).map(function(x){ return x && x.name ? x.name : String(x || ''); }).filter(Boolean),
+    prebansOpp: (m.prebans.opp || []).map(function(x){ return x && x.name ? x.name : String(x || ''); }).filter(Boolean),
     bans: [m.bans && m.bans.my ? m.bans.my.name : null, m.bans && m.bans.opp ? m.bans.opp.name : null].filter(Boolean),
     myPicks: (m.myPicks || []).map(function(c){ return c ? (nm(c) || c) : null; }),
     oppPicks: (m.oppPicks || []).map(function(c){ return c ? (nm(c) || c) : null; }),
     steps: (m.steps || []).map(function(s){
       var recs = (s.top || []).map(function(x){ return recOut(x, compact); });
       if(compact) recs = recs.slice(0, 1);
-      return {pick: s.step, oppSeen: s.oppSeen,
+      var o = {pick: s.step, oppSeen: s.oppSeen, ctx: s.ctx || null,
               recommended: recs,
-              chosen: s.chosenName || null, chosenRank: s.chosenRank, diverged: !!s.diverged,
+              chosen: s.chosenName || null, chosenRank: s.chosenRank,
+              chosenTop5: (s.chosenTop5 === undefined ? null : !!s.chosenTop5),
+              chosenOf: (s.chosenOf || null),
+              diverged: !!s.diverged,
               top1: s.top1Name || null};
+      /* v4.44 : 고른 카드의 점수·이유는 압축(URL) 판에서는 빼고, 전체 본문에만 넣는다 */
+      if(!compact){ o.chosenScore = (s.chosenSc == null ? null : s.chosenSc);
+                    o.chosenWhy = s.chosenWhy || ''; }
+      return o;
     }),
     result: 'loss',
     memo: memo || ''
@@ -12284,6 +12320,7 @@ function bodyOf(m, memo, opts){
       /* URL 8KB 대응 — 한 단계 한 줄로 접는다(사람이 읽는 순서는 그대로) */
       var t = (s.top && s.top[0]) ? s.top[0] : null;
       var c1 = '**' + s.step + '픽** → **' + (s.chosenName || '—') + '**';
+      if(s.chosenRank != null) c1 += ' (전체 ' + s.chosenRank + '위' + (s.chosenSc != null ? ' · ' + s.chosenSc : '') + ')';
       if(t){
         c1 += ' · 추천1위 ' + t.name + ' ' + t.sc;
         var b1 = [];
@@ -12300,6 +12337,13 @@ function bodyOf(m, memo, opts){
     if(s.diverged) head += ' · ⚠ 추천 1위 **' + (s.top1Name || '?') + ' ' + (s.top1Sc == null ? '' : s.top1Sc) + '** 와 어긋남';
     else if(s.chosen && s.top1) head += ' · 추천 1위와 일치';
     L.push(head);
+    /* v4.44 : 고른 카드의 '이 단계 전체 순위·점수' — 그 카드가 top5 밖이어도 남는다 */
+    if(s.chosen && s.chosenRank != null){
+      var cr = '  ↳ 실제 픽 전체 순위 ' + s.chosenRank + (s.chosenOf ? '/' + s.chosenOf : '') + '위';
+      if(s.chosenSc != null) cr += ' · 점수 ' + s.chosenSc;
+      if(s.chosenWhy) cr += ' · ' + s.chosenWhy;
+      L.push(cr);
+    }
     var rows = (s.top || []).slice(0, 3);
     rows.forEach(function(x){
       var line = '  ' + x.rank + '. ' + x.name + ' ' + x.sc;
