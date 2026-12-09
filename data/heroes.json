@@ -1,7 +1,7 @@
 {
- "v": "4.47",
- "appVersion": "4.47",
- "generatedAt": "2026-12-09T17:54:00+09:00",
+ "v": "4.49",
+ "appVersion": "4.49",
+ "generatedAt": "2026-12-10T01:21:56+09:00",
  "source": "index.html#meta-data",
  "count": 392,
  "element": {
@@ -8245,23 +8245,27 @@
    "owned": true
   },
   {
-   "code": "c3035",
-   "name": "로리나",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 3,
-   "role": "브루저",
+   "code": "c5002",
+   "name": "바니걸 메이드 세실리아",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "manauser",
+   "jobKo": "정령사",
+   "rarity": 5,
+   "role": "정령사·서포터",
    "tags": [
-    "bruiser"
+    "support",
+    "heal"
    ],
-   "search": "로리나",
-   "searchShort": "로리나",
+   "search": "바니걸 메이드 세실리아",
+   "searchShort": "세실리아",
    "aliases": [
-    "로리나"
+    "바니걸 메이드 세실리아",
+    "바니걸메이드세실리아",
+    "세실리아",
+    "메이드 세실리아"
    ],
-   "searchAmbiguous": false,
+   "searchAmbiguous": true,
    "owned": true
   },
   {
@@ -8288,27 +8292,23 @@
    "owned": true
   },
   {
-   "code": "c5002",
-   "name": "바니걸 메이드 세실리아",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "manauser",
-   "jobKo": "정령사",
-   "rarity": 5,
-   "role": "정령사·서포터",
+   "code": "c3035",
+   "name": "로리나",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 3,
+   "role": "브루저",
    "tags": [
-    "support",
-    "heal"
+    "bruiser"
    ],
-   "search": "바니걸 메이드 세실리아",
-   "searchShort": "세실리아",
+   "search": "로리나",
+   "searchShort": "로리나",
    "aliases": [
-    "바니걸 메이드 세실리아",
-    "바니걸메이드세실리아",
-    "세실리아",
-    "메이드 세실리아"
+    "로리나"
    ],
-   "searchAmbiguous": true,
+   "searchAmbiguous": false,
    "owned": true
   }
  ],
@@ -8702,8 +8702,8 @@
   "필리스": "c3005",
   "헤이즐": "c3041",
   "방랑 용사 레오": "c2029",
-  "로리나": "c3035",
+  "바니걸 메이드 세실리아": "c5002",
   "바니걸 마피아 유피네": "c7016",
-  "바니걸 메이드 세실리아": "c5002"
+  "로리나": "c3035"
  }
 }

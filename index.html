@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.48 · 392명 · 매일 갱신 실전 픽률·승률 · 패배 보완 요청 루프·업데이트 배지</title>
+<title>에픽세븐 실레나 밴픽 v4.49 · 392명 · 실제 승리 조합·프리밴 기반 픽 추천 · 매일 갱신 · 업데이트 배지</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -747,6 +747,33 @@ button{font-family:inherit}
 .caseStrip .cl .f{color:#cfe4ef;font-weight:800}
 .caseStrip .cl .cn{display:inline-block;margin-left:2px;font-size:8.5px;color:#7fd4ff;font-weight:900}
 
+/* ══ v4.49 : 🎯 이기는 조합 (실전 승리 4장 조합 그대로) ══════════════════════ */
+.wdeck{display:grid;gap:4px;font-size:9.5px;line-height:1.35;color:#ffe7c2;padding:6px 7px 5px;margin-top:5px;
+  border:1px solid #7a5316;border-radius:8px;background:linear-gradient(90deg,rgba(46,30,6,.9),rgba(18,12,4,.65))}
+.wdeck .wh{font-size:9.5px;font-weight:900;color:#ffcf5c;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.wdeck .wh .st{font-size:8.5px;font-weight:800;color:#c8a86a;border:1px solid #6d571d;border-radius:5px;padding:0 4px}
+.wdeck .wd{display:grid;grid-template-columns:14px auto minmax(0,1fr);gap:5px;align-items:center;
+  padding:3px 4px;border-radius:7px;background:rgba(255,207,92,.05);border:1px solid rgba(122,83,22,.5)}
+.wdeck .wd.on{border-color:#ffb020;background:rgba(255,176,32,.12)}
+.wdeck .wd .rk{font-size:10px;font-weight:900;color:#ffcf5c;text-align:center}
+.wdeck .wd .pics{display:flex;gap:2px}
+.wdeck .wd .pics .p{position:relative;width:26px;height:26px;border-radius:6px;overflow:hidden;background:#1a1206;border:1px solid #4c380f}
+.wdeck .wd .pics .p.mine{border-color:#4f9bff}
+.wdeck .wd .pics .p.take{border-color:#ffb020;box-shadow:0 0 0 1px #ffb020 inset}
+.wdeck .wd .pics .p img{width:100%;height:100%;object-fit:cover}
+.wdeck .wd .pics .p .ini{position:absolute;inset:0;display:grid;place-items:center;font-size:9px;font-weight:900;color:#e9d3a4}
+.wdeck .wd .pics .p .mk{position:absolute;right:0;bottom:0;font-size:7px;font-weight:900;background:#0a0a0a;color:#ffcf5c;padding:0 1px;border-radius:2px 0 0 0}
+.wdeck .wd .inf{min-width:0;display:grid;gap:1px}
+.wdeck .wd .inf .l1{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.wdeck .wd .inf .rec{font-size:10px;font-weight:900;color:#ffe7c2}
+.wdeck .wd .inf .rec b{color:#8fe08f}
+.wdeck .wd .inf .rec .neg{color:#ff9d8a}
+.wdeck .wd .inf .mt{font-size:8.5px;color:#c8a86a}
+.wdeck .wd .inf .go{font-size:9px;font-weight:900;color:#ffcf5c}
+.wdeck .wd .inf .go button{height:17px;padding:0 5px;border-radius:5px;border:1px solid #7a5316;background:#2a1c05;color:#ffcf5c;
+  font:inherit;font-weight:900;cursor:pointer}
+.wdeck .wd .inf .go button:hover{background:#3d2907;color:#fff}
+.wdeck .wf{font-size:8.5px;color:#a98f5f}
 
 /* ================= v4.3m : 모바일(폰) 전용 UI/UX =================
    이 블록은 @media (max-width:920px) 안에서만 동작합니다.
@@ -1081,6 +1108,16 @@ button{font-family:inherit}
   .phead .sub{display:inline;font-size:8.5px;color:#7f93b5;white-space:nowrap}
   /* 추천 카드 초압축 */
   .recHead{display:none!important}
+  /* v4.49 : 🎯 이기는 조합 — 분할 화면에서는 1줄(첫 조합)만 */
+  .wdeck{padding:3px 5px;margin-top:2px;gap:2px}
+  .wdeck .wh{font-size:8.5px;display:none}
+  .wdeck .wh.cmp{display:flex}
+  .wdeck .wd{padding:1px 3px;grid-template-columns:11px auto minmax(0,1fr);gap:3px}
+  .wdeck .wd.more{display:none}
+  .wdeck .wd .pics .p{width:20px;height:20px;border-radius:4px}
+  .wdeck .wd .inf .mt,.wdeck .wf{display:none}
+  .wdeck .wd .inf .rec{font-size:9px}
+  .wdeck .wd .inf .go{font-size:8.5px}
   .reclist{padding:3px;gap:4px}
   .recFoot{display:none}
   .rc{padding:4px 6px;gap:2px;border-radius:9px}
@@ -1358,7 +1395,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.48</span></b><span id="subTitle">전체 19,438+12,129판(31,567) · 이긴 덱 기준 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.49</span></b><span id="subTitle">전체 19,438+12,129판(31,567) · 이기는 조합·프리밴 기준 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -1393,6 +1430,7 @@ button{font-family:inherit}
           <div class="caseStrip" id="caseStrip" style="display:none"></div>
           <div class="caseStrip" id="vsStrip" style="display:none"></div>
         </div>
+        <div class="wdeck" id="wdeck" style="display:none"></div>
         <div class="histBar" id="histBar" style="display:none"></div>
         <div class="reclist" id="recList"></div>
         <div class="recFoot"><span id="recFoot">전체 풀 · 미보유 제외</span><div class="spacer"></div><span id="recCount"></span></div>
@@ -4502,8 +4540,11 @@ let CASEKEY='', CASE=null;
 /* ---------------- v4.17 : '이긴 덱' 기준 + 이 판의 프리밴 환경 + 내 조합·상대 조합 동시 반영 ----------------
    사용자 지시(전투 #92547414) : "나와 상대 프리밴과 상대 픽에 따른 내 추천픽 그리고 상대 조합과
    내 조합 모두 고려해서 승리 덱을 추천해줘야해"
-   · 이 판의 프리밴(myPre+oppPre) 영웅이 승리 팀(W)이나 패배 팀(L)에 있는 과거 판은 이 판의 환경이 아니다.
-     그런 판을 빼고 센다 — 프리밴을 지킨 표본이 3판 미만일 때만 필터를 풀고 최소 폴백(conf 감점).
+   · v4.49 : 프리밴이 다른 판을 **버리지 않고 가중치로 낮춘다**(사용자 지시 2026-12-10
+     "다른 사람들은 어떤 픽을 했는지 프리밴도 같이 고려해서 픽 추천을 해줘야해").
+     판별 프리밴이 데이터에 없으므로, 이 판의 프리밴 카드가 그 과거 판에 실제로 나왔는지로 센다 —
+     나왔으면 그 판은 프리밴 환경이 다르다. 0명 1.0 · 1명 0.6 · 2명+ 0.35.
+     충돌 없는 판만 3판 이상이면 ①단계로 그것만, 아니면 충돌 판도 위 가중치로 ②단계에 함께 센다.
    · 내가 이미 뽑은 픽이 그 판의 승리 팀에 있으면 훨씬 무겁게(1명당 +0.9, 내 픽 전원이면 +1.2),
      내 픽이 패배 팀에 섞여 있는 판은 '내 조합으로 이긴 판'이 아니므로 0.5배까지 깎는다.
    · 내 픽 전원이 승리 팀에 있는 판은 따로 모아 '내 조합 동반 점유율'(shareAll)로 한 번 더 반영한다.
@@ -4524,16 +4565,22 @@ function caseDraft(){
   /* 이 판의 프리밴 영웅이 나온 과거 판 표시 */
   const pbSet = {}; pre.forEach(function(c){ pbSet[c]=1; });
   const pbHit = {};
-  const conflict = function(di, m){
+  const conflict = function(di, m){        /* v4.49 : 프리밴이 걸린 '명수'(0~8) */
     const kk = di+':'+m;
     if(kk in pbHit) return pbHit[kk];
     const D = DBS[di];
-    let bad = false;
-    for(let j=0;j<4 && !bad;j++){
+    let n = 0;
+    for(let j=0;j<4;j++){
       const c1 = D.codes[D.W[m*4+j]], c2 = D.codes[D.L[m*4+j]];
-      if((c1 && pbSet[c1]) || (c2 && pbSet[c2])) bad = true;
+      if(c1 && pbSet[c1]) n++;
+      if(c2 && pbSet[c2]) n++;
     }
-    return pbHit[kk] = bad;
+    return pbHit[kk] = n;
+  };
+  const pbW = function(di, m){             /* 프리밴 일치 가중치 */
+    if(!pre.length) return 1;
+    const n = conflict(di, m);
+    return n === 0 ? 1 : (n === 1 ? 0.6 : 0.35);
   };
   const hits = {}, hitsPB = {};
   for(let di=0;di<DBS.length;di++){
@@ -4544,7 +4591,7 @@ function caseDraft(){
       for(let j=0;j<lst.length;j++){
         const kk = di+':'+lst[j];
         hits[kk]=(hits[kk]||0)+1;
-        if(!pre.length || !conflict(di, lst[j])) hitsPB[kk]=(hitsPB[kk]||0)+1;
+        if(!pre.length || conflict(di, lst[j])===0) hitsPB[kk]=(hitsPB[kk]||0)+1;
       }
     }
   }
@@ -4559,20 +4606,26 @@ function caseDraft(){
     for(const k in HM){ if(HM[k] >= sel) SN++; }
     return {sel:sel, SN:SN, lvl:lvl};
   };
-  let use = pre.length ? level(hitsPB) : null, relaxed = 0;
-  if(!use || use.SN < 3){ use = level(hits); relaxed = pre.length ? 1 : 0; }   // 최소 폴백
+  /* v4.49 : 조합 엔진(deckBuild)과 같은 사다리를 쓴다 — 프리밴 일치 단계(①)는 '상대 전원이
+     겹치는 판'에서만 인정한다. 상대 3/4명 단계로 내려오면 그 단계의 판을 프리밴 가중으로 쓴다. */
+  const lvAll = level(hits);
+  if(!lvAll || !lvAll.SN) return null;
+  let use = lvAll, relaxed = 0;
+  if(pre.length){
+    const u1 = level(hitsPB);
+    if(u1 && u1.SN >= 3 && u1.sel >= foe.length && lvAll.sel >= foe.length){ use = u1; }
+    else { relaxed = 1; }
+  }
   if(!use || !use.SN) return null;
-  const sel = use.sel, SN = use.SN, HM = relaxed ? hits : hitsPB;
-  /* 프리밴 때문에 뺀 판 수(표시용) */
+  const sel = use.sel, SN = use.SN, HM = (use === lvAll) ? hits : hitsPB;
+  /* 프리밴이 겹친 판 수(표시용) — v4.49는 빼지 않고 가중치만 낮춘다 */
   let pbDrop = 0;
-  if(pre.length && !relaxed){
-    let all = 0, keep = 0;
+  if(pre.length){
     for(const k in hits){
       if(hits[k] < sel) continue;
-      all++;
-      if((hitsPB[k]||0) >= sel) keep++;
+      const sp = k.split(':');
+      if(conflict(+sp[0], +sp[1]) > 0) pbDrop++;
     }
-    pbDrop = all - keep;
   }
   const list = [];
   for(const k in HM){ const ov=HM[k]; if(ov >= sel || (sel>1 && ov === sel-1)) list.push({k:k, ov:ov}); }
@@ -4599,9 +4652,11 @@ function caseDraft(){
     if(both) stN++;
     /* v4.22 : 상대 몇 명이 겹치는 판인지(커버리지)를 연속 가중 — 상대 전원까지 겹칠수록 이긴 덱의 근거가 강하다.
        5픽에서는 '내 3장 + 상대 4장 전원 일치' 판이 표본에 거의 없어(엄격 조건) 완만한 가중으로 둔다. */
+    /* v4.49 : 프리밴이 겹친 판은 빼지 않고 가중치만 낮춘다(0.6 · 0.35) */
     const wt = (x.ov >= sel ? 1 : weakW)
              * (1 + 0.9*moW + (allW ? 1.2 : 0) + (both ? 1.2 : 0))
-             * (moL ? Math.max(0.45, 1 - 0.22*moL) : 1);
+             * (moL ? Math.max(0.45, 1 - 0.22*moL) : 1)
+             * pbW(+sp[0], +sp[1]);
     WT += wt;
     if(allW) WTA += wt;
     for(let j=0;j<4;j++){
@@ -4762,6 +4817,312 @@ function caseGate(code, foe, csN, cs){
   }
   return {f:f, rev:rev, fwd:fwd, real:real, n:rawN, byMatch:(f < 0.99 && !looseShrink)};
 }
+/* ══ v4.49 : 조합(덱) 단위 매칭 엔진 ══════════════════════════════════════════
+   사용자 지시(2026-12-10 00:54) : "반드시 승리할 수 있는 픽과 조합으로 준다 생각하면 돼
+   다른 사람들은 어떤 픽을 했는지 프리밴도 같이 고려해서 픽 추천을 해줘야해"
+   · v4.48까지는 카드별 점수 합산(이긴 덱 점수 + 자리 + 밴내성 + 모델 추정)이었다. 여기서는
+     상대 픽·내 픽·프리밴 조건이 맞는 과거 판의 **승리 4장 조합**을 통째로 점수화하고,
+     그 조합을 따라가는 카드를 1순위로 올린다. 화면의 🎯 이기는 조합 블록도 이 계산을 쓴다.
+   · 내장 데이터(match-db 19,438 + recent-db 12,129)의 한 판은 [승리 팀 4장][패배 팀 4장]이다.
+     판별 프리밴·픽 순서·최종 밴·5번째 카드·날짜·랭크는 블록에 남지 않는다(집계만 남는다).
+     그래서 '그 판의 프리밴이 이 판과 똑같은가'는 고를 수 없다 — 프리밴은 ①이 판의 프리밴
+     카드가 그 과거 판에 실제로 나왔는지(=그 판은 프리밴 환경이 달랐다)로 가중치를 낮추고
+     ②카드별 프리밴률(pbAvail)로만 반영한다. 프리밴이 다른 판을 버리지 않는다(사용자 지시).
+   · 4장 조합의 전적은 두 표 전체(31,567판)에서 그 4장이 승리 팀/패배 팀으로 나온 횟수다.
+     'N판 M승'(승+패)이라 표본이 얇으면 수축(shrinkage)해서 순위를 과대하게 만들지 않는다.
+   ══════════════════════════════════════════════════════════════════════════ */
+const DECK_REC = {};            /* 'c1|c2|c3|c4' → {w,l} : 그 4장 조합의 전체 전적 */
+const DECK_CACHE = {k:'', d:null};
+
+/* 4장이 모두 그 편(승리 팀 W · 패배 팀 L)에 있는 판의 수 — 두 표를 합산한다 */
+function deckSideCount(D, cards, side){
+  if(!D) return 0;
+  const arr = (side === 'W') ? D.W : D.L;
+  const lists = [];
+  for(let i=0;i<4;i++){
+    const lst = (side === 'W') ? D.WIN[cards[i]] : D.LOS[cards[i]];
+    if(!lst) return 0;
+    lists.push(lst);
+  }
+  let bi = 0;
+  for(let i=1;i<4;i++) if(lists[i].length < lists[bi].length) bi = i;
+  const base = lists[bi];
+  let n = 0;
+  for(let j=0;j<base.length;j++){
+    const m = base[j]; let ok = true;
+    for(let k=0;k<4;k++){
+      const c = D.codes[arr[m*4+k]];
+      if(c !== cards[0] && c !== cards[1] && c !== cards[2] && c !== cards[3]){ ok = false; break; }
+    }
+    if(ok) n++;
+  }
+  return n;
+}
+function deckRecOf(cards){
+  const sorted = cards.slice().sort();
+  const key = sorted.join('|');
+  if(DECK_REC[key]) return DECK_REC[key];
+  let w = 0, l = 0;
+  for(let i=0;i<DBS.length;i++){
+    w += deckSideCount(DBS[i], sorted, 'W');
+    l += deckSideCount(DBS[i], sorted, 'L');
+  }
+  return (DECK_REC[key] = {key:key, w:w, l:l});
+}
+
+function deckBuild(){
+  const foe = enemiesState().filter(function(c){ return !!H[c]; });
+  const mine = mineState().filter(function(c){ return !!H[c]; });
+  const pre = (S.myPre||[]).concat(S.oppPre||[]).filter(function(c,i,a){ return c && a.indexOf(c) === i; });
+  const preSet = {}; pre.forEach(function(c){ preSet[c] = 1; });
+  const out = {rung:0, sel:0, n:0, pbN:0, thin:false, foe:foe, mine:mine, total:0,
+               decks:[], byCard:{}, byDeck:{}};
+  if(!foe.length || !DBS.length) return out;
+  for(let i=0;i<DBS.length;i++) out.total += DBS[i].n;
+  /* 1) 상대가 진 판 — 패배 팀(L)에 상대 픽이 걸린 판을 모으고 겹친 인원·프리밴 충돌을 센다 */
+  const seen = {}, rows = [];
+  for(let di=0; di<DBS.length; di++){
+    const D = DBS[di]; if(!D) continue;
+    for(let i=0;i<foe.length;i++){
+      const lst = D.LOS[foe[i]]; if(!lst) continue;
+      for(let j=0;j<lst.length;j++){
+        const m = lst[j], kk = di + ':' + m;
+        if(seen[kk]) continue;
+        seen[kk] = 1;
+        let ov = 0, pb = 0;
+        for(let k=0;k<4;k++){
+          const cl = D.codes[D.L[m*4+k]], cw = D.codes[D.W[m*4+k]];
+          if(foe.indexOf(cl) >= 0) ov++;
+          if((cl && preSet[cl]) || (cw && preSet[cw])) pb++;
+        }
+        rows.push({di:di, m:m, ov:ov, pb:pb});
+      }
+    }
+  }
+  if(!rows.length) return out;
+  /* 2) 폴백 사다리 — ①상대 전원+프리밴 일치 ②상대 전원(프리밴 가중) ③상대 N-1 ④카드별 실전 통계 */
+  const fl = foe.length;
+  const full = rows.filter(function(x){ return x.ov >= fl; });
+  const clean = full.filter(function(x){ return x.pb === 0; });
+  const hist = {};
+  rows.forEach(function(x){ hist[x.ov] = (hist[x.ov]||0) + 1; });
+  const cntAt = function(n){ return hist[n] || 0; };
+  let use = null, rung = 0, sel3 = fl;
+  if(clean.length >= 3){ rung = 1; use = clean; }
+  else if(full.length >= 2){ rung = 2; use = full; }
+  else {
+    /* 상대 5명이면 '4명 일치'가 거의 없다 — 3 · 2 … 로 내려가며 3판 이상인 단계를 찾는다 */
+    let s = Math.max(1, fl-1);
+    while(s > 1 && cntAt(s) < 1) s--;                                  // 판이 있는 단계까지 내려간다
+    while(s > 1 && cntAt(s) < 3 && cntAt(s) + cntAt(s-1) < 3) s--;      // 3판 미만이면 한 단계 더
+    if(cntAt(s) >= 1){ rung = 3; sel3 = s; use = rows.filter(function(x){ return x.ov >= s; }); }
+  }
+  if(!use) return out;
+  out.rung = rung;
+  out.sel = (rung === 3) ? sel3 : fl;
+  out.n = use.length;
+  out.thin = use.length < 6;
+  out.pbN = use.filter(function(x){ return x.pb > 0; }).length;
+  use.sort(function(a,b){ return (b.ov-a.ov) || (a.pb-b.pb) || (a.di-b.di) || (a.m-b.m); });
+  if(use.length > 6000) use = use.slice(0, 6000);
+  /* 3) 승리 4장 조합 집계 — 구도·내 픽 연속성·프리밴·최근성 가중 */
+  const blocked = usedCodes();
+  const dm = {};
+  for(let i=0;i<use.length;i++){
+    const x = use[i], D = DBS[x.di];
+    const cards = [];
+    for(let k=0;k<4;k++){ const c = D.codes[D.W[x.m*4+k]]; if(c && H[c]) cards.push(c); }
+    if(cards.length < 4) continue;
+    cards.sort();
+    let myC = 0, oppHit = 0;
+    for(let k=0;k<4;k++){
+      if(mine.indexOf(cards[k]) >= 0) myC++;
+      if(foe.indexOf(cards[k]) >= 0) oppHit++;
+    }
+    const pbW = (x.pb === 0) ? 1 : (x.pb === 1 ? 0.6 : 0.35);
+    const oppW = (x.ov >= fl) ? 1 : 0.72;
+    const myW = mine.length ? (myC === mine.length ? 1.5 : (myC === mine.length-1 ? 0.9 : 0.4)) : 1;
+    const selfW = oppHit ? Math.max(0.15, 1 - 0.55*oppHit) : 1;   // 상대가 이미 가져간 카드는 내 덱이 될 수 없다
+    const recW = (D === RMDB) ? 1.12 : 1;
+    const wgt = oppW * myW * pbW * selfW * recW;
+    const key = cards.join('|');
+    const o = dm[key] || (dm[key] = {key:key, cards:cards, mw:0, m:0, myC:0, oppHit:0, pb:9, recent:0});
+    o.mw += wgt; o.m++;
+    if(myC > o.myC) o.myC = myC;
+    if(oppHit > o.oppHit) o.oppHit = oppHit;
+    if(x.pb < o.pb) o.pb = x.pb;
+    if(D === RMDB) o.recent = 1;
+  }
+  const all = [];
+  for(const key in dm) all.push(dm[key]);
+  if(!all.length) return out;
+  /* 4) 전적은 상위 400조합만 조회한다(교집합 스캔 비용 제한) */
+  all.sort(function(a,b){ return (b.mw-a.mw) || (b.m-a.m); });
+  const pool = all.slice(0, 400);
+  for(let i=0;i<pool.length;i++){
+    const o = pool[i];
+    const r = deckRecOf(o.cards);
+    o.w = r.w; o.l = r.l; o.n = r.w + r.l;
+    o.wr = o.n ? 100*o.w/o.n : 50;
+    o.rel = o.n ? 100*(o.w + 6)/(o.n + 12) : 50;     // 표본 12판 수축
+    let ban = 0, bc = null;
+    for(let k=0;k<4;k++){ const b = recentBanPct(H[o.cards[k]]); if(b > ban){ ban = b; bc = o.cards[k]; } }
+    o.ban = ban; o.banC = bc;
+    const banF = (ban >= 35) ? 0.80 : (ban >= 22 ? 0.92 : 1);   // 최종 밴에 핵심이 잘리는 조합은 후순위
+    o.q = 0.42 + 0.055*(o.rel - 50);
+    o.score = o.mw * o.q * banF;
+    o.share = out.total ? 100*o.n/(2*out.total) : 0;
+    const free = o.cards.filter(function(c){ return mine.indexOf(c) < 0 && !blocked[c]; });
+    /* 화력이 비어 있으면(탱·힐만 남은 팀) 이 조합의 딜러 카드를 '이번 픽'으로 먼저 보여준다 */
+    const needFireNow = (typeof fireStatus === 'function') && fireStatus().deficitWorst > 0;
+    free.sort(function(a,b){
+      if(needFireNow){
+        const ga = (typeof fireGrade === 'function') ? fireGrade(a) : 0;
+        const gb = (typeof fireGrade === 'function') ? fireGrade(b) : 0;
+        if((ga > 0) !== (gb > 0)) return (gb > 0 ? 1 : 0) - (ga > 0 ? 1 : 0);
+      }
+      return (recentPickPct(H[b])||0) - (recentPickPct(H[a])||0);
+    });
+    o.free = free;
+    o.pick = free.length ? free[0] : null;
+    o.fifth = free.length > 1 ? free[1] : null;
+    /* 이 조합을 실제로 따라갈 수 있는가 —
+       ① 내 픽을 모두 포함하고 남은 칸으로 나머지를 채우거나(정확히 내 4:4),
+       ② 내 픽 1장이 최종 밴되는 전제로 남은 칸을 그대로 채우는 경우(내 픽 N-1 포함). */
+    const slotsLeft = Math.max(1, 5 - mine.length);
+    const allMine = (o.myC === Math.min(mine.length, 4));
+    o.banPre = (mine.length > 0 && !allMine && o.myC === mine.length-1 && free.length === slotsLeft) ? 1 : 0;
+    o.follow = !o.oppHit && free.length > 0 && free.length <= slotsLeft && (mine.length === 0 || allMine || !!o.banPre);
+  }
+  pool.sort(function(a,b){ return b.score - a.score || b.n - a.n; });
+  /* 5) 카드별 조합 근거 — 상위 60조합에서 나온 카드에 포화형 가산 */
+  const top0 = pool.length ? pool[0].score : 0;
+  /* 따라갈 조합이 하나도 없으면(⑤단계 전) '가장 가까운 조합'의 카드에 중간 가중을 준다 —
+     조합 근거가 아예 0이 되어 카드별 통계만으로 1위가 정해지는 일을 줄인다. */
+  const hasFollow = pool.some(function(o){ return o.follow; });
+  const wBase = function(o){ return o.follow ? 1 : (hasFollow ? 0.15 : 0.5); };
+  for(let i=0;i<pool.length && i<60;i++){
+    const o = pool[i];
+    if(!o.pick || !(o.score > 0)) continue;
+    const rel = top0 > 0 ? Math.max(0.05, o.score/top0) : 0;
+    /* 내 픽을 이어갈 수 있는 조합(follow)에 실질 가중을 몰아준다.
+       내 픽이 모자라 끝까지 따라갈 수 없는 조합은 '다른 사람들이 이긴 조합'일 뿐이다(0.15). */
+    const w = rel * Math.pow(0.94, i) * wBase(o);
+    for(let k=0;k<o.free.length;k++){
+      const c = o.free[k];
+      out.byCard[c] = (out.byCard[c] || 0) + w * (k === 0 ? 1 : 0.72);
+      const prev = out.byDeck[c];
+      if(!prev || w > prev.w) out.byDeck[c] = {w:w, deck:o, card:c};
+    }
+  }
+  /* 6) 화면에 세울 조합 — 이을 수 있는(내 픽 포함) 조합 우선, 3개까지 */
+  const follow = pool.filter(function(o){
+    return o.pick && o.follow;
+  });
+  const nearF = pool.filter(function(o){
+    return o.pick && o.myC >= (mine.length ? mine.length-1 : 0);
+  });
+  const pick3 = (follow.length ? follow : (nearF.length ? nearF : pool.filter(function(o){ return !!o.pick; }))).slice(0, 3);
+  out.followN = follow.length;
+  out.decks = pick3;
+  return out;
+}
+
+function deckDraft(){
+  const foe = enemiesState().filter(function(c){ return !!H[c]; });
+  if(!foe.length || !DBS.length) return null;
+  const mine = mineState().filter(function(c){ return !!H[c]; });
+  const pre = (S.myPre||[]).concat(S.oppPre||[]).filter(function(c){ return !!c; }).sort();
+  const key = foe.join(',')+'#'+mine.join(',')+'#p:'+pre.join(',')+'#'+(S.first||'me')+'#'
+            + (S.myBan||'')+':'+(S.oppBan||'')+'#'+DBS.length;
+  if(DECK_CACHE.k === key) return DECK_CACHE.d;
+  DECK_CACHE.k = key; DECK_CACHE.d = null;
+  let d = null;
+  try{ d = deckBuild(); }catch(e){ d = null; }
+  DECK_CACHE.d = (d && d.decks && d.decks.length) ? d : null;
+  return DECK_CACHE.d;
+}
+/* 카드의 '이기는 조합' 근거 점수 — 0 ~ +4.6 (압축 밖 가산) */
+function deckScoreOf(code, dd){
+  if(!dd || !dd.byCard) return 0;
+  const s = dd.byCard[code];
+  if(!s || s <= 0) return 0;
+  let v = 5.2*(1 - Math.exp(-1.3*s));
+  /* 상위 조합의 '이번 차례 픽' 카드에 짧은 가산 — 조합을 따라가는 방향을 1순위로 보이게 */
+  if(dd.decks && dd.decks.length && dd.decks[0].pick === code) v += 0.45;
+  return Math.max(0, Math.min(5.2, v));
+}
+function deckLadderTxt(dd){
+  if(!dd) return '';
+  const fl = (dd.foe || []).length || 1;
+  if(dd.rung === 1) return '① 상대 전원 일치 · 프리밴 충돌 없음';
+  if(dd.rung === 2) return '② 상대 전원 일치' + (dd.pbN ? ' · 프리밴 겹친 '+dd.pbN+'판 가중↓' : '');
+  if(dd.rung === 3) return '③ 상대 '+dd.sel+'/'+fl+'명 겹침' + (dd.pbN ? ' · 프리밴 겹친 '+dd.pbN+'판 가중↓' : '');
+  return '④ 조합 근거 없음 — 카드별 실전 통계만';
+}
+/* ---------- 🎯 이기는 조합 블록 ---------- */
+function deckRowHTML(dd, o, i, cmp){
+  const mineSet = {};
+  (dd.mine||[]).forEach(function(c){ mineSet[c] = 1; });
+  let pics = '';
+  for(let k=0;k<4;k++){
+    const c = o.cards[k], hh = H[c];
+    if(!hh) continue;
+    const cls = 'p' + (mineSet[c] ? ' mine' : '') + (c === o.pick ? ' take' : '');
+    pics += '<span class="'+cls+'" title="'+esc(hh.name)+' · 실전 픽률 '+pc(recentPickPct(hh))+'%'
+      + (mineSet[c] ? ' · 내 픽' : '')+(c === o.pick ? ' · 이번 차례에 뽑을 카드' : '')+'">'
+      + '<span class="ini">'+esc(hh.name.slice(0,1))+'</span>'
+      + '<img src="'+IMG(c)+'" loading="lazy" onerror="this.style.display=\'none\'">'
+      + (c === o.pick ? '<span class="mk">픽</span>' : '')+ '</span>';
+  }
+  const wrTxt = o.n ? (Math.round(100*o.w/Math.max(1,o.n))) : 0;
+  const recTxt = '<span class="rec"><b>'+o.w+'승 '+o.l+'패</b> '
+    + (o.wr >= 50 ? '<b>'+pc(o.wr)+'%</b>' : '<span class="neg">'+pc(o.wr)+'%</span>')+'</span>';
+  const mtTxt = '이 구도 '+o.m+'판 · 내 픽 '+o.myC+'/'+Math.max(1,(dd.mine||[]).length)
+    + ' · 프리밴 '+(o.pb ? o.pb+'겹침' : '0')+ (o.n ? ' · 전체 '+o.n.toLocaleString()+'판' : '')
+    + (o.ban >= 35 && o.banC ? ' · ⚠ 최종 밴 위험 '+esc(H[o.banC]?H[o.banC].name:'')+' '+pc(o.ban)+'%' : '');
+  const goTxt = o.pick
+    ? (o.follow
+        ? '<span class="go">이번 픽 <button data-apply="'+o.pick+'" title="'+esc(H[o.pick].name)+' 적용">'+esc(H[o.pick].name)+'</button>'
+          + (o.fifth ? ' <span style="color:#a98f5f">다음 '+esc(H[o.fifth].name)+'</span>' : '')+'</span>'
+        : '<span class="go" style="color:#a98f5f">따라가기 불가 — 내 픽 '+o.myC+'장 포함 · 필요 '+(o.free?o.free.length:0)+'장'
+          + ' <span style="color:#7f93b5">(다음 카드 '+esc(H[o.pick].name)+')</span></span>')
+    : '<span class="go" style="color:#a98f5f">이번 차례 픽 없음</span>';
+  return '<div class="wd'+(i===0?' on':'')+(i>0&&cmp?' more':'')+'">'
+    + '<span class="rk">'+[1,2,3][i]+'</span>'
+    + '<span class="pics">'+pics+'</span>'
+    + '<span class="inf"><span class="l1">'+recTxt+'</span><span class="mt">'+mtTxt+'</span>'+goTxt+'</span>'
+    + '</div>';
+}
+function renderDeckBlock(rec){
+  const el = $('wdeck'); if(!el) return;
+  if(!(rec && rec.kind === 'pick' && !rec.opp)){ el.style.display = 'none'; el.innerHTML = ''; return; }
+  const dd = deckDraft();
+  if(!dd || !dd.decks.length){ el.style.display = 'none'; el.innerHTML = ''; return; }
+  el.style.display = '';
+  const cmp = !!COMPACT;
+  const noFollow = (dd.followN === 0);
+  let h = '<div class="wh'+(cmp?' cmp':'')+'">🎯 이기는 조합'
+    + '<span class="st">'+deckLadderTxt(dd)+'</span>'
+    + '<span class="st">'+dd.n+'판</span>'
+    + (dd.thin ? '<span class="st">표본 '+dd.n+'판 — 참고</span>' : '')
+    + (noFollow ? '<span class="st" style="color:#ffb0a0">이을 조합 없음</span>' : '')
+    + '</div>';
+  for(let i=0;i<dd.decks.length;i++) h += deckRowHTML(dd, dd.decks[i], i, cmp);
+  const top1 = (typeof RECS !== 'undefined' && RECS && RECS.arr && RECS.arr[0]) ? RECS.arr[0] : null;
+  const diverged = !!(top1 && dd.decks[0] && dd.decks[0].pick && dd.decks[0].pick !== top1.code);
+  h += '<div class="wf">'
+    + (noFollow
+        ? '내 픽을 이어 끝까지 채울 수 있는 4장 조합이 이 구도에 없습니다 — 가장 가까운 조합과 그 전적만 보여줍니다. '
+          + '이때 카드 순위는 카드별 실전 통계(④단계)로 정해집니다.'
+        : '상대 픽·내 픽·양 팀 프리밴이 맞는 과거 판의 <b>승리 4장 조합</b>을 그대로 따라갑니다. '
+          + '5번째 카드는 최종 밴으로 기록에 남지 않아 4장까지만 표시합니다.')
+    + (diverged ? ' <b>1순위 카드는 ' + esc(H[top1.code].name) + '</b> — 이 조합의 표본이 얇으면'
+        + ' 자리·화력·실전 통계가 우선합니다.' : '')
+    + '</div>';
+  el.innerHTML = h;
+}
+
 /* v4.6 : 전적검색 실전 근거 스트립 — 유사 상대를 이긴 랭커 덱의 최다 픽 */
 function renderCaseStrip(rec){
   const el = $('caseStrip'); if(!el) return;
@@ -4776,7 +5137,9 @@ function renderCaseStrip(rec){
   }).join(' · ');
   el.innerHTML = '<div class="ch">🏆 실전 근거 — 전적검색에서 상대 조합이 겹친 <b>'+cs.n+'판</b>'
     + (cs.lvl>=2 ? ' (상대 '+cs.lvl+'명 일치)' : ' (상대 1명 일치)')
-    + (cs.pre && cs.pre.length ? (cs.relaxed ? ' · 프리밴 표본 부족(전체 판)' : ' · 프리밴 제외 '+(cs.pbDrop||0)+'판') : '') + '</div>'
+    + (cs.pre && cs.pre.length
+        ? (cs.relaxed ? ' · 프리밴 겹친 '+(cs.pbDrop||0)+'판 가중↓' : ' · 프리밴 충돌 '+(cs.pbDrop||0)+'판 제외')
+        : '') + '</div>'
     + '<div class="cl"><span class="f">'+foeTxt+'</span> 상대를 이긴 랭커 덱 최다 픽 — '+topTxt
     + (cs.mine && cs.mine.length ? ' <span class="cn">내 픽 동반 가중</span>' : '')
     + (cs.strictN ? ' <span class="cn">내 픽+상대 전원 일치 '+cs.strictN+'판</span>' : '') + '</div>';
@@ -5101,7 +5464,17 @@ function applyPickGate(arr, step){
   if(!arr || arr.length < 2) return arr;
   const k = (step && step.t === 'pick') ? step.i : -1;
   if(k < 0) return arr;
-  const bad = arr.map(function(r){ return !!slotWrong(r.code, k) || !!(r.parts && r.parts.caseUnfit); });
+  /* v4.49 : 🎯 이기는 조합(따라갈 수 있는 4장)의 '이번 카드'는 자리 사전확률 하나로 내리지 않는다 —
+     실제로 그 구도에서 이긴 조합이 이 카드를 요구하고 있고(예: 이슈 #9 4픽 후미르 —
+     내 탱 3명 조합에 유일한 딜러), 자리 비중(4.1%)은 사전확률일 뿐이다. */
+  arr.forEach(function(r){
+    if(!r.deckTop) return;
+    const sw = slotWrong(r.code, k);
+    if(sw) r.why = (r.why || []).concat([{w:8.8, hot:1, deck:1,
+      t:'<b>자리 규칙 예외</b> — 이 자리 실전 비중은 낮지만('+esc(sw.t || '')+'), '
+        + '이 구도에서 이긴 조합이 이 카드를 요구합니다 — 1순위 자격을 유지합니다'}]);
+  });
+  const bad = arr.map(function(r){ return (!!slotWrong(r.code, k) || !!(r.parts && r.parts.caseUnfit)) && !r.deckTop; });
   if(!bad[0]) return arr;
   let bestClean = null, altCode = null;
   for(let i=0;i<arr.length;i++){
@@ -5813,10 +6186,23 @@ function scorePick(code, opts){
     }
     /* v4.39 : 느슨한 폴백에서 표본이 얇은 카드의 '이긴 덱' 가산은 상한까지만(12판 이상만). */
     {
-      const cap = caseSampleCap(code, cs);
+      let cap = caseSampleCap(code, cs);
+      /* v4.49 : 최근 실전 픽률 2% 미만 카드는 '이긴 덱' 근거 상한을 8점으로 — 비주류 카드가
+         구도 표본 몇 판의 리프트만으로 주력 카드를 제치고 1위가 되는 길을 막는다. */
+      const _ppc = recentPickPct(h);
+      if(_ppc != null && _ppc < 2.0) cap = Math.min(cap, 8.0);
       if(caseV > cap) caseV = cap;
     }
     P.caseGate = Math.round(gate.f*100)/100;
+    /* v4.49 : 조합 구조를 무너뜨리는 카드(탱·힐 과다로 화력 0)는 '이 상대를 이긴 덱' 빈도도
+       이 자리의 근거로 쓰지 않는다 — v4.13의 '5픽 에스텔' 유형(탱 3명 + 화력 0)이
+       표본이 두꺼워진 case(최대 +34)에 묻혀 1순위로 돌아오는 걸 막는다. */
+    if(step && step.i >= 2){
+      const _fst = fireStatus();
+      const _myRole = roleOf(h);
+      const _supN = mine.filter(function(c){ const r = roleOf(H[c]); return r === '탱' || r === '힐'; }).length;
+      if(_fst.deficitWorst > 0 && (_myRole === '탱' || _myRole === '힐') && _supN >= 2) caseV *= 0.30;
+    }
     add('case', caseV);
     /* ══ v4.48 : '이 상대를 이긴 덱'에 없고 실전에서도 안 쓰이는 카드는 1순위가 되지 않는다 ══
        이슈 #9(2026-12-10 00:21 선픽) : 4픽 방랑자 실크(픽률 1.27% · 이긴 덱 7판 중 0회)가 1위(15.2),
@@ -5873,6 +6259,39 @@ function scorePick(code, opts){
           +'에 이 카드는 한 번도 나오지 않았습니다'});
     }
   }
+  /* ── v4.49 : 🎯 이기는 조합 — 그 구도에서 실제로 이긴 4장 조합에 이 카드가 있는가 ──
+     사용자 지시(2026-12-10 00:54) : "반드시 승리할 수 있는 픽과 조합으로 준다 생각하면 돼"
+     v4.48은 카드별 점수 합산이었고, '이 상대를 이긴 덱'에 없는 카드라고 해도 화력·1:1·조합 추정이
+     채워 1위가 될 수 있었다(이슈 #9 메이린 — 그 구도 32판의 승리 조합 어디에도 없음).
+     → 상대 픽·내 픽·프리밴이 맞는 판의 '승리 4장 조합'을 통째로 점수화(deckBuild)하고,
+       그 조합에 들어 있는 카드에 압축 밖 가산(최대 +4.6)을 준다. 조합 어디에도 없는데
+       실전 픽률이 2% 이상인 카드는 −1.2(조합 근거 없음). */
+  let ddV = 0, ddTop = 0;
+  if(foe.length && step && step.t === 'pick' && step.s === 'my'){
+    const dd = deckDraft();
+    if(dd && dd.decks.length){
+      ddV = deckScoreOf(code, dd);
+      const _d0 = dd.decks[0];
+      ddTop = (_d0 && _d0.follow && _d0.pick === code) ? 1 : 0;
+      const bd = dd.byDeck[code] || null;
+      if(ddV >= 0.6 && bd){
+        const o = bd.deck;
+        why.push({w:12.0, hot:1, deck:1,
+          t:'<b>🎯 이기는 조합</b> — <b>'+o.w+'승 '+o.l+'패</b>('+pc(o.wr)+'%) 조합의 카드'
+            + ' · 같은 구도 <b>'+o.m+'판</b> · 내 픽 '+o.myC+'/'+dd.mine.length
+            + ' · 프리밴 '+(o.pb ? o.pb+'겹침(가중↓)' : '충돌 없음')
+            + (o.pick === code ? ' <b>· 이번 차례</b>' : '')});
+      } else if(dd.n >= 6 && !dd.byCard[code]){
+        const _pp1 = recentPickPct(h);
+        if(_pp1 != null && _pp1 >= 2.0){
+          ddV = -1.2;
+          why.push({w:5.4, warn:1, deckmiss:1,
+            t:'이 구도에서 이긴 <b>'+dd.n+'판</b>의 조합 어디에도 없는 카드입니다 — 조합 근거 없음'});
+        }
+      }
+    }
+  }
+
   /* ── v4.22 : 3~5픽 — 이 카드까지 채운 내 팀이 지금 상대 픽을 이기는 실전 승률.
      '이긴 덱의 픽 빈도'만 보면 후반 픽에서 조합 완성도가 빠지므로,
      19,438판 실제 팀 맞대결(h2h)과 조합 동반 승률로 완성 승률을 직접 계산해 축으로 쓴다. */
@@ -6439,7 +6858,14 @@ function scorePick(code, opts){
   /* ── v4.40 : 슬롯 역할 적합도 · 최종 밴 내성 ────────────────────────── */
   if(st && st.t==='pick' && st.s==='my'){
     const sf = slotRoleFit(code, idx);
-    if(sf){ add('slotfit', sf.v); why.push({w:6.6, warn:1, slotfit:1, t:sf.t}); }
+    if(sf){
+      add('slotfit', sf.v);
+      /* v4.49 : 🎯 이기는 조합의 '이번 카드'면 자리 문구를 모순 없게 — 자리 규칙 예외를 같이 적는다 */
+      why.push(ddTop
+        ? {w:6.6, warn:1, slotfit:1, t:sf.t.replace(/^자리 부적합 — /,'자리 사전확률 낮음 — ')
+            + ' <b>· 단, 이 구도에서 이긴 조합의 이번 카드라 1순위 유지</b>'}
+        : {w:6.6, warn:1, slotfit:1, t:sf.t});
+    }
     const br = banResilience(code);
     if(br){ add('bres', br.v); why.push({w:5.8, warn:1, bres:1, t:br.t}); }
   }
@@ -6481,6 +6907,8 @@ function scorePick(code, opts){
     /* v4.23 : 표본이 얇을수록 스킬·수치 축을 압축 밖에서 직접 더한다 */
     const skxAdd = skxV * (0.15 + 1.75*caseThin);
     sc += skxAdd;
+    /* v4.49 : 🎯 이기는 조합 축 — 압축(tanh) 밖에서 그대로 더한다 */
+    if(ddV){ sc += ddV; P['deck'] = Math.round(ddV*100)/100; }
     /* v4.16 : 이 자리(1~5픽) 실전 비중이 극히 낮은 카드의 안전장치 */
     if(po && po.tot>=200 && po.share<0.03 && idx!==po.bestSlot) sc -= 3.0;
     /* ── v4.40 : 표본 게이트 — 이론 보정이 실제로 더한 점수에 상한 ──
@@ -6509,7 +6937,8 @@ function scorePick(code, opts){
     if(opts.dbg){ P.metaRaw = Math.round(meta*100)/100; P.metaSc = Math.round(metaSc*100)/100;
                   P.lightS = Math.round(lightS*100)/100; P.hardK = Math.round(hard*100)/100; }
   } else {
-    sc += metaSc + wpV + skxV * (0.30 + 0.75*caseThin);
+    sc += metaSc + wpV + skxV * (0.30 + 0.75*caseThin) + ddV;
+    if(ddV) P['deck'] = Math.round(ddV*100)/100;
     /* v4.40 : 1픽(상대 픽 없음)도 같은 표본 게이트를 적용한다.
        이 국면은 압축(tanh)이 없어 점수 스케일이 2배 이상 크므로 상한을 ×2.2로 환산한다. */
     {
@@ -6541,7 +6970,7 @@ function scorePick(code, opts){
   return {code:code, sc:sc, wp:wpV, skx:skxV, thin:caseThin, why:sortWhy(why), needFire:needFire, ace:isAce, rm:rmHit, basis:basis,
           ord: po ? {on:po.on, pct:po.pct, wr:po.wr, rank:po.rank, share:po.share, bestSlot:po.bestSlot, mode:po.mode} : null,
           caseN:(cs && cs.cnt[code]) ? cs.n : 0,
-          caseM:(cs && cs.cntRaw[code]) ? cs.cntRaw[code] : 0, parts:P};
+          caseM:(cs && cs.cntRaw[code]) ? cs.cntRaw[code] : 0, deckTop:ddTop, parts:P};
 }
 function sortWhy(list){
   // 중요도 순 정렬 — 화면 카드에서는 앞 3개만 보여준다.
@@ -7942,6 +8371,9 @@ function renderHist(){
   return true;
 }
 function renderRecs(){
+  /* v4.49 : 🎯 이기는 조합 블록은 '내 픽' 국면에서만 — 다른 화면(복기·밴·프리밴)은 먼저 감춘다 */
+  const _wdel = $('wdeck');
+  if(_wdel){ _wdel.style.display='none'; _wdel.innerHTML=''; }
   /* v4.11 : 복기 모드면 그 차례의 추천을 그린다 */
   if(HISTVIEW){
     if(renderHist()) return;
@@ -7969,6 +8401,7 @@ function renderRecs(){
   renderFit();
   renderRmStrip(rec);
   renderCaseStrip(rec);
+  renderDeckBlock(rec);
   const fsw = fireStatus();
   const dw = $('dealerWarn');
   if(dw){
@@ -12074,7 +12507,7 @@ async function ghApi(method, path, pat, body){
 function logPayload(){
   const nm = c => (c && H[c]) ? H[c].name : null;
   const out = {
-    version: 'v4.47',
+    version: 'v4.49',
     savedAt: new Date().toISOString(),
     mode: S.first==='me' ? '선픽' : '후픽',
     vlsiPersonal: !!fitOn(),
@@ -12866,6 +13299,10 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
     uploadDraft:uploadDraft, logTest:logTest, logList:logList, logLoad:logLoad, openLog:openLog, closeLog:closeLog,
     logFileName:logFileName, logRepoParts:logRepoParts, logCodeOf:logCodeOf, get LOG_LIST(){return LOG_LIST;},
     calDisplay:calDisplay, banShowPct:banShowPct, blendFinalEst:blendFinalEst,
+    /* v4.49 검증용 노출 — 조합(덱) 단위 매칭·이기는 조합 블록 */
+    deckDraft:deckDraft, deckBuild:deckBuild, deckScoreOf:deckScoreOf, deckRecOf:deckRecOf,
+    deckLadderTxt:deckLadderTxt, renderDeckBlock:renderDeckBlock, get DECKREC(){return DECK_REC;},
+    get DECKPICK(){return DECK_CACHE.d ? DECK_CACHE.d : null;},
     /* v4.32 검증용 노출 — 두 표 합산 조회·MU 교정·조합 상성·노출 리스크 */
     h2hPair:h2hPair, coPair:coPair, muTrue:muTrue, muRaw:muRaw, get DBS(){return DBS;}, mergedShare:mergedShare,
     compMatchup:compMatchup, exposureRisk:exposureRisk, caseGate:caseGate, revDep:revDep, globalReviveBlock:globalReviveBlock,
@@ -12917,7 +13354,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.48';
+var APP_VERSION = '4.49';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
