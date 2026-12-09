@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.44 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 패배 보완 요청 루프·업데이트 배지</title>
+<title>에픽세븐 실레나 밴픽 v4.45 · 19,438+11,512판(30,950) · 392명 · 매일 갱신 실전 픽률·승률 · 패배 보완 요청 루프·업데이트 배지</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1297,6 +1297,38 @@ button{font-family:inherit}
   .top .chip.tr::before{content:'📤';font-size:12px}
   .top .chip.upd::before,.top .chip.upd.show::before{content:'🔄';font-size:12px}
 }
+<style id="v445-style">
+/* v4.45 : 🤖 자동 입력 토글 · 클로드 코드 반영 배지 — 새 UI 요소만 (기존 규칙은 건드리지 않는다) */
+.chip.syncin{cursor:pointer;border-style:solid;color:#cfe0ff;white-space:nowrap}
+.chip.syncin b{font-size:9px;font-weight:900;color:#7f93b5;margin-left:3px}
+.chip.syncin.on{border-color:#2f6bff;color:#fff;background:rgba(47,107,255,.18)}
+.chip.syncin.on b{color:#8fb6ff}
+.chip.syncin.need{border-color:#7a5a20;color:#ffd9a1}
+.chip.syncin.need b{color:#ffd45c}
+.chip.syncbadge{display:none;align-items:center;gap:4px;cursor:pointer;color:#cfe6ff;border-color:#2b4470;background:#0d1728;white-space:nowrap}
+.chip.syncbadge.show{display:inline-flex}
+.chip.syncbadge em{font-style:normal;font-size:11px;line-height:1}
+.chip.syncbadge .bt{font-size:9.5px;font-weight:800;color:#9fe0ff;letter-spacing:-.2px}
+.chip.syncbadge.err{border-color:#7a3040;color:#ffb3c0}
+@media (max-width:920px){
+  .top .chip.syncin,.top .chip.syncbadge.show{display:inline-flex!important;height:24px;padding:0 6px;font-size:11px;margin-left:2px}
+  .chip.syncbadge .bw{display:none}
+}
+@media (max-width:420px){
+  .top .chip.syncin{font-size:0;padding:0 5px}
+  .top .chip.syncin::before{content:'🤖';font-size:12px}
+  .top .chip.syncin b{font-size:9px;margin-left:1px}
+  .chip.syncbadge .bt{font-size:9px}
+}
+@media (max-width:920px) and (max-height:560px){
+  /* 분할 화면 — 헤더가 한 줄이어도 🤖 토글·반영 시각은 남긴다 */
+  .top .chip.syncin,.top .chip.syncbadge.show{display:inline-flex!important;height:22px;padding:0 4px;font-size:0;margin-left:2px}
+  .top .chip.syncin::before{content:'🤖';font-size:11px}
+  .top .chip.syncin b{font-size:8px;margin-left:1px}
+  .chip.syncbadge .bw{display:none}
+  .chip.syncbadge em{font-size:10px}
+  .chip.syncbadge .bt{font-size:8px}
+}
 </style>
 </head>
 <body data-tab="board">
@@ -1305,7 +1337,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.44</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.45</span></b><span id="subTitle">전체 19,438+11,512판(30,950) · 이긴 덱 기준 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -3505,6 +3537,8 @@ function savePrefs(){
 function save(){
   savePrefs();
   saveDraft();
+  /* v4.45 : E7·원격 입력이 아닌 저장은 사용자의 수동 조작 — 자동 입력을 끈다 */
+  try{ if(!window.__E7_PROG && window.E7 && E7._user) E7._user(); }catch(e){}
 }
 
 /* ---------------- v4.5.3 : 진행 중 밴픽 자동 저장 / 복원 ----------------
@@ -10990,6 +11024,7 @@ function renderAll(){
     + (MS.recent? ' · 최근 3주 '+MS.recent.toLocaleString()+'판 우선 반영' : '')
     + (MS.droppedText? ' · 오래된 시즌 '+MS.droppedText+' 제외' : '');
   try{ logAutoMaybe(); }catch(e){}
+  try{ if(E7_READY) e7Emit(); }catch(e){}      /* v4.45 : E7.onChange 구독자에게 현재 상태 통지 */
 }
 
 /* ---------------- events ---------------- */
@@ -11780,7 +11815,7 @@ async function ghApi(method, path, pat, body){
 function logPayload(){
   const nm = c => (c && H[c]) ? H[c].name : null;
   const out = {
-    version: 'v4.44',
+    version: 'v4.45',
     savedAt: new Date().toISOString(),
     mode: S.first==='me' ? '선픽' : '후픽',
     vlsiPersonal: !!fitOn(),
@@ -11979,6 +12014,559 @@ function closeLog(){ const ov = $('logOv'); if(ov) ov.classList.remove('show'); 
   updateLogBadge();
 })();
 
+/* ════════════════ v4.45 : 🔌 외부 입력·읽기 통로 (window.E7 · live/state.json) ════════════════
+   사용자 요청(2026-12-09): "클로드 코드가 링크를 안 열고도 밴픽 시스템 정보를 가져가서 할 것 같아 …
+     네가 만든 밴픽 시스템 링크를 띄워놓은 상태일 때 클로드 코드가 너의 코드를 통해 입력 넣어도
+     링크에 이미지가 반영되게 수정 할 수 있어?"
+   · ① window.E7 — 같은 브라우저·같은 탭에서 상태를 읽고 쓰는 창구.
+        쓰기는 전부 기존 UI 경로(snapshot → slotSet → save → renderAll)를 그대로 탄다.
+        그래서 외부 입력도 손으로 누른 것과 똑같이 보드·초상화·배지·추천이 갱신된다.
+   · ② live/state.json — 브라우저 밖(다른 프로세스)에서 넣는 원격 입력 채널.
+        비공개 기록 저장소의 그 파일을 3초마다(화면이 보일 때만) ETag 로 확인하고,
+        seq 가 지난번보다 클 때만 적용한다(되돌림 방지).
+        토큰은 이미 기록 저장에 쓰는 localStorage 토큰뿐 — HTML·커밋·로그에 절대 쓰지 않는다.
+   · ③ 토큰이 없으면 조용히 꺼지고 토글에 '토큰 필요'만 안내한다(앱은 그대로 동작).
+   · 인게임 자동 조작·매크로는 없다. 이 통로는 브라우저 안의 밴픽 상태만 다룬다. */
+var E7_SYNC_KEY = 'e7rta.sync.on';
+var E7_SYNC_PATH = 'live/state.json';
+var E7_OUT_PATH = 'live/out.json';
+var E7_POLL_MS = 3000;
+var E7_READY = false;
+var E7_LAST_SIG = '';
+var E7_SUBS = [];
+var E7S = {on:false, busy:false, etag:null, seq:0, at:null, lastPoll:0, fails:0,
+            lastErr:null, notFound:false, repo:'', applied:0, polledAt:0, lastInput:null};
+var E7_PUB = {timer:null, sig:'', sha:null, at:null, err:null, ok:0, busy:false};
+window.__E7_PROG = false;          /* E7·원격 입력이 상태를 바꾸는 동안 true — 수동 조작 감지에서 뺀다 */
+
+/* ── 공통 ───────────────────────────────────────────────────────────── */
+function e7CodeOf(x){                /* 코드('c2181')·이름('노토스') 둘 다 받는다 */
+  if(x == null) return null;
+  var s = String(x).trim();
+  if(!s) return null;
+  if(H[s]) return s;
+  var hit = null;
+  for(var i=0;i<LIST.length;i++){ if(LIST[i].name === s){ hit = LIST[i]; break; } }
+  return hit ? hit.code : null;
+}
+function e7Pair(c){ return c ? {code:c, name:(H[c] && H[c].name) || c} : null; }
+function e7HHMMSS(d){
+  var p = function(n){ return String(n).padStart(2,'0'); };
+  return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+}
+function e7BadgeClock(){                 /* 마지막으로 원격 입력을 반영한 시각(HH:MM:SS) */
+  if(!E7S.at) return '';
+  var d = new Date(E7S.at);
+  return isNaN(d.getTime()) ? '' : e7HHMMSS(d);
+}
+function e7Version(){                     /* 헤더 vtag 가 이 앱의 단일 표기 — APP_VERSION 은 뒤 스크립트에서 온다 */
+  try{
+    var el = document.querySelector('.brand .vtag');
+    var m = el ? String(el.textContent || '').match(/\d+\.\d+/) : null;
+    if(m) return m[0];
+  }catch(e){}
+  try{ if(typeof APP_VERSION === 'string') return APP_VERSION; }catch(e){}
+  return '4.45';
+}
+function e7HasToken(){ try{ return !!logCfg().pat; }catch(e){ return false; } }
+function e7Active(){ return !!(E7S.on && e7HasToken()); }
+
+/* ── 읽기 ───────────────────────────────────────────────────────────── */
+function e7StepInfo(){
+  var st = null;
+  try{ st = activeStep(); }catch(e){ st = null; }
+  if(!st) return null;
+  return {t:st.t, side:st.s, index:(st.i||0), slot:(st.t==='ban'?null:(st.i||0)+1),
+          order:stepOrderIndex(st), label:slotLabel(st)};
+}
+function e7State(){
+  return {
+    v: e7Version(),
+    mode: (S.first==='me') ? 'first' : 'second',
+    modeKo: (S.first==='me') ? '선픽' : '후픽',
+    step: e7StepInfo(),
+    finished: !e7StepInfo(),
+    prebans: {my:S.myPre.map(e7Pair), opp:S.oppPre.map(e7Pair)},
+    bans: {my:e7Pair(S.myBan), opp:e7Pair(S.oppBan), noOppBan:!!S.noOppBan},
+    myPicks: S.my.map(e7Pair),
+    oppPicks: S.opp.map(e7Pair),
+    seq: E7S.seq,
+    updatedAt: E7S.at,
+    sync: {on:!!E7S.on, active:e7Active(), hasToken:e7HasToken(), repo:E7S.repo,
+           path:E7_SYNC_PATH, lastAt:E7S.at, polledAt:E7S.polledAt, error:E7S.lastErr,
+           notFound:!!E7S.notFound}
+  };
+}
+function e7Emit(){
+  if(!E7_READY) return;
+  var st;
+  try{ st = e7State(); }catch(e){ return; }
+  var sig = JSON.stringify([st.mode, st.step, st.myPicks, st.oppPicks, st.prebans, st.bans, st.seq]);
+  if(sig === E7_LAST_SIG) return;
+  E7_LAST_SIG = sig;
+  E7_SUBS.slice().forEach(function(cb){ try{ cb(st); }catch(e){} });
+  e7SchedulePublish();
+}
+
+/* ── 쓰기 (기존 UI 경로 그대로) ─────────────────────────────────────── */
+function e7SideSlot(side, slot, max){
+  if(side !== 'my' && side !== 'opp') return {error:'side must be "my" or "opp"'};
+  var n = Number(slot);
+  if(!isFinite(n) || Math.floor(n) !== n || n < 1 || n > max)
+    return {error:'slot must be 1..'+max+' (1부터)'};
+  return {side:side, i:n-1};
+}
+function e7SetSlot(st, code){
+  if(!H[code]) return {ok:false, error:'unknown hero: '+String(code)};
+  if(st.t === 'ban'){
+    var list = (st.s === 'my') ? S.opp : S.my;
+    var at = list.indexOf(code);
+    if(at < 0) return {ok:false, error:(st.s==='my' ? '최종 밴은 상대 픽에서 골라야 합니다' : '상대가 밴한 내 영웅을 골라야 합니다')+': '+H[code].name};
+    if(at === 2) return {ok:false, error:'3픽은 밴가드 — 최종 밴할 수 없습니다: '+H[code].name};
+    window.__E7_PROG = true;
+    try{
+      snapshot();
+      if(st.s === 'my') S.myBan = code; else S.oppBan = code;
+      ACTIVE = null; save(); renderAll();
+    } finally { window.__E7_PROG = false; }
+    return {ok:true, state:e7State()};
+  }
+  var blocked = blockedForStep(st);
+  var cur = slotGet(st);
+  if(cur) delete blocked[cur];                     /* 같은 칸의 교체·같은 카드 재입력은 허용 */
+  if(blocked[code]) return {ok:false, error:'이미 프리밴·픽에 들어간 영웅입니다: '+H[code].name};
+  window.__E7_PROG = true;
+  try{
+    snapshot(); slotSet(st, code); ACTIVE = null; save(); renderAll();
+  } finally { window.__E7_PROG = false; }
+  return {ok:true, state:e7State()};
+}
+function e7ClearSlot(st){
+  if(!slotGet(st)) return {ok:true, cleared:false, state:e7State()};
+  window.__E7_PROG = true;
+  try{
+    snapshot(); slotSet(st, null);
+    if(st.t === 'ban'){ if(st.s === 'my') S.myBan = null; else S.oppBan = null; }
+    if(HISTVIEW && sameStep(HISTVIEW, st)) HISTVIEW = null;
+    ACTIVE = null; save(); renderAll();
+  } finally { window.__E7_PROG = false; }
+  return {ok:true, cleared:true, state:e7State()};
+}
+function e7CloseHist(){
+  if(!HISTVIEW) return;
+  HISTVIEW = null;
+  document.body.classList.remove('histmode');
+  var bar = $('histBar');
+  if(bar){ bar.style.display='none'; bar.innerHTML=''; }
+}
+/* obj → 보드. strict=true 면 하나라도 이상할 때 아무것도 바꾸지 않고 실패한다. */
+function e7Commit(obj, strict){
+  if(!obj || typeof obj !== 'object' || Array.isArray(obj)) return {ok:false, error:'state must be an object'};
+  var first = S.first;
+  if(obj.mode != null && obj.mode !== ''){
+    if(obj.mode === 'first' || obj.mode === '선픽' || obj.mode === 'me') first = 'me';
+    else if(obj.mode === 'second' || obj.mode === '후픽' || obj.mode === 'opp') first = 'opp';
+    else if(strict) return {ok:false, error:'mode must be "first" or "second": '+obj.mode};
+  }
+  var src = {
+    myPre: (obj.prebans && obj.prebans.my),
+    oppPre: (obj.prebans && obj.prebans.opp),
+    my: obj.myPicks,
+    opp: obj.oppPicks
+  };
+  var out = {myPre:[null,null], oppPre:[null,null],
+             my:[null,null,null,null,null], opp:[null,null,null,null,null]};
+  var used = {}, bad = [];
+  function fill(key, arr, n){
+    if(arr == null) return;
+    if(!Array.isArray(arr)){ bad.push(key+' must be an array'); return; }
+    var isPre = (key === 'myPre' || key === 'oppPre');
+    for(var i=0;i<n;i++){
+      var x = arr[i];
+      if(x == null || x === '') continue;
+      var c = e7CodeOf(x);
+      if(!c){ bad.push('unknown hero in '+key+'['+i+']: '+x); continue; }
+      if(isPre){
+        if(out[key].indexOf(c) >= 0){ bad.push('duplicate preban in '+key+': '+H[c].name); continue; }
+      }else if(used[c]){ bad.push('duplicate hero in '+key+'['+i+']: '+H[c].name); continue; }
+      used[c] = 1;                                  /* 프리밴된 영웅은 1~5픽 불가 · 같은 팀 중복 금지 */
+      out[key][i] = c;
+    }
+  }
+  fill('myPre', src.myPre, 2);
+  fill('oppPre', src.oppPre, 2);
+  fill('my', src.my, 5);
+  fill('opp', src.opp, 5);
+
+  var myBan = null, oppBan = null, noOppBan = false;
+  if(obj.bans && typeof obj.bans === 'object'){
+    if(obj.bans.my != null && obj.bans.my !== ''){
+      var bm = e7CodeOf(obj.bans.my);
+      if(!bm) bad.push('unknown hero in bans.my: '+obj.bans.my);
+      else if(out.opp.indexOf(bm) < 0 || out.opp.indexOf(bm) === 2)
+        bad.push('bans.my must be an opponent pick that is not the 3rd: '+H[bm].name);
+      else myBan = bm;
+    }
+    if(obj.bans.opp != null && obj.bans.opp !== ''){
+      var bo = e7CodeOf(obj.bans.opp);
+      if(!bo) bad.push('unknown hero in bans.opp: '+obj.bans.opp);
+      else if(out.my.indexOf(bo) < 0 || out.my.indexOf(bo) === 2)
+        bad.push('bans.opp must be one of my picks that is not the 3rd: '+H[bo].name);
+      else oppBan = bo;
+    }
+    if(obj.bans.noOppBan != null) noOppBan = !!obj.bans.noOppBan;
+  }
+  if(strict && bad.length) return {ok:false, error:bad[0], errors:bad};
+
+  window.__E7_PROG = true;
+  try{
+    snapshot();
+    S.first = first;
+    S.myPre = out.myPre; S.oppPre = out.oppPre;
+    S.my = out.my;       S.opp = out.opp;
+    S.myBan = myBan;     S.oppBan = oppBan;
+    S.noOppBan = (noOppBan && !oppBan);
+    ACTIVE = null; e7CloseHist();
+    try{ save(); }catch(e){}
+    renderAll();
+  } finally { window.__E7_PROG = false; }
+  return bad.length ? {ok:true, warnings:bad, state:e7State()} : {ok:true, state:e7State()};
+}
+
+/* ── 원격 입력 (live/state.json) ────────────────────────────────────── */
+function e7SyncUI(){
+  var chip = document.getElementById('syncInChip');
+  var st = document.getElementById('syncInSt');
+  var badge = document.getElementById('syncBadge');
+  var tok = e7HasToken(), on = !!E7S.on, act = e7Active();
+  if(chip){
+    chip.classList.toggle('on', act);
+    chip.classList.toggle('need', on && !tok);
+    chip.title = (!tok ? '자동 입력 — 🔐 기록에서 GitHub 토큰을 먼저 넣어 주세요'
+      : (act ? '클로드 코드가 '+E7_SYNC_PATH+' 에 넣은 입력을 3초마다 받고, 추천은 '+E7_OUT_PATH+' 로 되돌려 씁니다 — 눌러서 끄기'
+             : '클로드 코드 입력 자동 받기 — 눌러서 켜기'))
+      + (E7_PUB.err ? (' · '+E7_OUT_PATH+' 전송 실패: '+E7_PUB.err) : '');
+  }
+  if(st){
+    var label = act ? 'ON' : (on && !tok ? '토큰 필요' : 'OFF');
+    if(st.textContent !== label) st.textContent = label;
+  }
+  if(badge){
+    var hh = e7BadgeClock();
+    if(!hh){ badge.classList.remove('show'); }
+    else{
+      badge.classList.add('show');
+      var bt = badge.querySelector('.bt');
+      if(bt && bt.textContent !== hh) bt.textContent = hh;
+      badge.title = '🤖 클로드 코드 입력 반영 '+hh+' · seq '+E7S.seq+
+        (E7S.at ? ' · '+E7S.at : '')+(E7S.repo ? ' · '+E7S.repo+'/'+E7_SYNC_PATH : '')+
+        (E7_PUB.at ? ' · 추천 되쓰기 '+e7HHMMSS(new Date(E7_PUB.at)) : '')+
+        (E7_PUB.err ? (' · '+E7_OUT_PATH+' 전송 실패: '+E7_PUB.err) : '')+
+        ' — 눌러서 자동 입력 끄기';
+      badge.classList.toggle('err', !!E7_PUB.err);
+    }
+  }
+}
+function e7SetSync(on){
+  E7S.on = !!on;
+  try{ localStorage.setItem(E7_SYNC_KEY, E7S.on ? '1' : '0'); }catch(e){}
+  if(E7S.on){ E7S.etag = null; E7S.fails = 0; E7S.lastPoll = 0; }
+  e7SyncUI();
+  if(e7Active()) e7Poll();
+}
+function e7UserEdit(){                       /* 손으로 밴픽을 바꾸면 원격 입력이 덮어쓰지 않게 끈다 */
+  if(!E7S.on) return;
+  e7SetSync(false);
+  /* 입력 완료 토스트(appliedToast)가 먼저 뜨므로, 그 뒤에 한 줄로 알린다 */
+  setTimeout(function(){
+    try{ toast('✋ 수동 조작 — 자동 입력을 껐습니다 (헤더 🤖로 다시 켤 수 있어요)'); }catch(e){}
+  }, 140);
+}
+function e7ApplyRemote(obj){
+  if(!obj || typeof obj !== 'object') return false;
+  var seq = Number(obj.seq);
+  if(!isFinite(seq)){ E7S.lastErr = 'no-seq'; e7SyncUI(); return false; }
+  if(seq <= (E7S.seq || 0)) return false;   /* 같거나 작으면 무시 — 되돌림 방지 */
+  var r = e7Commit(obj, false);
+  if(!r.ok){ E7S.lastErr = 'apply: '+r.error; e7SyncUI(); return false; }
+  E7S.lastInput = obj;
+  E7S.seq = seq;
+  E7S.at = obj.updatedAt || new Date().toISOString();
+  E7S.applied++;
+  E7S.lastErr = null;
+  e7SyncUI();
+  e7Emit();
+  e7SchedulePublish();          /* 적용한 상태 기준 추천을 live/out.json 으로 되돌려 쓴다 */
+  return true;
+}
+function e7Poll(){
+  if(!E7S.on || E7S.busy) return;
+  if(document.hidden) return;
+  var cfg, rp;
+  try{ cfg = logCfg(); rp = logRepoParts(cfg.repo); }catch(e){ return; }
+  if(!cfg.pat || !rp){ E7S.lastErr = cfg.pat ? 'no-repo' : 'no-token'; e7SyncUI(); return; }
+  E7S.repo = rp.full;
+  var url = 'https://api.github.com/repos/'+rp.full+'/contents/'+E7_SYNC_PATH;
+  var hdr = {'Accept':'application/vnd.github.raw',
+             'Authorization':'Bearer '+cfg.pat,
+             'X-GitHub-Api-Version':'2022-11-28',
+             'Cache-Control':'no-cache'};
+  if(E7S.etag) hdr['If-None-Match'] = E7S.etag;
+  E7S.busy = true;
+  E7S.polledAt = new Date().toISOString();
+  fetch(url, {headers:hdr, cache:'no-store'}).then(function(res){
+    if(res.status === 304){ E7S.fails = 0; return null; }
+    if(res.status === 404){ E7S.notFound = true; E7S.fails = 0; E7S.lastErr = 'not-found'; return null; }
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    var et = res.headers.get('ETag');
+    if(et) E7S.etag = et;
+    return res.text();
+  }).then(function(txt){
+    if(txt == null) return;
+    var obj = null;
+    try{ obj = JSON.parse(txt); }catch(e){ E7S.lastErr = 'bad-json'; return; }
+    E7S.notFound = false; E7S.fails = 0;
+    e7ApplyRemote(obj);          /* seq 가 같거나 작으면 조용히 무시 */
+  }).catch(function(e){
+    E7S.fails++;
+    E7S.lastErr = String((e && e.message) || e);
+  }).finally(function(){
+    E7S.busy = false;
+    e7SyncUI();
+  });
+}
+function e7Tick(){
+  e7SyncUI();
+  if(!e7Active() || E7S.busy || document.hidden) return;
+  var now = Date.now();
+  var gap = E7_POLL_MS * Math.min(5, 1 + E7S.fails);
+  if(now - E7S.lastPoll < gap) return;
+  E7S.lastPoll = now;
+  e7Poll();
+}
+
+/* ── 되쓰기 (live/out.json) ────────────────────────────────────────────
+   자동 입력이 켜진 채 원격 상태를 적용했을 때, 그 상태로 앱이 계산한 결과를
+   비공개 저장소에 되돌려 쓴다. 클로드 코드는 페이지를 열지 않고 이 파일만 읽으면
+   '내 픽·상대 픽 + 이 단계 추천 1~5순위(점수·근거·표본) + 3초 브리핑'을 안다.
+   · 상태가 바뀐 뒤 1.5초 디바운스로 1회만 PUT, seq 가 늘었을 때만, 같은 상태는 다시 쓰지 않는다.
+   · 실패는 앱을 멈추지 않고 배지에만 남긴다(409·422 는 sha 를 다시 읽어 1회 재시도). */
+function e7Plain(s){
+  return String(s == null ? '' : s).replace(/<[^>]*>/g, '')
+    .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&amp;/g,'&').trim();
+}
+function e7WhyLine(x){
+  if(!x || !x.why || !x.why.length) return '';
+  return e7Plain(x.why[0].t).slice(0, 140);
+}
+function e7CardStat(code){
+  var h = H[code] || {}, dp = null, dw = null, n = 0, wr = null;
+  try{ dp = dstPick(code); }catch(e){}
+  try{ dw = dstWin(code); }catch(e){}
+  n = (dp && dp.n) ? dp.n : 0;
+  if(!n){ try{ n = dataEvidence(code) || 0; }catch(e){ n = 0; } }
+  if(dw && dw.pct != null) wr = Math.round(dw.pct*10)/10;
+  if(wr == null){ try{ var w = recentWin(h); wr = (w == null) ? null : Math.round(w*10)/10; }catch(e){} }
+  return {n:n, wr:wr};
+}
+function e7OutPayload(){
+  var out = {
+    seq: E7S.seq,
+    appVersion: e7Version(),
+    publishedAt: new Date().toISOString(),
+    mode: (S.first==='me') ? 'first' : 'second',
+    state: E7S.lastInput || null,
+    board: e7State(),
+    step: e7StepInfo(),
+    recs: [],
+    brief: []
+  };
+  try{
+    var rec = computeRecs();
+    if(rec && rec.arr && rec.arr.length){
+      out.recKind = rec.kind;
+      out.recLabel = rec.label || '';
+      out.recCount = rec.arr.length;
+      out.recs = rec.arr.slice(0,5).map(function(x,j){
+        var st = e7CardStat(x.code);
+        return {rank:j+1, hero:(H[x.code] ? H[x.code].name : String(x.code)), code:x.code,
+                score:Math.round(x.sc*10)/10, winrate:st.wr, sample:st.n,
+                basis: e7Plain(x.basis || e7WhyLine(x))};
+      });
+    }
+  }catch(e){}
+  try{
+    var p = battlePlan();
+    if(p && p.brief){
+      var b = p.brief;
+      out.brief = [['배치',b.place],['오프닝',b.opener],['소울번',b.soul],['킬 순서',b.kill],['주의·금기',b.taboo]]
+        .filter(function(r){ return r[1]; })
+        .map(function(r){ return r[0]+': '+e7Plain(r[1]); });
+    }
+  }catch(e){}
+  return out;
+}
+function e7SchedulePublish(){
+  if(!e7Active()) return;
+  if(E7_PUB.timer) clearTimeout(E7_PUB.timer);
+  E7_PUB.timer = setTimeout(function(){ E7_PUB.timer = null; e7PublishNow(); }, 1500);
+}
+function e7PublishNow(){
+  if(!e7Active()) return {ok:false, error:'sync-off'};
+  var cfg, rp;
+  try{ cfg = logCfg(); rp = logRepoParts(cfg.repo); }catch(e){ return {ok:false, error:'config'}; }
+  if(!cfg.pat || !rp) return {ok:false, error:'no-token'};
+  var body = e7OutPayload();
+  var sig = JSON.stringify([body.seq, body.board, body.step,
+                            body.recs.map(function(r){ return [r.code, r.score, r.winrate]; })]);
+  if(sig === E7_PUB.sig) return {ok:true, skipped:'same'};   /* 같은 상태로 반복 PUT 금지 */
+  E7_PUB.sig = sig;
+  var json = JSON.stringify(body, null, 1);
+  var put = function(sha){
+    var p = {message:'live out seq '+body.seq, content:b64enc(json)};
+    if(sha) p.sha = sha;
+    return ghApi('PUT', '/repos/'+rp.full+'/contents/'+E7_OUT_PATH, cfg.pat, p);
+  };
+  var done = function(r){
+    if(r && r.content && r.content.sha) E7_PUB.sha = r.content.sha;
+    E7_PUB.at = body.publishedAt; E7_PUB.err = null; E7_PUB.ok++;
+    e7SyncUI();
+    return {ok:true, payload:body};
+  };
+  E7_PUB.busy = true;
+  return put(E7_PUB.sha).then(done).catch(function(e){
+    if(e && (e.status === 409 || e.status === 422)){
+      return ghApi('GET', '/repos/'+rp.full+'/contents/'+E7_OUT_PATH, cfg.pat)
+        .then(function(cur){ E7_PUB.sha = cur && cur.sha; return put(E7_PUB.sha).then(done); })
+        .catch(function(e2){ throw e2; });
+    }
+    throw e;
+  }).catch(function(e){
+    E7_PUB.sig = '';                     /* 실패 — 다음 상태 변화에서 다시 시도 */
+    E7_PUB.err = String((e && e.message) || e);
+    e7SyncUI();
+    return {ok:false, error:E7_PUB.err};
+  }).finally(function(){ E7_PUB.busy = false; });
+}
+
+/* ── 헤더 UI ────────────────────────────────────────────────────────── */
+function e7BuildUI(){
+  if(document.getElementById('syncInChip')) return;
+  var logBtn = document.getElementById('btnLog');
+  var chip = document.createElement('button');
+  chip.className = 'chip syncin';
+  chip.id = 'syncInChip';
+  chip.type = 'button';
+  chip.innerHTML = '🤖 자동 입력 <b id="syncInSt">OFF</b>';
+  var badge = document.createElement('span');
+  badge.className = 'chip syncbadge';
+  badge.id = 'syncBadge';
+  badge.innerHTML = '<em>🤖</em><span class="bw">클로드 코드 입력 반영</span><b class="bt"></b>';
+  var host = (logBtn && logBtn.parentNode) ? logBtn.parentNode : document.querySelector('.top');
+  if(host && logBtn && logBtn.parentNode === host){
+    host.insertBefore(badge, logBtn);
+    host.insertBefore(chip, badge);
+  }else if(host){
+    var sp = host.querySelector('.spacer');
+    host.insertBefore(badge, sp || null);
+    host.insertBefore(chip, badge);
+  }
+  chip.addEventListener('click', function(){
+    if(!e7HasToken()){
+      toast('🔐 기록에서 GitHub 토큰을 넣으면 자동 입력을 켤 수 있습니다');
+      try{ openLog(); }catch(e){}
+      return;
+    }
+    e7SetSync(!E7S.on);
+    toast(E7S.on ? ('🤖 자동 입력 켬 — '+E7_SYNC_PATH+' 를 3초마다 확인합니다')
+                  : '🤖 자동 입력을 껐습니다');
+  });
+  badge.addEventListener('click', function(){ if(E7S.on) e7SetSync(false); });
+}
+
+/* ── 창구 ───────────────────────────────────────────────────────────── */
+var E7 = {
+  version: e7Version(),
+  get heroes(){ var m = {}; LIST.forEach(function(h){ m[h.code] = h.name; }); return m; },
+  heroCode: function(name){ return e7CodeOf(name); },
+  getState: e7State,
+  onChange: function(cb){
+    if(typeof cb !== 'function') return function(){};
+    E7_SUBS.push(cb);
+    return function(){ var i = E7_SUBS.indexOf(cb); if(i >= 0) E7_SUBS.splice(i, 1); };
+  },
+  setPick: function(side, slot, hero){
+    var p = e7SideSlot(side, slot, 5);
+    if(p.error) return {ok:false, error:p.error};
+    var c = e7CodeOf(hero);
+    if(!c) return {ok:false, error:'unknown hero: '+String(hero)};
+    return e7SetSlot({t:'pick', s:p.side, i:p.i}, c);
+  },
+  clearPick: function(side, slot){
+    var p = e7SideSlot(side, slot, 5);
+    if(p.error) return {ok:false, error:p.error};
+    return e7ClearSlot({t:'pick', s:p.side, i:p.i});
+  },
+  setPreban: function(side, slot, hero){
+    var p = e7SideSlot(side, slot, 2);
+    if(p.error) return {ok:false, error:p.error};
+    var st = {t:'pre', s:p.side, i:p.i};
+    if(hero == null || hero === '') return e7ClearSlot(st);
+    var c = e7CodeOf(hero);
+    if(!c) return {ok:false, error:'unknown hero: '+String(hero)};
+    return e7SetSlot(st, c);
+  },
+  setBan: function(side, hero){
+    if(side !== 'my' && side !== 'opp') return {ok:false, error:'side must be "my" or "opp"'};
+    var st = {t:'ban', s:side, i:0};
+    if(hero == null || hero === '') return e7ClearSlot(st);
+    var c = e7CodeOf(hero);
+    if(!c) return {ok:false, error:'unknown hero: '+String(hero)};
+    return e7SetSlot(st, c);
+  },
+  reset: function(){
+    window.__E7_PROG = true;
+    try{
+      snapshot();
+      var miss = S.missing, first = S.first, owned = S.owned, ownMode = S.ownMode;
+      S = fresh(); S.missing = miss; S.first = first; S.owned = owned; S.ownMode = ownMode;
+      rebuildMissing(); ACTIVE = null; e7CloseHist(); clearDraft(); renderAll(); save();
+    } finally { window.__E7_PROG = false; }
+    return {ok:true, state:e7State()};
+  },
+  applyState: function(obj){ return e7Commit(obj, true); },
+  setSync: function(on){ e7SetSync(on); return e7Active(); },
+  syncInfo: function(){
+    return {on:!!E7S.on, active:e7Active(), hasToken:e7HasToken(), repo:E7S.repo,
+            path:E7_SYNC_PATH, seq:E7S.seq, lastAt:E7S.at, applied:E7S.applied,
+            polledAt:E7S.polledAt, error:E7S.lastErr, notFound:!!E7S.notFound,
+            etag:!!E7S.etag,
+            out:{path:E7_OUT_PATH, at:E7_PUB.at, error:E7_PUB.err, ok:E7_PUB.ok, sha:!!E7_PUB.sha}};
+  },
+  poll: function(){ E7S.lastPoll = 0; e7Poll(); return true; },
+  outPayload: e7OutPayload,
+  publish: function(){ if(E7_PUB.timer){ clearTimeout(E7_PUB.timer); E7_PUB.timer = null; } return e7PublishNow(); },
+  _user: e7UserEdit,
+  _emit: e7Emit
+};
+window.E7 = E7;
+
+(function e7Init(){
+  try{ e7BuildUI(); }catch(e){}
+  var urlOn = false;
+  try{ urlOn = /(?:^|[?&])sync=1(?:&|$)/.test(String(location.search || '')); }catch(e){}
+  var saved = false;
+  try{ saved = localStorage.getItem(E7_SYNC_KEY) === '1'; }catch(e){}
+  E7S.on = !!(urlOn || saved);
+  if(urlOn){ try{ localStorage.setItem(E7_SYNC_KEY, '1'); }catch(e){} }
+  E7_READY = true;
+  e7SyncUI();
+  setInterval(e7Tick, 1000);
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && e7Active()) e7Poll(); });
+  if(e7Active()) e7Poll();
+  e7Emit();
+})();
+
 window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot, pickOrderFit:pickOrderFit, myMode:myMode, oppMode:oppMode, prebanEffect:prebanEffect, prebanCtx:prebanCtx, oppPlan:oppPlan, oppNext:oppNext, oppThreats:oppThreats, myDoublePos:myDoublePos, dpPartnerBest:dpPartnerBest, slotRank:slotRank, get recs(){return RECS;}, H:H, LIST:LIST, get total(){return LIST.length;}, applyCode:applyCode, renderAll:renderAll, get step(){return activeStep();}, clearSlot:clearSlot, setActive:setActive, get hist(){return HIST.length;}, skillMatch:skillMatch, skillThreat:skillThreat, ski:ski, skif:skif, fixedScore:fixedScore, carryScore:carryScore, carryBits:carryBits, carryAnswer:carryAnswer, lateCarryOf:lateCarryOf, mechTags:mechTags, burstPoint:burstPoint, caseThinness:caseThinness, banCandidates:banCandidates, setEstimate:setEstimate, get MS(){return MS;},
   /* v4.28 : 장비·아티팩트 데이터/헬퍼 노출(검증 하네스용) */
   get EQD(){return EQD;}, get EQB(){return EQB;}, get EQS(){return EQS;}, get EQA(){return EQA;},
@@ -12043,7 +12631,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.44';
+var APP_VERSION = '4.45';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
@@ -12714,3 +13302,4 @@ window.__RTA_TRACE = {
 <!-- build: v4.39 2026-12-05 (v4.39: 2026-12-05 16:42 패배 판 교정 — ① 느슨한 폴백 소표본 상한(caseSampleCap): 상대 4명 일치 판이 3판 미만이라 '상대 3명 일치' 59판 폴백으로 넘어간 4픽에서, 그중 5판만 나온 후미르가 case 21.35로 1위(42.89), 5픽에서도 5판짜리 리디카가 case 15.77로 1위(32.40)였다. 엄격 일치(strictN)가 없거나 상대 전원이 안 겹치는 폴백에서는 그 카드가 이긴 덱에서 실제로 쓰인 횟수(cntRaw 5판 6.1·9판 16.7·16판 34)만큼만 상한을 열고 게이트도 0.84 이하로 낮춰, 우연한 5판이 실전 지표(디에네 32.91/29.56)를 뒤집지 않게 했다. ② 속도·행게 의존 전수(tempoDep): 역할·태그가 선턴/오프너인 카드만 보던 harsSpeedDep를 392명 전수로 넓혀 '2·3스로 아군 행게를 올려 첫 전개를 여는' 카드(리디카 S3 행게 25%·스킬 무효)까지 잡고, 상대 하르세티(속도 90% 상한·자기 턴 행게 봉인)와 미폴(3스 강화 전부 해제·쿨 +1) 앞에서 감점·경고한다. ③ 엘비라(c1148) 투지 봉인: 패시브 '적 투지 획득량 100% 감소' × 투지 의존 392명 전수를 판정해 추천·4:4 조합(compMatchup fz)·최종 밴에 반영하되, 실전 우위 카드(유피네 53.2%·406판)는 감점하지 않고 60판 이상 48% 미만(벨로나 43.8%·89판)만 감점. ④ 최종 밴 조합 붕괴 축: 하르세티·미폴(내 속도·행게 의존 n명)·엘비라(투지 열세 n명)를 포화 밖 가산으로 올려 14.6점 꼴찌로 살려주던 문제 교정. 기록 저장 버전 표기도 v4.39로 정리.)-->
 <!-- build: v4.38 2026-12-05 (v4.38: 2026-12-05 01:25 선픽 판 교정 — ① 프리밴 가용률(pbAvail): 상대가 거의 매 판 프리밴하는 카드(리제트 후픽 팀 84.7%)는 등장·픽 횟수가 구조적으로 깎여 픽률·픽순서 점수에서 손해를 봤다(리제트 1픽 점유 7.2% vs 천칭 23.9% → 1픽 12.5점 역전). 살아 있을 확률 (1-선픽 팀 프리밴율)x(1-후픽 팀 프리밴율)로 픽률·자리 점유를 되돌리고(0.10 하한), 프리밴 해제 가치는 양 팀 중 높은 프리밴율로 계산. ② 카운터 실전 게이트(ctrRealScale): 카운터 표에 적혀 있어도 실전 맞대결 48% 미만(120판 이상)이면 가산을 그만큼만 — 메이린은 유피네 35.0%(277판)·리제트 44.8%(531판)인데 1순위 카운터로 +6.5·+3.8을 받았다. ③ 이긴 덱 근거 게이트(caseGate 확장): 이 상대 조합에 실제로 지고 있으면(42% 미만 0.40·46% 미만 0.62·48.5% 미만 0.84) 8판 표본 빈도를 근거로 쓰지 않는다(카웨릭 40.6%). ④ 최종 밴에 '내 픽 다수 열세'(teamWideWeak) 축 추가 — 내 픽 2명 이상이 45% 이하로 열세인 카드를 밴 우선순위로. 기록 저장 버전 표기도 v4.38로 정리.)-->
 <!-- build: v4.36 2026-12-04 (v4.36: 파도의 균열 엘비라(c2148) 상성·카운터 보완 — 28,225판 실측에서 실제 열세(45.5% 이하: 레노아 34.3·도미니엘 36.2·루트비히 38.6·슈니엘 40.5·카웨릭 41.7·빈트레드 42.9·바사르 43.3·리디카 43.5·로앤나 44.1·하루 44.1·지오 44.2·벨로나 44.7·아룬카 44.9·루엘 45.0·율하 45.3)와 강세(52% 이상: 천칭의 주인 59.5·리제트 57.1·이세리아 56.2·콜리 56.2·모로 55.9·페이라 55.8·릴리아스 55.0·디에네 54.2·태유 53.8)를 추천에 반영. ctrOff(c2148)에 잘못 들어 있던 율하·아룬카·지오·에스텔 삭제 → 강세 3장(c6005·c2186·c2024)으로 교체하고, 공식 하드 카운터가 실전 45.5% 이하로 뒤집히면 하드 카운터로 치지 않는 전수 게이트 추가(전체 392명 감사 44쌍 → 120판 이상 31쌍 제외, 200판+ 24쌍). 조합 상성(compMatchup)에 엘비라 전용 축(열세 카드 1명 -1.1 / 2명 -2.7 / 3명 -3.4) + 최종 밴 우선도(내 열세 2명 이상) + 3초 브리핑 ‘주의·금기’와 🎮 따라하기에 1스 2턴 봉인·뒤틀린 일격(공포)·패시브 관통·정화 우선·투지 봉인(c1148과 혼동 금지) 표시. 이전 v4.35: 월간 공식 통계표 의존 제거 — 매일 23시 갱신되는 recent-db(RMDB)+match-db(MDB) 28,225판에서 모든 영웅의 픽률·승률·표본을 그 자리에서 집계(DST)해 value·1~5픽 추천·카드 표시에 반영. 신캐 바니걸 메이드 세실리아(c5002)는 공식 표 [0,50,0,999]였지만 실전 854픽·승률 51.9%·최근 픽률 4.86%로 정상 반영. 공식 표는 두 표에 표본이 전혀 없는 카드의 폴백만. 이전 v4.34: 상대 패시브 회피 — 달토끼 도미니엘(c6037)처럼 적의 추가 턴에 반응하는 패시브 앞에서 오프닝 추가턴 스킬(심미르 2스)을 빼고 은신·보호막(3스)부터, 🎮 바로 따라 하기 ③ 스킬 순서·봉인 신설(추가 턴·비공격·추가타/반격 세 축을 392명 전수 판정, 해당 시만 표시), 3초 브리핑 행 구성 불변. 이전 v4.33: 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 3초 브리핑은 그대로 두고 그 아래 '🎮 바로 따라 하기' 분기 지침 신설 — 소울번 O/X(개전 소울 공급원·레테 첫 무료·N소울 비용·대상·이유), 상황별 킬 전환(딸피 마무리 vs 부활·불사·사망트리거 예외, 나보다 먼저 오는 CC·쿨밀기·힐러 카드 선제 차단, 킬각 없을 때 버티기), 8명 턴 순서. 이전 v4.32: 조합 단위 치명 상성(전수 판정·28,225판 실측) + 상대가 앞으로 낼 카운터 각(노출 리스크) + MU↔실전 맞대결 교정(MU 원값 MAE 8.02→2.89%p) + 표시 승률 상단 과장 완화(70.8%→60.9%) + 최종 밴을 조합을 막는 카드(화영·헤카테) 우선 + MDB 19,438판 + RMDB 8,787판 조회 시점 합산(승리 팀 기준 유지, 이긴 조합 근거 최대 +22%). 이전 v4.31: 공식 하드 카운터(ctrOff) 가중 교정 — 병합 5~7번째로 밀려 -2.31만 깎이던 것을 1순위(가중 1.0, -5.5/+6.5)로 전수 교정. 이전 v4.30: 이바나 불사 해제 × 불사 의존 하드 감점 + 천칭의 주인 전열(제물) 최우선. 이전 v4.29: 개전·쿨밀·소멸 정정. 이전 v4.28: 장비 24세트·아티팩트 294종 전수 학습.)-->
+<!-- build: v4.45 2026-12-09 (v4.45: 🔌 외부 입력·읽기 통로 — 클릭 없이 양방향. ① window.E7: 같은 탭에서 상태를 읽고(getState) 쓰는(setPick·clearPick·setPreban·setBan·reset·applyState·onChange·heroes) 창구. 쓰기는 기존 UI 경로(snapshot→slotSet→save→renderAll)를 그대로 타서 보드·초상화·배지·추천이 손으로 누른 것과 같게 갱신된다. 영웅은 코드(c2181)와 이름(노토스) 둘 다 받고, 못 찾으면 {ok:false,error}로 상태를 바꾸지 않는다. ② live/state.json: 비공개 로그 저장소의 파일을 화면이 보일 때만 3초마다 ETag로 확인해 seq가 커졌을 때만 적용(되돌림 방지). 토글 🤖 자동 입력/?sync=1, localStorage 기억. 토큰이 없으면 조용히 꺼지고 '토큰 필요'만 안내. 적용되면 헤더에 '🤖 클로드 코드 입력 반영 HH:MM:SS' 배지. ③ live/out.json 되쓰기: 적용한 상태로 앱이 계산한 이 단계 추천 1~5순위(점수·근거·표본·승률)+3초 브리핑을 1.5초 디바운스로 1회 PUT → 클로드 코드가 페이지를 열지 않고 결과를 읽는다. ④ 수동 조작(save 경로) 시 자동 입력 자동 해제 + 한 줄 안내. ⑤ data/heroes.json(code·이름·속성·역할) 생성 스크립트(tools/build_heroes_json.py). 인게임 자동 조작·매크로 없음. 데이터 블록 16종 무손상.) -->
