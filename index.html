@@ -4952,7 +4952,7 @@ function caseGate(code, foe, csN, cs){
    다른 사람들은 어떤 픽을 했는지 프리밴도 같이 고려해서 픽 추천을 해줘야해"
    · v4.48까지는 카드별 점수 합산(이긴 덱 점수 + 자리 + 밴내성 + 모델 추정)이었다. 여기서는
      상대 픽·내 픽·프리밴 조건이 맞는 과거 판의 **승리 4장 조합**을 통째로 점수화하고,
-     그 조합을 따라가는 카드를 1순위로 올린다. 화면의 🎯 이기는 조합 블록도 이 계산을 쓴다.
+     그 조합을 따라가는 카드를 1순위로 올린다. (v4.53 : 화면의 🎯 이기는 조합 블록은 제거 — 이 계산은 카드 순위·live/out.json 에 유지)
    · 내장 데이터(match-db 19,438 + recent-db 12,129)의 한 판은 [승리 팀 4장][패배 팀 4장]이다.
      판별 프리밴·픽 순서·최종 밴·5번째 카드·날짜·랭크는 블록에 남지 않는다(집계만 남는다).
      그래서 '그 판의 프리밴이 이 판과 똑같은가'는 고를 수 없다 — 프리밴은 ①이 판의 프리밴
@@ -5206,7 +5206,7 @@ function deckLadderTxt(dd){
   if(dd.rung === 3) return '③ 상대 '+dd.sel+'/'+fl+'명 겹침' + (dd.pbN ? ' · 프리밴 겹친 '+dd.pbN+'판 가중↓' : '');
   return '④ 조합 근거 없음 — 카드별 실전 통계만';
 }
-const DECK_HIST = {};   /* v4.51 : 단계별 '화면에 세운 이기는 조합' — 픽 직전 상태를 남긴다(패배 원인 진단용) */
+const DECK_HIST = {};   /* v4.51 : 단계별 '앱이 세운 이기는 조합' — 픽 직전 상태를 남긴다(패배 원인 진단용, 화면 블록은 v4.53에서 제거) */
 function deckNoteFor(rec, dd){
   try{
     const i = (rec && rec.step) ? rec.step.i : null;
@@ -14170,7 +14170,7 @@ function diagOf(m){
     if(s.deckWhy) deckWhy++;
     if(s.deck){ if(s.deck.hit) deckHit++; if(s.deck.recHit) recDeck++; if((s.deck.sample||0)>=20) deckSeen++; }
   });
-  /* 지금 보드가 그 판 그대로면, 최종 5장이 화면의 이기는 조합과 얼마나 겹치는지도 본다 */
+  /* 지금 보드가 그 판 그대로면, 최종 5장이 앱이 그 차례 계산한 이기는 조합과 얼마나 겹치는지도 본다 */
   var fb=null;
   try{
     var curMy=(API.S.my||[]).filter(Boolean).slice().sort().join(','), mMy=my5.slice().sort().join(',');
@@ -14200,7 +14200,7 @@ function diagOf(m){
   var L=[];
   if(deckWhy) L.push('조합: 앱이 🎯 이기는 조합의 카드라고 한 픽 '+deckWhy+'/5');
   else if(deckHit) L.push('조합: 🎯 이기는 조합 안의 카드로 '+deckHit+'/5픽 (그 차례 조합 근거 '+(deckSeen?deckSeen+'/5픽':'없음')+')');
-  if(fb && fb.myC>=3) L.push('조합: 최종 5장 중 '+fb.myC+'장이 화면의 이기는 조합과 일치 (그 구도 '+fb.n.toLocaleString()+'판 · 이 조합 '+(fb.w+fb.l)+'판 '+fb.w+'승 '+fb.l+'패)');
+  if(fb && fb.myC>=3) L.push('조합: 최종 5장 중 '+fb.myC+'장이 앱이 계산한 이기는 조합과 일치 (그 구도 '+fb.n.toLocaleString()+'판 · 이 조합 '+(fb.w+fb.l)+'판 '+fb.w+'승 '+fb.l+'패)');
   if(n5) L.push('조합: 이 5장은 실전 5장 조합 '+n5+'판 '+r5.w+'승 '+r5.l+'패('+p1(wr5)+'%)');
   if(n4) L.push('조합: 최종 4:4 '+my4.map(function(c){ return nm(c)||c; }).join('·')+' — 실전 '+n4.toLocaleString()+'판 승률 '+p1(wr4)+'%');
   if(!deckHit && !n5 && !n4) L.push('조합: 이 조합의 실전 근거가 데이터에 없습니다 — 조합 결함으로 단정하지 않습니다');
