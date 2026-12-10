@@ -80,7 +80,8 @@ E7.applyState({mode:'second', prebans:{my:['리제트'], opp:['헤카테']},
 
 | 필드 | 뜻 |
 |---|---|
-| `recs[0..4]` | 그 차례 추천 1~5순위 (`hero`·`code`·`score`·`winrate`·`sample`·`basis`·`owned`·`search`·`slotFit`·`gated`) |
+| `recs[0..4]` | 그 차례 추천 1~5순위 (`hero`·`code`·`score`·`winrate`·`sample`·`basis`·`owned`·`search`·`slotFit`·`gated`·`unbuilt`) |
+| `unbuiltCount` | **v4.54** 보유했지만 '안 키움'으로 표시해 추천 후보에서 뺀 영웅 수 (`recs[].unbuilt` 는 남은 경우의 표시) |
 | `brief[]` | 3:3 이후 3초 브리핑(배치·오프닝·소울번·킬 순서·주의) |
 | `deck.level` | **`"5"` = 5장 조합**, **`"4"` = 4장 조합(기록 한계)** |
 | `deck.sample` / `deck.exact` / `deck.preHit` | 그 구도 표본 / 상대 전원 일치 판 / 양 팀 프리밴 2/2 일치 판 |

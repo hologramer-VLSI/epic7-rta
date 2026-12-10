@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.53 · 392명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
+<title>에픽세븐 실레나 밴픽 v4.54 · 392명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -385,6 +385,11 @@ button{font-family:inherit}
 .ownGrid button.miss{border-color:#5c2431;background:#1a0f14;color:#ffb3c0}
 .ownGrid button.own-yes{border-color:#1e5b40;background:#0c2318;color:#b8f5d3}
 .ownGrid button .chk{font-size:10px;font-weight:900}
+.ownGrid .ownCell{display:grid;grid-template-columns:minmax(0,1fr) 26px;gap:4px;align-items:stretch}
+.ownGrid .ownCell>button[data-own]{min-width:0}
+.ownGrid button.ubt{grid-template-columns:1fr;justify-items:center;padding:0;font-size:13px;border-style:dashed;color:#8f7b45}
+.ownGrid button.ubt.on{border-color:#8b6a12;background:#2a2108;color:#ffe08a;border-style:solid}
+.ownGrid button.unb{box-shadow:inset 3px 0 0 #8b6a12}
 .toast{position:fixed;right:22px;bottom:20px;transform:translateY(16px);opacity:0;pointer-events:none;transition:.22s;
   background:rgba(18,30,52,.96);border:1px solid #33507f;border-radius:11px;padding:9px 14px;font-size:11.5px;font-weight:700;z-index:120;box-shadow:0 12px 30px rgba(0,0,0,.5);border-color:#33507f;max-width:86vw;text-align:center}
 .toast.show{opacity:1;transform:translateY(0)}
@@ -685,6 +690,10 @@ button{font-family:inherit}
 .pb{font-size:8.5px;font-weight:900;padding:1px 5px;border-radius:4px;border:1px solid;white-space:nowrap}
 .pb.good{color:#8ff0b8;border-color:#1e5b40;background:rgba(62,224,138,.12)}
 .pb.bad{color:#ffb3c0;border-color:#7c2a3a;background:rgba(255,77,104,.13)}
+/* v4.54 : 🛠 안 키움(보유·미육성) — 미보유(붉은 ✕)와 다른 색감으로 구분 */
+.pb.unb{color:#ffd97a;border-color:#6d571d;background:rgba(255,196,64,.12)}
+.btn.unb{border-color:#3d3418;background:#151207;color:#e8cf8f;flex:0 0 auto}
+.btn.unb.on{border-color:#8b6a12;background:#2a2108;color:#ffe08a}
 .pb.mid{color:#a9c2ff;border-color:#2b4470;background:rgba(47,107,255,.10)}
 .pb.pair{color:#d3c2ff;border-color:#4b3a80;background:rgba(185,140,255,.14)}
 .pb.warn{color:#ffd45c;border-color:#7a5a1e;background:rgba(255,212,92,.12)}
@@ -967,6 +976,8 @@ button{font-family:inherit}
   .ownGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .ownGrid button{height:42px;font-size:11.5px;grid-template-columns:28px minmax(0,1fr) auto;padding:4px 7px}
   .ownGrid button img{width:28px;height:28px;border-radius:7px}
+  .ownGrid .ownCell{grid-template-columns:minmax(0,1fr) 32px}
+  .ownGrid button.ubt{grid-template-columns:1fr;font-size:15px}
   .toast{bottom:calc(var(--mobNav) + 12px)}
   .lnkfin{display:inline;margin-top:0;padding:2px 4px}
 }
@@ -1388,7 +1399,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.53</span></b><span id="subTitle">5장 조합·판별 프리밴 42,494판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.54</span></b><span id="subTitle">5장 조합·판별 프리밴 42,494판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -1637,7 +1648,7 @@ button{font-family:inherit}
 <!-- ===== owned modal ===== -->
 <div class="overlay" id="ownOv">
   <div class="modal">
-    <h3>👥 내 영웅함 <span class="sub" style="font-weight:600">— 없는 영웅만 체크하면 나머지는 가진 것으로 계산합니다</span></h3>
+    <h3>👥 내 영웅함 <span class="sub" style="font-weight:600">— 없는 영웅만 체크하면 나머지는 가진 것으로 계산합니다. 🛠은 보유했지만 안 키운 영웅(추천 상단에서 빠짐)</span></h3>
     <div class="body">
       <div class="ownMode" id="ownMode">
         <button data-ownmode="missing" class="on">✕ 없는 영웅만 체크<small>기본 · 나머지 전체 보유</small></button>
@@ -1651,11 +1662,12 @@ button{font-family:inherit}
         <button data-ownf="all" class="on">전체</button>
         <button data-ownf="miss">없는 영웅만 보기</button>
         <button data-ownf="have">보유만</button>
+        <button data-ownf="unb">🛠 안 키움</button>
       </div>
       <div class="ownGrid" id="ownGrid"></div>
     </div>
     <div class="foot">
-      <span class="sub" style="margin-right:auto;font-size:10.5px">클릭 한 번으로 없음 ↔ 있음이 바뀌고 바로 추천에 반영됩니다.</span>
+      <span class="sub" style="margin-right:auto;font-size:10.5px">클릭 한 번으로 없음 ↔ 있음이 바뀌고 바로 추천에 반영됩니다. 오른쪽 🛠는 '안 키움'(미보유와 별개) 토글.</span>
       <button class="btn" id="ownAll">전체 있음</button>
       <button class="btn" id="ownNone">전체 없음</button>
       <button class="btn pri" id="ownClose">닫기</button>
@@ -4513,6 +4525,39 @@ function ctrRealScale(code, enemy){
   if(q.wr <= CTR_REAL_ZERO) return 0;
   return (q.wr - CTR_REAL_ZERO)/(CTR_REAL_FULL - CTR_REAL_ZERO);
 }
+/* ══ v4.54 : 스킬 카운터 가점의 실전 1:1 승률 게이트 (전수) ══════════════════
+   사용자 기준(2026-12-10) : "손 봐줘 웅 제대로 하자~ 내가 실전 승리한거를 중요하게 생각했잖아"
+   스킬 태그가 같다는 이유만으로 카운터 가점을 주면, 실제 1:1에서 지는 카드가 상단에 온다.
+   (어둠의 목자 디에네 상대 베로니카 — immortal_strip 태그가 같아 조건 카운터 +4.2를 그대로 받음.
+    실전 1:1은 두 표 합산 125판 49.6%로 이기고 있지 않다.)
+   · 판정값 muWR(code, e) = 최근 창 + 누적 표 합산 실전 맞대결(v4.32 교정 그대로), 표본 20판 이상
+   · 47% 미만   → 스킬 카운터 가점 0   (이론상 카운터지만 실전 열세 → 가점 대신 경고)
+   · 47~50%     → 0.5                 (실전이 50% 아래면 이론 가점은 절반만)
+   · 50% 이상   → 1.0                 (실전이 받쳐 주면 스킬 근거 그대로)
+   · 표본 20판 미만 → 1.0 (실전 근거가 없으면 스킬 판단을 막지 않는다. 얇은 1:1이 단독으로
+     순위를 뒤집는 것은 v4.48의 mu 표본 수축이 따로 막는다.)
+   적용 지점(스킬·기믹 근거로 상대 e에게 카운터 가점을 주는 곳 전수) :
+     condPick up() · skillMatch push()/고정·캐리 블록 · v4.7 스킬 상성(skill) ·
+     태그 카운터(tagEdges·상대 대응 기믹) · 개전/신성한 희생(EQB) · 세팅 판단(eq) 양수 ·
+     노토스·하르세티 큐레이션
+   ══════════════════════════════════════════════════════════════════════════ */
+const MU_GATE_N = 20, MU_GATE_ZERO = 47, MU_GATE_HALF = 50;
+function muGate(code, e){
+  if(!code || !e || code === e) return {k:1, q:null};
+  let q = null;
+  try{ q = muWR(code, e); }catch(err){ q = null; }
+  if(!q || !(q.n >= MU_GATE_N)) return {k:1, q:q, thin:1};
+  if(q.wr < MU_GATE_ZERO) return {k:0, q:q, zero:1};
+  if(q.wr < MU_GATE_HALF) return {k:0.5, q:q, half:1};
+  return {k:1, q:q, good:(q.wr >= 53)};
+}
+function muGateTag(code, e, g){
+  if(!g || !g.q || !g.q.n) return '';
+  if(g.k <= 0)   return ' <b>· 이론상 카운터지만 실전 1:1 '+pc(g.q.wr)+'%('+g.q.n+'판) 열세 — 카운터 가점 제외</b>';
+  if(g.k < 1)    return ' <b>· 실전 1:1 '+pc(g.q.wr)+'%('+g.q.n+'판) — 카운터 가점 절반</b>';
+  if(g.good)     return ' · 실전 1:1 <b>'+pc(g.q.wr)+'%</b>('+g.q.n+'판)로 실제 우위';
+  return '';
+}
 /* v4.38 : 내 픽이 이 상대 카드에게 실제로 몇 명이나 열세인가 — 최종 밴 우선순위 */
 function teamWideWeak(code){
   let n = 0, sum = 0;
@@ -5517,6 +5562,32 @@ function markNoOwn(codes){
   try{ localStorage.setItem('e7rta.noown', JSON.stringify(NOOWN)); }catch(e){}
   return n;
 }
+/* ══ v4.54 : 보유했지만 '안 키운' 영웅 (미육성) ══════════════════════════════
+   사용자 요청(2026-12-10) : "캐릭만 갖고 있고 안 키운 영웅"을 보유 목록과 구분하고 싶다.
+   · NOOWN(미보유)과 완전히 별도 — localStorage 'e7rta.unbuilt'에 코드:1로 저장
+   · 추천은 그대로 계산하되, '안 키움' 카드는 목록 맨 뒤로 보내 상단 추천에서 빠진다
+   · 내 영웅함에서는 '미보유(✕)'와 구분해 🛠 로 표시하고, 미보유↔보유를 건드리지 않는다
+   · NOOWN·E7 내보내기와 호환 — 기존 키(e7rta.noown)와 구조를 바꾸지 않는다 */
+var UNBUILT = (function(){ try{ return JSON.parse(localStorage.getItem('e7rta.unbuilt') || '{}') || {}; }catch(e){ return {}; } })();
+function isUnbuilt(code){ try{ return !!(code && UNBUILT[code]); }catch(e){ return false; } }
+function unbuiltCount(){ let n=0; try{ LIST.forEach(function(h){ if(UNBUILT[h.code]) n++; }); }catch(e){} return n; }
+function markUnbuilt(codes, on){
+  if(!codes) return 0;
+  if(!Array.isArray(codes)) codes = [codes];
+  var n = 0;
+  codes.forEach(function(x){
+    var c = null;
+    try{ c = e7CodeOf(x); }catch(e){ c = null; }
+    if(!c && H[x]) c = x;
+    if(!c || !H[c]) return;
+    if(on === false){ if(UNBUILT[c]){ delete UNBUILT[c]; n++; } }
+    else if(on === true){ if(!UNBUILT[c]){ UNBUILT[c] = 1; n++; } }
+    else { if(UNBUILT[c]) delete UNBUILT[c]; else UNBUILT[c] = 1; n++; }
+  });
+  try{ localStorage.setItem('e7rta.unbuilt', JSON.stringify(UNBUILT)); }catch(e){}
+  return n;
+}
+function toggleUnbuilt(c){ return markUnbuilt(c) ? (isUnbuilt(c) ? 1 : 0) : 0; }
 const _SRCH_CACHE = {};
 function heroSearchInfo(code){
   if(_SRCH_CACHE[code]) return _SRCH_CACHE[code];
@@ -5637,6 +5708,8 @@ function scorePick(code, opts){
   const MY_FIRST = (S.first==='me');
   const REACT = (foe.length > 0 && (idx >= 1 || !MY_FIRST));
   let sc = 0, meta = 0; const why=[]; const P={};
+  /* v4.54 : 실전 1:1 게이트로 스킬 가점을 깎은 이유 — 마지막에 경고 줄로 남긴다 */
+  const gateNotes = [];
   /* 고정 기본점(메타·픽순·패치·픽자리·화력)은 meta 에 모아 두었다가 마지막에 한 번 압축한다.
      상위 30~40명이 6~10점 안에 모여야 상대 반응 점수가 순위를 실제로 뒤집는다. */
   /* v4.14 : 픽 순서 적합도는 압축(MK) 밖에서 계산한다 — 2~5픽에서도 순서 정보가 뭉개지지 않게. */
@@ -5661,11 +5734,15 @@ function scorePick(code, opts){
   const _pt = patOf(code);
   if(_pt && _pt.post){
     const pp=_pt.post.pick||0, pw=_pt.post.win, pn=_pt.post.n||0;
-    if(pn>=60){
+    /* v4.54 : 패치 가점은 '패치 후 실제로 쓰이는 카드'에게만 — 패치 후 픽률 1% 미만이면 가점 없이 안내만.
+       공식 월간이 바닥인 카드(픽률 0.5% 미만·승률 45% 미만)는 패치 후 짧은 창의 픽률만으로 가점을 받지 않는다
+       (소악마 루아 : 공식 0.12%·승률 43.08% · 패치 후 창 1.9%·57.5%는 24픽짜리 얇은 표본). */
+    const _offMin = (h.pick > 0 && h.pick < 0.5 && h.win != null && h.win < 45);
+    if(pn>=60 && pp >= 1.0 && !_offMin){
       add('patch', (REACT?0.44:1)*(6*Math.min(1, pp/10) + 2*Math.max(0, Math.min(1, (pp-(_pt.pre.pick||0))/4))));
       why.push({w:1.6, pat:1, t:'<b>11/19 상향</b> — 패치 후 픽률 <b>'+pc(pp)+'%</b>'+(pw!=null?' · 승률 '+pc(pw)+'%':'')+' ('+pn+'판)'});
     } else if(pn>0){
-      why.push({w:0.4, pat:1, t:'11/19 상향 대상 — 패치 후 표본 '+pn+'판'});
+      why.push({w:0.4, pat:1, t:'11/19 상향 대상 — 패치 후 표본 '+pn+'판'+(pp<1?' (픽률 '+pc(pp)+'% · 가점 없음)':'')+(_offMin?' · 공식 픽률 '+pc(h.pick)+'%·승률 '+pc(h.win)+'%로 가점 제외':'')});
     }
   }
 
@@ -5876,6 +5953,8 @@ function scorePick(code, opts){
   let bestFoe=null, bestW=0;
   foe.forEach(function(e, fi){
     const E=H[e]; if(!E) return;
+    /* v4.54 : 이 상대와의 실전 1:1 승률 게이트 — 태그·기믹 근거 카운터 가점에 전수 적용 */
+    const _mg = muGate(code, e), _mgK = _mg.k;
     /* v4.14 : 상대가 몇 번째 픽에서 꺼냈는지로 위협도를 나눈다.
        3픽(밴가드)은 최종 밴으로 지울 수 없어 더 무겁게, 4·5픽은 내 조합을 보고 꺼낸 대응 카드라 매치업을 조금 더 본다. */
     const slotK = (fi===2) ? 1.18 : (fi>=3 ? 1.06 : 1);
@@ -5897,11 +5976,17 @@ function scorePick(code, opts){
         t:'상대 <b>'+esc(E.name)+'</b>의 카운터로 적혀 있지만 <b>실전 '+pc(_cq.wr)+'%</b> ('+_cq.n+'판) — 카운터 가산 제외'});
     }
     const ex=(EXTRA[code]||[]);
-    if(ex.indexOf(e)>=0 && w<5.5){ w=5.5; txt='상대 <b>'+E.name+'</b>의 기믹 카운터'; }
+    if(ex.indexOf(e)>=0 && w<5.5){
+      const _ew = 5.5*_mgK;
+      if(_ew > w){ w=_ew; txt='상대 <b>'+E.name+'</b>의 기믹 카운터'+( _mgK<1 ? muGateTag(code, e, _mg) : ''); }
+    }
     const te=tagEdges(h,E);
     if(te.v>0){
-      const tv=Math.min(6.0, te.v*1.8);
-      if(tv>w){ w=tv; txt='상대 <b>'+E.name+'</b>의 <b>'+te.msgs[0].def+'</b> 무력화 — '+te.msgs[0].t; }
+      const tv=Math.min(6.0, te.v*1.8)*_mgK;
+      if(tv>w){ w=tv; txt='상대 <b>'+E.name+'</b>의 <b>'+te.msgs[0].def+'</b> 무력화 — '+te.msgs[0].t+(_mgK<1 ? muGateTag(code, e, _mg) : ''); }
+      else if(_mgK <= 0 && te.v*1.8 >= 3 && gateNotes.length < 2){
+        gateNotes.push('상대 <b>'+E.name+'</b>의 <b>'+te.msgs[0].def+'</b>을 무력화하지만'+muGateTag(code, e, _mg));
+      }
     }
     if(w>=3 && w>bestW){ bestW=w; bestFoe=txt; }
     add('counter', w*k);
@@ -5933,8 +6018,13 @@ function scorePick(code, opts){
         if(need.some(function(t){ return hasGimmick(code, t); })){ hitTag = E.ctag[i]; break; }
       }
       if(hitTag){
-        add('counter', 2.4*k);
-        if(!ctMsg) ctMsg = '상대 <b>'+E.name+'</b> 대응 — <b>'+hitTag+'</b> 기믹 보유';
+        const _cg = muGate(code, e);
+        if(_cg.k > 0){
+          add('counter', 2.4*k*_cg.k);
+          if(!ctMsg) ctMsg = '상대 <b>'+E.name+'</b> 대응 — <b>'+hitTag+'</b> 기믹 보유';
+        } else if(gateNotes.length < 2){
+          gateNotes.push('상대 <b>'+E.name+'</b> 대응 <b>'+hitTag+'</b> 기믹을 갖고 있지만'+muGateTag(code, e, _cg));
+        }
       }
     });
     if(ctMsg) why.push({w:4.6, hot:1, ctr:1, t:ctMsg});
@@ -5953,9 +6043,14 @@ function scorePick(code, opts){
      (3) 성역에서도 유지되는 패시브 회피  를 실제로 가진 카드에 점수를 준다. */
   if(foe.indexOf('c2181') >= 0){
     const cur = NOTOS_CTR[code];
+    const _ng = muGate(code, 'c2181');
     if(cur){
-      add('counter', cur[0]);
-      why.push({w:5.6, hot:1, ctr:1, t:'노토스 대응 — '+cur[1]});
+      if(_ng.k > 0){
+        add('counter', cur[0]*_ng.k);
+        why.push({w:5.6, hot:1, ctr:1, t:'노토스 대응 — '+cur[1]+(_ng.k<1?muGateTag(code,'c2181',_ng):'')});
+      } else if(gateNotes.length < 2){
+        gateNotes.push('노토스 대응 — '+cur[1]+'이지만'+muGateTag(code,'c2181',_ng));
+      }
       /* 내 조합에 대응 카드가 아직 한 장도 없으면 확보를 앞당긴다(3스 켜지면 늦다) */
       if(!mine.some(function(c){ return NOTOS_CTR[c]; })){
         add('counter', 3.5);
@@ -5976,8 +6071,11 @@ function scorePick(code, opts){
         if(!nmsg) nmsg = '<b>회피</b> — 성역에서도 유지되는 패시브로 버티기';
       }
       if(nv){
-        add('counter', Math.min(6.0, nv));
-        why.push({w:5.4, hot:1, ctr:1, t:'노토스 대응 — '+nmsg});
+        const _nv = Math.min(6.0, nv) * _ng.k;
+        if(_nv > 0){
+          add('counter', _nv);
+          why.push({w:5.4, hot:1, ctr:1, t:'노토스 대응 — '+nmsg+(_ng.k<1?muGateTag(code,'c2181',_ng):'')});
+        }
       }
     }
   }
@@ -6012,11 +6110,16 @@ function scorePick(code, opts){
     const cur = HARS_CTR[code];
     if(cur){
       const q = muWR(code, HARS_CODE);
+      const _hg = muGate(code, HARS_CODE);
       const datW = (q && q.n >= 25) ? Math.max(0, Math.min(1, (q.wr-50)/12)) : 0;
-      const v = cur[0] * (0.5 + 0.5*datW) * (datW ? 1 : theoryScale(code, foe));
-      add('hars', v);
-      why.push({w:4.6+v, hot:1, hars:1,
-        t:'하르세티 대응 — '+cur[1]+((q && q.n>=25) ? ' · 실전 <b>'+pc(q.wr)+'%</b> ('+q.n+'판)' : '')});
+      const v = cur[0] * (0.5 + 0.5*datW) * (datW ? 1 : theoryScale(code, foe)) * _hg.k;
+      if(v > 0){
+        add('hars', v);
+        why.push({w:4.6+v, hot:1, hars:1,
+          t:'하르세티 대응 — '+cur[1]+((q && q.n>=25) ? ' · 실전 <b>'+pc(q.wr)+'%</b> ('+q.n+'판)' : '')});
+      } else if(gateNotes.length < 2){
+        gateNotes.push('하르세티 대응 — '+cur[1]+'이지만'+muGateTag(code, HARS_CODE, _hg));
+      }
     }
   }
   /* ── v4.39 : 상대 미지의 개척자 폴리티스(c5112) — 3스 '종언을 가르는 빛'이
@@ -6246,6 +6349,24 @@ function scorePick(code, opts){
     }
   }
 
+  /* ══ v4.54 : 비주류(픽률 0.5% 미만 · 승률 45% 미만) 4·5픽 튐 억제 ══════════════
+     사용자 지적 : 소악마 루아(공식 픽률 0.12% · 승률 43.08%)가 패치 가점이나 일부 1:1 표본만으로
+     5픽 1순위에 오르던 문제. 실전 픽률·승률이 둘 다 바닥인 카드는, 표본이 얇을 때 커지는
+     스킬·수치 축(skx)과 단편 1:1(mu)만으로 1순위가 되지 않도록 한다(이긴 덱·픽률 우선 원칙 그대로).
+     · skx 기여를 ±2.5로 재한 — 얇은 구도에서 skx 가중(최대 1.9)이 붙어도 순위를 못 뒤집는다
+     · 전용 감점 −2.6 + 경고 한 줄(기존 pop −3.0 · nodeck −3.2 와 함께 비주류를 상단에서 밀어낸다) */
+  const _minor = (function(){
+    if(!(step && step.t==='pick' && step.i>=3)) return null;
+    /* 기준: 공식 월간(2026 폴)이 바닥 — 픽률 0.5% 미만이고 승률 45% 미만. 표본이 큰 공식 기록이 기준이다. */
+    const op = h.pick, ow = h.win;
+    if(!(op != null && op > 0 && op < 0.5 && ow != null && ow < 45)) return null;
+    const pp = recentPickPct(h), wr = recentWin(h);
+    let rn = 0; try{ rn = recentPickN(h) || 0; }catch(e){ rn = 0; }
+    /* 최근 창이 표본 30픽 이상으로 실제 주류(픽률 2%↑ · 승률 50%↑)면 비주류로 보지 않는다 */
+    if(rn >= 30 && pp != null && pp >= 2.0 && wr != null && wr >= 50) return null;
+    return {pp:(pp != null ? pp : op), wr:(wr != null ? wr : ow), op:op, ow:ow, rn:rn};
+  })();
+
   // ── v4.16 : 실전에서 지금 상대를 이긴 덱이 실제로 쓴 카드 — 추천 순위의 1순위 축 ──
   const cs = foe.length ? caseDraft() : null;
   /* v4.23 : 희소/미출현 상대 조합 — 스킬·수치 기반 판단 축.
@@ -6255,6 +6376,7 @@ function scorePick(code, opts){
   let skxV = 0, skxMsgs = [], caseThin = 0;
   if(foe.length){
     const sm = skillMatch(code, foe, {idx:idx});
+    if(sm.gate && sm.gate.length) gateNotes.push.apply(gateNotes, sm.gate);
     caseThin = caseThinness(cs, foe);
     skxV = sm.v;
     skxMsgs = sm.msgs;
@@ -6427,20 +6549,22 @@ function scorePick(code, opts){
       if(e === 'c2181') return;
       const b = EQB[e]; if(!b || !b.fx) return;
       const X = b.fx, nm = nmOf(e), opR = (X['쿨초기화']||0), revR = (X['부활']||0);
+      /* v4.54 : 이 상대와의 실전 1:1 승률 게이트 — 세트·아티 기반 카운터 가점에도 적용 */
+      const _eg = muGate(code, e).k;
       /* 표본 신뢰도 — 비밴 픽이 적은 카드(타마린느 6판·라이아 19판)는 채용률을 그대로 믿지 않는다 */
       const sRel = Math.max(0.35, Math.min(1, (b.n||0)/60));
-      if(opR >= 35 && myCdG && !cdImmuneKey(e)){
+      if(opR >= 35 && myCdG && !cdImmuneKey(e) && _eg > 0){
         gOpenFoes.push(e);
-        add('counter', 2.4*gW*sRel*(opR >= 80 ? 1 : 0.75));
+        add('counter', 2.4*gW*sRel*(opR >= 80 ? 1 : 0.75)*_eg);
         why.push({w:5.2, hot:1, ctr:1, t:'<b>'+esc(nm)+'</b> 개전 <b>'+Math.round(opR)+'%</b> — 3스가 1턴부터 준비되므로 <b>내 쿨밀기로 그 3스를 밀어 첫 전개를 늦춥니다</b>'});
         if(!teamCd){
-          add('counter', 2.0*gW*sRel);
+          add('counter', 2.0*gW*sRel*_eg);
           why.push({w:4.2, hot:1, ctr:1, t:'내 조합에 아직 쿨밀기 카드가 없습니다 — <b>'+esc(nm)+'</b> 개전 3스를 밀 1~2장 확보'});
         }
       }
-      if(revR >= 40 && myNrG){
+      if(revR >= 40 && myNrG && _eg > 0){
         gRevFoes.push(e);
-        add('counter', 2.0*gW*sRel);
+        add('counter', 2.0*gW*sRel*_eg);
         why.push({w:4.8, hot:1, ctr:1, t:'<b>'+esc(nm)+'</b> 신성한 희생 <b>'+Math.round(revR)+'%</b>(1회 부활) — <b>내 소멸·부활차단으로 부활을 끊습니다</b>'});
       }
     });
@@ -6471,6 +6595,8 @@ function scorePick(code, opts){
     foe.forEach(function(e){
       const b = EQB[e]; if(!b || !b.fx) return;
       const X = b.fx, rel = Math.min(1, (b.n||0)/120), nm = nmOf(e);
+      /* v4.54 : 이 상대와의 실전 1:1 승률 게이트 — 세팅 근거의 '내가 뚫는다' 양수만 적용 */
+      const _eqk = muGate(code, e).k;
       const at = function(k, th){ return (X[k]||0) >= (th||25) ? (X[k]||0)/100 : 0; };
       const pOp = Math.min(1.5, at('쿨초기화', 35)), pRev = Math.min(1.5, at('부활', 40)), pImm = Math.min(1.5, at('면역', 40)),
             pShr = Math.min(1.5, at('피해분배', 35)), pCtr = Math.min(1.5, at('반격', 35)), pBar = Math.min(1.5, at('보호막', 45)),
@@ -6479,35 +6605,35 @@ function scorePick(code, opts){
             pScar = Math.min(1.5, at('상처', 40)), pCd = Math.min(1.5, at('쿨타임', 40)), pShrRed = Math.min(1.5, at('분배감소', 40));
       /* v4.29 : 개전은 쿨밀기의 헛카운터가 아니다 — 개전이 S3의 시작 쿨(최대)을 0으로 되돌려
          1턴부터 3스가 준비되므로, 쿨타임 증가가 그 준비된 3스를 1턴에 못 쓰게 미는 유효 카운터다. */
-      if(pOp && myCdUp){
-        addEq(1.1*pOp*rel);
+      if(pOp && myCdUp && _eqk > 0){
+        addEq(1.1*pOp*rel*_eqk);
         if(gOpenFoes.indexOf(e) < 0) eqMsgs.push(nm+' <b>개전 세트</b>(3스 1턴 준비) — 내 쿨밀기로 그 3스를 밀어 첫 전개를 늦춥니다');
       }
       if(pRev){
-        if(myNoRevive){
-          addEq(1.0*pRev*rel);
+        if(myNoRevive && _eqk > 0){
+          addEq(1.0*pRev*rel*_eqk);
           if(gRevFoes.indexOf(e) < 0) eqMsgs.push(nm+' <b>신성한 희생</b>(1회 부활) — 내 소멸·부활차단으로 끊깁니다');
         }
         else if(mainFire(code) && (roleOf(h)==='딜러' || burstPoint(code))) addEq(-0.6*pRev*rel, nm+' <b>신성한 희생</b> — 1회 부활·보호막 때문에 한 번에 죽이기 어긋납니다');
       }
       if(pImm && myDebuffOpener && !myDispel) addEq(-0.5*pImm*rel, nm+' <b>면역 2세트</b> — 첫 턴 디버프 오프너가 씻깁니다');
       if(pShr){
-        if(myShareIgnore) addEq(0.8*pShr*rel, nm+' <b>피해분배 세팅</b> — 내 피해분배 무시로 그대로 관통합니다');
+        if(myShareIgnore && _eqk > 0) addEq(0.8*pShr*rel*_eqk, nm+' <b>피해분배 세팅</b> — 내 피해분배 무시로 그대로 관통합니다');
         else if(!myAoE && mainFire(code) && burstPoint(code)) addEq(-0.45*pShr*rel, nm+' <b>피해분배</b> — 단일 점사 피해가 나뉩니다');
       }
       if(pCtr){
-        if(myAntiCounter) addEq(0.7*pCtr*rel, nm+' <b>반격 세트·엘브리스</b> — 내 비반격으로 반격 자체를 막습니다');
+        if(myAntiCounter && _eqk > 0) addEq(0.7*pCtr*rel*_eqk, nm+' <b>반격 세트·엘브리스</b> — 내 비반격으로 반격 자체를 막습니다');
         else if(myAoE) addEq(-0.4*pCtr*rel, nm+' <b>반격 세트</b> — 광역·다중타는 반격을 되받습니다');
       }
-      if(pBar && myPen) addEq(0.5*pBar*rel, nm+' <b>수호·보호막</b> 세팅 — 내 관통·보호막역전으로 뚫습니다');
+      if(pBar && myPen && _eqk > 0) addEq(0.5*pBar*rel*_eqk, nm+' <b>수호·보호막</b> 세팅 — 내 관통·보호막역전으로 뚫습니다');
       if(pStl){
-        if(myAoE) addEq(0.3*pStl*rel, '');
+        if(myAoE && _eqk > 0) addEq(0.3*pStl*rel*_eqk, '');
         else if(isPureOpener(code) || (mainFire(code) && roleOf(h)==='딜러')) addEq(-0.3*pStl*rel, nm+' <b>인도하는 빛</b> 은신 — 첫 턴 단일 지정이 막힙니다');
       }
       if(pStun && !(tagHas(h2,'면역') || myDispel)) addEq(-0.15*pStun*rel, '');
-      if(pVamp && myHealBlock) addEq(0.6*pVamp*rel, nm+' <b>시구르사이스</b> 흡혈 — 내 회복불가로 흡혈을 끊습니다');
+      if(pVamp && myHealBlock && _eqk > 0) addEq(0.6*pVamp*rel*_eqk, nm+' <b>시구르사이스</b> 흡혈 — 내 회복불가로 흡혈을 끊습니다');
       /* v4.29 : v4.28에 빠져 있던 세트·아티 상호작용 전수 보완(회복·관통·분배무시·상처·쿨감) */
-      if(pHeal && myHealBlock) addEq(0.55*pHeal*rel, nm+' <b>회복 세팅</b> — 내 회복불가로 회복을 끊습니다');
+      if(pHeal && myHealBlock && _eqk > 0) addEq(0.55*pHeal*rel*_eqk, nm+' <b>회복 세팅</b> — 내 회복불가로 회복을 끊습니다');
       if(pPen && (tagHas(h2,'보호막') || tagHas(h2,'피해분배'))) addEq(-0.35*pPen*rel, nm+' <b>관통 세팅</b> — 내 보호막·피해분배를 뚫고 들어옵니다');
       if(pShrIg && tagHas(h2,'피해분배')) addEq(-0.4*pShrIg*rel, nm+' <b>피해분배 무시</b> — 내 분배 탱커가 피해를 나눠 받지 못합니다');
       if(pScar && (roleOf(h)==='힐' || tagHas(h2,'회복'))) addEq(-0.35*pScar*rel, nm+' <b>상처 세팅</b> — 내 회복량·최대 생명력을 깎습니다');
@@ -6583,11 +6709,14 @@ function scorePick(code, opts){
     let skSum=0, hitMsg='', goodMsg='';
     foe.forEach(function(e){
       const E=H[e]; if(!E) return;
+      /* v4.54 : 이 상대와의 실전 1:1 승률 — 스킬 상성 가점은 실전이 받쳐 줄 때만 */
+      const _sg = muGate(code, e);
+      const gk = _sg.k;
       const myAo = skSkill(code,'ao');
       if(skHas(e,'a1')){
         if(myAo){ skSum -= 3.4; if(!hitMsg) hitMsg='상대 <b>'+esc(E.name)+'</b> 패시브가 광역 피격에 발동 — 내 <b>'+myAo+'스(광역)</b> 감점'; }
-        else if(skSkill(code,'sn')){ skSum += 2.2; if(!goodMsg) goodMsg='상대 <b>'+esc(E.name)+'</b>의 광역 피격 패시브를 피하는 <b>단일 딜</b>'; }
-        if(skSkill(code,'sl')) skSum += 1.4;
+        else if(skSkill(code,'sn') && gk > 0){ skSum += 2.2*gk; if(!goodMsg) goodMsg='상대 <b>'+esc(E.name)+'</b>의 광역 피격 패시브를 피하는 <b>단일 딜</b>'+(gk<1?muGateTag(code, e, _sg):''); }
+        if(skSkill(code,'sl') && gk > 0) skSum += 1.4*gk;
       }
       /* v4.27 : 병합 플래그(패시브 포함) 대신 '액티브 비타격'만 센다.
          19,438+8,787판에서 '내 비타격 액티브 vs 상대 비타격 반응' 구도는 56.8%(865판)로
@@ -6598,9 +6727,13 @@ function scorePick(code, opts){
          스킬 합산 상한(±6.5)에 묶여 -4.0밖에 되지 않아 어목디가 4픽 1순위로 남았다. */
       if(skHas(e,'ar') && (skHas(code,'rv')||skHas(code,'im'))){ skSum -= 2.8; if(!hitMsg) hitMsg='상대 <b>'+esc(E.name)+'</b>가 부활/불사를 차단(소멸·부활불가) — 부활 의존 위험'; }
       if((skHas(e,'im')||skHas(e,'rv')) && (skHas(code,'ai')||skHas(code,'ar'))){
-        skSum += 3.2; if(!goodMsg) goodMsg='상대 <b>'+esc(E.name)+'</b> 불사/부활 — <b>'+(skHas(code,'ai')?'불사해제':'소멸')+'</b>로 차단';
+        if(gk > 0){
+          skSum += 3.2*gk; if(!goodMsg) goodMsg='상대 <b>'+esc(E.name)+'</b> 불사/부활 — <b>'+(skHas(code,'ai')?'불사해제':'소멸')+'</b>로 차단'+(gk<1?muGateTag(code, e, _sg):'');
+        } else if(gateNotes.length < 2){
+          gateNotes.push('상대 <b>'+esc(H[e].name)+'</b> 불사/부활 — 스킬상 <b>'+(skHas(code,'ai')?'불사해제':'소멸')+'</b>로 차단하지만'+muGateTag(code, e, _sg));
+        }
       }
-      if(skHas(e,'ds') && skHas(code,'pn')) skSum += 1.3;
+      if(skHas(e,'ds') && skHas(code,'pn') && gk > 0) skSum += 1.3*gk;
     });
     add('skill', Math.max(-6.5, Math.min(6.5, skSum)));
     if(goodMsg) why.push({w:5.0, hot:1, sk:1, t:goodMsg});
@@ -6936,6 +7069,7 @@ function scorePick(code, opts){
       why.push({w:fv<0?ff.w:1.0+fv, hot:(fv>=1.8||fv<0)?1:0, form:1, warn:fv<0?1:0, t:ff.t});
     }
     const cp = condPick(code, mine, foe);
+    if(cp && cp.gate && cp.gate.length) gateNotes.push.apply(gateNotes, cp.gate);
     if(cp && cp.v){
       add('cond', cp.v * guardW * (EARLY ? 1.4 : 1));
       why.push({w:cp.w, hot:(cp.v>=2.4||cp.warn)?1:0, cond:1, warn:cp.warn?1:0, t:cp.t});
@@ -6962,6 +7096,10 @@ function scorePick(code, opts){
     }
     const br = banResilience(code);
     if(br){ add('bres', br.v); why.push({w:5.8, warn:1, bres:1, t:br.t}); }
+  }
+  /* v4.54 : 스킬 가점을 실전 1:1 게이트로 깎았을 때 이유를 카드에 남긴다(가점이 0이 되어도 경고로 보임) */
+  if(gateNotes.length){
+    gateNotes.slice(0,2).forEach(function(t){ why.push({w:4.6, warn:1, mugate:1, t:t}); });
   }
   if(h.note) why.push({w:1.2, note:1, t:h.note});
   /* v4.6 : 고정 기본점 압축 — 상위 30~40명 기본점 차이를 6~10점대로 모은다(순서는 유지).
@@ -6999,7 +7137,8 @@ function scorePick(code, opts){
     if(wpV) P['wp'] = Math.round(wpV*100)/100;   // v4.22 : 완성 승률 축(압축 밖)
     sc += wpV;
     /* v4.23 : 표본이 얇을수록 스킬·수치 축을 압축 밖에서 직접 더한다 */
-    const skxAdd = skxV * (0.15 + 1.75*caseThin);
+    let skxAdd = skxV * (0.15 + 1.75*caseThin);
+    if(_minor) skxAdd = Math.max(-2.5, Math.min(2.5, skxAdd));
     sc += skxAdd;
     /* v4.49 : 🎯 이기는 조합 축 — 압축(tanh) 밖에서 그대로 더한다 */
     if(ddV){ sc += ddV; P['deck'] = Math.round(ddV*100)/100; }
@@ -7031,7 +7170,9 @@ function scorePick(code, opts){
     if(opts.dbg){ P.metaRaw = Math.round(meta*100)/100; P.metaSc = Math.round(metaSc*100)/100;
                   P.lightS = Math.round(lightS*100)/100; P.hardK = Math.round(hard*100)/100; }
   } else {
-    sc += metaSc + wpV + skxV * (0.30 + 0.75*caseThin) + ddV;
+    let skxAdd0 = skxV * (0.30 + 0.75*caseThin);
+    if(_minor) skxAdd0 = Math.max(-2.5, Math.min(2.5, skxAdd0));
+    sc += metaSc + wpV + skxAdd0 + ddV;
     if(ddV) P['deck'] = Math.round(ddV*100)/100;
     /* v4.40 : 1픽(상대 픽 없음)도 같은 표본 게이트를 적용한다.
        이 국면은 압축(tanh)이 없어 점수 스케일이 2배 이상 크므로 상한을 ×2.2로 환산한다. */
@@ -7058,6 +7199,14 @@ function scorePick(code, opts){
       } else if(opts.dbg){ P.evn = evN; }
     }
     if(opts.dbg){ P.metaRaw = Math.round(meta*100)/100; P.metaSc = Math.round(metaSc*100)/100; }
+  }
+  /* v4.54 : 비주류 4·5픽 1순위 억제 — 경고를 남기고 감점 */
+  if(_minor){
+    sc -= 2.6;
+    why.push({w:5.2, warn:1, minor:1,
+      t:'공식 픽률 <b>'+pc(_minor.op)+'%</b> · 승률 <b>'+pc(_minor.ow)+'%</b> — 비주류 카드입니다'
+        +( _minor.rn > 0 && _minor.rn < 30 ? ' (최근 창 '+pc(_minor.pp)+'%·'+pc(_minor.wr)+'%는 '+_minor.rn+'픽짜리 얇은 표본)' : '')
+        +'. 실전 이긴 조합·픽률 근거 없이 4·5픽 1순위가 되지 않습니다'});
   }
   /* v4.13 : 학습 근거 줄 — '왜 이 픽인지' 스킬·패시브·전적을 카드에 그대로 보여준다 */
   const basis = (opts.noBasis ? '' : pickBasis(code, mine, foe));
@@ -7504,6 +7653,9 @@ function candidates(kind){
   return LIST.filter(function(h){
     if(blocked[h.code]) return false;
     if(!kind.ignoreMissing && isMissing(h.code)) return false;
+    /* v4.54 : 보유했지만 '안 키움'으로 표시한 영웅은 내 픽 후보에서 빼다(프리밴·상대 예상은 그대로).
+       '없는 영웅'과 같은 동작 — 해제하면 바로 후보로 돌아온다. */
+    if(!kind.ignoreMissing && isUnbuilt(h.code)) return false;
     const _ds = dstOf(h.code);
     const hasReal = !!(_ds && (_ds.rp + _ds.bp > 0)) || !!(h.m && (h.m.pun>0));
     if(h.pick<=0 && h.ban<=0 && !hasReal && kind.mode!=='ban') return false;   // 실전 표본 없음
@@ -7551,6 +7703,12 @@ function computeRecs(){
     arr = candidates({step:step, ignoreMissing:true}).map(h=>scoreOppPick(h.code, step));
   }
   if(kind!=='ban') arr.sort((a,b)=>b.sc-a.sc);
+  /* v4.54 : '안 키움' 영웅은 candidates 단계에서 빠진다(상단 추천에서 제외). 위 reorder 는 안전장치로만 남긴다. */
+  if(kind==='pick'){
+    const _bld = arr.filter(function(r){ return !isUnbuilt(r.code); });
+    const _unb = arr.filter(function(r){ return isUnbuilt(r.code); });
+    if(_unb.length) arr = _bld.concat(_unb);
+  }
   /* v4.46 : 1순위 자격 게이트 — '이 자리에 실전에서 쓰지 않는 카드'가 1순위에 남지 않게.
      (점수 상한이 아니라 순위 자체를 내림 — 문구·경고와 실제 1순위가 어갓나는 유형의 마지막 그리) */
   if(kind==='pick') arr = applyPickGate(arr, step);
@@ -7562,13 +7720,14 @@ function computeRecs(){
   if(kind==='pick' && step && step.t==='pick'){
     arr.forEach(function(r){
       r.owned = heroOwned(r.code);
+      r.unbuilt = isUnbuilt(r.code);
       const si = heroSearchInfo(r.code);
       if(si){ r.search = si.search; r.searchShort = si.short; r.aliases = si.aliases;
               r.searchAmbiguous = si.ambiguous; r.searchHits = si.shortHits; }
       r.slotFit = slotFitOf(r.code, step.i);
     });
     for(let i=0;i<arr.length;i++){
-      if(arr[i].owned){ rec.ownedTop = {rank:i+1, code:arr[i].code, hero:H[arr[i].code] ? H[arr[i].code].name : arr[i].code,
+      if(arr[i].owned && !isUnbuilt(arr[i].code)){ rec.ownedTop = {rank:i+1, code:arr[i].code, hero:H[arr[i].code] ? H[arr[i].code].name : arr[i].code,
                                score:Math.round(arr[i].sc*10)/10}; break; }
     }
     rec.missingTop = (rec.ownedTop && rec.ownedTop.rank > 1) ? arr.slice(0, rec.ownedTop.rank-1).map(function(r){
@@ -8519,7 +8678,8 @@ function renderRecs(){
   if(rec.opp) $('recFoot').textContent = '상대 기준 · 전체 '+LIST.length+'명';
   else if(rec.kind==='pre') $('recFoot').textContent = '프리밴은 전체 '+LIST.length+'명 기준 (내 미보유 포함)'
     + (rec.prePartner ? ' · 다른 칸과 함께 잘린 랭커 조합 반영' : '');
-  else $('recFoot').textContent = '내 보유 '+ownCount()+'명 · 내가 없는 영웅 '+missCount()+'명 제외';
+  else $('recFoot').textContent = '내 보유 '+ownCount()+'명 · 내가 없는 영웅 '+missCount()+'명 제외'
+    + (unbuiltCount() ? ' · 🛠 안 키움 '+unbuiltCount()+'명 제외' : '');
 }
 function recCard(r, idx, rec){
   const h=H[r.code];
@@ -8552,7 +8712,8 @@ function recCard(r, idx, rec){
     : (opp
       ? '<div class="acts"><button class="btn pri" data-apply="'+h.code+'">'+who+'</button></div>'
       : '<div class="acts"><button class="btn pri" data-apply="'+h.code+'">적용</button>'
-      + '<button class="btn no" data-miss="'+h.code+'" title="이 영웅은 내가 없음 — 추천에서 제외"><span class="lg">✕ 없는 영웅</span><span class="xs">✕</span></button></div>');
+      + '<button class="btn no" data-miss="'+h.code+'" title="이 영웅은 내가 없음 — 추천에서 제외"><span class="lg">✕ 없는 영웅</span><span class="xs">✕</span></button>'
+      + '<button class="btn unb'+(r.unbuilt?' on':'')+'" data-unb="'+h.code+'" title="'+(r.unbuilt?'키울 영웅으로 되돌립니다 — 다시 추천 순위에 들어갑니다':'보유했지만 안 키운 영웅 — 추천 상단에서 뻐집니다(미보유와 다름)')+'"><span class="lg">🛠 '+(r.unbuilt?'키움':'안 키움')+'</span><span class="xs">🛠</span></button></div>');
   return '<div class="'+cls+'" data-rec="'+h.code+'" data-reccard="'+h.code+'">'
     + '<div class="r1">'
     +   '<div class="rank">'+(idx+1)+'</div>'
@@ -8581,6 +8742,8 @@ function recCard(r, idx, rec){
           const pb=playerBadge(h.code); if(pb) tg.push(pb);
           /* v4.46 : 자동화·사용자가 바로 집을 수 있게 — 보유 여부와 게임 영웅함 검색어 */
           if(r.owned === false) tg.push('<span class="pb bad" title="내 보유 목록에 없습니다 — 게임 영웅함에서 검색해도 나오지 않을 수 있습니다. 대신 보유 1순위를 보세요">🚫 미보유</span>');
+          /* v4.54 : 보유했지만 안 키운 영웅 — 미보유와 구분해 표시(추천 상단에서는 뻐짐) */
+          if(r.unbuilt) tg.push('<span class="pb unb" title="보유했지만 안 키운 영웅 — 추천 상단에서 뻐집니다. 카드의 🛠 로 해제">🛠 안 키움</span>');
           if(r.searchShort && (idx < 3 || r.owned === false)){
             tg.push('<span class="pb srch" title="게임 영웅함 검색어: '+esc((r.aliases||[]).join(' / '))+(r.searchAmbiguous?(' — \''+esc(r.searchShort)+'\'는 '+esc((r.searchHits||[]).slice(0,2).join('·'))+'와 겹칩니다. 원래 이름으로 검색'):'')+'">🔎 '+esc(r.searchShort)+(r.searchAmbiguous?' ⚠':'')+'</span>');
           }
@@ -8985,13 +9148,29 @@ function condPick(code, mine, foe){
   if(!foe || !foe.length) return null;
   const h = H[code]; if(!h) return null;
   let best = null, pen = null;
-  const up = function(v, t){ if(v > 0 && (!best || v > best.v)) best = {v:v, w:1.6+v, t:t}; };
+  /* v4.54 : 이 상대(e)와의 실전 1:1 승률 게이트 — 스킬 조건 카운터 가점을 실전이 받쳐 줄 때만 준다 */
+  let curG = {k:1, q:null}, curE = null;
+  const gate = [];
+  const up = function(v, t){
+    if(!(v > 0)) return;
+    let vv = v;
+    if(curG && curG.k < 1){
+      vv = v * curG.k;
+      if(vv <= 0.001){
+        if(v >= 1.5 && gate.length < 2) gate.push('상대 '+nmE(curE)+' — 스킬상 카운터 조건이지만'+muGateTag(code, curE, curG));
+        return;
+      }
+      t = t + muGateTag(code, curE, curG);
+    }
+    if(!best || vv > best.v) best = {v:vv, w:1.6+vv, t:t};
+  };
   const down = function(v, t){ if(!pen || v < pen.v) pen = {v:v, w:1.2+v, hot:1, warn:1, t:t}; };
   const nmE = function(c){ return '<b>'+esc(H[c].name)+'</b>'; };
   const hasAoe = function(){ return skillHasAny(code, ['광역']); };
   const rawDmg = function(){ return skillHasAny(code, ['고정피해','추가피해']) || hasCond(code,'add_dmg') || hasCond(code,'fixed_dmg'); };
   foe.forEach(function(e){
     if(!H[e]) return;
+    curE = e; curG = muGate(code, e);
     /* ① 피해 분배(천칭의 제물·에스텔·크로제·쥬니) → 분배 무시 */
     if(hasCond(e,'dmg_share') && (hasCond(code,'share_ignore') || hasCond(code,'ignore_share2')))
       up(4.4, nmE(e)+'의 <b>피해 분배</b>를 무시합니다 — 전열 분담이 통하지 않습니다');
@@ -9039,14 +9218,15 @@ function condPick(code, mine, foe){
     if(rawDmg()) up(2.2, '내 <b>성역(강화·약화 무효)</b> 아래서는 고정·추가 피해 카드가 유효');
     if(roleOf(h)==='힐' || roleOf(h)==='탱') down(-1.8, '내 성역 아래에서는 버프·회복·탱킹 카드의 가치가 떨어집니다');
   }
-  if(pen && (!best || best.v + pen.v <= 0)) return pen;
-  if(pen && best) return {v:Math.max(0, best.v+pen.v), w:best.w, t:best.t};
+  if(pen && (!best || best.v + pen.v <= 0)){ pen.gate = gate; return pen; }
+  if(pen && best) return {v:Math.max(0, best.v+pen.v), w:best.w, t:best.t, gate:gate};
   if(best){
     /* 실전 데이터 강도로 스케일 — 이론 조건만으로 비주류 카드가 1위가 되지 않게 */
     const f = theoryScale(code, foe);
     best.v = Math.min(5.0, best.v * f);      // v4.13 : 부활 차단 같은 하드 카운터는 상위로 (4.0 상한 완화)
     best.w = 1.0 + best.v;
   }
+  if(best) best.gate = gate;
   return best;
 }
 function condRowHTML(){
@@ -11857,6 +12037,15 @@ document.addEventListener('click', function(ev){
     rebuildMissing(); save(); renderAll(); renderOwn(); toast(H[c].name+' — 내가 없는 영웅으로 표시(추천에서 제외)');
     return;
   }
+  /* v4.54 : 🛠 안 키움 토글 — 미보유(NOOWN·missing)와 별개로 보유·미육성을 표시 */
+  const unb=t.closest('[data-unb]');
+  if(unb){
+    const c=unb.dataset.unb;
+    toggleUnbuilt(c);
+    save(); renderAll(); if($('ownOv').classList.contains('show')) renderOwn();
+    toast(H[c].name+' — '+(isUnbuilt(c)?'보유했지만 안 키운 영웅으로 표시(추천 상단에서 제외)':'다시 키울 영웅으로 되돌림(추천 순위 복귀)'));
+    return;
+  }
   const hero=t.closest('[data-hero]');
   if(hero){ applyCode(hero.dataset.hero); return; }
   const act=t.closest('[data-act]');
@@ -11955,7 +12144,7 @@ function setOwnMode(mode){
 function renderOwn(){
   const mode=S.ownMode;
   const q=($('oq').value||'').trim();
-  const total=LIST.length, miss=missCount(), have=total-miss;
+  const total=LIST.length, miss=missCount(), have=total-miss, unb=unbuiltCount();
   $('ownMode').querySelectorAll('button').forEach(function(b){
     b.classList.toggle('on', b.dataset.ownmode===mode);
   });
@@ -11965,6 +12154,7 @@ function renderOwn(){
         : '<span>✓ 가진 영웅만 체크</span><span class="dim">— 체크한 '+have+'명만 추천 후보</span>')
     + '<span style="flex:1"></span>'
     + '<span class="warn">없는 영웅 <b>'+miss+'</b>명</span>'
+    + '<span style="color:#ffd97a">· 🛠 안 키움 <b>'+unb+'</b>명</span>'
     + '<span>· 사용 가능 <b>'+have+'</b>명</span>'
     + '<span class="dim">/ 전체 '+total+'명</span>';
   $('ownTabs').querySelectorAll('button').forEach(function(b){
@@ -11972,19 +12162,24 @@ function renderOwn(){
     if(b.dataset.ownf==='miss') b.textContent='없는 영웅만 보기 ('+miss+')';
     if(b.dataset.ownf==='have') b.textContent='가진 영웅 ('+have+')';
     if(b.dataset.ownf==='all') b.textContent='전체 ('+total+')';
+    if(b.dataset.ownf==='unb') b.textContent='🛠 안 키움 ('+unb+')';
   });
   const arr=LIST.filter(function(h){
     const m=isMissing(h.code);
     if(OWNF.filter==='miss' && !m) return false;
     if(OWNF.filter==='have' && m) return false;
+    if(OWNF.filter==='unb' && !isUnbuilt(h.code)) return false;
     if(!matchQ(h,q)) return false;
     return true;
   });
   $('ownGrid').innerHTML = arr.map(function(h){
-    const m=isMissing(h.code);
-    return '<button class="'+(m?'miss':'own-yes')+'" data-own="'+h.code+'" title="'+esc(h.name)+' · '+(m?'없음':'있음')+'">'
+    const m=isMissing(h.code), u=isUnbuilt(h.code);
+    return '<div class="ownCell">'
+      + '<button class="'+(m?'miss':'own-yes')+(u?' unb':'')+'" data-own="'+h.code+'" title="'+esc(h.name)+' · '+(m?'없음':'있음')+(u?' · 🛠 안 키움':'')+'">'
       + '<img src="'+IMG(h.code)+'" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
-      + '<span>'+esc(h.name)+'</span><span class="chk">'+(m?'✕':'✓')+'</span></button>';
+      + '<span>'+esc(h.name)+'</span><span class="chk">'+(m?'✕':'✓')+'</span></button>'
+      + '<button class="ubt'+(u?' on':'')+'" data-unb="'+h.code+'" title="'+(u?'🛠 안 키움 해제 — 추천 순위로 돌아감':'🛠 보유했지만 안 키움 — 미보유와 별개로 추천 상단에서 뻐짐')+'">🛠</button>'
+      + '</div>';
   }).join('') || '<div class="sub" style="padding:10px">조건에 맞는 영웅이 없습니다.</div>';
 }
 document.addEventListener('click', function(ev){
@@ -12223,12 +12418,22 @@ function skillMatch(code, foe, opt){
   const fname = function(k){ const x=top(k); return x ? nmOfFoe(x.c) : ''; };
   const fwhat = function(k){ const x=top(k); return x ? foeWhat(x.c, k) : ''; };
   const cite = function(pats){ return skCite(code, pats); };
+  const gate = [];
   const push = function(dim, parts, verb, weight){
     const w = Math.min(1, weight);
-    if(!parts.length || !top(dim) || w<0.1) return;
-    v += w * Math.min(2.2, A[dim]*2.0);
+    const t0 = top(dim);
+    if(!parts.length || !t0 || w<0.1) return;
+    /* v4.54 : 이 차원의 압박을 만든 상대(top(dim))와의 실전 1:1 승률로 스킬 카운터 가점을 게이트 */
+    const g = muGate(code, t0.c);
+    const base = w * Math.min(2.2, A[dim]*2.0);
+    if(g.k <= 0){
+      if(base >= 1.0 && gate.length < 2) gate.push('상대 <b>'+esc(fname(dim))+'</b> '+fwhat(dim)+' — 스킬상 받아치는 조건이지만'+muGateTag(code, t0.c, g));
+      return;
+    }
+    v += base * g.k;
     msgs.push('상대 <b>'+esc(fname(dim))+'</b> '+fwhat(dim)+' → 내 <b>'+esc(h.name)+'</b> '
-      + (parts[0] ? parts[0] : '') + (parts.length>1 ? '·'+parts.slice(1).join('·') : '') + verb);
+      + (parts[0] ? parts[0] : '') + (parts.length>1 ? '·'+parts.slice(1).join('·') : '') + verb
+      + (g.k < 1 ? muGateTag(code, t0.c, g) : ''));
   };
   const A_ = function(k){ return A[k]||0; };
   const P = [];
@@ -12250,9 +12455,14 @@ function skillMatch(code, foe, opt){
       P.push(f.pen ? '<b>방어 '+f.pen+'% 관통 단기 점사</b>' : '<b>단기 고화력 점사</b>'); w += 0.3;
     }
     if(P.length){
-      v += Math.min(2.0, A_('fixed')*1.7) * Math.min(1, w);
-      msgs.push('상대 <b>'+esc(fname('fixed'))+'</b> '+fwhat('fixed')+' → 내 <b>'+esc(h.name)+'</b> '
-        + P.join('·') + '로 먼저 끊습니다');
+      const _g = muGate(code, top('fixed').c);
+      if(_g.k <= 0){
+        if(gate.length < 2) gate.push('상대 <b>'+esc(fname('fixed'))+'</b> 명중 무관 추가피해 — 스킬상 받아치는 조건이지만'+muGateTag(code, top('fixed').c, _g));
+      } else {
+        v += Math.min(2.0, A_('fixed')*1.7) * Math.min(1, w) * _g.k;
+        msgs.push('상대 <b>'+esc(fname('fixed'))+'</b> '+fwhat('fixed')+' → 내 <b>'+esc(h.name)+'</b> '
+          + P.join('·') + '로 먼저 끊습니다' + (_g.k < 1 ? muGateTag(code, top('fixed').c, _g) : ''));
+      }
     } else {
       const eb = elBadTo('fixed');
       v -= 0.9 * Math.min(1.3, A_('fixed')*1.2);
@@ -12272,9 +12482,14 @@ function skillMatch(code, foe, opt){
       P.push(f.pen ? '<b>관통 '+f.pen+'% 단기 점사</b>' : '<b>단기 고화력 점사</b>'); w += 0.3;
     }
     if(P.length){
-      v += Math.min(2.4, A_('carry')*1.9) * Math.min(1, w);
-      msgs.push('상대 <b>'+esc(fname('carry'))+'</b> '+fwhat('carry')+' → 내 <b>'+esc(h.name)+'</b> '
-        + P.join('·') + '로 1:1 전에 끊습니다');
+      const _g = muGate(code, top('carry').c);
+      if(_g.k <= 0){
+        if(gate.length < 2) gate.push('상대 <b>'+esc(fname('carry'))+'</b> '+fwhat('carry')+' — 스킬상 끊는 조건이지만'+muGateTag(code, top('carry').c, _g));
+      } else {
+        v += Math.min(2.4, A_('carry')*1.9) * Math.min(1, w) * _g.k;
+        msgs.push('상대 <b>'+esc(fname('carry'))+'</b> '+fwhat('carry')+' → 내 <b>'+esc(h.name)+'</b> '
+          + P.join('·') + '로 1:1 전에 끊습니다' + (_g.k < 1 ? muGateTag(code, top('carry').c, _g) : ''));
+      }
     } else {
       const eb = elBadTo('carry');
       v -= 1.2 * Math.min(1.3, A_('carry')*1.2);
@@ -12365,14 +12580,18 @@ function skillMatch(code, foe, opt){
   }
   /* 9) 소멸 대응 */
   if(A_('revive') >= 0.5 && f.antiRevive){
-    v += 0.9 * Math.min(1.4, A_('revive')*1.3);
-    msgs.push('상대 <b>'+esc(fname('revive'))+'</b> 부활·불사 → 내 '+(cite([/소멸/])||'')+' <b>소멸</b>로 부활까지 차단');
+    const _g = muGate(code, top('revive').c);
+    if(_g.k > 0){
+      v += 0.9 * Math.min(1.4, A_('revive')*1.3) * _g.k;
+      msgs.push('상대 <b>'+esc(fname('revive'))+'</b> 부활·불사 → 내 '+(cite([/소멸/])||'')+' <b>소멸</b>로 부활까지 차단' + (_g.k < 1 ? muGateTag(code, top('revive').c, _g) : ''));
+    } else if(gate.length < 2) gate.push('상대 <b>'+esc(fname('revive'))+'</b> 부활·불사 — 내 소멸로 차단할 수 있지만'+muGateTag(code, top('revive').c, _g));
   }
   /* 10) 소울번 10소울 추가턴 */
   if(f.extraTurn && f.sbCost && f.sbCost <= 10){ v += 0.2; }
 
   v = Math.max(-7, Math.min(8, v));
   res.v = v; res.msgs = msgs.slice(0,2); res.head = msgs[0] || '';
+  res.gate = gate;
   return res;
 }
 
@@ -12881,6 +13100,7 @@ function e7State(){
     uncertain: (E7S.lastInput && Array.isArray(E7S.lastInput.uncertain)) ? E7S.lastInput.uncertain.slice(0, 10) : [],
     note: (E7S.lastInput && E7S.lastInput.note) ? String(E7S.lastInput.note).slice(0, 400) : '',
     unowned: (function(){ try{ return Object.keys(NOOWN).map(function(c){ return H[c] ? H[c].name : c; }).slice(0, 60); }catch(e){ return []; } })(),
+    unbuilt: (function(){ try{ return Object.keys(UNBUILT).map(function(c){ return H[c] ? H[c].name : c; }).slice(0, 120); }catch(e){ return []; } })(),
     seq: E7S.seq,
     updatedAt: E7S.at,
     sync: {on:!!E7S.on, active:e7Active(), hasToken:e7HasToken(), repo:E7S.repo,
@@ -13195,6 +13415,8 @@ function e7OutPayload(){
                 basis: e7Plain(x.basis || e7WhyLine(x))};
         /* v4.46 : 자동화가 스스로 판단할 정보 — 보유·검색어·자리 적합 */
         if(x.owned !== undefined && x.owned !== null) o.owned = !!x.owned;
+        /* v4.54 : 보유했지만 안 키운 영웅 — 추천 상단에서 뻐진 카드임을 알린다 */
+        if(x.unbuilt) o.unbuilt = true;
         if(x.search) o.search = x.search;
         if(x.searchShort) o.searchShort = x.searchShort;
         if(x.aliases) o.aliases = x.aliases;
@@ -13205,6 +13427,7 @@ function e7OutPayload(){
         return o;
       });
       if(rec.ownedTop) out.ownedTop = rec.ownedTop;
+      out.unbuiltCount = unbuiltCount();
       if(rec.missingTop && rec.missingTop.length) out.missingTop = rec.missingTop;
       if(rec.gated && rec.gated.length) out.gated = rec.gated;
     }
@@ -13804,7 +14027,7 @@ window.__RTA_DECK5 = {
 try{ if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(ddLoad, 60); });
      else setTimeout(ddLoad, 60); }catch(e){}
 
-window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot, pickOrderFit:pickOrderFit, myMode:myMode, oppMode:oppMode, prebanEffect:prebanEffect, prebanCtx:prebanCtx, oppPlan:oppPlan, oppNext:oppNext, oppThreats:oppThreats, myDoublePos:myDoublePos, dpPartnerBest:dpPartnerBest, slotRank:slotRank, get recs(){return RECS;}, H:H, LIST:LIST, get total(){return LIST.length;}, applyCode:applyCode, renderAll:renderAll, get step(){return activeStep();}, clearSlot:clearSlot, setActive:setActive, get hist(){return HIST.length;}, skillMatch:skillMatch, skillThreat:skillThreat, ski:ski, skif:skif, fixedScore:fixedScore, carryScore:carryScore, carryBits:carryBits, carryAnswer:carryAnswer, lateCarryOf:lateCarryOf, mechTags:mechTags, burstPoint:burstPoint, caseThinness:caseThinness, banCandidates:banCandidates, setEstimate:setEstimate, get MS(){return MS;},
+window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot, pickOrderFit:pickOrderFit, myMode:myMode, oppMode:oppMode, prebanEffect:prebanEffect, prebanCtx:prebanCtx, oppPlan:oppPlan, oppNext:oppNext, oppThreats:oppThreats, myDoublePos:myDoublePos, dpPartnerBest:dpPartnerBest, slotRank:slotRank, get recs(){return RECS;}, H:H, LIST:LIST, get total(){return LIST.length;}, applyCode:applyCode, renderAll:renderAll, get step(){return activeStep();}, clearSlot:clearSlot, setActive:setActive, get hist(){return HIST.length;}, muGate:muGate, muGateTag:muGateTag, markUnbuilt:markUnbuilt, isUnbuilt:isUnbuilt, unbuiltCount:unbuiltCount, toggleUnbuilt:toggleUnbuilt, skillMatch:skillMatch, skillThreat:skillThreat, ski:ski, skif:skif, fixedScore:fixedScore, carryScore:carryScore, carryBits:carryBits, carryAnswer:carryAnswer, lateCarryOf:lateCarryOf, mechTags:mechTags, burstPoint:burstPoint, caseThinness:caseThinness, banCandidates:banCandidates, setEstimate:setEstimate, get MS(){return MS;},
   /* v4.28 : 장비·아티팩트 데이터/헬퍼 노출(검증 하네스용) */
   get EQD(){return EQD;}, get EQB(){return EQB;}, get EQS(){return EQS;}, get EQA(){return EQA;},
   eqCardRows:eqCardRows, eqWarnLine:eqWarnLine, eqFxOf:eqFxOf, eqComboTxt:eqComboTxt, eqArtKo:eqArtKo,
@@ -13883,7 +14106,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.53';
+var APP_VERSION = '4.54';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
