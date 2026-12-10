@@ -1,1 +1,1 @@
-{"v":"4.52","seq":17,"built":"2026-12-10T16:54:13+09:00","kind":"logic","notes":"live/state.json 원격 입력이 브라우저 CORS 프리플라이트에서 막히던 버그 수정 — api.github.com 허용 목록에 없는 Cache-Control 요청 헤더를 제거(fetch cache:'no-store' 로 캐시 우회 유지), 읽기 실패를 자동 입력 칩(ON ⚠·툴팁)에 표시"}
+{"v":"4.52","seq":17,"built":"2026-12-10T16:57:08+09:00","kind":"logic","notes":"live/state.json 원격 입력이 브라우저 CORS 프리플라이트에서 막히던 버그 수정 — api.github.com 허용 목록에 없는 Cache-Control 요청 헤더를 제거(fetch cache:'no-store' 로 캐시 우회 유지), 읽기 실패를 자동 입력 칩(ON ⚠·툴팁)에 표시"}

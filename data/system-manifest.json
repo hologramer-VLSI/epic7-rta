@@ -3,11 +3,11 @@
  "app": "epic7-rta 밴픽 도우미",
  "site": "https://hologramer-vlsi.github.io/epic7-rta/",
  "repo": "hologramer-VLSI/epic7-rta",
- "writtenAt": "2026-12-10T16:54:13+09:00",
+ "writtenAt": "2026-12-10T16:57:08+09:00",
  "version": "4.52",
  "seq": 17,
  "kind": "logic",
- "built": "2026-12-10T16:54:13+09:00",
+ "built": "2026-12-10T16:57:08+09:00",
  "notes": "live/state.json 원격 입력이 브라우저 CORS 프리플라이트에서 막히던 버그 수정 — api.github.com 허용 목록에 없는 Cache-Control 요청 헤더를 제거(fetch cache:'no-store' 로 캐시 우회 유지), 읽기 실패를 자동 입력 칩(ON ⚠·툴팁)에 표시",
  "schemas": {
   "deckDetail": 1,
