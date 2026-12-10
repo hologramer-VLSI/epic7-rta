@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.54 · 392명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
+<title>에픽세븐 실레나 밴픽 v4.55 · 392명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1401,7 +1401,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.54</span></b><span id="subTitle">5장 조합·판별 프리밴 42,494판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.55</span></b><span id="subTitle">5장 조합·판별 프리밴 42,494판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -4195,6 +4195,40 @@ function mainFire(code){ return fireGrade(code) === 2; }   // 브루저·탱·�
      절반만 준다. 2026 폴 메타에서 픽률 0.5% 이상 딜러 표기 카드 중 46% 미만은 0명이라,
      이 게이트는 사실상 실전 근거가 없는 카드에만 걸린다(392명 전수 확인). */
 const FIRE_CORE_MIN_WIN = 46;
+/* ══ v4.55 : 역할·화력·밴가드 가점의 '실전 근거' 게이트 ═════════════════════════
+   이슈 #21·#22 (2026-12-10 17:57 · 18:04 선픽 4픽) : 베로니카(c1150 · 공식 픽률 0.4% ·
+   최근 1.0% · 이 상대를 이긴 덱 0회)가 '딜러 확보' bal +9.8 을 전액 받아, 이 상대를 이긴 덱
+   33회·승률 54.5%·픽률 13.4% 인 어둠의 목자 디에네를 제치고 1위가 됐다.
+   화력·역할 가점은 '내 조합에 딜러/케어가 없다'는 팀 사정만 보고 주는 값이라, 실전에서
+   쓰이지 않고 이 상대를 이긴 근거도 없는 카드에 전액 주면 비주류가 1위로 올라온다.
+   → 픽률 극소(공식 1.5% 미만 또는 최근 1.5% 미만) 카드만 근거를 따져 감액한다:
+       이 구도 이긴 조합에 포함(ddV>=0.6) 또는 이 상대를 이긴 덱 3회 이상 → 1.0 (정상)
+       이 상대를 이긴 덱 1~2회                                  → 0.5
+       이 상대를 이긴 덱 0회 (구도 표본 8판 이상)                 → 0.1 + 경고
+       구도 표본이 8판 미만으로 얇으면 → 최근 승률 50% 미만 0.25 · 그 외 0.6
+   주력 픽률(1.5% 이상) 카드는 이 게이트를 받지 않는다 — 화력 보강은 그대로.” */
+const ROLE_LOW_PICK = 1.5;
+function roleEvidence(code, h, step, cs, deckHit){
+  if(!(step && step.t === 'pick' && step.s === 'my' && step.i >= 1)) return {k:1, low:false};
+  const of = (h && h.pick != null) ? h.pick : 0;
+  let rp = null; try{ rp = recentPickPct(h); }catch(e){ rp = null; }
+  const low = (of < ROLE_LOW_PICK) || (rp != null && rp < ROLE_LOW_PICK);
+  if(!low) return {k:1, low:false, of:of, rp:rp};
+  const deckN = (cs && cs.cntRaw && cs.cntRaw[code]) ? cs.cntRaw[code] : 0;
+  const caseN = (cs && cs.n) ? cs.n : 0;
+  const base = {low:true, of:of, rp:rp, deckN:deckN, caseN:caseN};
+  if(deckHit || deckN >= 3) return Object.assign(base, {k:1, how:'이 상대를 이긴 덱 '+deckN+'회'});
+  if(deckN >= 1)            return Object.assign(base, {k:0.5, how:'이 상대를 이긴 덱 '+deckN+'회 — 극히 얇음'});
+  if(caseN >= 8)            return Object.assign(base, {k:0.1, how:'이 상대를 이긴 덱 '+caseN+'판에서 0회'});
+  return Object.assign(base, {k: (h && h.win != null && h.win < 50) ? 0.25 : 0.6,
+    how:'이 상대를 이긴 덱 표본 '+caseN+'판으로 얇음'});
+}
+function roleEvLine(ev){
+  if(!ev || !ev.low || ev.k >= 1) return '';
+  return '<b>역할·화력 보강 감액</b>(<b>'+Math.round(ev.k*100)+'%</b>) — 공식 픽률 <b>'+pc(ev.of)+'%</b>'
+    + (ev.rp != null ? ' · 최근 <b>'+pc(ev.rp)+'%</b>' : '') + ' 비주류 카드라 '
+    + (ev.how || '근거가 얇습니다') + ' — 화력·밴가드·역할 가점을 그만큼만 줍니다';
+}
 function fireCoreWeak(code){
   const h = H[code]; if(!h) return false;
   const r = String(h.role || '');
@@ -4550,12 +4584,16 @@ function muGate(code, e){
   try{ q = muWR(code, e); }catch(err){ q = null; }
   if(!q || !(q.n >= MU_GATE_N)) return {k:1, q:q, thin:1};
   if(q.wr < MU_GATE_ZERO) return {k:0, q:q, zero:1};
-  if(q.wr < MU_GATE_HALF) return {k:0.5, q:q, half:1};
+  /* v4.55 : 47~50% 는 '이기고 있지 않은' 구간 — 절반(0.5) → 1/4(0.25)로 더 낮춘다.
+     이슈 #21·#22 : 베로니카→어목디 49.6%(125판)의 불사해제 카운터가 절반으로도
+     비주류 카드를 상단에 올렸다. 실전이 50% 아래면 이론 근거는 표시만 하고 가점은 최소화한다. */
+  if(q.wr < MU_GATE_HALF) return {k:0.25, q:q, half:1};
   return {k:1, q:q, good:(q.wr >= 53)};
 }
 function muGateTag(code, e, g){
   if(!g || !g.q || !g.q.n) return '';
   if(g.k <= 0)   return ' <b>· 이론상 카운터지만 실전 1:1 '+pc(g.q.wr)+'%('+g.q.n+'판) 열세 — 카운터 가점 제외</b>';
+  if(g.k < 0.5) return ' <b>· 실전 1:1 '+pc(g.q.wr)+'%('+g.q.n+'판) — 카운터 가점 1/4</b>';
   if(g.k < 1)    return ' <b>· 실전 1:1 '+pc(g.q.wr)+'%('+g.q.n+'판) — 카운터 가점 절반</b>';
   if(g.good)     return ' · 실전 1:1 <b>'+pc(g.q.wr)+'%</b>('+g.q.n+'판)로 실제 우위';
   return '';
@@ -6224,21 +6262,25 @@ function scorePick(code, opts){
     const gap = FIRE_TARGET - mPts;
     const lateSt = step.i >= 3;
     const gNow = fireGrade(code);                                   /* v4.41 : 캐리 2 · 브루저 1 */
+    /* v4.55 : dps 가산도 역할·화력 가점 — 실전 근거(이긴 덱)가 없는 비주류는 감액 */
+    const _evD = roleEvidence(code, h, step, foe.length ? caseDraft() : null, false);
     if(gap > 0 && gNow === 2 && fireCoreWeak(code)){
-      add('dps', lateSt ? 1.0 : 0.6);
+      add('dps', (lateSt ? 1.0 : 0.6) * _evD.k);
       why.push({w:4.2, warn:1, dps:1,
         t:'<b>화력 보강 근거 약함</b> — 딜러 표기지만 실전 <b>'+pc(h.win)+'%</b>인 카드입니다'
           + ' · 화력 공백('+mPts+'점/2)은 맞지만 이 카드로 메울 근거가 약합니다'});
     } else if(gap > 0 && gNow === 2){
-      add('dps', lateSt ? 2.2 : 1.4);
-      why.push({w:4.8, hot:1, dps:1,
+      add('dps', (lateSt ? 2.2 : 1.4) * _evD.k);
+      why.push({w:4.8, hot: _evD.k >= 1 ? 1 : 0, dps:1,
         t:'<b>화력 보강</b> — 캐리 딜(누커·딜러)이 내 픽에 <b>'+mCarry+'명</b>('+mPts+'점/2)뿐입니다'
           + (lateSt ? ' · 최종 밴 1명이 들어와도 딜러 2명이 남아야 상대 유지력을 뚫습니다' : '')});
+      if(_evD.k < 1) why.push({w:5.4, warn:1, roleev:1, t:roleEvLine(_evD)});
     } else if(gap > 0 && gNow === 1){
-      add('dps', lateSt ? 1.1 : 0.7);
+      add('dps', (lateSt ? 1.1 : 0.7) * _evD.k);
       why.push({w:3.4, dps:1,
         t:'<b>화력 보강(브루저)</b> — 캐리 딜 <b>'+mCarry+'명</b>'
           + (mBru ? '·브루저 '+mBru+'명' : '')+'('+mPts+'점/2)이라 브루저 0.5점으로는 공백을 다 메우지 못합니다'});
+      if(_evD.k < 1) why.push({w:5.4, warn:1, roleev:1, t:roleEvLine(_evD)});
     } else if(gap > 0 && lateSt && roleOf(h)==='힐'){
       add('dps', -3.0);
       why.push({w:5.2, warn:1, dps:1,
@@ -6944,6 +6986,9 @@ function scorePick(code, opts){
   const fst = fireStatus();
   const lateSc = !!(st && st.t==='pick' && st.s==='my' && st.i>=3);
   const needCnt = lateSc ? fst.deficitWorst : fst.deficit;
+  /* v4.55 : 이 카드의 역할·화력·밴가드 가점 감액 비율 (이슈 #21·#22 — 근거 없는 비주류가 1위가 되던 경로) */
+  const _roleEv = roleEvidence(code, h, step, cs, ddV >= 0.6);
+  if(_roleEv.k < 1) P.roleEv = _roleEv.k;
   let needFire = false;
   if(st && st.t==='pick' && st.s==='my' && st.i>=2 && needCnt>0){
     /* 4~5픽의 조합 균형은 메타 압축(MK) 밖에서 계산한다 — 압축되면 -14 감점이 -3으로 줄어
@@ -6952,7 +6997,7 @@ function scorePick(code, opts){
     const g = fireGrade(code);                    /* v4.41 : 캐리 딜 2 · 브루저 1 */
     if(g > 0){
       const base = lateSc ? 7.4 : (REACT?5.5:8.0);
-      const full = base + (lateSc?2.4:1.8)*Math.min(2, needCnt);
+      const full = (base + (lateSc?2.4:1.8)*Math.min(2, needCnt)) * _roleEv.k;
       /* v4.41 : 브루저는 '딜러 확보'가 아니라 화력 보조(0.5점) — 4:4 화력 공백 판정과 같은 척도.
          살로메(브루저)가 bal +9.8로 엘비라(캐리 딜)를 제치던 2026-12-07 09:41 판 교정. */
       if(g === 2 && fireCoreWeak(code)){
@@ -6962,17 +7007,19 @@ function scorePick(code, opts){
           t:'<b>화력 코어 근거 약함</b> — 역할은 딜러지만 실전 승률 <b>'+pc(h.win)+'%</b>(픽률 '+pc(h.pick||0)+'%)라'
             + ' 4:4 화력을 맡기기엔 근거가 약합니다 — 가산을 절반으로 줄입니다'});
       } else if(g === 2){
-        needFire = true;
+        needFire = _roleEv.k >= 0.5;
         add(FK, full);
-        why.push({w: lateSc?5.6:4.4, hot:1, fire:1,
+        why.push({w: lateSc?5.6:4.4, hot: _roleEv.k >= 1 ? 1 : 0, fire:1,
           t:'<b>딜러 확보</b> — '+(lateSc
             ? '최종 밴 1명이 내 딜러에게 들어와도 화력이 남아야 합니다 (지금 확실한 화력 <b>'+fst.worst+'점</b>/2)'
             : '1픽이 밴당해도 화력을 유지하려면 딜러/브루저가 한 명 더 필요합니다')});
+        if(_roleEv.k < 1) why.push({w:5.8, warn:1, roleev:1, t:roleEvLine(_roleEv)});
       } else {
         add(FK, full*0.5);
         why.push({w: lateSc?3.4:2.6, fire:1,
           t:'<b>브루저 화력 보조</b> — 캐리 딜(누커·딜러)은 아니지만 4:4 화력에 0.5점을 보탭니다'
             + ' (지금 화력 <b>'+fst.worst+'점</b>/2 · 캐리 딜이 '+fst.carry+'명이라 딜러 자리는 따로 남습니다)'});
+        if(_roleEv.k < 1) why.push({w:5.4, warn:1, roleev:1, t:roleEvLine(_roleEv)});
       }
     } else if(roleOf(h)==='탱' || roleOf(h)==='힐'){
       /* 이미 탱·힐이 2명 이상인데 화력이 1명뿐이면 한 장 더 얹는 건 조합을 버리는 선택 */
@@ -6995,7 +7042,7 @@ function scorePick(code, opts){
     const ax = myAxisRisk();
     if(ax.careRisk){
       if(isCareCard(h)){
-        add('axis', ax.careZero ? 7.0 : 6.0);
+        add('axis', (ax.careZero ? 7.0 : 6.0) * _roleEv.k);
         why.push({w:5.4, hot:1, axis:1,
           t:'<b>힐·해제 케어 확보</b> — '+(ax.careZero
             ? '내 조합에 케어(회복·해제)가 0명입니다. 하르세티·미폴처럼 계속 갉는 상대엔 케어 없이 말립니다'
@@ -7034,16 +7081,16 @@ function scorePick(code, opts){
       /* v4.13 : 3픽(밴가드)은 상대 최종 밴에서 지켜지는 자리 — 내가 실제로 이기는 에이스 가치를 더 준다 */
       /* v4.14 : 밴가드 가치는 '이 자리에서 실제로 쓰는 카드'일 때만 — 3픽에 거의 안 나오는 카드(프리렌 0.33%)는 0 */
       const aceKeep = (st.i===2 && po) ? (po.rank<=30 ? Math.max(0.6, Math.min(1, 0.6+0.4*Math.min(1, po.share/0.05))) : 0) : 1;
-      add('ace', ace.bonus * (st && st.i===2 ? 1.5 : 1) * aceKeep);
+      add('ace', ace.bonus * (st && st.i===2 ? 1.5 : 1) * aceKeep * _roleEv.k);
       /* 3픽은 상대 최종 밴에서 지켜지는 자리 — 내가 실제로 이기는 에이스가 이 자리에서도 쓰이면 한 번 더 */
-      if(st.i===2 && ace.top && po && po.rank<=30) add('ace', 3.5);
+      if(st.i===2 && ace.top && po && po.rank<=30) add('ace', 3.5 * _roleEv.k);
       why.push({w:5.4, gold:1, ace:ace.top?1:0, fire:ace.fire?1:0,
         t:'<b>3픽 밴가드</b> — 상대 최종 밴에서 지켜지는 자리, 내 '+(ace.fire?'핵심 딜러':'에이스')+' <b>'+h.name+'</b> 보호 픽'+(ace.why?' ('+ace.why+')':'')});
     }
   }
 
   if(st && st.t==='pick' && st.i===2){
-    add('role', 2);
+    add('role', 2 * _roleEv.k);
     why.push({w:1.5, gold:1, t:'<b>3픽 = 밴가드</b> — 상대 최종 밴에서 지켜집니다'});
   }
   // ── 역할 밸런스 ──
@@ -7056,7 +7103,7 @@ function scorePick(code, opts){
     if(roles.filter(r=>r==='딜러').length<2) need.push('딜러');
   }
   const myRole = roleOf(h);
-  if(need.indexOf(myRole)>=0){ add('role', 2.4); why.push({w:1.9, t:'내 조합에 없는 <b>'+roleLabel(myRole)+'</b> 축 보강'}); }
+  if(need.indexOf(myRole)>=0){ add('role', 2.4 * _roleEv.k); why.push({w:1.9, t:'내 조합에 없는 <b>'+roleLabel(myRole)+'</b> 축 보강' + (_roleEv.k<1 ? ' <span class="sub">(가점 '+Math.round(_roleEv.k*100)+'%)</span>' : '')}); }
   /* v4.12 : 4:4 위치 시너지 + 상대 조건 대응 — 내가 뽑은 카드의 전열/후열 조건을 받아먹는가 */
   if(st && st.t==='pick' && st.s==='my' && mine.length){
     const fs = theoryScale(code, foe);
@@ -14127,7 +14174,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.54';
+var APP_VERSION = '4.55';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
@@ -15275,3 +15322,4 @@ window.__RTA_TRACE = {
 <!-- build: v4.45 2026-12-09 (v4.45: 🔌 외부 입력·읽기 통로 — 클릭 없이 양방향. ① window.E7: 같은 탭에서 상태를 읽고(getState) 쓰는(setPick·clearPick·setPreban·setBan·reset·applyState·onChange·heroes) 창구. 쓰기는 기존 UI 경로(snapshot→slotSet→save→renderAll)를 그대로 타서 보드·초상화·배지·추천이 손으로 누른 것과 같게 갱신된다. 영웅은 코드(c2181)와 이름(노토스) 둘 다 받고, 못 찾으면 {ok:false,error}로 상태를 바꾸지 않는다. ② live/state.json: 비공개 로그 저장소의 파일을 화면이 보일 때만 3초마다 ETag로 확인해 seq가 커졌을 때만 적용(되돌림 방지). 토글 🤖 자동 입력/?sync=1, localStorage 기억. 토큰이 없으면 조용히 꺼지고 '토큰 필요'만 안내. 적용되면 헤더에 '🤖 클로드 코드 입력 반영 HH:MM:SS' 배지. ③ live/out.json 되쓰기: 적용한 상태로 앱이 계산한 이 단계 추천 1~5순위(점수·근거·표본·승률)+3초 브리핑을 1.5초 디바운스로 1회 PUT → 클로드 코드가 페이지를 열지 않고 결과를 읽는다. ④ 수동 조작(save 경로) 시 자동 입력 자동 해제 + 한 줄 안내. ⑤ data/heroes.json(code·이름·속성·역할) 생성 스크립트(tools/build_heroes_json.py). 인게임 자동 조작·매크로 없음. 데이터 블록 16종 무손상.) -->
 <!-- build: v4.46 2026-12-09 (v4.46: 2026-12-09 15:48~16:16 패배 4판(이슈 #4~#7) 일괄 진단 — ① 자리 모순 교정(이슈 #5): 화면이 "자리 부적합 — 1픽 전용(79.0%) · 5픽 자리는 1.7% · 이 자리 54위"라고 스스로 적은 카드를 그 자리 1순위(40.3)로 올렸다. 원인은 감점 폭이 아니라 '이긴 덱'(case, 최대 +34·압축 밖)이 자리와 무관하게 통째로 더해져 자리 감점(-2.6~-6)을 이기던 스케일 불균형이다 — 유피네가 #4 2·3·4·5픽, #5 2·3·4·5픽에서 같은 이유로 1위였다. slotWrong() 하나로 판정을 통일하고, 그 자리에서 쓰이지 않는 카드는 '이 자리 비중/최다 자리 비중'만큼만 이긴 덱 증거를 인정(caseSlotScale)하며, 그래도 1위가 되면 1순위 자격 게이트(applyPickGate)가 자리 적합 후보 바로 아래로 내리고 근거 점수와 이유를 남긴다. 전수 조사: 경고 문구 41곳을 훑어 '문구는 위험/부적합인데 점수·순위에 반영되지 않는 유형'을 자리 계열로 특정(자리 부적합·다른 자리 전용), 나머지 경고는 이미 감점 축(anti -6.4·weak·comp·exp2·bres 등)에 들어 있음을 확인. ② 이슈 #4 "보유/검색에서 안 잡힘": 추천 카드에 owned(보유)·search(이름 원형)·searchShort(마지막 어절)·aliases(공백 제거·별칭)·slotFit(그 자리 실전 비중)를 붙이고 화면에 '🚫 미보유'·'🔎 검색어' 칩, live/out.json에 ownedTop(보유 카드 중 최고 순위)·missingTop·gated를 실었다 — 추천 순위 자체는 그대로(전체 풀 추천 유지). ③ live/out.json: recs[] 확장 + state/board에 자동화가 알려 온 uncertain(인식 불확실)을 되돌려 남긴다(이슈 #4 상대 픽 인식 불확실). ④ 🔄 업데이트 배지를 누르면 data/changelog.json 기반 '이번에 바뀐 것' 패널(버전·시각·details·관련 이슈 링크·[지금 새로고침]·닫기)이 열린다 — 모바일 390×420 대응, 새로고침 URL은 기존 파라미터(?sync=1)를 보존하고 ?v=캐시버스터를 붙인다. 인게임 자동 조작·매크로 없음. 데이터 블록 16종 무손상.) -->
 <!-- build: v4.48 2026-12-10 (v4.48: 2026-12-10 00:21 이슈 #9(선픽) — "방랑자 실크가 1위로 올라온다" 진단·복원. ① 원인: 4픽/5픽에서 상대를 이긴 덱 표본이 7판(또는 1판)으로 얇아 case 가 모두 −2 안팎(판별력 없음)이 된 자리를, ⑤화력 하드 버킷(bal +11)과 ④얇은 1:1(mu: 루나 상대 24판 75% → +5.6)과 ③5명 완성 예상(blendFinalEst: +3.25 / 한낮의 유영 플랑 +1.35)과 밴 뒤 4:4 예상(blendPostBan: +2.6)이 채워 비주류(픽률 1.0~1.3%)가 1위가 됐다 — 픽률 11.4% 이세리아·6.2% 살로메·5.7% 후미르·4.0% 메이린은 5~8위. ② 복원: (a) '이 상대를 이긴 덱'에 근거가 없고(case≤0.3 또는 그 표본 1~3판) 최근 픽률 2% 미만인 카드는 nodeck −3.2(표본 두께 비례) — 이긴 덱·주력 카드가 1순위 (b) 주력도(pop) 축 — 실전 픽률 8% 이상 +3.2, 1.2% 미만 −3.0 (c) mu 표본 수축 45→120판·상한 5.5→4.2·합계 ±6.5 (d) blendFinalEst 배수 1.4→0.8·상한 ±3.5→±1.6 (e) blendPostBan 배수 0.85→0.6·상한 ±5→±2.6. ③ 검증: 선픽·후픽 1~5픽을 앱 1순위로 따라가는 시뮬(2판) + 보드 5개×1~5픽 25구도 — 상위 5장에 픽률 1% 미만 카드 0건(직전 4/9), 선픽 4픽=메이린·5픽=살로메, 후픽 5픽=이세리아. ④ 인프라 유지: 판단 로그·window.E7·live/state.json·live/out.json·owned/search/aliases·업데이트 패널 그대로. 탭 제목 판수를 실제 데이터로 동적 표기. 인게임 자동 조작·매크로 없음. 데이터 블록 16종 무손상.) -->
+<!-- build: v4.55 2026-12-10 (v4.55: 2026-12-10 17:57·18:04 이슈 #21·#22(선픽 4픽) — 베로니카(공식 픽률 0.4%·최근 1.0%·이 상대를 이긴 덱 0회)가 '딜러 확보' bal +9.8을 전액 받아 어둠의 목자 디에네(이긴 덱 33회·승률 54.5%·픽률 13.4%)를 제치고 1위가 되던 경로를 막았다. ① 역할·화력 가점 근거 게이트(roleEvidence): 픽률 1.5% 미만 비주류는 이 상대를 이긴 덱 0회(표본 8판 이상)면 0.1, 1~2회면 0.5, 8판 미만 얇으면 승률 50% 미만 0.25·그 외 0.6 — fire/bal·dps·role(밴가드 포함)·ace·axis 가점에 전수 적용. 이긴 덱 근거가 뚜렷하거나 픽률 높은 주력 딜러는 전액 유지. ② muGate 47~50% 구간 0.5 → 0.25(카운터 가점 1/4). 실측: #21 4픽 베로니카 13.71(4위)→9.71(5위), #22 4픽 8.56(10위)→4.58(16위), 어목디 bal 9.8 그대로. 무작위 24국면 1순위 24/24 동일·상위 5장 22/24, 안 키움 무손상, 데이터 블록 17종 동일.) -->
