@@ -3,12 +3,12 @@
  "app": "epic7-rta 밴픽 도우미",
  "site": "https://hologramer-vlsi.github.io/epic7-rta/",
  "repo": "hologramer-VLSI/epic7-rta",
- "writtenAt": "2026-12-10T18:35:00+09:00",
+ "writtenAt": "2026-12-10T23:14:06+09:00",
  "version": "4.55",
- "seq": 20,
- "kind": "logic",
- "built": "2026-12-10T18:35:00+09:00",
- "notes": "역할·화력 가점 근거 게이트 + muGate 47~50% 0.25 — 픽률 1.5% 미만·이긴 덱 근거 없는 비주류가 fire/bal·dps·role·ace·axis 가점으로 주력 승리 조합을 제치지 못하게(이슈 #21·#22)",
+ "seq": 23,
+ "kind": "data",
+ "built": "2026-12-10T23:14:03+09:00",
+ "notes": "야간 실전 데이터 갱신",
  "schemas": {
   "deckDetail": 1,
   "heroes": 1,
@@ -46,7 +46,7 @@
   "deckDetailIndex": {
    "path": "index.html#deck-detail-index",
    "schema": 1,
-   "records": 42494,
+   "records": 42812,
    "months": 3
   },
   "equip": {
@@ -88,10 +88,10 @@
     {
      "file": "data/decks-2026-12.json",
      "month": "2026-12",
-     "records": 10180,
+     "records": 10498,
      "from": "2026-12-01 00:00",
-     "to": "2026-12-07 23:59",
-     "bytes": 378869,
+     "to": "2026-12-09 23:57",
+     "bytes": 390651,
      "schema": 1
     }
    ],
@@ -100,7 +100,7 @@
  },
  "deckDetailSchema": {
   "schema": 1,
-  "recordCount": 42494,
+  "recordCount": 42812,
   "encoding": "rows 는 37글자/판 고정 길이 문자열. 값은 36진수(0-9a-z). 순서: [0:3]=baseDay로부터 일수, [3]=선픽 팀(0=A,1=B,2=모름), [4]=A 승(1/0), [5:2]=A 프리밴1, [7:2]=A 프리밴2, [9:2]=A 최종밴, [11:10]=A 픽1~5(픽순서), [21:2]=B 프리밴1, [23:2]=B 프리밴2, [25:2]=B 최종밴, [27:10]=B 픽1~5",
   "codeIndex": "codes 배열의 1번부터. 0 은 '빈 칸'. hero 코드는 data/heroes.json 의 code",
   "baseDay": "2026-01-01",
@@ -126,10 +126,10 @@
    {
     "file": "data/decks-2026-12.json",
     "month": "2026-12",
-    "records": 10180,
+    "records": 10498,
     "from": "2026-12-01 00:00",
-    "to": "2026-12-07 23:59",
-    "bytes": 378869,
+    "to": "2026-12-09 23:57",
+    "bytes": 390651,
     "schema": 1
    }
   ]
