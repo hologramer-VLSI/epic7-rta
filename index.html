@@ -692,6 +692,8 @@ button{font-family:inherit}
 .pb.bad{color:#ffb3c0;border-color:#7c2a3a;background:rgba(255,77,104,.13)}
 /* v4.54 : 🛠 안 키움(보유·미육성) — 미보유(붉은 ✕)와 다른 색감으로 구분 */
 .pb.unb{color:#ffd97a;border-color:#6d571d;background:rgba(255,196,64,.12)}
+/* v4.54 : 실전 1:1 게이트 칩 — 이 카드의 스킬 카운터 가점이 실전 승률로 축소·제외된 상대 */
+.pb.mug{color:#c9d6ff;border-color:#3a4a7a;background:rgba(90,120,255,.10)}
 .btn.unb{border-color:#3d3418;background:#151207;color:#e8cf8f;flex:0 0 auto}
 .btn.unb.on{border-color:#8b6a12;background:#2a2108;color:#ffe08a}
 .pb.mid{color:#a9c2ff;border-color:#2b4470;background:rgba(47,107,255,.10)}
@@ -5565,7 +5567,7 @@ function markNoOwn(codes){
 /* ══ v4.54 : 보유했지만 '안 키운' 영웅 (미육성) ══════════════════════════════
    사용자 요청(2026-12-10) : "캐릭만 갖고 있고 안 키운 영웅"을 보유 목록과 구분하고 싶다.
    · NOOWN(미보유)과 완전히 별도 — localStorage 'e7rta.unbuilt'에 코드:1로 저장
-   · 추천은 그대로 계산하되, '안 키움' 카드는 목록 맨 뒤로 보내 상단 추천에서 빠진다
+   · 추천 후보(candidates)에서 빼 상단 추천에 나오지 않는다
    · 내 영웅함에서는 '미보유(✕)'와 구분해 🛠 로 표시하고, 미보유↔보유를 건드리지 않는다
    · NOOWN·E7 내보내기와 호환 — 기존 키(e7rta.noown)와 구조를 바꾸지 않는다 */
 var UNBUILT = (function(){ try{ return JSON.parse(localStorage.getItem('e7rta.unbuilt') || '{}') || {}; }catch(e){ return {}; } })();
@@ -7097,6 +7099,18 @@ function scorePick(code, opts){
     const br = banResilience(code);
     if(br){ add('bres', br.v); why.push({w:5.8, warn:1, bres:1, t:br.t}); }
   }
+  /* v4.54 : 이 카드에 적용된 '실전 1:1 게이트' 요약 — 카드 칩으로 보여 준다(어느 상대에게 이기고/지는지).
+     ★ P(parts)에 넣으면 축 합산 루프가 숫자로 더해 NaN 이 되므로, 계산이 끝난 뒤에 넣는다. */
+  let mugInfo = null;
+  if(foe.length){
+    let worstMug = null;
+    foe.forEach(function(e){
+      const g = muGate(code, e);
+      if(!g.q || g.k >= 1) return;
+      if(!worstMug || g.k < worstMug.k || (g.k === worstMug.k && g.q.n > worstMug.q.n)) worstMug = {e:e, k:g.k, q:g.q};
+    });
+    if(worstMug) mugInfo = {c:worstMug.e, k:worstMug.k, wr:worstMug.q.wr, n:worstMug.q.n};
+  }
   /* v4.54 : 스킬 가점을 실전 1:1 게이트로 깎았을 때 이유를 카드에 남긴다(가점이 0이 되어도 경고로 보임) */
   if(gateNotes.length){
     gateNotes.slice(0,2).forEach(function(t){ why.push({w:4.6, warn:1, mugate:1, t:t}); });
@@ -7120,6 +7134,7 @@ function scorePick(code, opts){
     let light = 0, hard = 0, lightT = 0, hardT = 0;
     Object.keys(P).forEach(function(k){
       const v = P[k]; if(!v || k==='case') return;
+      if(typeof v !== 'number') return;      /* v4.54 : mug 등 표시용 객체가 축 합산에 섮이지 않게 */
       const theo = !!THEO_K[k];
       if(k==='fire' || k==='bal' || k==='axis' || k==='anti' || k==='weak' || k==='hars' || k==='wall' || k==='banrisk' || k==='imm' || k==='revb' || k==='comp' || k==='exp2' || k==='elv' || k==='dot' || k==='dps' || k==='hgt' || k==='fz' || k==='brf' || k==='bres' || k==='slotfit' || k==='nodeck'){
         const hv = (v < 0) ? v : v*0.55;             // 밸런스·안티 시너지·불사 해제·조합 상성(v4.32) 감점은 그대로
@@ -7210,6 +7225,7 @@ function scorePick(code, opts){
   }
   /* v4.13 : 학습 근거 줄 — '왜 이 픽인지' 스킬·패시브·전적을 카드에 그대로 보여준다 */
   const basis = (opts.noBasis ? '' : pickBasis(code, mine, foe));
+  if(mugInfo) P.mug = mugInfo;
   return {code:code, sc:sc, wp:wpV, skx:skxV, thin:caseThin, why:sortWhy(why), needFire:needFire, ace:isAce, rm:rmHit, basis:basis,
           ord: po ? {on:po.on, pct:po.pct, wr:po.wr, rank:po.rank, share:po.share, bestSlot:po.bestSlot, mode:po.mode} : null,
           caseN:(cs && cs.cnt[code]) ? cs.n : 0,
@@ -8713,7 +8729,7 @@ function recCard(r, idx, rec){
       ? '<div class="acts"><button class="btn pri" data-apply="'+h.code+'">'+who+'</button></div>'
       : '<div class="acts"><button class="btn pri" data-apply="'+h.code+'">적용</button>'
       + '<button class="btn no" data-miss="'+h.code+'" title="이 영웅은 내가 없음 — 추천에서 제외"><span class="lg">✕ 없는 영웅</span><span class="xs">✕</span></button>'
-      + '<button class="btn unb'+(r.unbuilt?' on':'')+'" data-unb="'+h.code+'" title="'+(r.unbuilt?'키울 영웅으로 되돌립니다 — 다시 추천 순위에 들어갑니다':'보유했지만 안 키운 영웅 — 추천 상단에서 뻐집니다(미보유와 다름)')+'"><span class="lg">🛠 '+(r.unbuilt?'키움':'안 키움')+'</span><span class="xs">🛠</span></button></div>');
+      + '<button class="btn unb'+(r.unbuilt?' on':'')+'" data-unb="'+h.code+'" title="'+(r.unbuilt?'키울 영웅으로 되돌립니다 — 다시 추천 순위에 들어갑니다':'보유했지만 안 키운 영웅 — 추천 상단에서 빠집니다(미보유와 다름)')+'"><span class="lg">🛠 '+(r.unbuilt?'키움':'안 키움')+'</span><span class="xs">🛠</span></button></div>');
   return '<div class="'+cls+'" data-rec="'+h.code+'" data-reccard="'+h.code+'">'
     + '<div class="r1">'
     +   '<div class="rank">'+(idx+1)+'</div>'
@@ -8742,8 +8758,13 @@ function recCard(r, idx, rec){
           const pb=playerBadge(h.code); if(pb) tg.push(pb);
           /* v4.46 : 자동화·사용자가 바로 집을 수 있게 — 보유 여부와 게임 영웅함 검색어 */
           if(r.owned === false) tg.push('<span class="pb bad" title="내 보유 목록에 없습니다 — 게임 영웅함에서 검색해도 나오지 않을 수 있습니다. 대신 보유 1순위를 보세요">🚫 미보유</span>');
-          /* v4.54 : 보유했지만 안 키운 영웅 — 미보유와 구분해 표시(추천 상단에서는 뻐짐) */
-          if(r.unbuilt) tg.push('<span class="pb unb" title="보유했지만 안 키운 영웅 — 추천 상단에서 뻐집니다. 카드의 🛠 로 해제">🛠 안 키움</span>');
+          /* v4.54 : 보유했지만 안 키운 영웅 — 미보유와 구분해 표시(추천 상단에서는 빠짐) */
+          if(r.unbuilt) tg.push('<span class="pb unb" title="보유했지만 안 키운 영웅 — 추천 상단에서 빠집니다. 카드의 🛠 로 해제">🛠 안 키움</span>');
+          /* v4.54 : 스킬 카운터 가점이 실전 1:1 승률로 줄어든 상대 — 어느 상대인지·몇 판인지 툴팁에 */
+          if(r.parts && r.parts.mug){
+            const _m = r.parts.mug, _nm = H[_m.c] ? H[_m.c].name : _m.c;
+            tg.push('<span class="pb mug" title="상대 '+esc(_nm)+' — 실전 1:1 '+pc(_m.wr)+'% ('+_m.n+'판). 스킬 태그 카운터 가점을 '+(_m.k<=0?'없앴습니다':'절반으로 줄였습니다')+'">⚖ 1:1 '+pc(_m.wr)+'% '+(_m.k<=0?'가점 제외':'가점 절반')+'</span>');
+          }
           if(r.searchShort && (idx < 3 || r.owned === false)){
             tg.push('<span class="pb srch" title="게임 영웅함 검색어: '+esc((r.aliases||[]).join(' / '))+(r.searchAmbiguous?(' — \''+esc(r.searchShort)+'\'는 '+esc((r.searchHits||[]).slice(0,2).join('·'))+'와 겹칩니다. 원래 이름으로 검색'):'')+'">🔎 '+esc(r.searchShort)+(r.searchAmbiguous?' ⚠':'')+'</span>');
           }
@@ -12178,7 +12199,7 @@ function renderOwn(){
       + '<button class="'+(m?'miss':'own-yes')+(u?' unb':'')+'" data-own="'+h.code+'" title="'+esc(h.name)+' · '+(m?'없음':'있음')+(u?' · 🛠 안 키움':'')+'">'
       + '<img src="'+IMG(h.code)+'" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
       + '<span>'+esc(h.name)+'</span><span class="chk">'+(m?'✕':'✓')+'</span></button>'
-      + '<button class="ubt'+(u?' on':'')+'" data-unb="'+h.code+'" title="'+(u?'🛠 안 키움 해제 — 추천 순위로 돌아감':'🛠 보유했지만 안 키움 — 미보유와 별개로 추천 상단에서 뻐짐')+'">🛠</button>'
+      + '<button class="ubt'+(u?' on':'')+'" data-unb="'+h.code+'" title="'+(u?'🛠 안 키움 해제 — 추천 순위로 돌아감':'🛠 보유했지만 안 키움 — 미보유와 별개로 추천 상단에서 빠짐')+'">🛠</button>'
       + '</div>';
   }).join('') || '<div class="sub" style="padding:10px">조건에 맞는 영웅이 없습니다.</div>';
 }
@@ -13415,7 +13436,7 @@ function e7OutPayload(){
                 basis: e7Plain(x.basis || e7WhyLine(x))};
         /* v4.46 : 자동화가 스스로 판단할 정보 — 보유·검색어·자리 적합 */
         if(x.owned !== undefined && x.owned !== null) o.owned = !!x.owned;
-        /* v4.54 : 보유했지만 안 키운 영웅 — 추천 상단에서 뻐진 카드임을 알린다 */
+        /* v4.54 : 보유했지만 안 키운 영웅 — 추천 상단에서 빠진 카드임을 알린다 */
         if(x.unbuilt) o.unbuilt = true;
         if(x.search) o.search = x.search;
         if(x.searchShort) o.searchShort = x.searchShort;

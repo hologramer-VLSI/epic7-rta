@@ -3,11 +3,11 @@
  "app": "epic7-rta 밴픽 도우미",
  "site": "https://hologramer-vlsi.github.io/epic7-rta/",
  "repo": "hologramer-VLSI/epic7-rta",
- "writtenAt": "2026-12-10T17:36:00+09:00",
+ "writtenAt": "2026-12-10T17:49:21+09:00",
  "version": "4.54",
  "seq": 19,
  "kind": "logic",
- "built": "2026-12-10T17:36:00+09:00",
+ "built": "2026-12-10T17:49:21+09:00",
  "notes": "실전 1:1 승률 게이트 + '안 키움' — 스킬 태그 카운터 가점을 muWR 1:1 승률로 전수 검사(47%미만 0·47~50% 절반), 비주류 4·5픽 억제, 보유·미육성(UNBUILT) 구분·추천 상단 제외",
  "schemas": {
   "deckDetail": 1,
