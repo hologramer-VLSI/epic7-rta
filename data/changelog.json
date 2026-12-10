@@ -1,8 +1,23 @@
 {
- "updatedAt": "2026-12-10T16:57:08+09:00",
+ "updatedAt": "2026-12-10T17:02:55+09:00",
  "what": "epic7-rta 버전별 변경 내역 — 🔄 업데이트 배지가 이 파일을 읽어 '이번에 바뀐 것'을 보여 주고, 클로드 코드도 같은 파일을 읽어 무엇이 바뀌었는지 파악한다.",
  "how": "build.json의 seq가 올라갔으면 이 파일의 entries[0]을 읽는다. 배포할 때 이 배열 맨 앞에 새 항목을 넣고 updatedAt을 고친다.",
  "entries": [
+  {
+   "v": "4.53",
+   "seq": 18,
+   "built": "2026-12-10T17:02:55+09:00",
+   "kind": "ui",
+   "summary": "추천 카드 위에 공간을 차지하던 🎯 이기는 조합 블록을 화면에서 없앴습니다. 조합 계산은 그대로라서 상대 픽·내 픽·프리밴을 고려한 조합 점수는 추천 순위와 클로드 코드용 live/out.json 에 계속 들어갑니다.",
+   "details": [
+    "사용자 지시(2026-12-10): \"이기는 조합을 상대 픽도 고려해서 픽 추천을 해주면 되고 굳이 공간 차지 않게 이기는 조합을 표시 안해도 돼 없애줘\"",
+    "화면: #wdeck 블록(HTML div·.wdeck CSS·모바일 압축 규칙)과 renderDeckBlock·deckRowHTML 를 제거. 추천 패널은 이제 제목 → 실전 근거 스트립 → 카드 목록 순서로 바로 이어집니다.",
+    "계산 유지: deckDraft·deckBuild·deckBuild5·deckScoreOf·out.deck 는 손대지 않았습니다. 카드별 조합 가산(최대 +5.2)과 '조합 근거 없음 −1.2' 판정, live/out.json 의 deck 블록이 그대로 동작합니다.",
+    "진단 유지: 패배 보고가 쓰는 픽 시점 조합 근거(DECK_HIST)는 renderRecs 에서 deckNoteFor 로 계속 기록합니다 — 화면 블록이 없어도 '앱이 조합의 카드라고 했는가' 판정이 남습니다.",
+    "window.E7: renderDeckBlock 내보내기만 제거하고 deckDraft·deckBuild5·deckScoreOf·deckLadderTxt·deckNoteFor·DECKHIST 는 그대로 노출.",
+    "데이터 블록 17종은 1바이트도 바뀌지 않았습니다(블록별 md5 동일 확인)."
+   ]
+  },
   {
    "v": "4.52",
    "seq": 17,
