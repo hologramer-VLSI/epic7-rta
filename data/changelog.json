@@ -1,8 +1,22 @@
 {
- "updatedAt": "2026-12-10T04:30:47+09:00",
+ "updatedAt": "2026-12-10T16:54:13+09:00",
  "what": "epic7-rta 버전별 변경 내역 — 🔄 업데이트 배지가 이 파일을 읽어 '이번에 바뀐 것'을 보여 주고, 클로드 코드도 같은 파일을 읽어 무엇이 바뀌었는지 파악한다.",
  "how": "build.json의 seq가 올라갔으면 이 파일의 entries[0]을 읽는다. 배포할 때 이 배열 맨 앞에 새 항목을 넣고 updatedAt을 고친다.",
  "entries": [
+  {
+   "v": "4.52",
+   "seq": 17,
+   "built": "2026-12-10T16:54:13+09:00",
+   "kind": "logic",
+   "summary": "클로드 코드가 넣은 live/state.json 입력을 앱이 못 받던 원인(CORS 프리플라이트 차단)을 고쳤습니다 — 요청 헤더에서 Cache-Control 을 빼서 3초 폴링이 실제로 통과하고, 읽기 실패는 헤더 🤖 자동 입력 칩에 'ON ⚠'와 이유로 바로 보입니다.",
+   "details": [
+    "원인: e7Poll() 이 api.github.com 으로 보내는 헤더에 'Cache-Control: no-cache' 가 있었는데, GitHub CORS 허용 목록(Access-Control-Allow-Headers)에 Cache-Control 이 없어 브라우저 프리플라이트(OPTIONS)에서 매 요청이 막혔다(Failed to fetch). curl 프리플라이트로 재현·확인.",
+    "수정: 헤더에서 Cache-Control 제거. 브라우저 캐시 우회는 fetch(..., {cache:'no-store'}) 만으로 유지된다. Authorization·X-GitHub-Api-Version·If-None-Match·Accept 는 모두 GitHub 허용 목록에 있어 그대로 쓴다.",
+    "전수 확인: api.github.com 을 부르는 다른 경로(기록 저장 ghApi, live/out.json 되쓰기)의 헤더에는 허용 목록 밖 헤더가 없었다.",
+    "보강: e7SyncUI() 의 자동 입력 칩 툴팁에 '읽기 오류: <이유>' 를 붙이고, 읽기 오류가 있으면 칩 표기를 'ON ⚠' 로 바꿔 폰에서도 바로 보이게 했다.",
+    "기록 저장 JSON 의 version 표기를 v4.52 로 맞췄다. 데이터 블록 16종은 그대로."
+   ]
+  },
   {
    "v": "4.51",
    "seq": 15,
