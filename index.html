@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.59 · 394명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
+<title>에픽세븐 실레나 밴픽 v4.60 · 394명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -322,14 +322,14 @@ button{font-family:inherit}
 .chips button[data-el="dark"].on{background:linear-gradient(135deg,#8a5cff,#b98cff)}
 .chips button[data-el="aether"].on{background:linear-gradient(135deg,#7fb0ff,#e6f2ff);color:#152340}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));grid-auto-rows:min-content;align-content:start;gap:5px;flex:1;min-height:0;overflow-y:auto;padding:2px}
-/* ══ v4.58 : 가운데 픽 창 타일 — 초상화(.thumb)와 이름(.cap)을 분리 ══
-   초상화 이미지 위에는 글자·그라데이션·속성/직업 아이콘을 올리지 않는다(이미지 선명도).
+/* ══ v4.60 : 가운데 픽 창 타일 — 초상화만 표시(글자 캡션 없음) ══
+   초상화 이미지 위에도, 이미지 아래에도 글자를 두지 않는다. 타일 안에는 순수 초상화(.thumb)만.
+   이름·속성·직업은 title 툴팁과 aria-label, DOM 속성으로만 확인한다(이미지 선명도 + 글자 겹침 없음).
    DOM 식별: #heroGrid button.tile[data-hero][data-name][data-el][data-job][data-blocked][data-gone] */
-.tile{position:relative;border:1px solid #22345a;border-radius:9px;background:#0b1526;padding:0;cursor:pointer;overflow:hidden;width:100%;display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.tile{position:relative;border:1px solid #22345a;border-radius:9px;background:#0b1526;padding:0;cursor:pointer;overflow:hidden;width:100%;display:flex;flex-direction:column;align-items:stretch;min-width:0;aspect-ratio:1 / 1}
 .tile .thumb{position:relative;display:block;width:100%;aspect-ratio:1 / 1;overflow:hidden;background:#0b1526}
 .tile .thumb .ini{position:absolute;inset:0;z-index:0;display:grid;place-items:center;font-size:13px;font-weight:800;color:#b9ccec}
 .tile .thumb img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.tile .cap{position:static;display:block;font-size:8px;line-height:1.4;padding:1px 2px;background:#0b1526;color:#cfdcf1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .tile:hover{border-color:#3f6ab0}
 .tile.picked{opacity:.35}
 .tile.gone{opacity:.5}
@@ -945,7 +945,6 @@ button{font-family:inherit}
   .chips button .ico{width:16px;height:16px}
   .grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px;padding:0 0 4px}
   .tile{border-radius:10px}
-  .tile .cap{font-size:9px;padding:2px 2px 3px}
   .pickFoot{padding:4px 2px 0;font-size:10.5px}
 
   /* ── 점검 탭 ─────────────────────────────────────────── */
@@ -1186,7 +1185,6 @@ button{font-family:inherit}
   .chips button{height:26px;font-size:10px;padding:0 6px;border-radius:7px}
   .chips button .ico{width:14px;height:14px}
   .grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px}
-  .tile .cap{font-size:8px}
   .pickFoot{display:none}
   /* 점검 탭 */
   .col.check .panel{min-height:calc(100dvh - var(--topH) - var(--barH) - var(--mobNav) - 12px)}
@@ -1403,7 +1401,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.59</span></b><span id="subTitle">5장 조합·판별 프리밴 42,494판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.60</span></b><span id="subTitle">5장 조합·판별 프리밴 42,494판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -11381,9 +11379,9 @@ function renderGrid(){
     const gone=!oppTurn && isMissing(h.code);
     const blk=!!blocked[h.code];
     let cls='tile'; if(gone) cls+=' gone'; if(blk) cls+=' blocked';
-    /* v4.58 : DOM 만 봐도 영웅을 식별할 수 있게 data-hero/data-name/data-el/data-job/
-       data-blocked/data-gone + aria-label 을 붙인다. 초상화(.thumb) 위에는 글자·아이콘을
-       올리지 않고 이름은 이미지 아래 .cap 줄에만 둔다(이미지 선명도). */
+    /* v4.60 : DOM 만 봐도 영웅을 식별할 수 있게 data-hero/data-name/data-el/data-job/
+       data-blocked/data-gone + aria-label 을 붙인다. 타일에는 초상화(.thumb)만 두고 글자
+       캡션(.cap)은 넣지 않는다 — 이름·속성은 title 툴팁과 DOM 속성으로만 확인한다. */
     const stateTxt=(gone?' · 내가 없는 영웅':'')+(blk?' · 지금은 선택 불가':'');
     return '<button class="'+cls+'"'
       + ' data-hero="'+esc(h.code)+'" data-name="'+esc(h.name)+'"'
@@ -11393,7 +11391,7 @@ function renderGrid(){
       + ' title="'+esc(h.name)+' · '+elName(h.el)+' '+jobName(h.job)+' · '+statLine(h)+(h.noteFull?' · '+esc(String(h.noteFull).slice(0,140)):'')+(gone?' (내가 없는 영웅)':'')+(blk?' (지금은 선택 불가)':'')+'">'
       + '<span class="thumb"><span class="ini">'+esc(h.name.slice(0,1))+'</span>'
       + '<img src="'+IMG(h.code)+'" alt="'+esc(h.name)+'" loading="lazy" onerror="this.style.display=\'none\'"></span>'
-      + '<span class="cap">'+esc(h.name)+'</span></button>';
+      + '</button>';
   }).join('');
   $('gridCount').textContent = arr.length+' / '+LIST.length+'명';
   $('gridNote').textContent = oppTurn ? '누르면 상대 기록 · 흐린 칸은 선택 불가' : '흐린 칸은 이미 뽑혀 선택 불가';
@@ -14270,7 +14268,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.59';
+var APP_VERSION = '4.60';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;

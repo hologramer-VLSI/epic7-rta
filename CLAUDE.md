@@ -1,4 +1,4 @@
-# CLAUDE.md — epic7-rta 연동 명세 (v4.58)
+# CLAUDE.md — epic7-rta 연동 명세 (v4.60)
 
 이 저장소는 **에픽세븐 실레나 밴픽 도우미**입니다. 이 문서는 앱과 다른 자동화(클로드 코드 등)가
 **같은 파일을 서로 덮지 않고** 붙기 위한 연결 명세서입니다. 앱을 고치기 전에 1·2절을 먼저 읽으세요.
@@ -13,6 +13,9 @@
   `equipGap`(표준 빌드 대비 차이)과 `cause`(원인 추정: 조합/세팅)를 계산해 함께 싣습니다.
 - **v4.58**: 가운데 픽 창(`#heroGrid`) 초상화 위에 겹쳐 있던 이름·그라데이션·속성/직업 아이콘을
   없애고 이름을 이미지 아래 줄로 옮겼습니다. 타일 DOM 은 2.1절 속성으로 영웅을 바로 식별합니다.
+- **v4.60**: 그 이미지 아래 이름 줄(`.cap`)마저 **완전히 삭제**했습니다. 타일 안에는 이제 **초상화만**
+  있고 글자는 어디에도 없습니다(줄임표로 잘린 이름도 없음). 타일은 정사각형. 영웅 식별은 2.1절의
+  DOM 속성·`aria-label`·`img alt`·호버 `title` 로만 합니다 — **화면 글자를 읽는 방식은 동작하지 않습니다.**
 
 ## 1. 역할 (2026-12-10 사용자 지시)
 
@@ -43,7 +46,7 @@ curl -s https://hologramer-vlsi.github.io/epic7-rta/data/system-manifest.json | 
 - 페이지를 조종할 수 있으면 캐시 없이 새로고침: `location.href = location.pathname + '?v=' + Date.now()`
   (`?sync=1` 등 기존 파라미터는 보존). `window.__RTA_BUILD = {current, remote}` 로 반영 확인.
 
-### 2.1 픽 창 DOM 식별 (v4.58) — 초상화를 읽지 말고 DOM 을 읽으세요
+### 2.1 픽 창 DOM 식별 (v4.60) — 초상화를 읽지 말고 DOM 을 읽으세요
 
 영웅 목록은 `#heroGrid > button.tile` 394개입니다. 각 타일이 자기 영웅을 속성으로 들고 있어
 **이미지 인식 없이** 코드·이름·속성·직업·상태를 바로 알 수 있습니다.
@@ -64,8 +67,10 @@ curl -s https://hologramer-vlsi.github.io/epic7-rta/data/system-manifest.json | 
 | `data-gone` | `1` / `0` | 내가 없는(미보유) 영웅 — 상대 차례에는 항상 `0` |
 | `aria-label` | `노토스 · 빛 기사` | 이름·속성·직업 + 상태 문구. `<img alt>` 도 영웅 이름 |
 
-- 초상화는 `.tile > .thumb > img` 이고 **이미지 위에는 글자·아이콘·그라데이션이 없습니다**(이름은
-  `.thumb` 아래 `.cap` 줄). 이미지 주소가 필요하면 `img.src`(`…/hero/<code>_s.png`)나 `alt` 를 쓰세요.
+- 초상화는 `.tile > .thumb > img` 이고, **타일 안에는 글자가 전혀 없습니다**(v4.60: 이름 줄 `.cap` 삭제).
+  이름은 `data-name`·`aria-label`·`img alt`·호버 `title` 툴팁으로만 확인하세요. 이미지 주소가 필요하면
+  `img.src`(`…/hero/<code>_s.png`)나 `alt` 를 쓰세요. 초상화가 로드되지 않은 칸은 `.thumb > .ini` 에
+  이름 첫 글자만 폴백으로 남습니다(이미지가 뜨면 보이지 않음 — 이 글자로 영웅을 판별하지 마세요).
 - `.tile.picked`/`.gone`/`.blocked` 는 **흐림(opacity)만** 담당합니다. 상태는 `data-blocked`·`data-gone`
   으로 판단하세요 — 실제로 픽이 되는지는 `applyCode()` 가 판단합니다.
 - 이 속성을 지우거나 이름을 바꾸면 자동 인식이 깨집니다. UI를 고칠 때 유지하세요.
