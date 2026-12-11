@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "index.html"
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "data" / "heroes.json"
 
-EL = {"fire": "화염", "ice": "냉기", "wind": "자연", "light": "빛", "dark": "어둠"}
+EL = {"fire": "화염", "ice": "냉기", "wind": "자연", "light": "빛", "dark": "어둠", "aether": "에테르"}
 JOB = {"warrior": "전사", "knight": "기사", "assassin": "도적",
        "ranger": "사수", "mage": "마법사", "manauser": "정령사"}
 

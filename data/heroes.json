@@ -1,15 +1,16 @@
 {
- "v": "4.49",
- "appVersion": "4.49",
- "generatedAt": "2026-12-10T01:21:56+09:00",
+ "v": "4.59",
+ "appVersion": "4.59",
+ "generatedAt": "2026-12-11T15:22:13+09:00",
  "source": "index.html#meta-data",
- "count": 392,
+ "count": 394,
  "element": {
   "fire": "화염",
   "ice": "냉기",
   "wind": "자연",
   "light": "빛",
-  "dark": "어둠"
+  "dark": "어둠",
+  "aether": "에테르"
  },
  "job": {
   "warrior": "전사",
@@ -8269,6 +8270,26 @@
    "owned": true
   },
   {
+   "code": "c3035",
+   "name": "로리나",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 3,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "로리나",
+   "searchShort": "로리나",
+   "aliases": [
+    "로리나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
    "code": "c7016",
    "name": "바니걸 마피아 유피네",
    "element": "ice",
@@ -8292,21 +8313,42 @@
    "owned": true
   },
   {
-   "code": "c3035",
-   "name": "로리나",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 3,
-   "role": "브루저",
+   "code": "c1189",
+   "name": "니르",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "manauser",
+   "jobKo": "정령사",
+   "rarity": 5,
+   "role": "정령사·서포터",
    "tags": [
-    "bruiser"
+    "support",
+    "heal"
    ],
-   "search": "로리나",
-   "searchShort": "로리나",
+   "search": "니르",
+   "searchShort": "니르",
    "aliases": [
-    "로리나"
+    "니르"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2188",
+   "name": "프시케",
+   "element": "aether",
+   "elementKo": "에테르",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 5,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "프시케",
+   "searchShort": "프시케",
+   "aliases": [
+    "프시케"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -8703,7 +8745,9 @@
   "헤이즐": "c3041",
   "방랑 용사 레오": "c2029",
   "바니걸 메이드 세실리아": "c5002",
+  "로리나": "c3035",
   "바니걸 마피아 유피네": "c7016",
-  "로리나": "c3035"
+  "니르": "c1189",
+  "프시케": "c2188"
  }
 }

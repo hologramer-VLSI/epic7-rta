@@ -3,12 +3,12 @@
  "app": "epic7-rta 밴픽 도우미",
  "site": "https://hologramer-vlsi.github.io/epic7-rta/",
  "repo": "hologramer-VLSI/epic7-rta",
- "writtenAt": "2026-12-11T15:18:00+09:00",
+ "writtenAt": "2026-12-11T15:25:00+09:00",
  "version": "4.59",
- "seq": 29,
- "kind": "logic",
- "built": "2026-12-11T15:18:00+09:00",
- "notes": "버전 표기 정정 — 4.59 본 배포에서 APP_VERSION·헤더 vtag·title 이 4.58로 남아 있던 것을 4.59로 올림. 추천 로직·데이터 무변경.",
+ "seq": 30,
+ "kind": "data",
+ "built": "2026-12-11T15:25:00+09:00",
+ "notes": "data/heroes.json 394명 재생성(프시케·니르 포함, aether 한글명 추가). 앱 코드·로직 무변경.",
  "schemas": {
   "deckDetail": 1,
   "heroes": 1,
@@ -40,7 +40,7 @@
   "heroes": {
    "path": "data/heroes.json",
    "schema": 1,
-   "records": 392,
+   "records": 394,
    "note": "영웅 code↔name·속성·역할·검색어·기본 보유. byName(이름→코드) 포함"
   },
   "deckDetailIndex": {

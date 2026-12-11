@@ -12143,8 +12143,8 @@ function renderAll(){
   /* v4.48 : 탭 제목의 판수를 실제 데이터로 맞춘다 — 예전엔 30,950판에 묶여 있었다. */
   try{ document.title = '에픽세븐 실레나 밴픽 v'+APP_VERSION+' · '
     + (MS? (MS.matches.toLocaleString()+'+'+(RMDB?RMDB.n.toLocaleString():'0')+'판(합 '+((MS.matches)+(RMDB?RMDB.n:0)).toLocaleString()+'판)')
-              : '392명')
-    + ' · 392명 · 매일 갱신 실전 픽률·승률 · 패배 보완 요청 루프·업데이트 배지'; }catch(e){}
+              : (META.heroes||[]).length+'명')
+    + ' · '+(META.heroes||[]).length+'명 · 매일 갱신 실전 픽률·승률 · 패배 보완 요청 루프·업데이트 배지'; }catch(e){}
   const hasPre = !!(MS && MS.seasons && MS.seasons['pvp_rta_ss21f']);
   $('seasonChip').textContent = META.season.name + (hasPre? ' + 프리시즌' : ' · '+String(META.season.code||'').replace('pvp_rta_',''));
   const dc=$('dataChip');
