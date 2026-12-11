@@ -1,1 +1,1 @@
-{"v":"4.58","seq":26,"built":"2026-12-11T11:00:00+09:00","kind":"logic","notes":"가운데 픽 창(#heroGrid) 초상화 위 글자·그라데이션·속성/직업 아이콘 제거(이름은 이미지 아래 줄) · 타일에 data-hero/data-name/data-el/data-job/data-blocked/data-gone + aria-label, img alt 추가"}
+{"v":"4.59","seq":28,"built":"2026-12-11T12:30:00+09:00","kind":"logic","notes":"8.8 에테르 속성(상성·필터·아이콘) + 신규 영웅 프시케(에테르 기사)·니르(자연 정령사) 학습 반영 (394명)"}
