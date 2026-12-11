@@ -1,4 +1,4 @@
-# CLAUDE.md — epic7-rta 연동 명세 (v4.51)
+# CLAUDE.md — epic7-rta 연동 명세 (v4.58)
 
 이 저장소는 **에픽세븐 실레나 밴픽 도우미**입니다. 이 문서는 앱과 다른 자동화(클로드 코드 등)가
 **같은 파일을 서로 덮지 않고** 붙기 위한 연결 명세서입니다. 앱을 고치기 전에 1·2절을 먼저 읽으세요.
@@ -11,6 +11,8 @@
   데이터 모양을 바꾸면 그 번호를 올리고 이 문서를 함께 고칩니다. 현재 모두 **1**.
 - **v4.51**: 패배 보고에 `myEquip`(관찰한 세트·아티팩트·속도)을 **선택 필드**로 넣고, 앱이
   `equipGap`(표준 빌드 대비 차이)과 `cause`(원인 추정: 조합/세팅)를 계산해 함께 싣습니다.
+- **v4.58**: 가운데 픽 창(`#heroGrid`) 초상화 위에 겹쳐 있던 이름·그라데이션·속성/직업 아이콘을
+  없애고 이름을 이미지 아래 줄로 옮겼습니다. 타일 DOM 은 2.1절 속성으로 영웅을 바로 식별합니다.
 
 ## 1. 역할 (2026-12-10 사용자 지시)
 
@@ -40,6 +42,33 @@ curl -s https://hologramer-vlsi.github.io/epic7-rta/data/system-manifest.json | 
   **`kind:"logic"`** = 추천 로직 변경.
 - 페이지를 조종할 수 있으면 캐시 없이 새로고침: `location.href = location.pathname + '?v=' + Date.now()`
   (`?sync=1` 등 기존 파라미터는 보존). `window.__RTA_BUILD = {current, remote}` 로 반영 확인.
+
+### 2.1 픽 창 DOM 식별 (v4.58) — 초상화를 읽지 말고 DOM 을 읽으세요
+
+영웅 목록은 `#heroGrid > button.tile` 392개입니다. 각 타일이 자기 영웅을 속성으로 들고 있어
+**이미지 인식 없이** 코드·이름·속성·직업·상태를 바로 알 수 있습니다.
+
+```js
+// 한 줄로 전 영웅 목록
+[...document.querySelectorAll('#heroGrid button.tile')].map(b => b.dataset)
+// {hero:'c2181', name:'노토스', el:'light', job:'knight', blocked:'0', gone:'0'}
+```
+
+| 속성 | 값 | 뜻 |
+|---|---|---|
+| `data-hero` | `c2181` | 영웅 코드 (`data/heroes.json` 의 `code`, `E7.setPick` 에 그대로 넣는 값) |
+| `data-name` | `노토스` | 화면에 보이는 영웅 이름 |
+| `data-el` | `fire`·`ice`·`wind`·`light`·`dark` | 속성 |
+| `data-job` | `warrior`·`knight`·`thief`·`ranger`·`mage`·`soulweaver` | 직업 |
+| `data-blocked` | `1` / `0` | 지금 차례에 선택 불가(이미 프리밴·픽에 들어감 등) |
+| `data-gone` | `1` / `0` | 내가 없는(미보유) 영웅 — 상대 차례에는 항상 `0` |
+| `aria-label` | `노토스 · 빛 기사` | 이름·속성·직업 + 상태 문구. `<img alt>` 도 영웅 이름 |
+
+- 초상화는 `.tile > .thumb > img` 이고 **이미지 위에는 글자·아이콘·그라데이션이 없습니다**(이름은
+  `.thumb` 아래 `.cap` 줄). 이미지 주소가 필요하면 `img.src`(`…/hero/<code>_s.png`)나 `alt` 를 쓰세요.
+- `.tile.picked`/`.gone`/`.blocked` 는 **흐림(opacity)만** 담당합니다. 상태는 `data-blocked`·`data-gone`
+  으로 판단하세요 — 실제로 픽이 되는지는 `applyCode()` 가 판단합니다.
+- 이 속성을 지우거나 이름을 바꾸면 자동 인식이 깨집니다. UI를 고칠 때 유지하세요.
 
 ## 3. 픽 넣기 (쓰기) — 두 통로
 

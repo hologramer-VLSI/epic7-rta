@@ -1,8 +1,23 @@
 {
- "updatedAt": "2026-12-11T09:45:00+09:00",
+ "updatedAt": "2026-12-11T11:00:00+09:00",
  "what": "epic7-rta 버전별 변경 내역 — 🔄 업데이트 배지가 이 파일을 읽어 '이번에 바뀐 것'을 보여 주고, 클로드 코드도 같은 파일을 읽어 무엇이 바뀌었는지 파악한다.",
  "how": "build.json의 seq가 올라갔으면 이 파일의 entries[0]을 읽는다. 배포할 때 이 배열 맨 앞에 새 항목을 넣고 updatedAt을 고친다.",
  "entries": [
+  {
+   "v": "4.58",
+   "seq": 26,
+   "built": "2026-12-11T11:00:00+09:00",
+   "kind": "logic",
+   "summary": "가운데 픽 창(영웅 고르기 #heroGrid)에서 초상화 이미지 위에 겹쳐 있던 이름·어두운 그라데이션·속성/직업 아이콘을 모두 걷어내고, 이름은 이미지 바깥 아래 줄로 옮겼습니다. 추천 로직은 그대로입니다. 각 타일에 data-hero·data-name·data-el·data-job·data-blocked·data-gone 과 aria-label, 이미지에는 alt 를 넣어 DOM 만 봐도 영웅 코드·이름·속성·직업·선택 가능 여부를 바로 읽을 수 있게 했습니다(클로드 코드가 초상화를 알아보기 쉽게 해달라는 요청).",
+   "details": [
+    "입력: 2026-12-11 사용자 요청 — 클로드 코드가 가운데 픽 창(#heroGrid)에서 영웅 이미지 위에 글자/아이콘이 겹쳐 있어 초상화를 인식하기 어렵다고 보고. ① 이미지 위 오버레이 제거·선명화 ② DOM/코드에서 영웅을 바로 식별할 수 있는 속성 추가.",
+    "CSS: .tile 을 세로 flex 로 바꾸고 위쪽 .thumb( aspect-ratio 1/1 · overflow hidden · position relative )와 아래쪽 .cap(이름, 이미지 바깥 줄)으로 분리. .thumb img 는 z-index:1 로 선명하게, .ini(이름 첫 글자)는 z-index:0 으로 내려 이미지 로드 실패 시에만 보입니다. .cap 은 position:static 으로 바꿔 그라데이션 오버레이를 없앴고, .tile .el-ico/.job-ico 절대배치 규칙은 제거했습니다(.pic/.rc 등 다른 화면 아이콘은 그대로).",
+    "DOM: renderGrid() 의 <button class=\"tile\"> 에 data-hero(코드)·data-name·data-el·data-job·data-blocked(0/1)·data-gone(0/1)·aria-label(이름·속성·직업·상태)을, <img> 에 alt=영웅 이름을 넣었습니다. 선택 불가 상태는 기존처럼 .tile.picked/.gone/.blocked 의 흐림으로만 표시하고 이미지 위 텍스트는 없습니다.",
+    "반응형: 데스크톱 auto-fill(minmax 56px) · 모바일 5열 · 초압축 6열 미디어쿼리의 #heroGrid 열 정의는 그대로 두고, 타일 높이만 초상화+이름 줄로 늘어납니다(그리드가 세로 스크롤). 모바일 .cap 글자 크기 9px/8px 유지, 삭제된 아이콘 폭 규칙도 정리.",
+    "검증: 데이터 블록 17종(meta-data·daily-data·skill-data·full-counter·skill-prof·skill-ko·formation-data·equip-data·player-data·patch-data·order-data·opp-preplan·match-data·match-db·recent-data·recent-db·deck-detail-index) md5 무손상, 두 <script> 파서(esprima) 통과, 라이브에서 #heroGrid button.tile 392개 전부 data-hero/data-name 보유·초상화 위 오버레이 0건·md5 로컬=git HEAD=라이브 일치 확인.",
+    "추천 로직(fireGrade·scorePick·deckBuild·deckBuild5 등)은 한 줄도 바꾸지 않았습니다 — 화면 표현과 DOM 속성만 바뀐 배포입니다."
+   ]
+  },
   {
    "v": "4.57",
    "seq": 25,

@@ -1,1 +1,1 @@
-{"v":"4.57","seq":25,"built":"2026-12-11T09:45:00+09:00","kind":"logic","notes":"후픽 1~2픽 '이긴 덱' 근거를 상대 1픽과의 직접 1:1로 검증(caseGate d1) · 후픽 banv 0.35배(상한 +4) — 이슈 #48 노토스 고정 편향"}
+{"v":"4.58","seq":26,"built":"2026-12-11T11:00:00+09:00","kind":"logic","notes":"가운데 픽 창(#heroGrid) 초상화 위 글자·그라데이션·속성/직업 아이콘 제거(이름은 이미지 아래 줄) · 타일에 data-hero/data-name/data-el/data-job/data-blocked/data-gone + aria-label, img alt 추가"}
