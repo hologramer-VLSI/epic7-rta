@@ -1795,7 +1795,8 @@ const PREP = {
   rules: ['소울 +10', '2턴 보호막', '회피 -30%', '효저 +50%']
 };
 const PREP_KEY = 'e7rta.prep';
-const PREP_CTRL = ['기절','봉인','수면','도발','침묵','게이지감소','강화해제','해제','회복불가'];
+/* 적에게 거는(효과저항 판정을 받는) 제어만 센다 — '해제'(아군 정화)는 저항 판정이 없어 뺀다 */
+const PREP_CTRL = ['기절','봉인','수면','도발','침묵','게이지감소','강화해제','회복불가'];
 function prepLoad(){
   try{ const v = localStorage.getItem(PREP_KEY); if(v === '0') PREP.on = false; else if(v === '1') PREP.on = true; }catch(e){}
   return PREP.on;
