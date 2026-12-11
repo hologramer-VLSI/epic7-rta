@@ -45,7 +45,7 @@ curl -s https://hologramer-vlsi.github.io/epic7-rta/data/system-manifest.json | 
 
 ### 2.1 픽 창 DOM 식별 (v4.58) — 초상화를 읽지 말고 DOM 을 읽으세요
 
-영웅 목록은 `#heroGrid > button.tile` 392개입니다. 각 타일이 자기 영웅을 속성으로 들고 있어
+영웅 목록은 `#heroGrid > button.tile` 394개입니다. 각 타일이 자기 영웅을 속성으로 들고 있어
 **이미지 인식 없이** 코드·이름·속성·직업·상태를 바로 알 수 있습니다.
 
 ```js
@@ -129,7 +129,7 @@ gh api repos/hologramer-VLSI/epic7-rta-logs/contents/live/out.json -H "Accept: a
 |---|---|---|
 | `data/decks-YYYY-MM.json` | `deckDetail: 1` | 한 판 = 양 팀 5장(픽 순서) · 양 팀 프리밴 2장 · 양 팀 최종 밴 · 승/패 · 날짜 · 선픽 팀 |
 | `data/system-manifest.json` | `manifest: 1` | 버전·seq·kind·파일 목록·스키마 번호·엔드포인트 |
-| `data/heroes.json` | `heroes: 1` | 392명 `code`↔`name`·속성·역할·검색어, `byName` |
+| `data/heroes.json` | `heroes: 1` | 394명 `code`↔`name`·속성·역할·검색어, `byName` |
 | `data/changelog.json` | `changelog: 1` | 버전별 변경 내역(`entries[0]` 이 최신) |
 | `index.html#equip-data` | `equip: 1` | 장비 24세트·아티팩트 294종의 효과 원문 + 274명 실전 빌드(세트 TOP3·아티팩트 TOP3·표본·승률). `h[code]={n, eq:[[세트조합, 건수, 승률]…], ar:[[아티, 건수, 승률]…], fx}` |
 
