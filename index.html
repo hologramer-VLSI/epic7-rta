@@ -9107,6 +9107,11 @@ function recCard(r, idx, rec){
             const _m = r.parts.mug, _nm = H[_m.c] ? H[_m.c].name : _m.c;
             tg.push('<span class="pb mug" title="상대 '+esc(_nm)+' — 실전 1:1 '+pc(_m.wr)+'% ('+_m.n+'판). 스킬 태그 카운터 가점을 '+(_m.k<=0?'없앴습니다':'절반으로 줄였습니다')+'">⚖ 1:1 '+pc(_m.wr)+'% '+(_m.k<=0?'가점 제외':'가점 절반')+'</span>');
           }
+          /* v4.61 : 개전 규칙이 이 카드에 준 가감(±0.9) — 근거를 칩으로 남긴다 */
+          if(r.parts && r.parts.prep){
+            const _pv = r.parts.prep;
+            tg.push('<span class="pb '+(_pv<0?'bad':'case')+'" title="개전 규칙 보정 '+(_pv>0?'+':'')+_pv+'점 — 소울+10·2턴 보호막·회피-30%·효저+50%">⚡ 개전 '+(_pv>0?'+':'')+_pv+'</span>');
+          }
           if(r.searchShort && (idx < 3 || r.owned === false)){
             tg.push('<span class="pb srch" title="게임 영웅함 검색어: '+esc((r.aliases||[]).join(' / '))+(r.searchAmbiguous?(' — \''+esc(r.searchShort)+'\'는 '+esc((r.searchHits||[]).slice(0,2).join('·'))+'와 겹칩니다. 원래 이름으로 검색'):'')+'">🔎 '+esc(r.searchShort)+(r.searchAmbiguous?' ⚠':'')+'</span>');
           }
