@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.61 · 394명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
+<title>에픽세븐 실레나 밴픽 v4.62 · 394명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -283,12 +283,14 @@ button{font-family:inherit}
 .skDesc{font-size:10px;line-height:1.5;color:#bccfe6;white-space:pre-wrap;word-break:keep-all}
 .skSB{font-size:9.5px;line-height:1.45;color:#ffd97a}
 .skSB b{color:#ffe6a3}
-/* 보드 슬롯의 수치·스킬 배지 */
-.slot .skdot{position:absolute;right:3px;bottom:3px;width:17px;height:17px;border-radius:6px;
-  background:rgba(9,16,28,.88);border:1px solid #33507d;color:#a9c7f0;font-size:9px;display:grid;
-  place-items:center;cursor:pointer;z-index:3;line-height:1}
-.slot .skdot:hover{border-color:#5b8fd0;color:#fff}
-.slot.pre .skdot{width:15px;height:15px;font-size:8px;right:2px;top:2px;bottom:auto}
+/* 보드 슬롯의 수치·스킬 배지 — v4.62 : 슬롯은 사진·이름·속성·직업만. 배지는 마우스 올렸을 때만(모바일은 또렷하게) */
+.slot .skdot{position:absolute;right:3px;bottom:3px;width:15px;height:15px;border-radius:5px;
+  background:rgba(9,16,28,.72);border:1px solid #2c4469;color:#8fabd2;font-size:8px;display:grid;
+  place-items:center;cursor:pointer;z-index:3;line-height:1;opacity:0;transition:opacity .15s}
+.slot:hover .skdot,.slot.active .skdot,.slot:focus-visible .skdot{opacity:.9}
+.slot .skdot:hover{border-color:#5b8fd0;color:#fff;opacity:1}
+@media (hover:none){.slot .skdot{opacity:.55}}
+.slot.pre .skdot{width:13px;height:13px;font-size:7.5px;right:2px;top:2px;bottom:auto}
 #skOv .modal{width:min(560px,100%)}
 #skOv .body{display:grid;gap:9px}
 #skOv .skHero{display:flex;align-items:center;gap:9px}
@@ -486,7 +488,7 @@ button{font-family:inherit}
 .side.red{background:linear-gradient(180deg,rgba(255,77,104,.15),rgba(60,16,26,.16));border-color:#6b2536}
 .sideHead{font-size:12px;letter-spacing:-.1px}
 .sideHead .tag{font-size:9.5px;padding:3px 7px;border-radius:6px}
-.slot{min-height:54px;grid-template-columns:20px 46px minmax(0,1fr) auto;gap:8px;padding:6px 9px;border-radius:13px}
+.slot{min-height:50px;grid-template-columns:20px 46px minmax(0,1fr) auto;gap:8px;padding:5px 9px;border-radius:13px}
 .slot .pic{width:46px;height:46px;border-radius:12px;background:radial-gradient(circle at 50% 30%,#16233c,#080e18)}
 .slot .pic img{object-position:top center}
 .slot .pic .ini{font-size:16px}
@@ -610,17 +612,25 @@ button{font-family:inherit}
 .ico.fb::after{content:attr(data-t);font-size:8px;font-weight:900;color:#cfe0ff;line-height:1}
 .el-ico{width:15px;height:15px}
 .job-ico{width:14px;height:14px;opacity:.92}
-.pic .el-ico{position:absolute;left:1px;bottom:1px;width:15px;height:15px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
-.pic .job-ico{position:absolute;right:1px;bottom:1px;width:14px;height:14px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
-.rc .ava .el-ico{position:absolute;left:1px;bottom:1px;width:14px;height:14px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
-.rc .ava .job-ico{position:absolute;right:1px;bottom:1px;width:13px;height:13px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.9))}
+/* v4.62 : 초상화(사진) 위에는 아무 아이콘도 올리지 않는다 — 속성·직업은 이름 옆으로 */
+.nm-row{display:flex;align-items:center;gap:4px;min-width:0}
+.nm-row .ico{flex:none;vertical-align:middle}
+.slot .nm-row .el-ico{width:14px;height:14px}
+.slot .nm-row .job-ico{width:13px;height:13px}
+.slot.pre .nm-row{gap:3px}
+.slot.pre .nm-row .el-ico{width:12px;height:12px}
+.slot.pre .nm-row .job-ico{width:11px;height:11px}
+.rc .nm .el-ico{width:14px;height:14px}
+.rc .nm .job-ico{width:13px;height:13px}
+.bc .h .nm .el-ico{width:11px;height:11px}
+.bc .h .nm .job-ico{width:10px;height:10px}
 /* v4.58 : 타일 초상화 위 속성·직업 아이콘 제거(다른 화면 .pic/.rc 아이콘은 그대로) */
 .chips button{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 6px}
 .chips button .ico{width:14px;height:14px}
 .chips button.on .ico{filter:brightness(1.15)}
 .slot .el{display:none}
 .slot .nm-row{display:flex;align-items:center;gap:4px;min-width:0}
-.slot .nm-row .nm{min-width:0}
+.slot .nm-row .nm{min-width:0;flex:0 1 auto}
 
 /* 4) 최종 밴 추천 카드 */
 .banWrap{padding:8px 7px 10px;display:grid;gap:6px;flex:1;min-height:0;overflow-y:auto}
@@ -638,8 +648,6 @@ button{font-family:inherit}
 .bc .h .av{width:30px;height:30px;border-radius:8px;overflow:hidden;position:relative;background:#0a1220;border:1px solid rgba(255,255,255,.1);display:grid;place-items:center}
 .bc .h .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
 .bc .h .av .ini{position:absolute;font-size:11px;font-weight:800;color:#cfe0ff}
-.bc .h .av .el-ico{position:absolute;left:0;bottom:0;width:12px;height:12px}
-.bc .h .av .job-ico{display:none}
 .bc .h .nm{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bc .h .nm small{font-size:9px;color:#8fa3c2;font-weight:700;margin-left:3px}
 .bc .h .sc{font-size:11px;font-weight:900;color:#9ff0c4;white-space:nowrap}
@@ -667,7 +675,6 @@ button{font-family:inherit}
   .slot{grid-template-columns:18px 42px minmax(0,1fr) auto!important}
   .slot.filled{padding-right:28px}
   .slot .close{width:20px;height:20px}
-  .pic .el-ico{width:14px;height:14px}
 }
 
 /* 5) 세부 정리 */
@@ -1410,14 +1417,14 @@ button{font-family:inherit}
 </style>
 </head>
 <body data-tab="board">
-<!-- build: v4.61 2026-12-11 (① 2027 스프링 개전 규칙 — 소울+10·2턴 보호막·회피-30%·효저+50% 를 헤더 ⚡ 개전 칩/분석/3초 브리핑에 표시하고 카드 점수에는 ±0.9 안의 가감만. ② 1턴 소울번 — 개전 소울 10 으로 10소울 소울번이 타그헬 없이 열림. ③ 5장 조합 엔진이 '진 팀의 5장'을 추천 근거로 쓰던 경로를 막아 승리한 판만 사용. ④ 새 시즌(2026-12-12 14:00~) 승리 조합 2.8배 우선, 새 시즌 표본 5판~ 구 시즌 0.62배·20판~ 0.34배. ⑤ 추천 가중 픽률을 '승리 팀 픽'만 센 값으로. ⑥ 초상화 이름 첫 글자가 사진 위에 겹쳐 보이던 .ini/.i 를 이미지 폴백 전용(display:none, onerror 시에만)으로.) -->
+<!-- build: v4.62 2026-12-11 ( ① 밴픽 보드 픽·프리밴·최종 밴 슬롯에서 역할·픽률·세트/아티팩트·배치 뱃지 줄을 전부 빼고 반짝이 사진·이름·속성·직업 아이콘만 남김(사용자: "사진만 있으면 되는데 속성과 직업 표시는 이름 옆에다 해줘" / "쓸데 없는 정보 다 빼 간단히 밴픽에는 이름 사진 속성 직업만"). ② 모든 초상화(.pic·.rc .ava·.bc .av·스킬 팝업) 위에 겹쳐 있던 .el-ico/.job-ico 를 제거하고 이름 옆 인라인으로 이동. ③ 추천 카드의 '마법 누커 · 픽 5.1%' 같은 역할·픽률 메타 줄을 빼고 실전 승률 하나만 남김(사용자: "마법 누커니 뭐 픽 5.1퍼니 뭐 이런 정보는 보여줄 필요 없어"). ④ 슬롯 ⚙ 수치·스킬 배지는 마우스 올렸을 때만(모바일은 흐리게) — 기능 유지, 높이 50px 로 컴백트. ) -->
 
 <div class="app" id="app">
 
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.61</span></b><span id="subTitle">5장 조합·판별 프리밴 42,494판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.62</span></b><span id="subTitle">5장 조합·판별 프리밴 42,494판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -8311,8 +8318,8 @@ function banCardHTML(r, side, histCode){
       : '<button class="btn" data-apply="'+r.code+'">이 카드가 밴됨</button>');
   return '<div class="'+cls+'" data-banrec="'+r.code+'" data-threat="'+fmt(r.threat||0)+'">'
     + '<div class="h"><span class="rk">'+r.rank+'</span>'
-    +   '<span class="av"><span class="ini">'+esc(h.name.slice(0,1))+'</span><img src="'+IMG(h.code)+'" alt="" onerror="this.style.display=\'none\';var f=this.parentNode&&this.parentNode.querySelector(\'.ini,.i\');if(f)f.classList.add(\'on\')">'+elIcon(h.el)+'</span>'
-    +   '<span class="nm">'+esc(h.name)+'<small>'+elName(h.el)+' · '+esc(h.role||jobName(h.job))+' · '+dlt+thr+'</small></span>'
+    +   '<span class="av"><span class="ini">'+esc(h.name.slice(0,1))+'</span><img src="'+IMG(h.code)+'" alt="" onerror="this.style.display=\'none\';var f=this.parentNode&&this.parentNode.querySelector(\'.ini,.i\');if(f)f.classList.add(\'on\')"></span>'
+    +   '<span class="nm">'+esc(h.name)+elIcon(h.el)+jobIcon(h.job)+'<small>'+elName(h.el)+' · '+dlt+thr+'</small></span>'
     +   main + '</div>'
     + '<div>'+risk+'</div>'
     + '<ul class="why">'+r.why.slice(0,3).map(w=>'<li class="'+(w.hot?'hot ':'')+'">'+w.t+'</li>').join('')+'</ul>'
@@ -8362,10 +8369,10 @@ function jobName(j){ return JOB[j]||j||''; }
 function portrait(code, size){
   const h=H[code]; if(!h) return '';
   const ini=esc(h.name.slice(0,1));
+  /* v4.62 : 사진에는 <img>(로드 실패 시 .ini 폴백)만 — 아이콘은 부르는 쪽 이름 옆에 붙인다 */
   return '<div class="pic" style="'+(size?'width:'+size+'px;height:'+size+'px;':'')+'">'
     + '<span class="ini">'+ini+'</span>'
     + '<img src="'+IMG(h.code)+'" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.parentNode&&this.parentNode.querySelector(\'.ini,.i\');if(f)f.classList.add(\'on\')">'
-    + elIcon(h.el) + jobIcon(h.job)
     + '</div>';
 }
 
@@ -8382,9 +8389,9 @@ function slotHTML(kind, side, i, code, extraCls){
   if(kind==='pre'){
     if(code){
       const h=H[code];
+      /* v4.62 : 사진 + 이름 + 속성 + 직업 만 */
       inner += portrait(code,30);
-      inner += '<span class="nm">'+esc(h.name)+'</span>';
-      inner += '<span class="pm">'+elName(h.el)+'</span>';
+      inner += '<span class="nm-row"><span class="nm">'+esc(h.name)+'</span>'+elIcon(h.el)+jobIcon(h.job)+'</span>';
       inner += '<span class="close" data-clear="1" title="지우기" role="button" aria-label="지우기">✕</span>';
       inner += '<span class="skdot" data-skslot="'+code+'" title="수치·스킬">📊</span>';
     } else {
@@ -8397,19 +8404,15 @@ function slotHTML(kind, side, i, code, extraCls){
     const guard = (kind==='pick' && i===2);
     if(code){
       const h=H[code];
+      /* v4.62 : 사진 + 이름 + 속성 + 직업 만 — 역할·픽률·세트 줄은 뺀다 */
       inner += portrait(code,46);
-      const sl = (kind==='pick' && i<=2) ? setNames(code) : null;
-      inner += '<span class="meta">'
-        + '<span class="nm">'+esc(h.name)+'</span>'
-        + '<span class="st">'+(guard?'<span class="gchip">🛡️ 밴가드</span>':'')+esc(h.role||jobName(h.job))+' · 픽 '+pc(recentPickPct(h))+'%</span>'
-        + (sl && sl.eq ? '<span class="sl-set">'+esc(sl.eq)+(sl.art?' · '+esc(sl.art):'')+'</span>' : '')
-        + '</span>';
+      inner += '<span class="meta"><span class="nm-row"><span class="nm">'+esc(h.name)+'</span>'+elIcon(h.el)+jobIcon(h.job)+'</span></span>';
       inner += '<span class="close" data-clear="1" title="지우기" role="button" aria-label="지우기">✕</span>';
       inner += '<span class="skdot" data-skslot="'+code+'" title="수치·스킬">📊</span>';
     } else {
       inner += '<span class="pic"></span>'
              + '<span class="meta"><span class="nm">'+(kind==='pick'?(i+1)+'픽':'최종 밴')+'</span>'
-             + '<span class="st">'+(guard?'<span class="gchip">🛡️ 밴가드</span>최종 밴 면제':'비어 있음')+'</span></span>';
+             + '<span class="st">'+(guard?'밴가드 · 최종 밴 면제':'비어 있음')+'</span></span>';
     }
   }
   const tip = code ? (' title="'+esc(H[code].name)+' · '+elName(H[code].el)+' '+esc(H[code].role||'')+' · '+statLine(H[code])+' · 클릭: 그 픽 당시 추천"') : '';
@@ -9054,13 +9057,8 @@ function recCard(r, idx, rec){
   const guardWhy = isGuard
     ? '<li class="guard1"><b>🛡️ 밴가드 보호</b> — 상대 최종 밴에서 지켜지는 3픽</li>' : '';
   const rp = recentPickPct(h), rw = recentWin(h);
-  const _dp = dstPick(h.code);
-  const metab = '<span class="p"><i>실전픽</i>'+pc(rp)+'%</span>'
-    + (myTurn && r.ord ? '<span class="p" title="선픽/후픽 분리 실전 '+(r.ord.mode==='f'?'선픽':'후픽')+' '+(rec.step.i+1)+'픽"><i>'+(rec.step.i+1)+'픽</i>'+pc(r.ord.pct)+'%'+(r.ord.wr!=null?'·'+pc(r.ord.wr)+'%':'')+'</span>' : '')
-    + (rw!=null? '<span class="w"><i>승</i>'+pc(rw)+'%</span>':'')
-    + (_dp? '<span title="'+(h.name)+' — '+(h.pick>0?'공식 월간 ' + fmt(h.pick) + '%':'공식 표본 없음')+'"><i>'+(h.pick>0?'공식':'신규')+'</i>'+(h.pick>0?fmt(h.pick)+'%':'실전')+'</span>':'<span><i>공식</i>'+fmt(h.pick)+'%</span>')
-    + (h.ban>0? '<span class="b"><i>밴</i>'+fmt(h.ban)+'%</span>':'')
-    + '<span style="border-color:transparent;background:transparent;padding-left:0;color:#7f93b5">'+esc(h.role||jobName(h.job))+'</span>';
+  /* v4.62 : '마법 누커 · 픽 5.1%' 같은 역할·픽률 메타 줄은 뺀다 — 남기는 건 판단 근거인 실전 승률 하나 */
+  const metab = (rw!=null? '<span class="w"><i>승</i>'+pc(rw)+'%</span>':'');
   const setLine = setChips(h.code, 2);
   const eqChip = (!opp && myTurn && (idx < 6 || !!equipGet(h.code))) ? equipChipHTML(h.code) : '';
   const acts = hist
@@ -9075,9 +9073,9 @@ function recCard(r, idx, rec){
   return '<div class="'+cls+'" data-rec="'+h.code+'" data-reccard="'+h.code+'">'
     + '<div class="r1">'
     +   '<div class="rank">'+(idx+1)+'</div>'
-    +   '<div class="ava"><span class="ini">'+esc(h.name.slice(0,1))+'</span><img src="'+IMG(h.code)+'" loading="lazy" onerror="this.style.display=\'none\';var f=this.parentNode&&this.parentNode.querySelector(\'.ini,.i\');if(f)f.classList.add(\'on\')">'+elIcon(h.el)+jobIcon(h.job)+'</div>'
-    +   '<div style="min-width:0"><div class="nm"><span class="t">'+esc(h.name)+'</span></div>'
-    +     '<div class="met">'+metab+'</div>'
+    +   '<div class="ava"><span class="ini">'+esc(h.name.slice(0,1))+'</span><img src="'+IMG(h.code)+'" loading="lazy" onerror="this.style.display=\'none\';var f=this.parentNode&&this.parentNode.querySelector(\'.ini,.i\');if(f)f.classList.add(\'on\')"></div>'
+    +   '<div style="min-width:0"><div class="nm"><span class="t">'+esc(h.name)+'</span>'+elIcon(h.el)+jobIcon(h.job)+'</div>'
+    +     (metab? '<div class="met">'+metab+'</div>' : '')
     +   '</div>'
     + '</div>'
     + (r.basis ? '<div class="basis" title="'+esc(r.basis.replace(/<[^>]+>/g,''))+'">'+r.basis+'</div>' : '')
@@ -13103,7 +13101,7 @@ function openSkillModal(code){
   const h = H[code]; if(!h) return;
   const body = $('skBody'); if(!body) return;
   body.innerHTML = '<div class="skHero"><span class="ava">'+portrait(code,46)+'</span>'
-    + '<div><div class="nm">'+esc(h.name)+'</div><div class="sub">'+elName(h.el)+' · '+esc(h.role||jobName(h.job))+' · 실전 픽 '+pc(recentPickPct(h))+'%'+(recentWin(h)!=null?' · 승 '+pc(recentWin(h))+'%':'')+'</div></div></div>'
+    + '<div><div class="nm nm-row">'+esc(h.name)+elIcon(h.el)+jobIcon(h.job)+'</div><div class="sub">'+elName(h.el)+' · '+esc(h.role||jobName(h.job))+' · 실전 픽 '+pc(recentPickPct(h))+'%'+(recentWin(h)!=null?' · 승 '+pc(recentWin(h))+'%':'')+'</div></div></div>'
     + '<div class="skH">📊 <b>실전 수치</b></div><div class="skRows">'+skStatRows(code, null)+'</div>'
     + '<div class="skH" style="margin-top:2px">📖 <b>스킬 설명</b><span style="color:#6f86a6;font-weight:700">'+esc((ski(code)&&SKSRC[ski(code).src])||'')+'</span></div>'
     + skSkillRows(code);
@@ -14509,7 +14507,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.61';
+var APP_VERSION = '4.62';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
