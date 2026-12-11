@@ -1,7 +1,1 @@
-{
- "v": "4.60",
- "seq": 31,
- "built": "2026-12-11T15:35:00+09:00",
- "kind": "logic",
- "notes": "#heroGrid 타일에서 이름 캡션(.cap)을 완전히 제거 — 타일 안에는 초상화만(줄임표 이름도 없음). DOM 식별 속성(data-hero/name/el/job/blocked/gone, aria-label·alt·title)과 추천 로직·meta-data 는 그대로."
-}
+{"v":"4.60","seq":33,"built":"2026-12-11T23:20:26+09:00","kind":"data","notes":"야간 실전 누적 recent-db 12,534판·5장 조합 43,104판 + 신규 아티팩트 꿈 없는 잠(efh31)"}

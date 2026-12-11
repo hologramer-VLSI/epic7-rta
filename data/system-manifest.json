@@ -3,12 +3,12 @@
  "app": "epic7-rta 밴픽 도우미",
  "site": "https://hologramer-vlsi.github.io/epic7-rta/",
  "repo": "hologramer-VLSI/epic7-rta",
- "writtenAt": "2026-12-11T15:35:00+09:00",
+ "writtenAt": "2026-12-11T23:20:26+09:00",
  "version": "4.60",
- "seq": 31,
- "kind": "logic",
- "built": "2026-12-11T15:35:00+09:00",
- "notes": "픽 창(#heroGrid) 타일에서 이름 캡션 제거 — 초상화만 표시. DOM 식별 속성·추천 로직·데이터 무변경.",
+ "seq": 33,
+ "kind": "data",
+ "built": "2026-12-11T23:20:26+09:00",
+ "notes": "야간 실전 누적 recent-db 12,534판·5장 조합 43,104판 + 신규 아티팩트 꿈 없는 잠(efh31)",
  "schemas": {
   "deckDetail": 1,
   "heroes": 1,
@@ -46,15 +46,15 @@
   "deckDetailIndex": {
    "path": "index.html#deck-detail-index",
    "schema": 1,
-   "records": 42812,
+   "records": 43104,
    "months": 3
   },
   "equip": {
    "path": "index.html#equip-data",
    "schema": 1,
    "records": 274,
-   "sets": 24,
-   "arts": 294,
+   "sets": 26,
+   "arts": 295,
    "built": "2026-11-30",
    "note": "장비 24세트·아티팩트 294종 효과 원문 + 274명 실전 빌드(세트/아티팩트 TOP3·건수·승률)"
   },
@@ -88,10 +88,10 @@
     {
      "file": "data/decks-2026-12.json",
      "month": "2026-12",
-     "records": 10498,
+     "records": 10790,
      "from": "2026-12-01 00:00",
-     "to": "2026-12-09 23:57",
-     "bytes": 390651,
+     "to": "2026-12-10 23:56",
+     "bytes": 401535,
      "schema": 1
     }
    ],
@@ -100,7 +100,7 @@
  },
  "deckDetailSchema": {
   "schema": 1,
-  "recordCount": 42812,
+  "recordCount": 43104,
   "encoding": "rows 는 37글자/판 고정 길이 문자열. 값은 36진수(0-9a-z). 순서: [0:3]=baseDay로부터 일수, [3]=선픽 팀(0=A,1=B,2=모름), [4]=A 승(1/0), [5:2]=A 프리밴1, [7:2]=A 프리밴2, [9:2]=A 최종밴, [11:10]=A 픽1~5(픽순서), [21:2]=B 프리밴1, [23:2]=B 프리밴2, [25:2]=B 최종밴, [27:10]=B 픽1~5",
   "codeIndex": "codes 배열의 1번부터. 0 은 '빈 칸'. hero 코드는 data/heroes.json 의 code",
   "baseDay": "2026-01-01",
@@ -126,10 +126,10 @@
    {
     "file": "data/decks-2026-12.json",
     "month": "2026-12",
-    "records": 10498,
+    "records": 10790,
     "from": "2026-12-01 00:00",
-    "to": "2026-12-09 23:57",
-    "bytes": 390651,
+    "to": "2026-12-10 23:56",
+    "bytes": 401535,
     "schema": 1
    }
   ]
