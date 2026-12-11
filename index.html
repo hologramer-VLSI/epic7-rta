@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.60 · 394명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
+<title>에픽세븐 실레나 밴픽 v4.61 · 394명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -50,6 +50,10 @@ button{font-family:inherit}
 .chip.warn{color:#ffd9a1;border-color:#5b4420;background:#221a0d}
 .chip.bad{color:#ffc3cd;border-color:#5c2431;background:#240f15}
 .chip b{color:var(--txt)}
+.chip.prep{cursor:pointer;border-color:#3b5a8f;background:#0d1c33;color:#bcd4ff}
+.chip.prep b{color:#dbe8ff}
+.chip.prep.off{color:#8a94a8;border-color:#2b3448;background:#0e1220}
+.chip.prep.off b{color:#a9b3c6}
 .btn{height:29px;padding:0 10px;border-radius:9px;border:1px solid var(--line2);background:#0d1728;
   color:var(--sub);font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .btn:hover{color:#fff;border-color:#3b5a8f;background:#132039}
@@ -330,6 +334,12 @@ button{font-family:inherit}
 .tile .thumb{position:relative;display:block;width:100%;aspect-ratio:1 / 1;overflow:hidden;background:#0b1526}
 .tile .thumb .ini{position:absolute;inset:0;z-index:0;display:grid;place-items:center;font-size:13px;font-weight:800;color:#b9ccec}
 .tile .thumb img{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+
+/* ══ v4.61 : 초상화 첫 글자(.ini/.i)는 '이미지 폴백' 전용 ══════════════════════
+   사진이 있는데도 이름 첫 글자가 사진 가운데에 겹쳐 보이던 문제(2026-12-11 사용자 지적).
+   평상시에는 절대 그리지 않고(display:none), img 로드 실패(onerror)에서만 .on 을 붙여 보인다. */
+.ini,.i{display:none!important}
+.ini.on,.i.on{display:grid!important;position:absolute!important;inset:0;place-items:center;z-index:0;pointer-events:none}
 .tile:hover{border-color:#3f6ab0}
 .tile.picked{opacity:.35}
 .tile.gone{opacity:.5}
@@ -1064,6 +1074,10 @@ button{font-family:inherit}
   .mbTurn.edit{outline:1px solid rgba(255,212,92,.75);outline-offset:-1px}
   .mbProg{flex:none;font-size:9px;font-weight:900;color:#93a4c4;white-space:nowrap;letter-spacing:-.2px}
   .mbProg b{color:#cfe0ff}
+  .mbPrep{display:inline-flex;align-items:center;gap:1px;height:20px;padding:0 5px;border-radius:5px;flex:none;
+    border:1px solid #3b5a8f;background:#0d1c33;color:#cfe0ff;font-size:8.5px;font-weight:900;cursor:pointer;white-space:nowrap}
+  .mbPrep span{font-size:9px;line-height:1}
+  .mbPrep.off{color:#8a94a8;border-color:#2b3448;background:#0e1220}
   .mbNav{display:flex;gap:3px;flex:none;margin-left:auto}
   .mbArrow{width:26px;height:24px;border-radius:7px;border:1px solid #2b4470;background:#0c1626;color:#a9c2ff;
     font-size:9px;font-weight:900;display:grid;place-items:center;padding:0;cursor:pointer;line-height:1}
@@ -1396,15 +1410,18 @@ button{font-family:inherit}
 </style>
 </head>
 <body data-tab="board">
+<!-- build: v4.61 2026-12-11 (① 2027 스프링 개전 규칙 — 소울+10·2턴 보호막·회피-30%·효저+50% 를 헤더 ⚡ 개전 칩/분석/3초 브리핑에 표시하고 카드 점수에는 ±0.9 안의 가감만. ② 1턴 소울번 — 개전 소울 10 으로 10소울 소울번이 타그헬 없이 열림. ③ 5장 조합 엔진이 '진 팀의 5장'을 추천 근거로 쓰던 경로를 막아 승리한 판만 사용. ④ 새 시즌(2026-12-12 14:00~) 승리 조합 2.8배 우선, 새 시즌 표본 5판~ 구 시즌 0.62배·20판~ 0.34배. ⑤ 추천 가중 픽률을 '승리 팀 픽'만 센 값으로. ⑥ 초상화 이름 첫 글자가 사진 위에 겹쳐 보이던 .ini/.i 를 이미지 폴백 전용(display:none, onerror 시에만)으로.) -->
+
 <div class="app" id="app">
 
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.60</span></b><span id="subTitle">5장 조합·판별 프리밴 42,494판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.61</span></b><span id="subTitle">5장 조합·판별 프리밴 42,494판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
+    <button class="chip prep" id="prepChip" aria-pressed="true" title="2027 스프링 개전 규칙 — 눌러서 켜기/끄기" style="cursor:pointer">⚡ 개전 <b>2027봄 ON</b></button>
     <button class="chip" id="syncChip" title="공식 데이터 실시간 동기화 상태 — 눌러서 지금 최신화" style="cursor:pointer;border-style:solid">동기화 확인 중…</button>
     <button class="chip log" id="btnLog" title="내 밴픽 기록 — 나와 피클만 보는 비공개 저장소">🔐 기록<span class="lb" id="logBadge"></span></button>
     <button class="btn fit off" id="btnFit" title="내 계정(VLSI) 실제 승률을 추천에 반영 — 기본 OFF, 눌러서 켜고 끄기"><span class="lg">👤 내 전적 맞춤 (VLSI)</span><span class="sm">👤 VLSI</span><span class="xs">👤</span><span class="st" id="fitSt">OFF</span></button>
@@ -1759,6 +1776,153 @@ function migrateDefaultOwned(){
 }
 const EL = {fire:['화염','#ff6b4a'],ice:['냉기','#57c8ff'],wind:['자연','#3ee08a'],light:['빛','#ffd75e'],dark:['어둠','#b98cff'],aether:['에테르','#dce9ff']};
 const JOB = {warrior:'전사',knight:'기사',assassin:'도적',ranger:'사수',mage:'마법사',manauser:'정령사'};
+
+/* ══ v4.61 : 2027 스프링 시즌 개전(전투 시작) 규칙 ══════════════════════════════
+   사용자 요청(2026-12-11) : "새 개전 규칙으로 바꾸고 개전 규칙에 따라 조합도 다를 수 있으니
+     이런 것도 고려해서 사람들이 어떤 픽 했는지 추천 잘해줘 승리한 것으로만"
+   공식 8.8 업데이트 공지 기준 — 2027 스프링(2026-12-12 14:00 개막) :
+     ① 전투 시작 소울 10 획득   ② 전투 시작 2턴간 레벨 비례 보호막
+     ③ 회피 30% 감소            ④ 효과저항 50% 증가
+   · 실전 승리 근거(이긴 팀의 조합·실전 픽률)가 항상 우선이고, 개전은 ±0.9점 안의 가감과
+     주의 문구로만 작용한다(비주류 카드를 이론만으로 주력 승리 조합 위에 올리지 않는다).
+   · v4.29 의 '개전 4세트(전투 시작 스킬 쿨타임 초기화)'는 장비 세트 이름이다 — 이 시즌 개전과 다른 것.
+   · 기본 ON. 헤더의 ⚡ 개전 칩을 누르면 구 규칙(2026 폴) 기준으로 끌 수 있다. */
+const PREP = {
+  on: true,
+  code: 'ss22',
+  name: '2027 스프링 개전',
+  startTxt: '2026-12-12 14:00',
+  rules: ['소울 +10', '2턴 보호막', '회피 -30%', '효저 +50%']
+};
+const PREP_KEY = 'e7rta.prep';
+const PREP_CTRL = ['기절','봉인','수면','도발','침묵','게이지감소','강화해제','해제','회복불가'];
+function prepLoad(){
+  try{ const v = localStorage.getItem(PREP_KEY); if(v === '0') PREP.on = false; else if(v === '1') PREP.on = true; }catch(e){}
+  return PREP.on;
+}
+function prepOn(){ return !!PREP.on; }
+function prepSet(on){
+  PREP.on = !!on;
+  try{ localStorage.setItem(PREP_KEY, PREP.on ? '1' : '0'); }catch(e){}
+  try{ if(typeof DECK_CACHE === 'object'){ DECK_CACHE.k = ''; DECK_CACHE.d = null; } }catch(e){}
+  try{ renderPrepChip(); }catch(e){}
+  try{ renderAll(); }catch(e){}
+  return PREP.on;
+}
+function prepRuleTxt(long){
+  return long
+    ? '2027 스프링 개전(2026-12-12 14:00~) — 소울 +10 · 2턴 레벨 비례 보호막 · 회피 -30% · 효과저항 +50%'
+    : '개전: 소울+10 · 2턴 보호막 · 회피-30% · 효저+50%';
+}
+/* 전투 시작 소울 — 개전 규칙 ON 이면 10 */
+function prepSoul(){ return prepOn() ? 10 : 0; }
+/* 새 시즌(2027 스프링) 첫날 — DD 레코드의 day 는 1970-01-01 기준 절대 epoch day(20799) */
+function prepNewDay(){ return Math.round(Date.UTC(2026, 11, 12) / 86400000); }   /* 20799 (절대 epoch day) */
+/* 디버프·제어 태그 수 — 효저 의존도 */
+function prepCtrN(code){
+  const h = H[code]; if(!h) return 0;
+  let n = 0;
+  for(let i=0;i<PREP_CTRL.length;i++){ if(tagHas(h, PREP_CTRL[i])) n++; }
+  return n;
+}
+/* 카드 하나의 개전 가감 — 실전 승리 근거가 받쳐 주면 감점을 줄인다 */
+function prepAdj(code, foe){
+  const out = {v: 0, bits: [], why: []};
+  if(!prepOn()) return out;
+  const h = H[code]; if(!h) return out;
+  const nm = esc(h.name);
+  const dw = (typeof dstWin === 'function') ? dstWin(code) : null;
+  const strong = !!(dw && dw.n >= 25 && dw.pct >= 53);   /* 실전 승률이 받쳐 주는 카드 */
+  const s = (typeof soulOf === 'function') ? soulOf(code) : null;
+  const sbNow = !!(s && !s.none && Math.abs(s.cost || 10) <= 10);
+  const sbRes = !!(sbNow && s.eff === '효저 무시');     /* 소울번으로 효과저항을 무시하는 카드 */
+  /* ③ 회피 -30% — 회피 기믹·패시브 의존 카드 */
+  const dodgeHit = tagHas(h,'회피');
+  if(dodgeHit){
+    out.v += strong ? -0.25 : -0.85;
+    out.bits.push('회피');
+    out.why.push({w: strong?2.4:4.2, warn:1, prep:1,
+      t:'<b>개전 회피 -30%</b> — '+nm+'은(는) 회피에 기대는 카드입니다'
+        + (strong ? ' <small>(실전 승률 '+pc(dw.pct)+'%·'+dw.n+'픽으로 버티는 카드라 감점 축소)</small>' : '')});
+  }
+  /* ④ 효과저항 +50% — 디버프·제어 의존 카드 */
+  const cn = prepCtrN(code);
+  const resIgn = tagHas(h,'효저무시');
+  let ctrlHit = 0;
+  if(cn >= 2){
+    if(resIgn){
+      out.v += 0.55;
+      out.bits.push('효저무시');
+      out.why.push({w:3.0, hot:1, prep:1,
+        t:'<b>개전 효저 +50%</b> 를 <b>효과저항 무시</b>로 뚫는 카드 — 디버프 적중이 유지됩니다'});
+    } else if(sbRes){
+      out.v -= 0.15;
+      out.bits.push('디버프');
+      out.why.push({w:2.2, prep:1,
+        t:'<b>개전 효저 +50%</b> — 제어 '+cn+'종을 거는 카드지만 <b>소울번(효과저항 무시)</b>으로 핵심 제어는 그대로 넣습니다'});
+    } else {
+      ctrlHit = 1;
+      out.v -= 0.5;
+      out.bits.push('디버프');
+      out.why.push({w:3.6, warn:1, prep:1,
+        t:'<b>개전 효저 +50%</b> — 제어 '+cn+'종을 거는 카드라 상대 저항이 올라 적중이 떨어집니다'
+          + (strong ? ' (실전 '+pc(dw.pct)+'%·'+dw.n+'픽으로 보완)' : '')});
+    }
+  } else if(resIgn){
+    out.v += 0.3;
+    out.bits.push('효저무시');
+    out.why.push({w:2.0, prep:1, t:'<b>개전 효저 +50%</b> — 효과저항 무시로 그대로 통합니다'});
+  }
+  /* ① 소울 +10 — 1턴 소울번이 바로 열리는 카드 */
+  if(sbNow){
+    const blocked = (foe||[]).indexOf('c1117') >= 0;   /* 벨리안 = 소울 획득 차단 */
+    out.v += blocked ? 0.1 : 0.45;
+    out.bits.push('소울번');
+    out.why.push({w: blocked?1.6:3.2, hot: blocked?0:1, prep:1, warn: blocked?1:0,
+      t:'<b>개전 소울 +10</b> — '+nm+' '+s.i+'스 소울번('+Math.abs(s.cost||10)+'소울)이 <b>1턴부터</b> 열립니다'
+        + (blocked ? ' <b>· 단 상대 벨리안(소울 차단)이 있으면 무력화</b>' : '')});
+  }
+  /* ② 2턴 레벨 비례 보호막 — 강화해제·고정피해가 초반 보호막을 걷어낸다 */
+  if(tagHas(h,'강화해제') || tagHas(h,'고정피해')){
+    out.v += 0.2;
+    out.bits.push('보호막');
+    out.why.push({w:1.8, prep:1, t:'<b>개전 2턴 보호막</b> — 강화해제·고정피해로 초반 보호막을 걷어냅니다'});
+  }
+  /* 감점은 다른 가점에 묻히지 않게 하한을 둔다 — 개전에서 실제로 불리한 축은 순위에 남긴다 */
+  if(dodgeHit && !strong) out.v = Math.min(out.v, -0.45);
+  if(ctrlHit) out.v = Math.min(out.v, -0.25);
+  out.v = Math.max(-0.9, Math.min(0.9, out.v));
+  return out;
+}
+/* 3초 브리핑 '개전' 한 줄 — 내 조합에 실제로 걸리는 것만 */
+function prepBrief(mine, foe){
+  if(!prepOn()) return '';
+  const ms = (mine||[]).filter(function(c){ return !!H[c]; });
+  if(!ms.length) return '';
+  const bits = [];
+  const dodge = ms.filter(function(c){ return tagHas(H[c],'회피'); });
+  if(dodge.length) bits.push('회피 의존 '+dodge.slice(0,2).map(nmOf).join('·')+' -30%');
+  const ctrl = ms.filter(function(c){ return prepCtrN(c) >= 2 && !tagHas(H[c],'효저무시'); });
+  if(ctrl.length) bits.push('제어 '+ctrl.slice(0,2).map(nmOf).join('·')+' 효저+50%로 약화');
+  const soul = ms.some(function(c){ const s = soulOf(c); return s && !s.none && Math.abs(s.cost||10) <= 10; });
+  if(soul) bits.push('소울 10 → 1턴 소울번');
+  const strip = ms.some(function(c){ return tagHas(H[c],'강화해제') || tagHas(H[c],'고정피해') || tagHas(H[c],'관통'); });
+  if(!strip) bits.push('2턴 보호막 — 1턴 원펀보다 강화해제·고정피해');
+  const t = bits.length ? bits.join(' · ') : '소울+10·2턴 보호막·회피-30%·효저+50%';
+  return t.length > 72 ? t.slice(0,71)+'…' : t;
+}
+/* 헤더 칩 */
+function renderPrepChip(){
+  const el = document.getElementById('prepChip'); if(!el) return;
+  const on = prepOn();
+  el.classList.toggle('off', !on);
+  el.innerHTML = '⚡ 개전 <b>'+(on ? '2027봄 ON' : 'OFF')+'</b>';
+  el.title = (on ? prepRuleTxt(true) : '개전 규칙 반영 OFF — 2026 폴(구) 규칙 기준으로 계산합니다')
+    + ' · 눌러서 켜기/끄기';
+  el.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+try{ prepLoad(); }catch(e){}
+
 /* ════════════════════════════════════════════════════════════════════
    v4.10 : 392명 전 캐릭터 카운터·기믹·소울번 DB
    <script id="full-counter"> = work/full_counter_app.json (2026-11-23, 실전 21,005판 + 392명 스킬 원문)
@@ -4456,7 +4620,11 @@ const DST = (function(){
     Object.keys(MDB.WINN||{}).forEach(function(c){ const x=get(c); x.bp += MDB.WINN[c]; x.bw += MDB.WINN[c]; });
     Object.keys(MDB.LOS||{}).forEach(function(c){ get(c).bp += (MDB.LOS[c]||[]).length; });
   }
-  return {t:t, rn:rn, bn:bn, built:(RMDB&&RMDB.built)||(MDB&&MDB.built)||''};
+  /* v4.61 : '승리한 팀'의 픽 수 — 추천 가중은 이기고 있는 카드만 센다(패배 팀 픽이 점수를 올리지 않게) */
+  const wt = {};
+  if(RMDB) Object.keys(RMDB.WINN||{}).forEach(function(c){ (wt[c] || (wt[c]={rp:0,bp:0})).rp += RMDB.WINN[c]; });
+  if(MDB)  Object.keys(MDB.WINN||{}).forEach(function(c){ (wt[c] || (wt[c]={rp:0,bp:0})).bp += MDB.WINN[c]; });
+  return {t:t, wt:wt, rn:rn, bn:bn, built:(RMDB&&RMDB.built)||(MDB&&MDB.built)||''};
 })();
 const DST_MIN_PICK = 12;   /* 최근 창 픽 12회 미만은 잡음 — 누적 창으로 내려간다 */
 const DST_MIN_WIN  = 25;   /* 승률은 픽 25회부터 */
@@ -4470,6 +4638,16 @@ function dstPick(code){
   if(r.bp >= DST_MIN_PICK && DST.bn) return {pct:100*r.bp/(2*DST.bn), n:r.bp, src:'base'};
   if(r.rp && DST.rn) return {pct:100*r.rp/(2*DST.rn), n:r.rp, src:'recent'};
   if(r.bp && DST.bn) return {pct:100*r.bp/(2*DST.bn), n:r.bp, src:'base'};
+  return null;
+}
+/* v4.61 : 승리 팀 픽률(%) — 픽률과 같은 0~100 눈금(한 판에 이긴 팀 한 칸) */
+function dstWinPick(code){
+  const w = code && DST.wt ? DST.wt[code] : null;
+  if(!w) return null;
+  if(w.rp >= DST_MIN_PICK && DST.rn) return {pct: 100*w.rp/DST.rn, n: w.rp, src: 'recent'};
+  if(w.bp >= DST_MIN_PICK && DST.bn) return {pct: 100*w.bp/DST.bn, n: w.bp, src: 'base'};
+  if(w.rp && DST.rn) return {pct: 100*w.rp/DST.rn, n: w.rp, src: 'recent'};
+  if(w.bp && DST.bn) return {pct: 100*w.bp/DST.bn, n: w.bp, src: 'base'};
   return null;
 }
 function dstWin(code){
@@ -5306,6 +5484,14 @@ function deckScoreOf(code, dd){
   return Math.max(0, Math.min(5.2, v));
 }
 function deckLadderTxt(dd){
+  const base = deckLadderTxt0(dd);
+  if(!base) return base;
+  /* v4.61 : 새 시즌 승리 조합이 얼마나 들어갔는지 한눈에 */
+  const tag = dd.newHit ? (' · 新시즌 '+dd.newHit+'판')
+            : (dd.newSeasonN === 0 ? ' · 新시즌 표본 0(구 시즌 승리 조합)' : '');
+  return base + tag;
+}
+function deckLadderTxt0(dd){
   if(!dd) return '';
   const fl = (dd.foe || []).length || 1;
   /* v4.50 : 근거 수준을 먼저 밝힌다 — 5장 조합인지, 기록 한계로 4장인지 */
@@ -5364,7 +5550,9 @@ const winAdj   = w => Math.max(-0.6, Math.min(1.2, (w-50)/8));
    공식 월간 표(meta-data.stats)는 두 표에 표본이 전혀 없을 때만 보조로 쓴다. */
 function value(h){
   let v=0;
-  const dp = dstPick(h.code), dw = dstWin(h.code);
+  /* v4.61 : 추천 가중의 픽률은 '승리한 팀'의 픽만 (사용자 지시 '승리한 것으로만') — 없으면 전체 픽률로 폴백 */
+  const dpw = (typeof dstWinPick === 'function') ? dstWinPick(h.code) : null;
+  const dp = dpw || dstPick(h.code), dw = dstWin(h.code);
   /* v4.38 : 픽률은 프리밴에 잘린 만큼 구조적으로 낮게 잡힌다 — 가용률로 나눠
      '살아 있을 때 실제로 쓰이는가'로 되돌린다(리제트 2.7% → 21.9%, 천칭 10.7% → 24.3%). */
   if(dp) v += 2.0*Math.log1p(Math.min(60, dp.pct * pbAvailScale(h.code)))/Math.log1p(30);
@@ -7355,10 +7543,23 @@ function scorePick(code, opts){
         +( _minor.rn > 0 && _minor.rn < 30 ? ' (최근 창 '+pc(_minor.pp)+'%·'+pc(_minor.wr)+'%는 '+_minor.rn+'픽짜리 얇은 표본)' : '')
         +'. 실전 이긴 조합·픽률 근거 없이 4·5픽 1순위가 되지 않습니다'});
   }
+  /* v4.61 : 2027 스프링 개전 — ±0.9 안의 가감 + 주의 문구(실전 승리 근거가 우선) */
+  let prepInfo = null;
+  try{
+    if(typeof prepAdj === 'function'){
+      const pj = prepAdj(code, foe);
+      if(pj && Math.abs(pj.v) >= 0.05){ sc += pj.v; P['prep'] = Math.round(pj.v*100)/100; }
+      if(pj && pj.why && pj.why.length){
+        prepInfo = {v: Math.round(pj.v*100)/100, bits: pj.bits.slice()};
+        const _pw = pj.why.slice().sort(function(a,b){ return (b.warn?1:0)-(a.warn?1:0) || (b.w||0)-(a.w||0); });
+        for(let i9=0; i9<_pw.length && i9<2; i9++) why.push(_pw[i9]);
+      }
+    }
+  }catch(e){}
   /* v4.13 : 학습 근거 줄 — '왜 이 픽인지' 스킬·패시브·전적을 카드에 그대로 보여준다 */
   const basis = (opts.noBasis ? '' : pickBasis(code, mine, foe));
   if(mugInfo) P.mug = mugInfo;
-  return {code:code, sc:sc, wp:wpV, skx:skxV, thin:caseThin, why:sortWhy(why), needFire:needFire, ace:isAce, rm:rmHit, basis:basis,
+  return {code:code, sc:sc, wp:wpV, skx:skxV, thin:caseThin, why:sortWhy(why), needFire:needFire, ace:isAce, prep:prepInfo, rm:rmHit, basis:basis,
           ord: po ? {on:po.on, pct:po.pct, wr:po.wr, rank:po.rank, share:po.share, bestSlot:po.bestSlot, mode:po.mode} : null,
           caseN:(cs && cs.cnt[code]) ? cs.n : 0,
           caseM:(cs && cs.cntRaw[code]) ? cs.cntRaw[code] : 0, deckTop:ddTop, parts:P};
@@ -8108,7 +8309,7 @@ function banCardHTML(r, side, histCode){
       : '<button class="btn" data-apply="'+r.code+'">이 카드가 밴됨</button>');
   return '<div class="'+cls+'" data-banrec="'+r.code+'" data-threat="'+fmt(r.threat||0)+'">'
     + '<div class="h"><span class="rk">'+r.rank+'</span>'
-    +   '<span class="av"><span class="ini">'+esc(h.name.slice(0,1))+'</span><img src="'+IMG(h.code)+'" alt="" onerror="this.style.display=\'none\'">'+elIcon(h.el)+'</span>'
+    +   '<span class="av"><span class="ini">'+esc(h.name.slice(0,1))+'</span><img src="'+IMG(h.code)+'" alt="" onerror="this.style.display=\'none\';var f=this.parentNode&&this.parentNode.querySelector(\'.ini,.i\');if(f)f.classList.add(\'on\')">'+elIcon(h.el)+'</span>'
     +   '<span class="nm">'+esc(h.name)+'<small>'+elName(h.el)+' · '+esc(h.role||jobName(h.job))+' · '+dlt+thr+'</small></span>'
     +   main + '</div>'
     + '<div>'+risk+'</div>'
@@ -8161,7 +8362,7 @@ function portrait(code, size){
   const ini=esc(h.name.slice(0,1));
   return '<div class="pic" style="'+(size?'width:'+size+'px;height:'+size+'px;':'')+'">'
     + '<span class="ini">'+ini+'</span>'
-    + '<img src="'+IMG(h.code)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+    + '<img src="'+IMG(h.code)+'" alt="" loading="lazy" onerror="this.style.display=\'none\';var f=this.parentNode&&this.parentNode.querySelector(\'.ini,.i\');if(f)f.classList.add(\'on\')">'
     + elIcon(h.el) + jobIcon(h.job)
     + '</div>';
 }
@@ -8632,6 +8833,13 @@ function renderAnalysis(){
     }).filter(Boolean);
     if(sTips.length) html+='<div class="anRow"><b>랭커 세팅</b><div class="v"><div class="setChips">'+sTips.join('')+'</div></div></div>';
   }
+  /* v4.61 : 지금 적용 중인 개전 규칙 — 픽이 없어도 항상 보인다 */
+  if(prepOn()){
+    html += '<div class="anRow"><b>개전 규칙</b><div class="v">'
+      + '<b>2027 스프링</b> — 소울 +10 · 2턴 보호막 · 회피 -30% · 효저 +50%'
+      + '<div style="margin-top:2px;color:#7d8ba3;font-size:9.5px">승리한 팀의 픽·조합이 항상 우선. 개전은 <b>±0.9점</b> 안의 보정과 주의 문구로만 반영합니다.</div>'
+      + '</div></div>';
+  }
   const a=activeStep();
   let tip='';
   if(!a){ tip='밴픽이 끝났습니다 — 최종 4:4 조합과 예상 승률을 확인하세요.'; html=battlePlanHTML()+html; }
@@ -8865,7 +9073,7 @@ function recCard(r, idx, rec){
   return '<div class="'+cls+'" data-rec="'+h.code+'" data-reccard="'+h.code+'">'
     + '<div class="r1">'
     +   '<div class="rank">'+(idx+1)+'</div>'
-    +   '<div class="ava"><span class="ini">'+esc(h.name.slice(0,1))+'</span><img src="'+IMG(h.code)+'" loading="lazy" onerror="this.style.display=\'none\'">'+elIcon(h.el)+jobIcon(h.job)+'</div>'
+    +   '<div class="ava"><span class="ini">'+esc(h.name.slice(0,1))+'</span><img src="'+IMG(h.code)+'" loading="lazy" onerror="this.style.display=\'none\';var f=this.parentNode&&this.parentNode.querySelector(\'.ini,.i\');if(f)f.classList.add(\'on\')">'+elIcon(h.el)+jobIcon(h.job)+'</div>'
     +   '<div style="min-width:0"><div class="nm"><span class="t">'+esc(h.name)+'</span></div>'
     +     '<div class="met">'+metab+'</div>'
     +   '</div>'
@@ -10196,7 +10404,8 @@ function killTag(code){
    · 타그헬의 고서(efm03)를 낀 마도사 : 전투 시작 소울 확보 → 아무 카드나 1턴 소울번 가능
    하르세티처럼 마도사여도 타그헬이 아니라 심연의 왕관(efm01)을 끼는 카드는 공급원이 아니다. */
 function soulOpening(mine){
-  const out = {free:null, tagehel:null, ok:false};
+  /* v4.61 : 개전 소울 +10 — 타그헬이 없어도 10소울 소울번은 1턴에 가능하다 */
+  const out = {free:null, tagehel:null, ok:false, prep:prepSoul()};
   (mine||[]).forEach(function(c){
     const h = H[c]; if(!h) return;
     if(SOULFREE[c] && !out.free) out.free = c;
@@ -10204,7 +10413,7 @@ function soulOpening(mine){
     const t = topArt(c);
     if(t && t.id === 'efm03' && (t.pct||0) >= 30 && h.job === 'mage') out.tagehel = c;
   });
-  out.ok = !!(out.tagehel || out.free);
+  out.ok = !!(out.tagehel || out.free || out.prep > 0);
   return out;
 }
 /* ② 소울번 — 영웅별 실제 효과를 보고, 지금 상대에게 가장 값어치 있는 한 명을 고른다 */
@@ -10241,18 +10450,18 @@ function briefSoul(mine, foe, t1){
      (전투 #92547414: 하르세티는 마도사지만 심연의 왕관 세팅이라 타그헬이 없는데도
       1턴 소울번을 권했다. 그 판은 실제로 소울 0에서 시작한다.) */
   const src = soulOpening(mine);
-  const canNow = free || !!src.tagehel;
+  const canNow = free || !!src.tagehel || (src.prep >= cost);
   if(!canNow){
     const when = cost >= 20 ? '3턴' : '2턴';
     const who = nmOf(b.c)+' '+s.i+'스'+(tgt0 ? '→'+nmOf(tgt0) : '');
     /* 3초 브리핑은 40자에서 ' · ' 뒤를 잘라낸다 — 구분자는 '—'만 쓰고 이유를 앞에 둔다 */
     if(src.free && src.free !== b.c)
       return '1턴은 '+nmOf(src.free)+' 첫 소울번만 무료—'+who+'는 '+when;
-    const why = '개전 소울 없음(타그헬 미착용)—'+when+' '+nmOf(b.c)+' '+s.i+'스';
+    const why = (src.prep > 0 ? '개전 소울 '+src.prep+'로는 부족—' : '개전 소울 없음(타그헬 미착용)—')+when+' '+nmOf(b.c)+' '+s.i+'스';
     const full = why+(tgt0 ? '→'+nmOf(tgt0) : '');
     return full.length > 40 ? why : full;
   }
-  const head = (src.tagehel && !free ? '타그헬 개전 소울—' : '')
+  const head = (free ? '' : (src.tagehel ? '타그헬 개전 소울—' : (src.prep >= cost ? '개전 소울 '+src.prep+'—' : '')))
     + nmOf(b.c)+' '+s.i+'스 '+cost+(free?'(첫 소울번 무료)':'')
     + (tgt0 ? ' → '+nmOf(tgt0) : '') + ' · ';
   let tail = '효과 강화';
@@ -10524,7 +10733,7 @@ function briefFrom(p){
     immWarn = bits.join(' / ');
     if(immWarn.length > 64) immWarn = bits[0] || immWarn.slice(0,63)+'…';
   }
-  return {place:place, opener:opener, soul:soul, kill:kill, taboo:tb2, fire:fire, anti:anti, risk:risk, eqSet:eqSet, immWarn:immWarn,
+  return {place:place, opener:opener, soul:soul, kill:kill, taboo:tb2, fire:fire, anti:anti, risk:risk, eqSet:eqSet, immWarn:immWarn, prep:prepBrief(mine, foe),
           lateCarry:lc, notos:(foe.indexOf('c2181')>=0), lethe:(mine.indexOf('c5149')>=0)};
 }
 function briefHTML(p){
@@ -10535,6 +10744,7 @@ function briefHTML(p){
   const fw = p.formation ? (p.formation.front.why+' / '+p.formation.back.why) : '';
   return '<div class="pbBrief"><div class="bh">⚡ 3초 실전 브리핑'
     + '<span class="bsub">'+(p.final?'최종 4:4':'밴 전 · 상대 조합 기준')+'</span></div>'
+    + (b.prep ? row('개전', b.prep, 'prep', prepRuleTxt(true)) : '')
     + row('배치', b.place, 'place', fw)
     + (b.immWarn ? row('경고', b.immWarn, 'warn', b.immWarn) : '')
     + row('오프닝', b.opener)
@@ -11390,7 +11600,7 @@ function renderGrid(){
       + ' aria-label="'+esc(h.name+' · '+elName(h.el)+' '+jobName(h.job)+stateTxt)+'"'
       + ' title="'+esc(h.name)+' · '+elName(h.el)+' '+jobName(h.job)+' · '+statLine(h)+(h.noteFull?' · '+esc(String(h.noteFull).slice(0,140)):'')+(gone?' (내가 없는 영웅)':'')+(blk?' (지금은 선택 불가)':'')+'">'
       + '<span class="thumb"><span class="ini">'+esc(h.name.slice(0,1))+'</span>'
-      + '<img src="'+IMG(h.code)+'" alt="'+esc(h.name)+'" loading="lazy" onerror="this.style.display=\'none\'"></span>'
+      + '<img src="'+IMG(h.code)+'" alt="'+esc(h.name)+'" loading="lazy" onerror="this.style.display=\'none\';var f=this.parentNode&&this.parentNode.querySelector(\'.ini,.i\');if(f)f.classList.add(\'on\')"></span>'
       + '</button>';
   }).join('');
   $('gridCount').textContent = arr.length+' / '+LIST.length+'명';
@@ -12063,7 +12273,7 @@ function mobAvatars(list, ban){
     if(!c){ out+='<span class="a e"></span>'; continue; }
     const bn=(ban && ban===c)?' bn':'';
     out+='<span class="a'+bn+'"><span class="i">'+esc(H[c].name.slice(0,1))+'</span>'
-      + '<img src="'+IMG(c)+'" loading="lazy" alt="" onerror="this.style.display=\'none\'"></span>';
+      + '<img src="'+IMG(c)+'" loading="lazy" alt="" onerror="this.style.display=\'none\';var f=this.parentNode&&this.parentNode.querySelector(\'.ini,.i\');if(f)f.classList.add(\'on\')"></span>';
   }
   return out;
 }
@@ -12078,6 +12288,7 @@ function renderMobBar(){
   bar.innerHTML =
       '<div class="mbRow1">'
     +   '<div class="mbTurn '+b.cls+(editing?' edit':'')+'" title="'+esc(b.note)+'"><span class="ic">'+b.ic+'</span><b>'+esc(b.txt)+'</b></div>'
+    +   '<button class="mbPrep'+(prepOn()?'':' off')+'" id="mbPrep" title="'+esc(prepRuleTxt(prepOn()))+' · 눌러서 켜기/끄기"><span>⚡</span>'+(prepOn()?'2027봄':'OFF')+'</button>'
     +   '<div class="mbProg">내 <b>'+myN+'</b>/5 · 상대 <b>'+opN+'</b>/5</div>'
     +   '<div class="mbNav">'
     +     '<button class="mbArrow" id="mbPrev" aria-label="이전 칸" '+(curIdx<=0?'disabled':'')+'>◀</button>'
@@ -12145,6 +12356,7 @@ function renderAll(){
     + ' · '+(META.heroes||[]).length+'명 · 매일 갱신 실전 픽률·승률 · 패배 보완 요청 루프·업데이트 배지'; }catch(e){}
   const hasPre = !!(MS && MS.seasons && MS.seasons['pvp_rta_ss21f']);
   $('seasonChip').textContent = META.season.name + (hasPre? ' + 프리시즌' : ' · '+String(META.season.code||'').replace('pvp_rta_',''));
+  try{ renderPrepChip(); }catch(e){}
   const dc=$('dataChip');
   if(dc) dc.innerHTML = MS? ('🏆 실전 <b>'+((MS.matches)+ (RMDB?RMDB.n:0)).toLocaleString()+'</b>판') : '🏆 실전 데이터 없음';
   $('iSeason').textContent = META.season.name+' ('+META.season.code+') · '+META.season.start+' ~ '+META.season.end+' · '+META.season.state;
@@ -12158,6 +12370,10 @@ function renderAll(){
 /* ---------------- events ---------------- */
 document.addEventListener('click', function(ev){
   const t=ev.target;
+  const pchip = (t && t.closest) ? t.closest('#prepChip') : null;
+  if(pchip){ ev.preventDefault(); prepSet(!prepOn()); return; }
+  const mprep = (t && t.closest) ? t.closest('#mbPrep') : null;
+  if(mprep){ ev.preventDefault(); ev.stopPropagation(); prepSet(!prepOn()); renderMobBar(); return; }
   if(t.closest('[data-skview],[data-skslot],[data-skpanel],[data-eqedit]')) return;
   const clearBtn = t.closest('[data-clear]');
   if(clearBtn){
@@ -13908,6 +14124,12 @@ function ddBuildOut(){
              decks:[], byCard:{}, byDeck:{}, ddN:DD?DD.n:0};
   if(!foe.length || !DD || !DD.n || foe.length > 5) return out;
   var rows = DD.rows, R = DD_REC, codes = DD.codes, n = DD.n;
+  /* v4.61 : 새 시즌(2027 스프링 개전) 경계 — 12/12 14:00 이후 판은 새 시즌 승리 조합으로 본다.
+     새 시즌 표본이 쌓이면 구 시즌 승리 조합은 보조(0.34배)로 내리고, 새 시즌은 2.8배로 올린다. */
+  var NEWDAY = prepNewDay();
+  var newAll = 0;
+  for(var ns0=0; ns0<n; ns0++){ if(rows[ns0*R] >= NEWDAY) newAll++; }
+  var OLDW = (newAll >= 20) ? 0.34 : (newAll >= 5 ? 0.62 : 1);
   var myPre = (S.myPre||[]).filter(Boolean), opPre = (S.oppPre||[]).filter(Boolean);
   var myFirst = (S.first === 'me');
   var blocked = usedCodes();
@@ -13955,6 +14177,8 @@ function ddBuildOut(){
       }
     }
     if(!best) continue;
+    /* v4.61 : 진 팀의 5장은 추천 근거가 아니다 — '사람들이 이긴 픽'만 쓴다(사용자 지시: 승리한 것으로만) */
+    if(!best.meWin) continue;
     if(!best.all){
       if(best.ov >= foeSet.length - 1 && foeSet.length >= 3){ best.rung = 5; partial.push(best); }
       continue;
@@ -13984,6 +14208,10 @@ function ddBuildOut(){
   out.sel = (out.rung === 5) ? foe.length - 1 : foe.length;
   out.n = use.length;
   out.thin = use.length < 6;
+  /* v4.61 : 매칭된 판 중 새 시즌 판 수 — 근거 줄에 '新시즌 n판'으로 적는다 */
+  var newHit = 0;
+  for(var nx=0; nx<use.length; nx++){ if(use[nx].day >= NEWDAY) newHit++; }
+  out.newHit = newHit; out.newSeasonN = newAll; out.oldW = OLDW;
 
   /* 조합(승리 팀 5장) 집계 — 정확 구도가 얇으면 근접 구도까지 함께 한 번 더 센다 */
   function ddAgg(list){
@@ -14000,11 +14228,13 @@ function ddBuildOut(){
     for(var k3=0;k3<cards.length;k3++) if(mineSet.indexOf(cards[k3]) >= 0) myC++;
     var age = Math.max(0, refDay - x.day);
     var recW = age <= 7 ? 1.18 : (age <= 14 ? 1.06 : (age <= 30 ? 0.96 : 0.86));
+    /* v4.61 : 새 시즌 승리 조합 우선 — 개전 규칙이 달라 구 시즌 조합은 보조로 */
+    var seasonW = (x.day >= NEWDAY) ? 2.8 : OLDW;
     var pbW = (x.rung === 1) ? 1.30 : (x.rung === 2 ? 1.16 : (x.rung === 3 ? 1.04 : (x.rung === 4 ? 0.92 : 0.60)));
     var myW = mineSet.length ? (myC === mineSet.length ? 1.5 : (myC === mineSet.length-1 ? 0.95 : 0.45)) : 1;
     var selfW = oppHit ? Math.max(0.12, 1 - 0.6*oppHit) : 1;
     var oppW = x.all ? 1 : 0.72;
-    var wgt = recW * pbW * myW * selfW * oppW;
+    var wgt = recW * pbW * myW * selfW * oppW * seasonW;
     var o = dm[key];
     if(!o){ o = dm[key] = {key:key, cards:cards, order:order, mw:0, m:0, myC:0, oppHit:0,
                            preOK:0, day:0, pickOrder:x.meP.slice(), banMe:x.banMe}; }
@@ -14211,6 +14441,10 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
     equipChipHTML:equipChipHTML, equipGapSummary:equipGapSummary, equipSpeedOf:equipSpeedOf,
     equipReset:function(){ MYEQ={}; try{ localStorage.removeItem(MYEQ_KEY); }catch(e){} try{ renderRecs(); }catch(e){} },
     equipSpeedRisk:equipSpeedRisk, equipSpeedRiskTxt:equipSpeedRiskTxt, eqComboText:eqComboTxt, get EQM(){return MYEQ;},
+    /* v4.61 검증용 노출 — 개전 규칙·승리 팀 픽률·5장 조합 원시 결과 */
+    prepOn:prepOn, prepSet:prepSet, prepAdj:prepAdj, prepBrief:prepBrief, prepRuleTxt:prepRuleTxt,
+    prepSoul:prepSoul, prepCtrN:prepCtrN, prepNewDay:prepNewDay, prepLoad:prepLoad, get PREP(){return PREP;},
+    dstWinPick:dstWinPick, ddBuildOut:(typeof ddBuildOut==='function'?ddBuildOut:null), get DD(){return DD;},
     ddFiveRec:(typeof ddFiveRec==='function'?ddFiveRec:null),
     deckHist:function(i){ return DECK_HIST[i] || null; }, get DECKHIST(){ return DECK_HIST; },
     /* v4.49 검증용 노출 — 조합(덱) 단위 매칭(화면 블록은 v4.53에서 제거, 계산은 유지) */
@@ -14268,7 +14502,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.60';
+var APP_VERSION = '4.61';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
