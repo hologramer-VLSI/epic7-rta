@@ -3,12 +3,12 @@
  "app": "epic7-rta 밴픽 도우미",
  "site": "https://hologramer-vlsi.github.io/epic7-rta/",
  "repo": "hologramer-VLSI/epic7-rta",
- "writtenAt": "2026-12-11T00:20:00+09:00",
- "version": "4.62",
- "seq": 38,
+ "writtenAt": "2026-12-12T00:45:00+09:00",
+ "version": "4.63",
+ "seq": 39,
  "kind": "logic",
- "built": "2026-12-11T00:20:00+09:00",
- "notes": "밴픽 슬롯은 사진·이름·속성·직업만(역할·픽률·세트 줄 제거) · 모든 초상화 위 아이콘 제거하고 이름 옆으로 · 추천 카드 역할·픽률 메타 줄 제거",
+ "built": "2026-12-12T00:45:00+09:00",
+ "notes": "영웅 고르기에 스킨 초상화 타일 추가(img/skin 67장, 스킨 64명) · 누르면 같은 영웅 선택 · 검색·선택불가 상태 공유",
  "schemas": {
   "deckDetail": 1,
   "heroes": 1,
@@ -96,6 +96,12 @@
     }
    ],
    "note": "한 판 = 양 팀 5장(픽순서)·양 팀 프리밴 2장·양 팀 최종 밴 1장·승/패·날짜·선픽 팀"
+  },
+  "skins": {
+   "path": "img/skin/<skin_code>.webp",
+   "records": 67,
+   "heroes": 64,
+   "note": "스킨 초상화 112×112. 스킨 목록은 index.html#skin-data (스킨코드·영웅코드·영문 스킨명·등급)"
   }
  },
  "deckDetailSchema": {
