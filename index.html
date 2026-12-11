@@ -1919,6 +1919,7 @@ function renderPrepChip(){
   el.classList.toggle('off', !on);
   el.innerHTML = '⚡ 개전 <b>'+(on ? '2027봄 ON' : 'OFF')+'</b>';
   el.title = (on ? prepRuleTxt(true) : '개전 규칙 반영 OFF — 2026 폴(구) 규칙 기준으로 계산합니다')
+    + ' · 장비 세트 「개전 4세트(전투 시작 스킬 쿨 초기화)」와는 다른 시즌 규칙입니다'
     + ' · 눌러서 켜기/끄기';
   el.setAttribute('aria-pressed', on ? 'true' : 'false');
 }
@@ -8838,7 +8839,7 @@ function renderAnalysis(){
   if(prepOn()){
     html += '<div class="anRow"><b>개전 규칙</b><div class="v">'
       + '<b>2027 스프링</b> — 소울 +10 · 2턴 보호막 · 회피 -30% · 효저 +50%'
-      + '<div style="margin-top:2px;color:#7d8ba3;font-size:9.5px">승리한 팀의 픽·조합이 항상 우선. 개전은 <b>±0.9점</b> 안의 보정과 주의 문구로만 반영합니다.</div>'
+      + '<div style="margin-top:2px;color:#7d8ba3;font-size:9.5px">승리한 팀의 픽·조합이 항상 우선. 개전은 <b>±0.9점</b> 안의 보정과 주의 문구로만 반영합니다. 장비 세트 <b>개전 4세트</b>(전투 시작 쿨 초기화)와는 다른 시즌 규칙입니다.</div>'
       + '</div></div>';
   }
   const a=activeStep();
