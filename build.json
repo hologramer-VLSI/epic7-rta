@@ -1,1 +1,1 @@
-{"v":"4.63","seq":46,"built":"2026-12-12T16:16:33+09:00","kind":"data","notes":"16시 실전 데이터 갱신(recent-db·daily-data·5장 조합 재스캔)"}
+{"v":"4.64","seq":47,"built":"2026-12-12T19:57:09+09:00","kind":"logic","notes":"v4.64: 최신 daily-data 프리밴율(DDAY.pre) 연결"}
