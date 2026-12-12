@@ -3,12 +3,12 @@
  "app": "epic7-rta 밴픽 도우미",
  "site": "https://hologramer-vlsi.github.io/epic7-rta/",
  "repo": "hologramer-VLSI/epic7-rta",
- "writtenAt": "2026-12-12T16:08:03+09:00",
+ "writtenAt": "2026-12-12T16:16:33+09:00",
  "version": "4.63",
- "seq": 45,
+ "seq": 46,
  "kind": "data",
- "built": "2026-12-12T16:08:03+09:00",
- "notes": "야간 실전 데이터 갱신",
+ "built": "2026-12-12T16:16:33+09:00",
+ "notes": "16시 실전 데이터 갱신(recent-db·daily-data·5장 조합 재스캔)",
  "schemas": {
   "deckDetail": 1,
   "heroes": 1,
@@ -46,7 +46,7 @@
   "deckDetailIndex": {
    "path": "index.html#deck-detail-index",
    "schema": 1,
-   "records": 43331,
+   "records": 44461,
    "months": 3
   },
   "equip": {
@@ -79,19 +79,19 @@
     {
      "file": "data/decks-2026-11.json",
      "month": "2026-11",
-     "records": 32157,
+     "records": 32174,
      "from": "2026-11-01 00:04",
      "to": "2026-11-30 23:59",
-     "bytes": 1192545,
+     "bytes": 1193174,
      "schema": 1
     },
     {
      "file": "data/decks-2026-12.json",
      "month": "2026-12",
-     "records": 11017,
+     "records": 12130,
      "from": "2026-12-01 00:00",
-     "to": "2026-12-10 23:59",
-     "bytes": 409976,
+     "to": "2026-12-11 23:59",
+     "bytes": 451189,
      "schema": 1
     }
    ],
@@ -100,7 +100,7 @@
  },
  "deckDetailSchema": {
   "schema": 1,
-  "recordCount": 43331,
+  "recordCount": 44461,
   "encoding": "rows 는 37글자/판 고정 길이 문자열. 값은 36진수(0-9a-z). 순서: [0:3]=baseDay로부터 일수, [3]=선픽 팀(0=A,1=B,2=모름), [4]=A 승(1/0), [5:2]=A 프리밴1, [7:2]=A 프리밴2, [9:2]=A 최종밴, [11:10]=A 픽1~5(픽순서), [21:2]=B 프리밴1, [23:2]=B 프리밴2, [25:2]=B 최종밴, [27:10]=B 픽1~5",
   "codeIndex": "codes 배열의 1번부터. 0 은 '빈 칸'. hero 코드는 data/heroes.json 의 code",
   "baseDay": "2026-01-01",
@@ -117,19 +117,19 @@
    {
     "file": "data/decks-2026-11.json",
     "month": "2026-11",
-    "records": 32157,
+    "records": 32174,
     "from": "2026-11-01 00:04",
     "to": "2026-11-30 23:59",
-    "bytes": 1192545,
+    "bytes": 1193174,
     "schema": 1
    },
    {
     "file": "data/decks-2026-12.json",
     "month": "2026-12",
-    "records": 11017,
+    "records": 12130,
     "from": "2026-12-01 00:00",
-    "to": "2026-12-10 23:59",
-    "bytes": 409976,
+    "to": "2026-12-11 23:59",
+    "bytes": 451189,
     "schema": 1
    }
   ]
