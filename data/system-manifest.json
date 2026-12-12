@@ -3,12 +3,12 @@
  "app": "epic7-rta 밴픽 도우미",
  "site": "https://hologramer-vlsi.github.io/epic7-rta/",
  "repo": "hologramer-VLSI/epic7-rta",
- "writtenAt": "2026-12-12T00:45:00+09:00",
+ "writtenAt": "2026-12-12T09:07:59+09:00",
  "version": "4.63",
- "seq": 39,
- "kind": "logic",
- "built": "2026-12-12T00:45:00+09:00",
- "notes": "영웅 고르기에 스킨 초상화 타일 추가(img/skin 67장, 스킨 64명) · 누르면 같은 영웅 선택 · 검색·선택불가 상태 공유",
+ "seq": 41,
+ "kind": "data",
+ "built": "2026-12-12T09:07:07+09:00",
+ "notes": "오전 실전 데이터 갱신(recent-db·daily-data·5장 조합 43,331판)",
  "schemas": {
   "deckDetail": 1,
   "heroes": 1,
@@ -46,7 +46,7 @@
   "deckDetailIndex": {
    "path": "index.html#deck-detail-index",
    "schema": 1,
-   "records": 43104,
+   "records": 43331,
    "months": 3
   },
   "equip": {
@@ -73,7 +73,7 @@
      "records": 157,
      "from": "2026-10-27 18:39",
      "to": "2026-10-31 23:59",
-     "bytes": 6752,
+     "bytes": 6783,
      "schema": 1
     },
     {
@@ -82,31 +82,25 @@
      "records": 32157,
      "from": "2026-11-01 00:04",
      "to": "2026-11-30 23:59",
-     "bytes": 1192490,
+     "bytes": 1192545,
      "schema": 1
     },
     {
      "file": "data/decks-2026-12.json",
      "month": "2026-12",
-     "records": 10790,
+     "records": 11017,
      "from": "2026-12-01 00:00",
-     "to": "2026-12-10 23:56",
-     "bytes": 401535,
+     "to": "2026-12-10 23:59",
+     "bytes": 409976,
      "schema": 1
     }
    ],
    "note": "한 판 = 양 팀 5장(픽순서)·양 팀 프리밴 2장·양 팀 최종 밴 1장·승/패·날짜·선픽 팀"
-  },
-  "skins": {
-   "path": "img/skin/<skin_code>.webp",
-   "records": 67,
-   "heroes": 64,
-   "note": "스킨 초상화 112×112. 스킨 목록은 index.html#skin-data (스킨코드·영웅코드·영문 스킨명·등급)"
   }
  },
  "deckDetailSchema": {
   "schema": 1,
-  "recordCount": 43104,
+  "recordCount": 43331,
   "encoding": "rows 는 37글자/판 고정 길이 문자열. 값은 36진수(0-9a-z). 순서: [0:3]=baseDay로부터 일수, [3]=선픽 팀(0=A,1=B,2=모름), [4]=A 승(1/0), [5:2]=A 프리밴1, [7:2]=A 프리밴2, [9:2]=A 최종밴, [11:10]=A 픽1~5(픽순서), [21:2]=B 프리밴1, [23:2]=B 프리밴2, [25:2]=B 최종밴, [27:10]=B 픽1~5",
   "codeIndex": "codes 배열의 1번부터. 0 은 '빈 칸'. hero 코드는 data/heroes.json 의 code",
   "baseDay": "2026-01-01",
@@ -117,7 +111,7 @@
     "records": 157,
     "from": "2026-10-27 18:39",
     "to": "2026-10-31 23:59",
-    "bytes": 6752,
+    "bytes": 6783,
     "schema": 1
    },
    {
@@ -126,16 +120,16 @@
     "records": 32157,
     "from": "2026-11-01 00:04",
     "to": "2026-11-30 23:59",
-    "bytes": 1192490,
+    "bytes": 1192545,
     "schema": 1
    },
    {
     "file": "data/decks-2026-12.json",
     "month": "2026-12",
-    "records": 10790,
+    "records": 11017,
     "from": "2026-12-01 00:00",
-    "to": "2026-12-10 23:56",
-    "bytes": 401535,
+    "to": "2026-12-10 23:59",
+    "bytes": 409976,
     "schema": 1
    }
   ]
