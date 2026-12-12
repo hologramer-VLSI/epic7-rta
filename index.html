@@ -3116,7 +3116,7 @@ function targetScore(code, mine){
   if(code === ELVIRA_CODE){ const _k = (mine||[]).filter(elvWeak).length; if(_k >= 2) s += 9 + 2*Math.min(2, _k-2); }
   /* v4.13 : 하르세티는 살아 있는 동안 양 팀 턴 순서를 자기 속도에 묶는다 — 최우선 정리 대상 */
   if(code === 'c1153') s += 14;
-  try{ const b=scoreBan(code); if(b) s += b.sc*0.35; }catch(e){}
+  try{ const b=scoreBan(code, {noMeta:true}); if(b) s += b.sc*0.35; }catch(e){}
   if(skHas(code,'rv')) s += 11;
   if(skHas(code,'ai')) s += 12;
   if(skHas(code,'a1') && mine.some(function(c){ return skSkill(c,'ao'); })) s += 7;
@@ -7920,8 +7920,9 @@ function scoreBan(code, opts){
   }
   /* ── v4.65 : 내가 미보유한 고위협 카드 — 상대가 가져갔고 3픽 밴가드가 아니면 최종 밴 우선 ──
      banTargets() 가 3픽(밴가드)을 이미 빼므로 이 함수는 밴 후보에만 걸린다.
-     내가 뺏어오지 못한 카드는 남기면 그대로 위협 — 위협 정렬(banThreat)도 같은 값을 포화 밖에서 더한다. */
-  if(isMissing(code) && rp >= 15 && rw != null && rw >= 52){
+     내가 뺏어오지 못한 카드는 남기면 그대로 위협 — 위협 정렬(banThreat)도 같은 값을 포화 밖에서 더한다.
+     opts.noMeta 는 '인게임 점사 순위'(targetScore) 처럼 보유 여부와 무관한 계산이 켜는 스위치다. */
+  if(!(opts && opts.noMeta) && isMissing(code) && rp >= 15 && rw != null && rw >= 52){
     const mo = 4.5;
     sc += mo;
     T.metaNoOwn = mo;
