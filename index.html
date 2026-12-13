@@ -4761,6 +4761,14 @@ function dstWin(code){
 }
 /* 두 표 합산 — 카드 상세·근거 줄 */
 function dstAll(code){
+  /* v4.71 : 두 표 합산(30일) 분모 대신 날짜 가중 최신 창을 먼저 쓴다 —
+     30일 누적 분모로는 가장 많이 뽑히는 카드가 '픽률 2.3%'로 보였다(프시케 1,619픽/69,488칸).
+     pun·n 도 같은 가중 창의 값이라 pick% 와 숫자가 서로 맞습니다. */
+  const _ts = trendStats(code), _tp = trendPick(code);
+  if(_ts && _tp){
+    return {pun:Math.round(_ts.p), puw:Math.round(_ts.w), n:Math.round(_ts.sl),
+            pick:_tp.pct, win:(_ts.p >= DST_MIN_WIN ? shrink(_ts.w, _ts.p, 90) : null), src:'trend'};
+  }
   const d = dstOf(code); if(!d) return null;
   const n = DST.rn + DST.bn, p = d.rp + d.bp, w = d.rw + d.bw;
   if(!n) return null;
@@ -5038,7 +5046,7 @@ function postWin(code){
   return {pct:shrink(puw,pun,90), n:pun, src:'post'};
 }
 function srcLabel(src){
-  if(src==='trend') return '최근 가중('+(((TREND&&TREND.last)||'').slice(5))+' 기준)';
+  if(src==='trend') return '최근 '+(((TREND&&TREND.last)||'').slice(5))+' 가중';
   if(src==='day') return '최근 '+((DDP&&DDP.n)||0).toLocaleString()+'판';
   if(src==='post') return '최근 3일 '+((RCN&&RCN.post_n)||0).toLocaleString()+'판';
   if(src==='recent') return '최근 '+DST.rn.toLocaleString()+'판';
