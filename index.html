@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.72 · 394명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
+<title>에픽세븐 실레나 밴픽 v4.73 · 394명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1417,6 +1417,7 @@ button{font-family:inherit}
 </style>
 </head>
 <body data-tab="board">
+<!-- build: v4.73 2026-12-14 ( ① 3초 브리핑·따라하기의 스킬 라벨을 게임 원문에서 다시 만든 SFX 레이어를 넣었습니다. 이슈 #129(바니걸 마피아 유피네·하르세티·메이린·어둠의 목자 디에네 vs 바니걸 메이드 세실리아·보건교사 율하·보검의 군주 이세리아·설화)에서 나온 오표기 원인은 태그뿐이었습니다 — '회복'은 메이린 3스(자신만 회복)를 아군 힐처럼 '받아내기'에 썼고, '추가공격' 하나에 추가 턴(메이린 3스)·협공(어둠의 목자 디에네 1스)·같은 스킬 내 추가 공격(하르세티 1스)·추가 피해(세실리아·이세리아 3스)가 섞여 있었으며, '쿨밀기'는 자기 쿨 초기화(세실리아 패시브)와 쿨타임 증감 면역을 집었고, '반응:추가타 반응'은 설화의 '아군 회피 시 반격'을 잘못 집었습니다. → 슬롯마다 원문에서 대상(자신/아군/적)·발동조건을 판독해 slotLabs·defendPick·lockPick·keySlots·foeLabs 가 쓰게 했습니다. ② 소울번 정본 SBX — 앱 하드코딩 SOULB(339명, 51명 누락·27명 오표기)와 full-counter 팁(비용 17명·번호 17명 오표기, 메이린은 '소울번 없음') 대신 게임 원문 sb(386명)를 정본으로 삼았습니다. 그래서 메이린 1스 소울번 20소울(추가 턴)이 살아나고, 3초 브리핑 소울번 줄이 '메이린 1스 소울번(20) 추가 턴 → 2스(소멸)로 보건교사 율하'처럼 콤보까지 나옵니다. ③ 소울번 연계 — 내 팀의 '소울번 사용 시' 패시브(어둠의 목자 디에네 암월: 적 전체 강화 2개 해제+자신 3턴 불사)를 같이 켜고, 20소울을 쓰면 10소울 대안을 함께 보여 줍니다. ④ 개전 줄 — '소울 10 → 1턴 소울번' 같은 일반 문구 대신 개전 소울 20·불사 상태 효저 무시로 봉인이 들어가는지·상대 회피 -30%가 회피 반격을 약화시키는지까지 씁니다. ⑤ 주의·금기 — 설화 3스(강화 전부 해제)·반격 봉쇄(하르세티 3스 반격불가)·부활 요원 소멸 마무리를 실행 문장으로. ⑥ 가이드 오류 — 내 하르세티가 있는데 '상대 오프너 율하(141)가 빨라 선턴 열세'라고 하던 모순을 하르세티 속도 상한(90%)·지오 행게 +20% 우선으로 고쳤습니다. 검증: quickjs 하네스(이슈 #129 + 실전 4:4 14조합)에서 'N스(회복/추가공격/쿨밀기)' 오표기 0건, 무작위 40국면 예외 0, 픽 점수 변화는 소울번 정정 카드에만(최대 1.22, 상위 5장 순서 동일). -->
 <!-- build: v4.72 2026-12-13 ( ① **프시케 카운터 역방향 감점 버그** — 공식 표가 프시케(c2188)를 79명 영웅의 ctrOff('그 영웅이 어려워하는 카드')에 넣고 있어, 상대가 프시케일 때 그 79명은 "상대 프시케의 공식 하드 카운터 대상"으로 −55%(f=0.45) 되었습니다. 그 안에는 프시케를 실제로 이기는 미지의 개척자 폴리티스 54.4%(390판)·조향사 비브리스 53.6%(349)·소악마 루아 57.8%(77)·메이린 51.3%도 있었습니다. → 이 상대의 실전 카운터로 등록된 카드(CTR_FIX·5장 표 full-counter.ctr)는 표본이 얇을 때, 1:1 표본이 60판 이상이면 승률 50% 이상일 때 역방향 감점을 걸지 않습니다(revExempt). 프시케에게 실제로 지는 카드는 그대로 감점합니다(바피네 43.1% f=0.34). ② **프시케 공식 하드 카운터 교정** — 공식 3장(바피네·모르트·바폴) 중 바피네는 프시케에게 43.1%로 지고 있어 빼고, 실전 4:4(4장 표 + 5장 표 합산)에서 이기는 리제트 64.1%·소악마 루아 57.8%·모르트 56.3%·미폴 54.4%·브리스 53.6%·메이린 51.3%·바폴 50.6% 7장으로 교체(CTR_OFF_FIX). 카운터 목록은 리제트·루아·모르트·미폴·브리스·메이린·바폴 + 쾌속의 기수 세크레트(59.5%·84판, 표본 얇아 8순위) 8장. 12-12의 23판 스냅샷으로 넣었던 일리나브(60.9%)는 현재 표본 41.9%(26/62)로 뒤집혀 뺐습니다. ③ **1:1 표본 보강** — 신캐는 4장 표(recent-db)에만 있어 29~42판으로 판단하던 것을, 5장 표 45,341판의 양 팀 최종 4장으로 한 번 더 세어 60판 미만 쌍에서만 합산합니다. → 1픽 상대 프시케: 바폴 1위(29.5→32.1)·미폴 3→2위(18.9→29.7)·브리스 4→3위(18.6→25.8)·세크레트 18→5위, "공식 하드 카운터 대상" 오경고는 실제로 지는 카드에만 남았습니다. )
 <!-- build: v4.68 2026-12-13 ( ① 프시케(c2188)를 뽑고 장비 세팅까지 끝냈다는 말에 따라 DEFAULT_UNOWNED 를 비웠습니다 — 내 픽 추천·프리밴·최종 밴이 모두 394명 전원 보유(394/394) 기준으로 돌아갑니다. ② v4.65가 이미 저장해 둔 브라우저의 S.missing['c2188']=1 은 migrateOwnedV468() 이 1회 지웁니다(localStorage e7rta.ownedMig.v468 · 자동 적용 기록 e7rta.unownedApplied 에서도 제거). 그 뒤 영웅함에서 직접 ✕를 누르면 그 선택은 그대로 둡니다. ③ 미보유 고위협 카드 가산(v4.65)은 코드 그대로 남기되 isMissing('c2188')=0 이라 붙지 않습니다 — 프리밴 프시케 1순위(선픽 9.35)·후픽 2위(10.87), 최종 밴 1위(위협 7.56)는 사라지고 보유 카드 순위(천칭·하르세티·리안나·리제트)로 돌아갑니다. ④ 프시케 카운터 6장(v4.67)·초상화 타일은 그대로 — 상대 프시케 판 대응은 유지됩니다. ) -->
 
@@ -1425,7 +1426,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.72</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.73</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -1603,6 +1604,7 @@ button{font-family:inherit}
         <dt>자동 갱신</dt><dd>브라우저에서는 공식 API 응답을 읽을 수 없습니다(CORS 허용 출처가 epic7.onstove.com 뿐). 그래서 <b>① 열 때마다 실시간 호출을 시도</b>(결과를 위 목록에 그대로 표시) <b>② 프록시를 켜면 실시간</b> <b>③ 평소에는 서버측 새로고침 스크립트가 매일 06:00에 이 파일의 스냅샷을 갱신</b>합니다. 새 시즌·신규 영웅도 그때 자동 반영됩니다.</dd>
         <dt>내 전적 맞춤</dt><dd><b>기본 OFF — 켜야만 쓰입니다(v4.22).</b> VLSI(한국) 최근 <b>68판 실제 전적</b>을 내장했습니다. 내 픽 추천 점수에 <b>내 계정 승률</b>을 반영하며(표본 5판 이상, 승률 55%+ 가산 · 40% 미만 감산), 카드에 ‘내 전적 60% (10판)’ · ‘내 전적 저조 32% 주의’ 배지가 붙습니다. <b>3픽(밴가드)</b>에는 내 에이스 딜러를 우선 추천하고, <b>4·5픽</b>에는 1픽이 밴당해도 딜러/브루저가 2명 남도록 ‘딜러 확보 필수’ 보정을 넣습니다. 헤더의 <b>👤 내 전적 맞춤 (VLSI)</b> 버튼으로 끄면 랭커 메타만 사용합니다.</dd>
         <dt>최신 메타 시간 감쇠 (v4.71)</dt><dd>30일 전 판과 어제 판을 같은 무게로 세면 신캐·패치 수혜 카드가 누적 표본에 묻힙니다. 그래서 실전 판을 <b>날짜별로 나눠</b> 최근 판에 큰 무게를 주고, 그 무게가 시간이 지나면 스스로 내려가게 했습니다. <br>· <b>날짜 가중</b> — 최근 1~2일 <b>3.5배</b> · 3일 2.0 · 4~7일 1.75→1.15 · 8~30일 1.0→0.49 · 30일+ 0.45. 새 날짜가 들어오면 어제 판의 나이가 한 살 늘어나므로 <b>무게가 저절로 내려갑니다</b>(시간이 지나면 안정화).<br>· <b>시즌 경계</b> — 2027 스프링 개전(2026-12-12) 이전 판은 새 시즌 판이 쌓일수록 <b>0.85→0.20배</b>로 내려갑니다(2,500판이면 0.20배). <br>· <b>패치 경계</b> — 11/19 밸런스 패치 이전 판은 <b>0.6배</b>.<br>· <b>5장 조합</b>도 같은 눈금입니다 — 30일 전 조합이 1.0배였다면 어제 조합은 3.5배, 개전 이후 조합은 추가로 <b>2.8→1.6배</b>(시즌이 무르익을수록 1.6배로)입니다. 개전 이전 조합은 0.34→0.20배로 내려가 시즌이 쌓이면 사실상 사라집니다.<br>· <b>핫픽 표본 페널티 해제</b> — 최근 3일 <b>픽률 25%↑·승률 52%↑</b> 카드는 비주류 감액·표본 문턱에서 빼 줍니다. 표본이 쌓이면 일반 기준을 넘어 <b>예외 없이</b> 원래 로직으로 돌아갑니다.<br>· <b>신캐 자리 판단</b> — 1~5픽 자리 통계(order-data)는 10/29~11/19 스냅샷이라 신캐가 "1픽 0판"으로 밀렸습니다. 거기에 없는 카드는 <b>최신 7일 창의 자리 분포</b>로 판단합니다(최근 픽률 3%↑ + 그 자리 20판↑, 또는 핫픽일 때만).<br>· 카운터·"이 상대를 이긴 덱"이 최우선인 원칙은 그대로입니다 — 바뀐 것은 <b>무게</b>뿐입니다.</dd>
+                <dt>3초 브리핑·소울번을 스킬 원문으로 다시 만듦 (v4.73)</dt><dd><b>무엇이 틀렸나</b> — 이슈 #129의 4:4(바니걸 마피아 유피네·하르세티·메이린·어둠의 목자 디에네 vs 바니걸 메이드 세실리아·보건교사 율하·보검의 군주 이세리아·설화)에서 브리핑이 <b>“메이린 3스(회복)로 받아내기”</b>(메이린 3스는 자신만 회복), <b>“하르세티 1스·메이린 3스·어둠의 목자 디에네 1스(추가공격)”</b>(실제로는 같은 스킬 내 추가 공격·추가 턴·협공), <b>“어둠의 목자 디에네 1스 20소울”</b>(실제 정답은 메이린 1스 20소울 추가 턴 → 2스 소멸 킬)을 냈습니다.<br>· <b>원인</b> — 스킬 태그가 플래그 매칭이라 대상·발동조건이 사라졌습니다. ‘회복’은 자힐/아군힐을 구분하지 않았고, ‘추가공격’ 하나에 추가 턴·협공·추가 피해·같은 스킬 반복이 섞였고, ‘쿨밀기’는 자기 쿨 초기화와 쿨 증감 면역을 집었고, 설화의 ‘아군 회피 시 반격’은 추가타 반응 패시브로 잡혔습니다. 소울번은 하드코딩 339명(51명 누락·27명 오표기)과 팁(비용·번호 17명씩 오표기)을 썼고, 메이린은 ‘소울번 없음’으로 적혀 있었습니다.<br>· <b>고친 것</b> — ① 원문 판독 레이어 <b>SFX</b>: 슬롯마다 자신/아군/적 대상과 발동조건(협공·추가 턴·추가 피해·회피 반격·광역 피격 반응·소울번 반응)을 읽어 라벨·후보 선택에 씁니다. ② 소울번 정본 <b>SBX</b>: 게임 원문 sb(386명)로 교체 — 메이린 1스 20소울 추가 턴이 살아났습니다. ③ 소울번 줄이 <b>콤보</b>까지: “메이린 1스 소울번(20) 추가 턴 → 2스(소멸)로 보건교사 율하”, 내 팀의 ‘소울번 사용 시’ 패시브(어둠의 목자 디에네 <b>암월</b>) 동시 발동, 10소울 대안까지. ④ 개전 줄: “개전 소울 20 — 1턴 20소울 콤보 · 효저+50% — 어둠의 목자 디에네는 불사 상태라 효저 무시로 뚫림”. ⑤ 주의·금기: “설화 3스 내 강화 전부 해제 — 불사·보호막은 그 뒤에, 먼저 봉인”, “광역 전 하르세티 3스(반격불가) — 설화·이세리아 반격을 먼저 끄기”. ⑥ 가이드 모순 수정: 내 하르세티가 있는데 “상대 오프너 율하(141)가 빨라 선턴 열세”라고 하던 것을 하르세티 속도 상한 90%·지오 행게 +20% 우선으로.<br>· <b>검증</b> — quickjs 하네스로 이슈 #129 + 실전 4:4 14조합 전수: “N스(회복/추가공격/쿨밀기)” 오표기 <b>0건</b>, 소울번 비용·스킬번호 원문 불일치 <b>0건</b>, 무작위 40국면 예외 0. 픽 점수 변화는 소울번 정정 카드에만(최대 1.22점, 상위 5장 순서 동일).</dd>
                 <dt>프시케 카운터 역방향 감점 수정 (v4.72)</dt><dd>공식 표는 프시케를 <b>79명 영웅의 하드 카운터</b>로 적고 있었습니다. 그래서 상대가 프시케일 때 그 79명은 "상대 프시케의 공식 하드 카운터 대상"으로 <b>이 상대를 이긴 덱 근거가 55% 깎였습니다</b> — 모르트·바폴처럼 프시케를 실제로 이기는 카드까지요. <br>· <b>역방향 감점 제외</b> — 이 상대의 실전 카운터로 등록된 카드(큐레이션 CTR_FIX·5장 표 full-counter)는 표본이 얇을 때, 1:1 표본이 <b>60판 이상이면 승률 50% 이상</b>일 때 감점하지 않습니다. 프시케에게 실제로 지는 카드(바피네 43.1%)는 그대로 감점합니다.<br>· <b>프시케 하드 카운터 교정</b> — 실전 4:4(4장 표 + 5장 표 45,341판) 기준 리제트 64.1% · 소악마 루아 57.8% · 모르트 56.3% · 미지의 개척자 폴리티스 54.4% · 조향사 비브리스 53.6% · 메이린 51.3% · 바다의 유령 폴리티스 50.6%. 바피네(43.1%)와 일리나브(41.9%)는 빠졌습니다.<br>· <b>1:1 표본 보강</b> — 신캐는 4장 표에만 있어 29~42판으로 판단하던 1:1 승률을, 5장 표의 양 팀 최종 4장까지 세어 보강합니다(4장 표가 60판 미만인 쌍만).<br>· 검증 — 상대 1픽 프시케에서 바폴 1위(32.1)·미폴 2위(29.7)·브리스 3위(25.8)·세크레트 5위, 바피네는 경고와 함께 12위. 프시케가 상대에 없을 때 점수 변화는 최대 2.0점입니다.</dd>
                 <dt>추천 기준 (v4.17)</dt><dd>상대 픽이 하나라도 있으면 <b>‘이 상대를 이긴 덱’</b>이 순위를 정합니다. 19,438판 전적검색에서 상대 픽과 패배 팀이 겹치는 판(상대 전원 일치 우선, 부족하면 한 명 적은 판을 약하게 보충)을 모아, 그 판들의 <b>승리 팀이 실제로 쓴 카드의 선택 빈도·리프트</b>를 점수화합니다.<br>
         · <b>이 판의 프리밴 환경</b>: 내 프리밴·상대 프리밴 영웅이 승리 팀이나 패배 팀에 있는 과거 판은 <b>빼고</b> 셉니다. 프리밴된 영웅이 활약한 판의 덱은 지금 만들 수 없기 때문입니다(프리밴을 지킨 표본이 3판 미만일 때만 최소 폴백, 신뢰도 감점).<br>
@@ -1913,22 +1915,43 @@ function prepAdj(code, foe){
   out.v = Math.max(-0.9, Math.min(0.9, out.v));
   return out;
 }
-/* 3초 브리핑 '개전' 한 줄 — 내 조합에 실제로 걸리는 것만 */
+/* 3초 브리핑 '개전' 한 줄 — 내 조합에 실제로 걸리는 것만 (v4.73 : 원문 근거로 재작성)
+   이전: '소울 10 → 1턴 소울번'·'제어 X 효저+50%로 약화' 같은 일반 문구만 나왔다.
+   지금: 개전 소울로 실제 열리는 소울번 · 효저 +50%를 내가 뚫는지 · 상대 회피 패시브가 깎이는지. */
 function prepBrief(mine, foe){
   if(!prepOn()) return '';
   const ms = (mine||[]).filter(function(c){ return !!H[c]; });
   if(!ms.length) return '';
   const bits = [];
-  const dodge = ms.filter(function(c){ return tagHas(H[c],'회피'); });
-  if(dodge.length) bits.push('회피 의존 '+dodge.slice(0,2).map(nmOf).join('·')+' -30%');
-  const ctrl = ms.filter(function(c){ return prepCtrN(c) >= 2 && !tagHas(H[c],'효저무시'); });
-  if(ctrl.length) bits.push('제어 '+ctrl.slice(0,2).map(nmOf).join('·')+' 효저+50%로 약화');
-  const soul = ms.some(function(c){ const s = soulOf(c); return s && !s.none && Math.abs(s.cost||10) <= 10; });
-  if(soul) bits.push('소울 10 → 1턴 소울번');
-  const strip = ms.some(function(c){ return tagHas(H[c],'강화해제') || tagHas(H[c],'고정피해') || tagHas(H[c],'관통'); });
-  if(!strip) bits.push('2턴 보호막 — 1턴 원펀보다 강화해제·고정피해');
+  /* ① 개전 소울 — 이 판에서 실제로 닿는 소울번 */
+  const sp = soulPlan(ms, foe || [], null);
+  if(sp) bits.push('개전 소울 ' + sp.startSoul + (sp.startSoul >= 20 ? ' — 1턴 20소울 콤보' : ' — 1턴 소울번 1회'));
+  /* ② 효저 +50% — 내 제어·봉인이 뚫리는지(불사 상태 효저 무시 포함) */
+  const ctrl = ms.filter(function(c){
+    return sfx(c).slots.some(function(f){ return !f.pas && (f.seal || f.unbuff || /기절|도발|침묵|공포/.test(f.d)); });
+  });
+  const pierce = ctrl.filter(function(c){
+    return sfx(c).slots.some(function(f){ return !f.pas && f.resIgnore && f.immortal; });
+  })[0] || ctrl.filter(function(c){
+    return sfx(c).slots.some(function(f){ return !f.pas && f.resIgnore; });
+  })[0];
+  if(pierce){
+    const imm = sfx(pierce).slots.some(function(f){ return !f.pas && f.resIgnore && f.immortal; });
+    bits.push(imm ? ('효저+50% — ' + josa(nmOf(pierce), '은', '는') + ' 불사 상태라 효저 무시로 뚫림')
+                  : ('효저+50% — ' + nmOf(pierce) + ' 효저 무시로 뚫림'));
+  } else if(ctrl.length){
+    bits.push('제어 ' + ctrl.slice(0, 2).map(nmOf).join('·') + ' 효저+50%로 확률 하락');
+  }
+  /* ③ 상대 회피 패시브 — 개전 '회피 -30%'는 내 쪽에 유리하게 작동 */
+  const ev = (foe||[]).filter(function(c){ return H[c] && sfx(c).note.evadeCounter; })[0];
+  if(ev) bits.push(nmOf(ev) + ' 회피 -30% → 회피 반격 약화');
+  /* ④ 2턴 보호막 — 내가 강화해제·고정피해·관통이 없으면 1턴 원펀은 어렵다 */
+  const strip = ms.some(function(c){
+    return sfx(c).slots.some(function(f){ return !f.pas && (f.stripAll || f.resIgnore || /고정피해|관통/.test(f.d)); });
+  });
+  if(!strip) bits.push('2턴 보호막 — 1턴 원펀 대신 강화해제·고정피해로');
   const t = bits.length ? bits.join(' · ') : '소울+10·2턴 보호막·회피-30%·효저+50%';
-  return t.length > 72 ? t.slice(0,71)+'…' : t;
+  return t.length > 84 ? bits.slice(0, 2).join(' · ') : t;
 }
 /* 헤더 칩 */
 function renderPrepChip(){
@@ -10160,7 +10183,7 @@ function findAnySlot(code, lab){
 function nmOf(code){ return H[code] ? H[code].name : code; }
 function skAt(code, i){
   const s=slotOf(code,i); if(!s) return i+'스';
-  const k=s.k.slice(0,3).join('·');
+  const k=slotLabs(code,i).slice(0,3).join('·');
   return i+'스'+(s.p?' 패시브':'')+(k?'('+k+')':'');
 }
 /* ── 속성 상성: 공격형 스킬은 역속성에서 50% 빗나감 ── */
@@ -10281,10 +10304,12 @@ function keySlots(code, n){
   const out=[];
   for(let i=1;i<=3;i++){
     const s=slotOf(code,i); if(!s || !s.k.length) continue;
+    /* v4.73 : 태그 오탐 제거 — 원문(sfx) 기준 라벨(slotLabs) */
+    const kk = slotLabs(code, i);
     let r=99;
-    s.k.forEach(function(l){ const j=DANGER.indexOf(l); if(j>=0 && j<r) r=j; });
+    kk.forEach(function(l){ const j=DANGER.indexOf(l); if(j>=0 && j<r) r=j; });
     if(s.tr) r=Math.min(r, 3.5);          // 발동형 패시브는 조금 더 위험하게 본다
-    out.push({i:i, s:s, rank:r});
+    out.push({i:i, s:{p:s.p, k:kk, tr:s.tr}, rank:r});
   }
   out.sort(function(a,b){ return a.rank-b.rank || a.i-b.i; });
   return out.slice(0, n||2);
@@ -10294,7 +10319,8 @@ function foeLabs(code){
   const o={};
   for(let i=1;i<=3;i++){
     const s=slotOf(code,i); if(!s) continue;
-    s.k.forEach(function(l){ o[l]=1; });
+    /* v4.73 : keySlots 와 같은 원문 필터 — '쿨타임 초기화'를 쿨밀기로, '반격불가'를 반격으로 세지 않는다 */
+    slotLabs(code, i).forEach(function(l){ if(l !== '자힐') o[l]=1; });
     if(s.tr) o['반응:'+s.tr]=1;
   }
   return o;
@@ -10391,6 +10417,8 @@ function threatAnswer(code, mine){
     return '보호막 — 보호막이 꺼지는 턴에 맞춰 딜 타이밍';
   }
   if(L['반격']){
+    const ac=antiCounterPick(mine);
+    if(ac) return mkA(ac,'반격불가를 먼저 걸어 반격을 끄기 — 그 뒤 광역·단일 모두 안전');
     const x=pickSlot(mine,['비반격'],false,null,code);
     if(x) return mkA(x,'반격 무시 공격. 반격 맞을 각을 만들지 않기');
     const y=pickSlot(mine,['관통','단일딜'],false,['광역'],code);
@@ -10405,7 +10433,9 @@ function threatAnswer(code, mine){
     return '쿨밀기 — 핵심 스킬을 상대 3스보다 먼저 사용, 맞은 뒤에는 1스로 버티며 재정비';
   }
   if(L['봉인']){
-    const y=pickSlot(mine,['보호막','회복'],true);
+    const dp = defendPick(mine);
+    const y = dp ? null : teamHealPick(mine);
+    if(dp) return '<b>'+esc(nmOf(dp.m))+'</b> '+dp.i+'스('+esc(dp.lab)+')로 받아내기 — 봉인 맞은 카드는 1스만 나가므로 한 턴 벌기';
     if(y) return mkA(y,'봉인 맞은 카드 회복·보호. 봉인된 카드는 1스만 나가므로 보조로 턴 벌기');
     return '봉인 — 핵심 카드가 봉인되면 보조 카드로 턴을 넘기고, 봉인 풀린 턴에 몰아치기';
   }
@@ -10458,11 +10488,21 @@ function openerPlan(mine, foe, route, frontCode){
   const myOpn=(mine.filter(isPureOpener).sort(function(a,b){ return turn0(b)-turn0(a); }))[0]||null;
   const foeOpn=(foe.filter(isPureOpener).sort(function(a,b){ return turn0(b)-turn0(a); }))[0]||op;
   const sp=me?Math.round(score0(me)):0, osp=op?Math.round(score0(op)):0, fsp=foeOpn?Math.round(turn0(foeOpn)):0;
+  const fspd=foeOpn?Math.round(score0(foeOpn)):0;              /* 표시는 실효 속도로(턴 고정 보정 제외) */
+  /* v4.73 : 하르세티(속도 상한 90%)·지오(행게 +20%)는 속도 비교보다 우선한다.
+     이슈 #129 : 내 하르세티가 있는데 '상대 오프너 율하(141)가 내 최고속 하르세티(124)보다 빠름 — 선턴 열세'라고
+     브리핑과 정반대로 냈다(턴 고정으로 항상 내 선턴). */
+  const harsM = mine.indexOf('c1153')>=0, harsF = foe.indexOf('c1153')>=0;
+  const geoM = mine.indexOf('c1133')>=0, geoF = foe.indexOf('c1133')>=0;
   const lines=[];
   const targets=route.concat(foe.filter(function(c){ return !route.some(function(r){ return r.code===c; }); })
     .map(function(c){ return {code:c, name:nmOf(c)}; }));
   /* 선턴 판정 — 내 순수 오프너가 없으면 중속 딜러의 선턴을 가정하지 않는다 */
-  const lead = myOpn ? turn0(myOpn) >= fsp : (sp >= fsp + 3);
+  let lead = myOpn ? turn0(myOpn) >= fsp : (sp >= fsp + 3);
+  let leadWhy = '';
+  if(harsM && !harsF){ lead = true; leadWhy = 'hars'; }
+  else if(harsF && !harsM){ lead = false; leadWhy = 'harsF'; }
+  else if(geoM && !geoF && !harsF){ lead = true; leadWhy = 'geo'; }
   let act = actionOn(mine, targets, me);
   /* v4.34 : 상대에 '추가 턴 반응' 패시브(달토끼 도미니엘 c6037)가 있으면
      내 오프닝 주력의 추가턴 스킬을 그 턴에 쓰지 않는다 — 같은 영웅의 은신·보호막 스킬로 먼저 켠다.
@@ -10477,7 +10517,11 @@ function openerPlan(mine, foe, route, frontCode){
     }
   }
   if(lead){
-    if(sp && fsp) lines.push('선턴 <b>'+esc(nmOf(me))+'</b>('+sp+') — 상대 최고속 '+esc(nmOf(op))+'('+osp+')보다 '+(sp-osp>0? (sp-osp)+' 빠름':'같음, 장비 속도로 갈립니다'));
+    if(leadWhy === 'hars')
+      lines.push('선턴 <b>'+esc(nmOf('c1153'))+'</b> — <b>속도 상한 90%</b>: 모든 영웅 속도가 하르세티의 90% 이하로 제한돼 <b>턴 순서가 고정</b>됩니다(상대 오프너 '+esc(nmOf(foeOpn))+' 포함)');
+    else if(leadWhy === 'geo')
+      lines.push('선턴 <b>'+esc(nmOf('c1133'))+'</b> — 전투 시작 <b>행게 +20%</b>로 확정 선턴(상대 최고속 '+esc(nmOf(op))+' '+osp+')');
+    else if(sp && fsp) lines.push('선턴 <b>'+esc(nmOf(me))+'</b>('+sp+') — 상대 최고속 '+esc(nmOf(op))+'('+osp+')보다 '+(sp-osp>0? (sp-osp)+' 빠름':'같음, 장비 속도로 갈립니다'));
     else lines.push('1턴 주도 <b>'+esc(nmOf(me))+'</b> — 기본 속도 미확인 카드라 장비 속도로 판단하세요');
     if(act && xt){
       lines.push('<b>'+esc(nmOf(act.m))+'</b> '+skAt(act.m,act.i)+' — 상대 <b>'+esc(nmOf(xt.foe))+'</b> 추가 턴 반응 회피: '
@@ -10500,11 +10544,11 @@ function openerPlan(mine, foe, route, frontCode){
     }
     const gv={피해분배:'피해분배로 첫 턴 피해를 나눠 받기', 보호막:'보호막으로 첫 턴 피해 흘리기',
               회복:'회복으로 첫 턴 버티기', 피해감소:'피해감소로 첫 턴 흘리기', 불사:'불사로 첫 턴 버티기'};
-    let guard=pickSlot(mine,['피해분배','보호막','회복','피해감소','불사'],true), gPas=false;
-    if(!guard){ const pv=pickSlot(mine,['피해분배','피해감소','보호막','불사']);
-      if(pv){ guard=pv; gPas=true; } }
-    if(guard && gPas) lines.push('1턴은 받아내기 — '+esc(nmOf(guard.m))+' '+skAt(guard.m,guard.i)+'가 자동으로 피해를 깎아줍니다. 이 턴은 딜보다 생존');
-    else if(guard) lines.push('1턴은 받아내기 — '+mkA(guard, gv[guard.lab]||'첫 턴 버티기')+'. 이 턴은 딜보다 생존');
+    /* v4.73 : 자힐은 방어기가 아니다 — defendPick 이 아군 힐·보호막·분배·개전 불사만 고른다 */
+    const guard = defendPick(mine);
+    const gPas = !!(guard && guard.pas);
+    if(guard && gPas) lines.push('1턴은 받아내기 — <b>'+esc(nmOf(guard.m))+'</b> '+guard.i+'스 패시브('+esc(guard.lab)+')로 첫 턴을 벌고, 그 사이 점사 준비');
+    else if(guard) lines.push('1턴은 받아내기 — <b>'+esc(nmOf(guard.m))+'</b> '+guard.i+'스('+esc(guard.lab)+')로 받고, 이 턴은 딜보다 생존');
     else lines.push('1턴은 받아내기 — 전열 '+esc(frontCode?nmOf(frontCode):'탱커')+'로 첫 턴을 버티고 상대 오프너 스킬이 빠진 뒤 반격');
     if(act && xt) lines.push('후속 턴 <b>'+esc(nmOf(act.m))+'</b> '+act.i+'스('+esc(keepKeyword(act.m,act.i))+')부터 — 상대 <b>'+esc(nmOf(xt.foe))+'</b> 추가 턴 반응이라 '+xt.blockedI+'스(추가턴)는 뒤로');
     else if(act) lines.push('후속 턴 <b>'+esc(nmOf(act.m))+'</b> '+skAt(act.m,act.i)+' → '+esc(act.t.name)+' — '+act.verb);
@@ -10571,7 +10615,9 @@ function cutFor(code, mine, used){
   cand.push(['봉인','패시브·핵심기 봉인'], ['쿨밀기','핵심기 쿨밀기'],
             ['강화해제','강화 벗기기'], ['관통','방어 무시 마무리']);
   for(let j=0;j<cand.length;j++){
-    const x=pickSlot(mine,[cand[j][0]],false,null,code);   // 역속성 카드는 제외
+    /* v4.73 : '쿨밀기'는 태그 오탐(자기 쿨 초기화·쿨 면역)이 있어 원문 판정으로 먼저 찾는다 */
+    const x = (cand[j][0] === '쿨밀기' ? lockPick(mine, code) : null)
+           || pickSlot(mine,[cand[j][0]],false,null,code);   // 역속성 카드는 제외
     if(x){
       const key=x.m+'|'+x.i;
       if(!used || !used[key]){ if(used) used[key]=1; return {m:x.m, i:x.i, text:mkA(x, cand[j][1])}; }
@@ -10613,17 +10659,31 @@ function synergyPlan(mine, foe, route){
   };
   const sStrip=safePick(['강화해제']), sSeal=safePick(['봉인']), sCd=safePick(['쿨밀기']);
   const strip=sStrip.pick, seal=sSeal.pick, cd=sCd.pick;
-  const buff=pickSlot(mine,['보호막','불사']);
+  const buff=(function(){
+    for(let k = 0; k < mine.length; k++){
+      const o = sfx(mine[k]);
+      for(let j = 0; j < o.slots.length; j++){
+        const f = o.slots[j];
+        if(f.pas) continue;
+        if(/아군[^.]{0,12}보호막/.test(f.d)) return {m:mine[k], i:f.i, lab:'보호막'};
+        if(/불사를 발생|불사 가 발생/.test(f.d)) return {m:mine[k], i:f.i, lab:'불사'};
+      }
+    }
+    return null;
+  })();
   const a1On=foe.some(function(c){ return foeLabs(c)['반응:광역피격 반응']; });
   const ao=a1On ? null : pickSlot(mine,['광역']);          // 상대 광역피격 패시브가 있으면 광역기 제안 금지
   const nuke=pickSlot(mine,['관통','단일딜'], false, ['광역'], t0||undefined);
-  const heal=pickSlot(mine,['회복'],true);
+  const heal=teamHealPick(mine);   /* v4.73 : 아군 회복만 — 자힐(메이린 3스)은 케어가 아니다 */
   if(strip) combo.push(mkA(strip,'상대 보호막·강화 벗기기 → 그다음 딜'));
   if(seal) combo.push(mkA(seal,'핵심 패시브·스킬 봉인 → 봉인 턴에 점사'));
   else if(cd) combo.push(mkA(cd,'핵심기 쿨타임 잠그기 → 상대 콤보 시작 전'));
   if(buff) combo.push(buff.lab==='불사'
     ? mkA(buff,'불사 확보 → 상대 강화해제·불사해제 직후엔 의미 없음, 짧게만')
     : mkA(buff,'보호막 부여 → 후열 딜러 보호, 상대 강화해제 이후에'));
+  /* v4.73 : 불사를 '패시브로' 주는 카드(어둠의 목자 디에네 — 개전 불사·암월 3턴 불사) */
+  const immPas = mine.filter(function(c){ return H[c] && sfx(c).slots.some(function(f){ return f.pas && f.immortal; }); })[0];
+  if(immPas && !buff) combo.push('<b>' + esc(nmOf(immPas)) + '</b> 패시브 — 개전 불사 1턴, 소울번이 오갈 때 암월로 <b>3턴 불사</b>를 다시 씁니다');
   if(ao) combo.push(mkA(ao,'광역 정리 → 상대 광역피격 패시브 카드가 없을 때만'));
   else if(nuke) combo.push(mkA(nuke,'단일 점사 마무리 → 1순위가 쓰러진 뒤 2순위로'));
   if(heal) combo.push(mkA(heal,'회복 → 점사 직전·직후에 넣어 딜러 생존 유지'));
@@ -10650,7 +10710,7 @@ function synergyPlan(mine, foe, route){
   if(t0){
     const badOnes=[sStrip.raw,sSeal.raw,sCd.raw].filter(function(x){ return x && elBad(x.m,t0); });
     if(badOnes.length){
-      const alt=pickSlot(mine,['쿨밀기','봉인','강화해제'],true,null,t0);
+      const alt=lockPick(mine, t0) || pickSlot(mine,['봉인','강화해제'],true,null,t0);
       taboo.push(nmOf(badOnes[0].m)+'는 '+nmOf(t0)+'에게 역속성 — 쿨밀기·해제가 빗나가니 '
         +(alt?nmOf(alt.m)+' '+skAt(alt.m,alt.i)+'에 맡기기':'다른 타겟에 사용'));
     }
@@ -10810,17 +10870,313 @@ function soulFromTip(code){
   if(!m) return null;
   return {i: m[1] ? (+m[1] - 1) : 0, cost: m[2] ? +m[2] : 0, eff: (m[3] || '').trim()};
 }
-function soulOf(code){
-  const x = SOULB[code];
-  if(x) return {i:x[0], cost:Math.abs(x[1]), eff:x[2]};
-  return soulFromTip(code);
+/* ════════════════════════════════════════════════════════════════════
+   v4.73 : 소울번 정본 테이블 SBX — skill-data(게임 원문 sb) 전수
+   ── 이슈 #129 원인 ① ─────────────────────────────────────────────
+   브리핑이 '어둠의 목자 디에네 1스 20소울(피해량 증가)'을 1턴 소울번으로 권했다.
+   실제 이 판의 정답은 메이린 1스 소울번 20소울 = 추가 턴 → 2스 승룡각(소멸) 킬이다.
+   메이린이 빠진 이유는 데이터였다:
+     · SOULB 하드코딩 339명 — 51명 누락(메이린 포함)·27명 오표기(스킬번호·비용·효과)
+     · full-counter 팁 394명 — 17명 비용·17명 스킬번호 오표기,
+       메이린은 '소울번 없음(3스 재사용)'으로 적혀 있었지만
+       게임 원문은 1스 소울번 20소울 '추가 턴이 발생합니다.'
+   ⇒ 게임 원문 sb(영웅당 1개)를 정본으로 쓰고, sb 표기가 없는 8명만 기존 팁으로 채운다.
+   ════════════════════════════════════════════════════════════════════ */
+let SBX = null;
+function sbKind(d){
+  const t = String(d || '');
+  if(/추가 턴/.test(t)) return '추가 턴';
+  if(/협공/.test(t)) return '아군 협공';
+  if(/동일한 추가 공격|한 번 더 사용|추가로 사용|추가 공격이 발생/.test(t)) return '추가 공격';
+  if(/대신[^.]{0,14}(?:사용|쓴)/.test(t)) return '다른 스킬';
+  if(/쿨타임/.test(t)) return '쿨타임 감소';
+  if(/효과저항/.test(t)) return '효저 무시';
+  if(/확률이 100%|효과 적중|명중 100|적중이 100/.test(t)) return '효과 확률 100%';
+  if(/약화효과[^.]{0,8}해제/.test(t)) return '약화해제';
+  if(/명중[^.]{0,8}증가/.test(t)) return '명중 100%';
+  if(/보호막/.test(t)) return '보호막 강화';
+  if(/회복/.test(t)) return '회복량 증가';
+  if(/행동 게이지[^.]{0,8}증가/.test(t)) return '행게 증가';
+  if(/강화효과[^.]{0,10}해제|강화효과의 지속/.test(t)) return '강화 2개 해제';
+  if(/피해량|피해가/.test(t)) return '피해량 증가';
+  return '효과 강화';
 }
-/* 그 스킬을 한 줄로 부르는 핵심 효과 (브리핑용) */
+function sbxTable(){
+  if(SBX) return SBX;
+  SBX = {};
+  try{
+    const h = (typeof SKD !== 'undefined' && SKD && SKD.h) ? SKD.h : null;
+    if(!h) return SBX;
+    Object.keys(h).forEach(function(c){
+      const sk = (h[c] || {}).sk || [];
+      for(let k = 0; k < sk.length; k++){
+        const sb = sk[k].sb;
+        if(sb && sb.c > 0){
+          /* 스킬 번호는 라벨(S1/S2/S3)에서 — 프시케처럼 초월자 형태가 붙어 4·5행이 있는 카드가 있다 */
+          const mm = /^S([123])/.exec(String(sk[k].l || ''));
+          SBX[c] = {i: mm ? +mm[1] : Math.min(3, k + 1), cost: sb.c, name: sb.n || sk[k].n,
+                    text: sb.d || '', kind: sbKind(sb.d || '')};
+          break;                                  /* 게임은 영웅당 소울번 1개 */
+        }
+      }
+    });
+  }catch(e){}
+  return SBX;
+}
+function soulOf(code){
+  const x = sbxTable()[code];
+  if(x) return {i:x.i, cost:x.cost, eff:x.kind, text:x.text, name:x.name};
+  const t = soulFromTip(code);                    /* sb 표기 없는 8명만 */
+  if(t) return t;
+  const y = SOULB[code];
+  if(y) return {i:y[0], cost:Math.abs(y[1]), eff:y[2]};
+  return null;
+}
+/* ════════════════════════════════════════════════════════════════════
+   v4.73 : 스킬 원문 정본 레이어 SFX — 브리핑이 쓰는 라벨을 게임 원문에서 다시 만든다
+   ── 이슈 #129 원인 ② ─────────────────────────────────────────────
+   skill-ko 태그는 플래그 매칭이라 대상·발동조건이 사라진다:
+     · '회복'  — 메이린 3스는 '자신의 생명력을 전부 회복'(자힐)인데 아군 힐처럼 '받아내기'에 쓰였다
+     · '추가공격' — 실제로는 서로 다른 넷을 한 라벨로 묶었다:
+          메이린 3스=추가 턴 · 어둠의 목자 디에네 1스=협공 · 하르세티 1스=같은 스킬 내 추가 공격(영웅 턴)
+          세실리아 3스·이세리아 3스=추가 피해(고정)  → '추가타 반응' 블록이 엉뚱한 스킬을 집었다
+     · '쿨밀기' — '스킬 쿨타임이 초기화'(자기 쿨 초기화)와 '쿨타임 증가/감소 면역'을 같이 집었다
+     · '반응:추가타 반응' — 설화 패시브는 '아군이 회피 시 반격'인데 추가타 반응으로 잡혔다
+   ⇒ 슬롯마다 원문에서 대상(자신/아군/적)·발동조건까지 판독해 sfx(code) 하나로 모은다.
+   ════════════════════════════════════════════════════════════════════ */
+const SFX_C = {};
+function sfx(code){
+  if(SFX_C[code]) return SFX_C[code];
+  const out = {name:'', slots:[], note:{soulReact:false, evadeCounter:false, aoeReact:false, extraReact:false, deathReact:false}};
+  SFX_C[code] = out;
+  try{
+    const e = (typeof SKD !== 'undefined' && SKD && SKD.h) ? SKD.h[code] : null;
+    if(!e) return out;
+    out.name = e.n || '';
+    (e.sk || []).forEach(function(s, k){
+      const d = String(s.d || '');
+      const noAnti = d.split('반격불가').join('');
+      const pas = /패시브/.test(s.l || '');
+      const mM = /^S([123])/.exec(String(s.l || ''));
+      const si = mM ? +mM[1] : Math.min(3, k + 1);
+      const f = {
+        i:si, l:s.l||'', n:s.n||'', cd:(s.cd === undefined ? null : s.cd), d:d, pas:pas, sbRow:(s.sb || null),
+        xt:/추가 턴/.test(d),
+        coop:/협공/.test(d),
+        addAtk:/동일한 추가 공격|추가 공격이 발생|한 번 더 사용|추가로 사용/.test(d),
+        addDmg:/추가 피해/.test(d),
+        counter:/반격/.test(noAnti),
+        antiCounter:/반격불가|반격을 봉쇄|반격하지 못/.test(d),
+        seal:/봉인/.test(d),
+        unbuff:/강화불가/.test(d),
+        stripAll:/강화효과를 (?:전부|모두) 해제/.test(d),
+        stripDur:/강화효과를 \d턴 감소/.test(d),
+        cleanse:/약화효과를 [^.]{0,8}해제/.test(d),
+        resIgnore:/효과저항을 무시|효과저항 무시/.test(d),
+        revive:/부활시|부활시키|부활합니다|생명의 파편/.test(d),
+        reviveBlock:/소멸시|소멸 시|부활[^.]{0,6}(?:불가|차단)/.test(d),
+        immortal:/불사/.test(d),
+        cdUp:/쿨타임이? \d턴 증가|쿨타임[^.]{0,6}증가시키/.test(d) && !/영향을 받지 않/.test(d),
+        selfCdReset:/쿨타임이 초기화/.test(d),
+        cdImmune:/영향을 받지 않/.test(d),
+        startMaxCd:/첫 전투 시작 시 스킬 쿨타임이 최대/.test(d),
+        aoe:/적 전체/.test(d),
+        teamHeal:/회복/.test(d) && /(?:아군|누군가)/.test(d),
+        selfHeal:/자신의 생명력을 (?:전부 )?회복|피해량의 일부를 회복/.test(d),
+        startImmortal:/전투 시작 시 1턴 간 불사/.test(d),
+        dmgShare:/피해 분배|대신 받습니다/.test(d)
+      };
+      f.heal = f.teamHeal ? 'team' : (f.selfHeal ? 'self' : '');
+      out.slots.push(f);
+      if(pas){
+        if(/소울번/.test(d)) out.note.soulReact = true;
+        if(/회피[^.]{0,8}(?:시|하면)[^.]{0,20}반격/.test(d)) out.note.evadeCounter = true;
+        if(/전체 공격 피격|광역 피격/.test(d)) out.note.aoeReact = true;
+        if(/적이 추가 턴/.test(d)) out.note.extraReact = true;
+        if(/(?:아군|누군가)[^.]{0,6}사망 시/.test(d)) out.note.deathReact = true;
+      }
+    });
+  }catch(e){}
+  return out;
+}
+function slotFx(code, i){
+  const o = sfx(code);
+  for(let k = 0; k < o.slots.length; k++){ if(o.slots[k].i === i) return o.slots[k]; }   /* 기본 형태 우선 */
+  return null;
+}
+/* 1턴에 실제로 쓸 수 있는 스킬인가 — '첫 전투 시작 시 쿨타임 최대'(메이린 3스)는 초반 불가 */
+function slotReady(code, i){
+  const f = slotFx(code, i); if(!f) return false;
+  return !f.startMaxCd;
+}
+/* 슬롯 라벨 — 원문 사실로 거른 공용 표기(skAt·keySlots·foeLabs)
+   쿨밀기=쿨타임 증가만, 반격='반격불가' 제외, 추가공격=협공과 구분, 회복=아군 회복/자힐 구분 */
+function slotLabs(code, i){
+  const s = slotOf(code, i); if(!s) return [];
+  const fx = slotFx(code, i);
+  if(!fx) return s.k.slice();
+  const out = [];
+  s.k.forEach(function(l){
+    if(l === '쿨밀기'){ if(fx.cdUp) out.push(l); return; }
+    if(l === '반격'){ if(fx.counter && !fx.antiCounter && out.indexOf(l) < 0) out.push(l); return; }
+    if(l === '추가공격'){
+      const lab2 = fx.addAtk ? '추가 공격' : (fx.coop ? '협공' : '');
+      if(lab2 && out.indexOf(lab2) < 0) out.push(lab2);
+      return;
+    }
+    if(l === '회복'){
+      const lab2 = fx.teamHeal ? '회복' : (fx.selfHeal ? '자힐' : '');
+      if(lab2 && out.indexOf(lab2) < 0) out.push(lab2);
+      return;
+    }
+    if(out.indexOf(l) < 0) out.push(l);
+  });
+  return out;
+}
+/* 패시브 원문에서 그 축의 문장 하나 */
+function pasLine(code, rx){
+  const o = sfx(code);
+  for(let k = 0; k < o.slots.length; k++){
+    const f = o.slots[k]; if(!f.pas) continue;
+    const parts = String(f.d).split('.');
+    for(let j = 0; j < parts.length; j++){ if(rx.test(parts[j])) return parts[j].trim(); }
+  }
+  return '';
+}
+/* 받아내기 후보 — '자힐'은 방어기가 아니다(메이린 3스는 자신만 회복: 이슈 #129) */
+function defendPick(mine){
+  const list = (mine || []).filter(Boolean);
+  const scan = function(pasOnly, test){
+    for(let k = 0; k < list.length; k++){
+      const c = list[k], o = sfx(c);
+      for(let j = 0; j < o.slots.length; j++){
+        const f = o.slots[j];
+        if(!!f.pas !== !!pasOnly) continue;
+        const r = test(c, f);
+        if(r) return {m:c, i:f.i, lab:r, pas:!!f.pas};
+      }
+    }
+    return null;
+  };
+  return scan(false, function(c, f){
+      if(f.dmgShare) return '피해분배';
+      if(/아군[^.]{0,12}보호막|전열 아군에게[^.]{0,8}보호막/.test(f.d)) return '아군 보호막';
+      if(f.teamHeal) return '아군 회복';
+      if(/아군[^.]{0,8}면역/.test(f.d)) return '아군 면역';
+    })
+    || scan(true, function(c, f){
+      if(f.startImmortal) return '개전 불사 1턴';
+      if(f.dmgShare) return '피해분배';
+      if(/아군[^.]{0,12}보호막/.test(f.d)) return '보호막';
+      if(f.teamHeal) return '아군 회복';
+    });
+}
+/* 실제로 상대 스킬을 잠그는 카드 — 봉인(스킬 잠금) > 쿨밀기(쿨 증가). 태그 아닌 원문 기준
+   (v4.73: 리제트 3스가 '쿨밀기' 태그로 잡혀 '3스로 다음 사용을 잠그기'로 잘못 안내됐다) */
+function lockPick(mine, vs){
+  const list = (mine || []).filter(Boolean);
+  const scan = function(key){
+    for(let k = 0; k < list.length; k++){
+      const c = list[k]; if(vs && elBad(c, vs)) continue;
+      const o = sfx(c);
+      for(let j = 0; j < o.slots.length; j++){
+        const f = o.slots[j];
+        if(f.pas || !f[key]) continue;
+        return {m:c, i:f.i, lab:(key === 'seal' ? '봉인' : '쿨밀기'), pas:false};
+      }
+    }
+    return null;
+  };
+  return scan('seal') || scan('cdUp');
+}
+/* 아군(팀) 회복만 고르기 — 메이린 3스 같은 '자힐'은 아군 케어가 아니다 */
+function teamHealPick(mine){
+  const list = (mine || []).filter(Boolean);
+  for(let k = 0; k < list.length; k++){
+    const o = sfx(list[k]);
+    for(let j = 0; j < o.slots.length; j++){
+      const f = o.slots[j];
+      if(!f.pas && f.teamHeal) return {m:list[k], i:f.i, lab:'아군 회복', pas:false};
+    }
+  }
+  return null;
+}
+/* 반격 봉쇄(반격불가)를 걸 수 있는 내 카드 */
+function antiCounterPick(mine){
+  const list = (mine || []).filter(Boolean);
+  for(let k = 0; k < list.length; k++){
+    const o = sfx(list[k]);
+    for(let j = 0; j < o.slots.length; j++){
+      const f = o.slots[j];
+      if(!f.pas && f.antiCounter) return {m:list[k], i:f.i};
+    }
+  }
+  return null;
+}
+/* 내 팀의 '소울번 사용 시' 반응 패시브(어둠의 목자 디에네 암월 등) */
+function soulReactOf(team){
+  const out = [];
+  (team || []).forEach(function(c){
+    if(!H[c]) return;
+    const o = sfx(c);
+    if(!o.note.soulReact) return;
+    out.push({code:c, line:pasLine(c, /소울번/)});
+  });
+  return out;
+}
+/* 20소울 소울번 뒤 실제로 이어 쓸 스킬 — 소멸(부활 차단) > 그 영웅의 최대 화력 */
+function comboAfter(code, foe){
+  const o = sfx(code);
+  const reviver = (foe || []).some(function(c){ return sfx(c).slots.some(function(f){ return f.revive; }); });
+  const cand = o.slots.filter(function(f){ return !f.pas && f.i !== (soulOf(code) || {}).i && slotReady(code, f.i); });
+  if(!cand.length) return null;
+  let pick = null;
+  if(reviver) pick = cand.filter(function(f){ return f.reviveBlock; })[0] || null;
+  if(!pick) pick = cand.slice().sort(function(a, b){ return (b.aoe?1:0) - (a.aoe?1:0) || b.i - a.i; })[0];
+  const bits = [];
+  if(pick.reviveBlock) bits.push('소멸');
+  if(pick.seal) bits.push('봉인');
+  if(pick.antiCounter) bits.push('반격불가');
+  if(pick.aoe) bits.push('광역');
+  if(pick.selfHeal && !pick.teamHeal) bits.push('자힐');
+  return {i:pick.i, n:pick.n, bits:bits, f:pick};
+}
+/* 그 스킬을 한 줄로 부르는 핵심 효과 (브리핑용) — v4.73 : 원문 사실 우선 */
 function keyWord(code, i){
+  const f = slotFx(code, i);
+  if(f){
+    if(f.xt) return '추가 턴';
+    if(f.coop) return '협공';
+    if(f.antiCounter) return '반격불가';
+    if(f.seal) return '봉인';
+    if(f.revive) return '부활';
+    if(f.stripAll) return '강화 전부 해제';
+    if(f.stripDur) return '강화 지속 감소';
+    if(f.counter && !f.antiCounter) return '반격';
+    if(f.startImmortal || f.immortal) return '불사';
+    if(f.teamHeal) return '아군 회복';
+    if(f.selfHeal) return '자힐(자신만)';
+  }
   const k = slotK(code, i);
   const order = ['쿨밀기','봉인','강화해제','도발','광역','보호막','피해분배','불사','회복','관통','단일딜'];
   for(let j=0;j<order.length;j++){ if(k.indexOf(order[j])>=0) return order[j]; }
   return k[0] || '';
+}
+/* 그 스킬이 이 판에서 실제로 하는 일 두 가지 — 원문 기준(템플릿 문구 대체) */
+function skillWhy(code, i){
+  const f = slotFx(code, i); if(!f) return '';
+  const b = [];
+  if(f.antiCounter) b.push('반격불가');
+  if(f.unbuff) b.push('강화불가');
+  if(f.stripDur) b.push('버프 지속 감소');
+  if(f.stripAll) b.push('버프 전부 해제');
+  if(f.seal) b.push('봉인');
+  if(f.revive) b.push('부활');
+  if(f.reviveBlock) b.push('소멸');
+  if(f.teamHeal) b.push('아군 회복');
+  if(f.xt) b.push('추가 턴');
+  if(!b.length && f.aoe) b.push('광역');
+  return b.slice(0, 2).join('·');
 }
 function briefTxt(x, n){
   const t = String(x||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
@@ -10879,68 +11235,100 @@ function soulOpening(mine){
   out.ok = !!(out.tagehel || out.free || out.prep > 0);
   return out;
 }
-/* ② 소울번 — 영웅별 실제 효과를 보고, 지금 상대에게 가장 값어치 있는 한 명을 고른다 */
-function briefSoul(mine, foe, t1){
-  const notos = foe.indexOf('c2181')>=0;
+/* ════════════════════════════════════════════════════════════════════
+   v4.73 : 소울번 & 핵심 콤보 — '누가 몇 스(N소울) → 무엇으로 누구를'
+   · 개전 소울(2027 스프링 +10 · 타그헬 +10)로 1턴에 실제로 닿는 소울번만 권한다
+   · 추가 턴 소울번은 뒤에 이을 스킬까지 짚는다
+     (메이린 1스 소울번 20 → 추가 턴 → 2스 승룡각 소멸로 부활 요원 마무리)
+   · 내 팀에 '소울번 사용 시' 반응 패시브(어둠의 목자 디에네 암월)가 있으면 같이 켠다
+   ════════════════════════════════════════════════════════════════════ */
+function soulPlan(mine, foe, t1){
+  const ms = (mine||[]).filter(function(c){ return c && H[c]; });
+  const src = soulOpening(ms);
+  const startSoul = (src.prep||0) + (src.tagehel ? 10 : 0);
+  const reviver = (foe||[]).filter(function(c){ return H[c] && sfx(c).slots.some(function(f){ return f.revive; }); });
   const cands = [];
-  mine.forEach(function(c){
-    const s = soulOf(c); if(!s || !H[c] || s.none) return;   // v4.10 : 소울번이 없는 영웅은 권하지 않는다
+  ms.forEach(function(c){
+    const s = soulOf(c); if(!s || s.none || !s.cost) return;
     const k = slotK(c, s.i);
-    let v = 0;
-    if(s.eff==='효저 무시'){
-      v = 4.0;
-      if(k.indexOf('쿨밀기')>=0 || k.indexOf('봉인')>=0 || k.indexOf('강화해제')>=0) v += 2.2;
-      if(notos) v += 0.4;                     // 성역 전에 넣어야 하므로 가치가 크다
-    } else if(s.eff==='추가 턴') v = 3.9;
-    else if(s.eff==='아군 협공') v = 3.2;
-    else if(s.eff==='피해량 증가') v = 2.8;
-    else if(s.eff==='효과 확률 100%') v = 2.4;
-    else if(s.eff==='회복량 증가') v = 2.0;
-    else v = 1.6;
-    if(fireOf(H[c])) v += 0.5;
-    if(SOULFREE[c]) v += 1.0;                 // 첫 소울번 무료(레테)는 같은 턴에 다른 카드 소울번을 남긴다
-    if(t1 && elBad(c, t1)) v -= 1.2;          // 역속성 상대에게 거는 소울번은 빗나간다
-    cands.push({c:c, s:s, k:k, v:v});
+    let v = 1.6;
+    if(s.eff === '추가 턴') v = 5.2;
+    else if(s.eff === '효저 무시') v = 4.0;
+    else if(s.eff === '아군 협공') v = 3.2;
+    else if(s.eff === '다른 스킬') v = 3.0;
+    else if(s.eff === '쿨타임 감소') v = 2.8;
+    else if(s.eff === '효과 확률 100%') v = 2.6;
+    else if(s.eff === '피해량 증가') v = 2.4;
+    else if(s.eff === '약화해제') v = 2.4;
+    else if(s.eff === '회복량 증가') v = 1.8;
+    if(s.eff === '효저 무시' && (k.indexOf('봉인')>=0 || k.indexOf('쿨밀기')>=0 || k.indexOf('강화해제')>=0)) v += 2.0;
+    const aft = (s.eff === '추가 턴') ? comboAfter(c, foe) : null;
+    if(aft && reviver.length && aft.bits.indexOf('소멸') >= 0) v += 1.4;
+    if(aft && aft.bits.indexOf('봉인') >= 0) v += 0.5;
+    if(t1 && !soulSelf(s) && elBad(c, t1)) v -= 1.2;
+    if(fireOf(H[c])) v += 0.3;
+    /* 대상 — 부활 요원이 있고 뒤에 이을 스킬이 소멸이면 그 카드 */
+    let tg = null;
+    if(aft){ tg = (reviver.length && aft.bits.indexOf('소멸') >= 0) ? reviver[0] : (t1 || (foe||[])[0] || null); }
+    else if(!soulSelf(s)) tg = soulTgtOf(c, foe, t1);
+    cands.push({c:c, s:s, k:k, v:v, aft:aft, free:!!SOULFREE[c], cost:s.cost, self:soulSelf(s), tgt:tg});
   });
-  cands.sort(function(a,b){ return b.v-a.v; });
-  if(!cands.length) return (t1 ? '점사 1순위 '+nmOf(t1)+' 칠 때 딜러 턴에' : '점사 딜러 턴에 소울번');
-  const b = cands[0], s = b.s, k = b.k;
-  const free = !!SOULFREE[b.c];
-  /* v4.13 : 소울번은 '누가 몇 스(N소울) → 누구에게'까지 짚는다 */
-  const cost = Math.abs(s.cost || 10);
-  const tgt0 = t1 || (foe.length ? foe[0] : null);
-  /* v4.17 : 개전 소울이 없으면 1턴 소울번은 불가능하다 — 권하지 않고 현실적인 타이밍을 준다.
-     (전투 #92547414: 하르세티는 마도사지만 심연의 왕관 세팅이라 타그헬이 없는데도
-      1턴 소울번을 권했다. 그 판은 실제로 소울 0에서 시작한다.) */
-  const src = soulOpening(mine);
-  const canNow = free || !!src.tagehel || (src.prep >= cost);
+  cands.sort(function(a,b){ return b.v - a.v; });
+  if(!cands.length) return null;
+  const b = cands[0];
+  const canNow = b.free || b.cost <= startSoul;
+  const tgt = b.tgt;
+  const who = nmOf(b.c) + ' ' + b.s.i + '스';
+  let row = '';
   if(!canNow){
-    const when = cost >= 20 ? '3턴' : '2턴';
-    const who = nmOf(b.c)+' '+s.i+'스'+(tgt0 ? '→'+nmOf(tgt0) : '');
-    /* 3초 브리핑은 40자에서 ' · ' 뒤를 잘라낸다 — 구분자는 '—'만 쓰고 이유를 앞에 둔다 */
-    if(src.free && src.free !== b.c)
-      return '1턴은 '+nmOf(src.free)+' 첫 소울번만 무료—'+who+'는 '+when;
-    const why = (src.prep > 0 ? '개전 소울 '+src.prep+'로는 부족—' : '개전 소울 없음(타그헬 미착용)—')+when+' '+nmOf(b.c)+' '+s.i+'스';
-    const full = why+(tgt0 ? '→'+nmOf(tgt0) : '');
-    return full.length > 40 ? why : full;
+    const when = b.cost >= 20 ? '3턴' : '2턴';
+    const cheap = cands.filter(function(x){ return x.cost <= startSoul && x.c !== b.c; })[0];
+    row = '개전 소울 ' + startSoul + '으로는 부족 — ' + who + ' ' + b.cost + '소울은 ' + when
+      + (cheap ? ' · 지금은 ' + nmOf(cheap.c) + ' ' + cheap.s.i + '스(' + cheap.cost + ')' : '');
+  } else if(b.aft){
+    row = who + ' 소울번(' + b.cost + ') 추가 턴 → ' + b.aft.i + '스(' + (b.aft.bits.join('·') || b.aft.n) + ')'
+      + (tgt ? '로 ' + nmOf(tgt) : '');
+  } else if(b.s.eff === '다른 스킬' && b.s.text){
+    row = who + ' 소울번(' + b.cost + ') ' + briefTxt(b.s.text, 20) + (tgt ? ' → ' + nmOf(tgt) : '');
+  } else {
+    const why = b.s.eff === '효저 무시'
+      ? '효저 무시' + (b.k.indexOf('봉인')>=0 ? '·봉인' : (b.k.indexOf('쿨밀기')>=0 ? '·쿨밀기' : (b.k.indexOf('강화해제')>=0 ? '·강화해제' : '')))
+      : b.s.eff;
+    row = who + ' 소울번(' + b.cost + ') ' + why + (tgt ? ' → ' + nmOf(tgt) : '');
   }
-  const head = (free ? '' : (src.tagehel ? '타그헬 개전 소울—' : (src.prep >= cost ? '개전 소울 '+src.prep+'—' : '')))
-    + nmOf(b.c)+' '+s.i+'스 '+cost+(free?'(첫 소울번 무료)':'')
-    + (tgt0 ? ' → '+nmOf(tgt0) : '') + ' · ';
-  let tail = '효과 강화';
-  if(s.eff==='효저 무시'){
-    /* v4.13 : 소울번 효과는 '효과저항 무시' 자체다. 스킬에 붙은 디버프(봉인 등)는
-       '이 스킬의 효과'로 따로 표기한다 — 소울번이 봉인을 만든다는 오해 방지. */
-    const what = k.indexOf('쿨밀기')>=0 ? '쿨밀기' : (k.indexOf('봉인')>=0 ? '봉인' : (k.indexOf('강화해제')>=0 ? '강화해제' : ''));
-    const whatJ = what ? josa(what,'이','가').slice(what.length) : '';
-    tail = '효저 무시'+(what ? '·'+what : '')+(notos?'·성역 전':'');
-  } else if(s.eff==='추가 턴') tail = '추가 턴으로 한 번 더';
-  else if(s.eff==='아군 협공') tail = '아군 협공으로 점사';
-  else if(s.eff==='피해량 증가') tail = '점사 화력';
-  else if(s.eff==='효과 확률 100%') tail = '디버프 확률 100%';
-  else if(s.eff==='회복량 증가') tail = '회복량 증가';
-  else tail = s.eff;
-  return head + tail;
+  const srcTxt = src.tagehel ? (nmOf(src.tagehel) + ' 타그헬의 고서')
+               : (src.free ? (nmOf(src.free) + ' 첫 소울번 무료') : '');
+  return {ok:canNow, src:src, srcTxt:srcTxt, startSoul:startSoul, best:b, top:cands.slice(0,3), row:row, tgt:tgt, reviver:reviver, all:cands};
+}
+function briefSoul(mine, foe, t1){
+  const p = soulPlan(mine, foe, t1);
+  if(!p) return '소울번 없음 — 3스 쿨과 상대 핵심기만 보세요';
+  return p.row;
+}
+/* 소울번 한 줄 — 누가 몇 스(N소울) → 무엇으로 누구를(따라하기용) */
+function soulComboTxt(x){
+  if(!x) return '';
+  const who = '<b>' + esc(nmOf(x.c)) + '</b> ' + x.s.i + '스';
+  const cost = ' <b>' + x.cost + '소울</b>' + (x.free ? '(첫 1회 무료)' : '');
+  if(x.aft){
+    return who + ' 소울번' + cost + ' → <b>추가 턴</b> → ' + x.aft.i + '스 ' + esc(x.aft.n)
+      + (x.aft.bits.length ? '(' + x.aft.bits.join('·') + ')' : '')
+      + (x.tgt ? '로 <b>' + esc(nmOf(x.tgt)) + '</b>' : '')
+      + (x.aft.bits.indexOf('소멸') >= 0 ? ' — 되살아나기 전에 끊기' : '');
+  }
+  const dir = x.self ? '자신·아군' : (x.tgt ? '<b>' + esc(nmOf(x.tgt)) + '</b>' : '');
+  let why = x.s.eff;
+  if(x.s.eff === '효저 무시'){
+    const lab = x.k.indexOf('봉인') >= 0 ? '봉인' : (x.k.indexOf('쿨밀기') >= 0 ? '쿨밀기' : (x.k.indexOf('강화해제') >= 0 ? '강화해제' : ''));
+    why = '효과저항 무시' + (lab ? ' — ' + lab + '이 저항에 막히지 않음' : '');
+  } else if(x.s.eff === '다른 스킬') why = esc(briefTxt(x.s.text, 46));
+  else if(x.s.eff === '아군 협공') why = '아군 협공 — 둘이 같이 때려 점사 화력 두 배';
+  else if(x.s.eff === '쿨타임 감소') why = '쿨타임 감소 — 다음 핵심기를 당겨서';
+  else if(x.s.eff === '피해량 증가') why = '피해량 증가 — 점사 한 방에 화력 몰기';
+  else if(x.s.eff === '효과 확률 100%') why = '효과 확률 100% — 디버프가 확률 실패 없이';
+  else if(x.s.eff === '약화해제') why = '약화효과 해제 — 걸린 카드 되살리기';
+  else if(x.s.eff === '회복량 증가') why = '회복량 증가 — 버티는 턴 힐량 확보';
+  return who + ' 소울번' + cost + (dir ? ' → ' + dir : '') + ' — ' + why;
 }
 /* ④ 핵심 금기 — 이 판에서 가장 크게 다치는 한 가지 */
 function briefTaboo(p, mine, foe){
@@ -10969,6 +11357,32 @@ function briefTaboo(p, mine, foe){
   }
   if(cf('no_counter') && mine.some(function(c){ return tagHas(H[c],'반격'); }))
     return nmOf(firstFoe('no_counter'))+' 반격 봉쇄 — 반격 세팅 무력';
+  /* v4.73 : 상대가 내 강화를 전부 해제 — 불사·보호막 상시 의존 금지 */
+  {
+    const sa = (foe||[]).filter(function(c){ return H[c] && sfx(c).slots.some(function(f){ return !f.pas && f.stripAll; }); })[0];
+    if(sa && (mine||[]).some(function(c){ return H[c] && sfx(c).slots.some(function(f){ return f.immortal; }); }))
+      return nmOf(sa)+' '+sfx(sa).slots.filter(function(f){ return !f.pas && f.stripAll; })[0].i
+        +'스 내 강화 전부 해제 — 불사·보호막은 그 뒤에, 먼저 봉인';
+  }
+  /* v4.73 : 상대 반격(패시브 포함) + 내 광역 — 반격불가로 먼저 봉쇄한 뒤 광역.
+     이슈 #129 : 설화는 패시브(아군 회피 시 반격), 이세리아는 반격 2배 — 하르세티 3스가 답인데
+     브리핑은 '버프 지속 감소'만 말하고 있었다. (오프닝 줄과 겹치지 않게 문장은 다르게) */
+  {
+    const ctF = (foe||[]).filter(function(c){ return H[c] && sfx(c).slots.some(function(f){ return f.counter && !f.antiCounter; }); });
+    const aoMine = (mine||[]).filter(function(c){ return H[c] && sfx(c).slots.some(function(f){ return !f.pas && f.aoe; }); });
+    const ac = antiCounterPick(mine);
+    if(ctF.length && aoMine.length && ac)
+      return '광역 전 '+nmOf(ac.m)+' '+ac.i+'스(반격불가) — '+ctF.slice(0,2).map(nmOf).join('·')+' 반격을 먼저 끄기';
+  }
+  /* v4.73 : 상대에 부활 요원 + 내 소멸 보유 — '소멸 없이 마무리 금지'를 실행 문장으로 */
+  {
+    const rv = (foe||[]).filter(function(c){ return H[c] && sfx(c).slots.some(function(f){ return f.revive; }); });
+    const ex = (mine||[]).filter(function(c){ return H[c] && sfx(c).slots.some(function(f){ return !f.pas && f.reviveBlock; }); })[0];
+    if(rv.length && ex){
+      const f0 = sfx(ex).slots.filter(function(f){ return !f.pas && f.reviveBlock; })[0];
+      return nmOf(rv[0])+' 부활 — '+nmOf(ex)+' '+f0.i+'스(소멸)로 마무리해야 다시 안 살아납니다';
+    }
+  }
   /* v4.34 : 상대 '추가 턴 반응' 패시브 + 내 추가턴 스킬 — 오프닝 순서를 바꾸는 금기 */
   {
     const xtL = xtTabooLine(mine, foe);
@@ -11066,11 +11480,17 @@ function briefFrom(p){
     let s2 = (harsM ? '내' : '상대')+' 하르세티 선턴';
     if(harsF){
       if(geoM) s2 += ' · 내 <b>지오</b>는 전투 시작 행게 20%로 상한을 넘어 선턴 경합';
-      const guard = pickSlot(mine,['피해분배','보호막','회복','불사'],true);
-      s2 += ' → '+(guard ? nmOf(guard.m)+' '+guard.i+'스로 받기' : '전열로 받아내기');
+      const guard = defendPick(mine);
+      s2 += ' → '+(guard ? (guard.lab === '개전 불사 1턴' ? nmOf(guard.m)+' 개전 불사로 받기'
+                          : nmOf(guard.m)+' '+guard.i+'스('+guard.lab+')로 받기') : '전열로 받아내기');
       if(op && op.actM && (!guard || op.actM !== guard.m)) s2 += ' · '+nmOf(op.actM)+' '+op.actI+'스';
     } else if(op && op.actM){
-      s2 += ' → '+nmOf(op.actM)+' '+op.actI+'스('+keyWord(op.actM, op.actI)+') · 3스로 상대 버프 지속 감소';
+      /* v4.73 : '3스로 상대 버프 지속 감소' 템플릿 삭제 — 원문이 실제로 하는 일만 */
+      const why = skillWhy(op.actM, op.actI) || keyWord(op.actM, op.actI);
+      const ctF = foe.filter(function(c){ return H[c] && sfx(c).slots.some(function(f){ return f.counter && !f.antiCounter; }); });
+      const ac = antiCounterPick(mine);
+      s2 += ' → ' + nmOf(op.actM) + ' ' + op.actI + '스(' + why + ')'
+          + (ctF.length && ac && ac.m === op.actM ? ' — ' + ctF.slice(0, 2).map(nmOf).join('·') + ' 반격 봉쇄' : '');
     }
     opener = s2;
   }
@@ -11107,12 +11527,12 @@ function briefFrom(p){
   const taboo = anti ? anti : briefTaboo(p, mine, foe);
   /* ⑤ 배치 — 전열/후열을 펼치지 않고 바로 확인 (v4.12) */
   /* v4.13 : 3초 브리핑 — 오프닝/소울번이 40자를 넘으면 괄호 설명부터 떼어 한 줄에 맞춘다 */
-  if(opener.length > 40) opener = opener.replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim();
-  if(opener.length > 40){ const ar0 = opener.split('→'); if(ar0.length > 2) opener = ar0[0]+'→'+ar0[ar0.length-1]; }
-  if(opener.length > 40) opener = opener.slice(0,39)+'…';
-  if(soul.length > 40){ soul = soul.replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim(); }
-  if(soul.length > 40){ soul = soul.split(' · ')[0]; }
-  if(soul.length > 40){ soul = soul.replace(/·[^·]*$/,'').trim(); }
+  /* v4.73 : 두 줄까지 읽히므로 58자 — 단 ' · ' 뒤 부연부터 자르고 괄호는 마지막에 */
+  if(opener.length > 58){ const ar0 = opener.split(' · '); if(ar0.length > 1) opener = ar0[0]; }
+  if(opener.length > 58) opener = opener.replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim();
+  if(opener.length > 58) opener = opener.slice(0,57)+'…';
+  if(soul.length > 58){ soul = soul.split(' · ')[0]; }
+  if(soul.length > 58) soul = soul.slice(0,57)+'…';
   const place = p.formation ? placeLine(p.formation) : '';
   /* ⑥ v4.13 : 최종 4:4 화력 점검 — 상대 밴 뒤에도 딜러가 2명인가 */
   const fs = fireStatus();
@@ -11168,9 +11588,11 @@ function briefFrom(p){
     const head = lc.name+' 1:1 남기면 '+lc.short+'로 역전';
     risk = risk ? ((head.length + risk.length) > 88 ? head : head+' / '+risk) : head;
     if(!anti){
-      /* v4.34 : 추가 턴 반응 금기가 있으면 그쪽이 먼저 — 1:1 경고는 '실전 위험' 줄에 이미 있다 */
+      /* v4.34 : 추가 턴 반응 금기가 있으면 그쪽이 먼저 — 1:1 경고는 '실전 위험' 줄에 이미 있다
+         v4.73 : '1:1 장기전 금지 — …' 템플릿으로 구체 금기를 덮지 않는다(이슈 #129) */
       const xtLc = xtTabooLine(mine, foe);
-      tb2 = xtLc ? xtLc : ('1:1 장기전 금지 — '+ansTxt);
+      if(xtLc) tb2 = xtLc;
+      else if(!tb2) tb2 = '1:1 장기전 금지 — '+ansTxt;
     }
   }
   /* v4.36 : 상대 c2148 — 1스 봉인·뒤틀린 일격(공포)이 이 판의 결정적 함정이면 '주의·금기'에 먼저 */
@@ -11506,9 +11928,14 @@ function foeDanger(code){
      || hasCond(code,'silence') || hasCond(code,'fear') || hasCond(code,'bind')){
     bits.push('CC(' + (ccHit[0] || '제어') + ')'); keys.push('CC');
   }
-  if(L['쿨밀기'] || hasCond(code,'cd_inc')){ bits.push('쿨밀기'); keys.push('CD'); }
-  if(L['부활'] || hasCond(code,'revive')){ bits.push('부활'); keys.push('CARE'); }
-  else if(L['회복'] || hasCond(code,'heal') || hasCond(code,'cleanse')){ bits.push(L['약화해제'] ? '정화 힐러' : '힐러'); keys.push('CARE'); }
+  /* v4.73 : 태그 대신 원문 — '쿨타임 초기화'(자기 쿨)와 '쿨타임 면역'을 쿨밀기로 세지 않는다.
+     회복도 '아군 회복'만 힐러로 본다(자힐은 위험도가 다르다). */
+  const SF = sfx(code);
+  const anyS = function(k){ return SF.slots.some(function(f){ return !!f[k]; }); };
+  if(anyS('cdUp') || hasCond(code,'cd_inc')){ bits.push('쿨밀기'); keys.push('CD'); }
+  if(anyS('revive') || L['부활'] || hasCond(code,'revive')){ bits.push('부활'); keys.push('CARE'); }
+  else if(anyS('teamHeal')){ bits.push(anyS('cleanse') ? '정화 힐러' : '힐러'); keys.push('CARE'); }
+  else if(anyS('cleanse')){ bits.push('정화'); keys.push('CLEANSE'); }
   if(L['광역'] && fireOf(h)){ bits.push('광역 폭딜'); keys.push('AOE'); }
   if(L['강화해제'] || L['불사해제']){ bits.push('강화해제'); keys.push('STRIP'); }
   if(!bits.length) return null;
@@ -11581,17 +12008,17 @@ function followKill(p){
         + esc(nmOf(x.code)) + '</span>'; }).join(' ') );
   if(before.length){
     before.slice(0, 2).forEach(function(x){
-      const cut = pick2(mine, ['쿨밀기','봉인'], null, x.code);
+      const cut = lockPick(mine, x.code);
       const ext = pick2(mine, ['소멸'], null, x.code);
-      const def = pick2(mine, ['보호막','피해분배','회복','약화해제','면역']);
-      const defTxt = def ? '<b>' + esc(nmOf(def.m)) + '</b> ' + def.i + '스(' + def.lab
-                        + (def.p ? '·패시브' : '') + ')로 받아내기' : '전열로 받아내기';
+      const def = defendPick(mine);
+      const defTxt = def ? (def.lab === '개전 불사 1턴'
+                          ? '<b>' + esc(nmOf(def.m)) + '</b> 개전 불사 1턴으로 받아내기'
+                          : '<b>' + esc(nmOf(def.m)) + '</b> ' + def.i + '스(' + def.lab + ')' + (def.pas ? ' 패시브' : '') + '로 받아내기')
+                        : '받아낼 방어기 없음 — 전열로 흘리기';
       let line = '<b>' + esc(nmOf(x.code)) + '</b>(' + x.d.bits.join('·') + ') 턴이 ' + x.pos + '번째'
         + (tPos ? ', 1순위 ' + esc(nmOf(t1)) + '(' + tPos + '번째)보다 먼저' : '') + ' → ';
       if(cut){
-        const kl = slotK(cut.m, cut.i) || [];
-        const lab = kl.indexOf('쿨밀기') >= 0 ? '쿨밀기' : kl.indexOf('봉인') >= 0 ? '봉인'
-                  : kl.indexOf('기절') >= 0 ? '기절' : '차단';
+        const lab = cut.lab;
         const cutPos = posOf(cut.m);
         if(cutPos && cutPos > x.pos)
           line += '내 <b>' + esc(nmOf(cut.m)) + '</b>는 ' + cutPos + '번째라 그 전엔 못 끊습니다 — 그 턴은 '
@@ -11616,7 +12043,8 @@ function followKill(p){
       out.turn.push(line);
     });
     if(before.length >= 2)
-      out.turn.push('두 장을 동시에 못 끊으면 <b>피해가 큰 쪽(' + esc(before[0].d.bits[0]) + ')</b>부터 — 한 명만 끊어도 그 턴 전개가 늦어집니다');
+      out.turn.push('두 장을 동시에 못 끊으면 먼저 오는 <b>' + esc(nmOf(before[0].code)) + '</b>('
+        + before[0].d.bits.join('·') + ')부터 — 한 명만 끊어도 그 턴 전개가 늦어집니다');
   } else {
     out.turn.push('<span class="pbOk">지금은 1순위보다 먼저 오는 위험 카드가 없습니다 — 기본 순서대로 점사</span>');
     if(dgAll.length){
@@ -11627,13 +12055,16 @@ function followKill(p){
     }
   }
   /* ⑶ 킬각 부족 — 버티고 다음 턴 */
-  const def = pick2(mine, ['보호막','피해분배','회복','약화해제','면역']);
+  const def = defendPick(mine);
   const carry = mine.slice().sort(function(a, b){
     return ((fireOf(H[b]) ? 1 : 0) - (fireOf(H[a]) ? 1 : 0)) || (turnScore(b) - turnScore(a));
   })[0];
   const tgtNm = t1 ? esc(nmOf(t1)) : '상대 핵심';
   out.hold.push('이번 턴 <b>누구도 못 잡는 각</b>(모두 체력 절반 이상 · 내 3스 쿨)이면 — '
-    + (def ? '<b>' + esc(nmOf(def.m)) + '</b> ' + def.i + '스(' + def.lab + (def.p ? '·패시브' : '') + ')로' : '전열 카드로')
+    + (def ? (def.lab === '개전 불사 1턴'
+        ? '<b>' + esc(nmOf(def.m)) + '</b> 개전 불사 1턴으로'
+        : '<b>' + esc(nmOf(def.m)) + '</b> ' + def.i + '스(' + def.lab + ')' + (def.pas ? ' 패시브' : '') + '로')
+      : '전열 카드로')
     + ' 한 턴 넘기고, <b>' + (carry ? esc(nmOf(carry)) : '내 딜러') + '</b> 턴에 <b>' + tgtNm + '</b> 점사 재개');
   out.hold.push('넘기는 턴에 할 일: 소울 모으기(다음 턴 소울번) · 상대 3스 쿨 확인 · 내 보호막은 상대 강화해제 뒤에');
   let fireN = 2;
@@ -11694,26 +12125,41 @@ function followReact(p){
         + ' — ' + esc(nmOf(naF[0])) + ' <b>제거·봉인 뒤</b>에만'
     ]});
   }
-  /* ③-3 내 추가타·반격 → 상대 '추가타 반응·반격' 패시브 (사자왕 체르미아·로앤나 …) */
-  const addF = addReactFoe(foe), addMine = [];
+  /* ③-3 내 추가타·반격 → 상대 '적이 추가 턴' 반응 패시브 (달토끼 도미니엘·베니마루 …)
+     v4.73 : 태그 '반응:추가타 반응'이 설화(아군 회피 시 반격)를 잘못 집어
+     '내 하르세티 1스(추가공격)…를 먼저 켜고 때리면 정화·강화'라는 틀린 문장을 냈다. 원문으로 판정한다. */
+  const addF = (foe||[]).filter(function(c){ return H[c] && sfx(c).note.extraReact; });
+  const addMine = [];
   mine.forEach(function(c){
-    for(let i = 1; i <= 3; i++){
-      const s = slotOf(c, i); if(!s || s.p) continue;
-      if(s.k.indexOf('추가공격') >= 0 || s.k.indexOf('반격') >= 0) addMine.push({code:c, i:i, k:s.k});
-    }
+    const o = sfx(c);
+    o.slots.forEach(function(f){
+      if(f.pas) return;
+      if(f.addAtk || f.counter || f.coop) addMine.push({code:c, i:f.i, lab:(f.addAtk ? '추가 공격' : (f.counter ? '반격' : '협공'))});
+    });
   });
   if(addF.length && addMine.length){
     const a0 = addF[0], anm = esc(nmOf(a0));
-    const why = a0 === 'c2079'
-      ? '아군이 추가타·반격·협공 피격 시 약화 전부 해제 + 샤인!(방어·효저 증가)'
-      : '추가타·반격 피격에 반응해 정화·반격하는 패시브';
-    out.push({h:'추가타·반격 — ' + nmOf(a0) + ' 반응', lines:[
-      '<b>' + anm + '</b> — ' + esc(why),
+    out.push({h:'추가 턴 반응 — ' + nmOf(a0) + ' 패시브', lines:[
+      '<b>' + anm + '</b> — ' + esc(pasLine(a0, /적이 추가 턴/) || '내가 추가 턴을 시작하면 반응'),
       '내 ' + addMine.slice(0, 3).map(function(x){
-        return '<b>' + esc(nmOf(x.code)) + '</b> ' + x.i + '스(' + (x.k.indexOf('반격') >= 0 ? '반격' : '추가공격') + ')';
-      }).join(' · ') + ' — 먼저 켜고 때리면 그가 매번 정화·강화됩니다. <b>단일 딜 위주</b>로, '
-        + anm + ' 제거 뒤에'
+        return '<b>' + esc(nmOf(x.code)) + '</b> ' + x.i + '스(' + x.lab + ')';
+      }).join(' · ') + ' — 먼저 쓰면 그가 반응합니다. <b>' + anm + ' 제거·봉인 뒤</b>에'
     ]});
+  }
+  /* ③-4 상대 '회피 시 반격' — 설화·구원자 아딘. 추가타 반응이 아니라 <회피> 반응이다.
+     이 판의 답은 반격불가(하르세티 3스)를 먼저 거는 것. */
+  const evF = (foe||[]).filter(function(c){ return H[c] && sfx(c).note.evadeCounter; });
+  if(evF.length){
+    const e0 = evF[0], enm = esc(nmOf(e0));
+    const ac = antiCounterPick(mine);
+    const evSlot = sfx(e0).slots.filter(function(f){ return f.pas && /회피[^.]{0,20}반격/.test(f.d); })[0];
+    const lines = ['<b>' + enm + '</b> ' + (evSlot ? (evSlot.i + '스·패시브') : '패시브') + ' — '
+      + esc(pasLine(e0, /회피[^.]{0,20}반격/) || '아군이 회피하면 반격')];
+    lines.push(ac
+      ? '<b>' + esc(nmOf(ac.m)) + '</b> ' + ac.i + '스(반격불가)를 먼저 걸면 회피 반격도 꺼집니다 — 그 뒤에 광역'
+      : '반격불가 카드가 없습니다 — 확정 명중·단일 고화력으로, 광역·다단히트는 회피를 여러 번 굴려 반격을 부릅니다');
+    lines.push('내 추가타·협공과는 무관합니다 — <b>맞는 횟수</b>가 아니라 <b>회피</b>가 조건입니다');
+    out.push({h:'회피 반격 — ' + nmOf(e0) + ' 패시브', lines:lines});
   }
   return out.length ? out : null;
 }
@@ -11724,33 +12170,47 @@ function followPlan(p){
   if(mine.length < 3 || foe.length < 3) return null;
   const rank = (p.targets && p.targets.length) ? p.targets : [];
   const t1 = rank.length ? rank[0].code : (foe[0] || null);
-  const SB = soulBranch(mine, foe, t1);
-  const soul = {ok:SB.ok, srcTxt:SB.srcTxt, top:SB.top, cost:SB.cost, yes:[], no:[]};
-  const when = SB.cost >= 20 ? '3~4턴' : '2~3턴';
+  const SP = soulPlan(mine, foe, t1);
+  const soul = {ok: !!(SP && SP.ok), srcTxt: (SP && SP.srcTxt) || '', top: (SP ? SP.top : []),
+                cost: (SP ? SP.best.cost : 10), yes: [], no: []};
+  const when = (SP ? (SP.best.cost >= 20 ? '3~4턴' : '2~3턴') : '2~3턴');
   const foe0 = t1 ? nmOf(t1) : (foe[0] ? nmOf(foe[0]) : '상대 핵심');
-  if(SB.top.length){
-    if(SB.ok){
-      soul.yes.push('개전 소울 공급원: ' + esc(SB.srcTxt) + ' — <b>1턴부터 소울번 1회</b> 가능');
-      soul.yes.push('먼저: ' + soulRowTxt(SB.top[0]));
-      if(SB.top[1]) soul.yes.push((SB.top[1].cost > SB.top[0].cost ? '다른 선택지(소울 ' + (SB.top[1].cost - SB.top[0].cost) + ' 더 필요): ' : '다음 후보: ') + soulRowTxt(SB.top[1]));
-      soul.yes.push(SB.top[0].free
-        ? '이 1회는 <b>무료</b> — 다음 소울번부터 ' + SB.cost + '소울이 필요하니 <b>' + when + ' 뒤</b>로 잡으세요'
-        : '한 번에 ' + SB.cost + '소울 — 쓴 직후엔 소울이 비니 2번째 소울번은 <b>' + when + ' 뒤</b>에 다시');
-      if(SB.src.free){
-        const fr = SB.src.free;
-        if(SB.top[0] && SB.top[0].code === fr)
-          soul.yes.push('<b>' + esc(nmOf(fr)) + '</b> 소울번은 <b>첫 1회만 무료</b> — 2번째부터는 소울 ' + SB.cost + ' 필요');
-        else if(SB.top.slice(0, 2).some(function(x){ return x.code === fr; }))
+  const soulReact = soulReactOf(mine);
+  if(SP){
+    const b = SP.best;
+    if(SP.ok){
+      soul.yes.push('개전 소울 <b>' + SP.startSoul + '</b>'
+        + (SP.src.tagehel ? ' — ' + esc(nmOf(SP.src.tagehel)) + ' 타그헬의 고서(+10)' : '')
+        + ' · 1턴부터 소울번 1회');
+      soul.yes.push('먼저: ' + soulComboTxt(b));
+      if(soulReact.length){
+        soulReact.forEach(function(r){
+          soul.yes.push('같이 켜짐: <b>' + esc(nmOf(r.code)) + '</b> 패시브 — ' + esc(briefTxt(r.line, 76))
+            + ' → <b>누가 소울번을 쓰든</b> 발동하니 소울번은 내 카드가 아닌 <b>이 연계</b>로 고릅니다');
+        });
+      }
+      if(SP.top[1]) soul.yes.push('다른 선택지: ' + soulComboTxt(SP.top[1]));
+      soul.yes.push(b.free
+        ? '이 1회는 <b>무료</b> — 다음 소울번부터 ' + b.cost + '소울이 필요하니 <b>' + when + '</b> 뒤로'
+        : '<b>' + b.cost + '소울</b>을 한 번에 씁니다 — 쓴 직후 소울 0이라 2번째 소울번은 <b>' + when + '</b> 뒤');
+      if(SP.src.free){
+        const fr = SP.src.free;
+        if(b.c === fr) soul.yes.push('<b>' + esc(nmOf(fr)) + '</b> 소울번은 <b>첫 1회만 무료</b> — 2번째부터는 소울 ' + b.cost);
+        else if(SP.top.slice(0, 2).some(function(x){ return x.c === fr; }))
           soul.yes.push('<b>' + esc(nmOf(fr)) + '</b> 무료 1회는 자기 소울번에만 — 다른 카드 소울번은 소울이 있어야');
-        else
-          soul.yes.push('<b>' + esc(nmOf(fr)) + '</b> 무료 1회가 남아 있음 — 소울 0이어도 이 카드 소울번 1회는 됩니다');
+        else soul.yes.push('<b>' + esc(nmOf(fr)) + '</b> 무료 1회가 남아 있음 — 소울 0이어도 이 카드 소울번 1회는 됩니다');
+      }
+      /* 20소울을 아껴야 하는 판 — 10소울로도 되는 일을 먼저 */
+      if(b.cost >= 20){
+        const cheap = SP.all.filter(function(x){ return x.cost <= 10; })[0];
+        if(cheap) soul.yes.push('10소울 카드도 있습니다 — ' + soulComboTxt(cheap) + ' <span class="pbFq">(20소울 콤보를 먼저 쓸지, 10소울을 먼저 쓸지는 이 턴 킬각으로)</span>');
       }
     } else {
-      soul.no.push('개전 소울 없음(타그헬의 고서를 낀 마도사 없음) — <b>1턴 소울번은 불가</b>');
+      soul.no.push('개전 소울 <b>' + SP.startSoul + '</b>뿐 — <b>1턴 소울번은 불가</b>');
       const poke = mine.slice().sort(function(a, b){ return turnScore(b) - turnScore(a); })[0];
       soul.no.push((poke ? '<b>' + esc(nmOf(poke)) + '</b>부터 ' : '') + '1스·2스로 <b>' + esc(foe0)
-        + '</b> 견제하며 소울 수급 — 10소울까지 2턴 안');
-      soul.no.push('<b>' + when + ' 확정 턴</b>에 ' + soulRowTxt(SB.top[0]));
+        + '</b> 견제하며 소울 수급');
+      soul.no.push('<b>' + when + ' 확정 턴</b>에 ' + soulComboTxt(b));
       soul.no.push('그 전엔 소울을 아끼세요 — 반쪽 소울로 급하게 켜면 정작 확정 턴에 못 씁니다');
     }
   } else {
@@ -14944,7 +15404,11 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
   /* v4.28 : 장비·아티팩트 데이터/헬퍼 노출(검증 하네스용) */
   get EQD(){return EQD;}, get EQB(){return EQB;}, get EQS(){return EQS;}, get EQA(){return EQA;},
   eqCardRows:eqCardRows, eqWarnLine:eqWarnLine, eqFxOf:eqFxOf, eqComboTxt:eqComboTxt, eqArtKo:eqArtKo,
-    saveDraft:saveDraft, loadDraft:loadDraft, clearDraft:clearDraft, get DKEY(){return DKEY;}, stageBadge:stageBadge, stepNav:stepNav, get compact(){return COMPACT;}, syncCompact:syncCompact, battlePlan:battlePlan, battlePlanHTML:battlePlanHTML, briefFrom:briefFrom, briefHTML:briefHTML, soulOf:soulOf, keyWord:keyWord, killTag:killTag, get SOULB(){return SOULB;}, get CTR_FIX(){return CTR_FIX;}, save:save, get FULL(){return FULL;}, applyFullData:applyFullData, syncHeroMeta:syncHeroMeta, get STATS_FIX(){return STATS_FIX;}, hasGimmick:hasGimmick, ctrW:ctrW, guidePlan:guidePlan, artPick:artPick, artThreat:artThreat, topArt:topArt, ART:ART, SKKO:SKKO, stripImmortal:stripImmortal, shareIgnore:shareIgnore, immDep:immDep, spdOf:spdOf, slotOf:slotOf, slotK:slotK, findSlot:findSlot, myFinal4:myFinal4, oppFinal4:oppFinal4, focusActiveSlot:focusActiveSlot, slotLabel:slotLabel,
+    saveDraft:saveDraft, loadDraft:loadDraft, clearDraft:clearDraft, get DKEY(){return DKEY;}, stageBadge:stageBadge, stepNav:stepNav, get compact(){return COMPACT;}, syncCompact:syncCompact, battlePlan:battlePlan, battlePlanHTML:battlePlanHTML, briefFrom:briefFrom, briefHTML:briefHTML, soulOf:soulOf, keyWord:keyWord, killTag:killTag,
+    /* v4.73 : 3초 브리핑·소울번 정본 레이어 노출(검증 하네스·외부 도구용) */
+    sfx:sfx, slotFx:slotFx, get SKD(){return SKD;}, sbxTable:sbxTable, soulPlan:soulPlan, comboAfter:comboAfter,
+    defendPick:defendPick, antiCounterPick:antiCounterPick, soulReactOf:soulReactOf, skillWhy:skillWhy,
+    followPlan:followPlan, followHTML:followHTML, prepBrief:prepBrief, lockPick:lockPick, teamHealPick:teamHealPick, slotReady:slotReady, get SOULB(){return SOULB;}, get CTR_FIX(){return CTR_FIX;}, save:save, get FULL(){return FULL;}, applyFullData:applyFullData, syncHeroMeta:syncHeroMeta, get STATS_FIX(){return STATS_FIX;}, hasGimmick:hasGimmick, ctrW:ctrW, guidePlan:guidePlan, artPick:artPick, artThreat:artThreat, topArt:topArt, ART:ART, SKKO:SKKO, stripImmortal:stripImmortal, shareIgnore:shareIgnore, immDep:immDep, spdOf:spdOf, slotOf:slotOf, slotK:slotK, findSlot:findSlot, myFinal4:myFinal4, oppFinal4:oppFinal4, focusActiveSlot:focusActiveSlot, slotLabel:slotLabel,
     scorePreban:scorePreban, scoreOppPre:scoreOppPre, preSplitFor:preSplitFor, preBanPct:preBanPct, prePairN:prePairN, recentPickPct:recentPickPct, recentWin:recentWin, recentBanPct:recentBanPct,
     scoreBan:scoreBan, banThreat:banThreat, banToRec:banToRec, tagEdges:tagEdges, muWR:muWR, banTargets:banTargets, roleOf:roleOf, get EXTRA(){return EXTRA;},
     pStat:pStat, get FIT(){return FIT;}, setFit:function(v){ FIT.on=!!v; try{localStorage.setItem('e7rta.fit', FIT.on?'1':'0');}catch(e){} renderFit(); renderAll(); },
@@ -15024,7 +15488,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.72';
+var APP_VERSION = '4.73';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
