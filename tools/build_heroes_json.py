@@ -64,7 +64,8 @@ def main() -> None:
     if bj.exists():
         build = json.loads(bj.read_text(encoding="utf-8"))
     # 앱의 DEFAULT_UNOWNED (기본값 기준 보유 여부) — 실제 보유는 live/out.json 의 recs[].owned 가 최신이다
-    m = re.search(r"const DEFAULT_UNOWNED = \[([^\]]*)\]", html)
+    # v4.74 : 주석 속 예시(`예) const DEFAULT_UNOWNED = [...]`)를 잡지 않도록 줄 머리에서만 찾는다
+    m = re.search(r"^const DEFAULT_UNOWNED = \[([^\]]*)\]", html, re.M)
     default_unowned = [x.strip().strip("'\"") for x in m.group(1).split(",") if x.strip()] if m else []
     # 같은 마지막 어절을 쓰는 영웅(나락의 세실리아 / 바니걸 메이드 세실리아 등) — 짧은 검색어가 모호한 카드 표시
     base_count = {}
