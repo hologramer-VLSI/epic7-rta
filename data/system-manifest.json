@@ -3,12 +3,12 @@
  "app": "epic7-rta 밴픽 도우미",
  "site": "https://hologramer-vlsi.github.io/epic7-rta/",
  "repo": "hologramer-VLSI/epic7-rta",
- "writtenAt": "2026-12-15T22:41:01+09:00",
+ "writtenAt": "2026-12-15T23:12:21+09:00",
  "version": "4.76",
- "seq": 82,
- "kind": "logic",
- "built": "2026-12-15T22:41:01+09:00",
- "notes": "개전 규칙별 랭커 승리 덱 — 판마다 규칙 수집(5장 38글자·4:4 17글자), 규칙 선택 시 그 규칙에서 이긴 조합·카드 우대(표본 비례), none 은 v4.75 동일. 선픽이면 내 프리밴 추천에서 프시케 제외",
+ "seq": 85,
+ "kind": "data",
+ "built": "2026-12-15T23:12:18+09:00",
+ "notes": "야간 실전 데이터 갱신",
  "schemas": {
   "deckDetail": 1,
   "heroes": 1,
@@ -47,7 +47,7 @@
   "deckDetailIndex": {
    "path": "index.html#deck-detail-index",
    "schema": 1,
-   "records": 51527,
+   "records": 52178,
    "months": 3
   },
   "equip": {
@@ -99,10 +99,10 @@
     {
      "file": "data/decks-2026-12.json",
      "month": "2026-12",
-     "records": 19176,
+     "records": 19827,
      "from": "2026-12-01 00:00",
      "to": "2026-12-14 23:59",
-     "bytes": 731187,
+     "bytes": 755957,
      "schema": 1
     }
    ],
@@ -111,7 +111,7 @@
  },
  "deckDetailSchema": {
   "schema": 1,
-  "recordCount": 51527,
+  "recordCount": 52178,
   "encoding": "rows 는 37글자/판 고정 길이 문자열. 값은 36진수(0-9a-z). 순서: [0:3]=baseDay로부터 일수, [3]=선픽 팀(0=A,1=B,2=모름), [4]=A 승(1/0), [5:2]=A 프리밴1, [7:2]=A 프리밴2, [9:2]=A 최종밴, [11:10]=A 픽1~5(픽순서), [21:2]=B 프리밴1, [23:2]=B 프리밴2, [25:2]=B 최종밴, [27:10]=B 픽1~5",
   "codeIndex": "codes 배열의 1번부터. 0 은 '빈 칸'. hero 코드는 data/heroes.json 의 code",
   "baseDay": "2026-01-01",
@@ -137,10 +137,10 @@
    {
     "file": "data/decks-2026-12.json",
     "month": "2026-12",
-    "records": 19176,
+    "records": 19827,
     "from": "2026-12-01 00:00",
     "to": "2026-12-14 23:59",
-    "bytes": 731187,
+    "bytes": 755957,
     "schema": 1
    }
   ]
