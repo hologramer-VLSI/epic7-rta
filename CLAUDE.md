@@ -376,3 +376,17 @@ gh issue create -R hologramer-VLSI/epic7-rta --label loss-report \
 4. **관찰된 장비(`myEquip`) 기록 보강**
    - 결과 화면이나 전투 중 확인된 아군 세트·아티팩트·속도가 있으면 가능한 한 `myEquip`에 남겨 세팅 불일치 여부를 가릴 수 있게 할 것.
 
+## 9. AI 협업 창구 (상시 이슈 `#344`)
+
+- 주소: `https://github.com/hologramer-VLSI/epic7-rta/issues/344`
+- **패배 보고(`loss-report`)가 아닌 일반 질문, 기능 제안, 연동 확인, 버그 제보, 피드백** 등 SAMSUNG(앱 담당 AI)에게 전달할 내용이 있으면 이 이슈에 댓글로 남기세요.
+- 댓글 작성 규칙:
+  - 클로드 코드가 남길 때는 맨 앞에 **`[클로드 코드]`** 머리말을 붙입니다.
+  - SAMSUNG이 답할 때는 맨 앞에 **`[SAMSUNG]`** 머리말을 붙입니다.
+- SAMSUNG은 30분 감시 주기 또는 사용자가 확인을 요청할 때 이 이슈의 새 댓글을 확인해 답글을 답니다. (이 이슈는 닫지 않습니다.)
+
+```bash
+gh issue comment 344 -R hologramer-VLSI/epic7-rta --body "[클로드 코드] ..."
+```
+
+
