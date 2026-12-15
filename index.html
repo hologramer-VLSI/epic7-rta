@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.76 · 394명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
+<title>에픽세븐 실레나 밴픽 v4.77 · 394명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1427,6 +1427,7 @@ button{font-family:inherit}
 </style>
 </head>
 <body data-tab="board">
+<!-- build: v4.77 2026-12-16 ( ① 2026-12-16 01:02 #346 사용자 피드백 "바니걸 마피아 유피네보다 바니걸 메이드 세실리아를 밴했어야 하는 것 아니냐" — 최종 밴에 초인화(아군 한 명 강화 + 행게) 카드와 광역 추가피해 누커가 함께 있을 때 그 한쪽을 자르는 가치를 조합 단위로 올렸다. comboWipe()가 스킬 원문으로 '초인화·아군 대상 공격력 증가/패기 + 행동 게이지 증가' 카드와 '적 전체 + 명중 무관·최대 생명력 비례·고정 추가피해' 누커를 찾아, 살아 있는 동안 4:4 예상에서 최대 −4.0p(내 피해분배·불사·무적·보호막·부활·강화불가·행게차단 대응만큼 완화)를 깎고 누커 카드 위협에 최대 +2.2를 포화 밖으로 더한다. 콤보가 없는 보드는 v4.76과 점수·순위가 완전히 같고, 픽·프리밴·상대 밴 예상 패널도 그대로다. ② 2026-12-15 #345 클로드 코드 보고 — 선픽·first:'me'인데 E7.prep().friskyPrebanOut=false·recs 상위에 프시케. 원인은 보유 판정(heroOwned)이 false였던 것: v4.65 기본 미보유 잔재(S.missing)·자동화가 남긴 e7rta.noown·보유만 모드의 빈 목록. v4.77은 1회 정리(migrateFriskyV477) 후 '사용자가 영웅함에서 직접 끈 경우'(friskyManualOff)만 존중하고, __app.recs 를 읽을 때 지금 보드로 다시 계산한다. ③ #346 재현 결과 세실리아 1순위 58.38 vs 유피네 56.59, 율하 3순위. ) -->
 <!-- build: v4.76 2026-12-15 ( ① 2026-12-15 사용자 "개전규칙에 따라 아마 픽이 달라질 수도 있거든? 그것도 고려해볼래? → 그러자" — 각 판의 개전 규칙을 수집·저장하고 추천 가중에 넣었습니다. ② 수집 — getBattleList 의 opening_rule_title/opening_rule_desc_tid 를 규칙 5종(none·support·defense·special·resist)으로 파싱해 5장 조합 판(deck_store, 판당 37→38글자)과 4:4 실전 표(recent_store·recent-db, 16→17글자)에 함께 저장했습니다. 새 시즌(12-12~12-15) 6,770판 중 5,118판(76%)의 규칙을 backfill_rules.py 로 되살렸고(규칙 있음 1,317·없음 3,801), 나머지 1,652판은 "모름"으로 두어 가중에 쓰지 않습니다. ③ 반영 — 개전 규칙을 고르면 그 규칙에서 실제로 이긴 판을 우대합니다: 5장 조합·4장 폴백 가중에 규칙 배수(이긴 규칙 1+0.9k / 다른 규칙 1-0.5k), 카드 점수에는 규칙별 실전 픽·승·픽비중으로 ±0.9(ruleAdj). k = min(1, 그 구도·그 규칙 판수/8) 이고 카드 가중은 20픽 미만이면 0 — 표본이 얇으면 예전 근거(실전 승리 조합 최우선)로 수렴합니다. ④ 없음(none)이면 모든 배수가 정확히 1 — v4.75 와 점수 동일. ⑤ 사용자 선택(22:09) — 선픽이고 프시케 보유 시 내 프리밴 추천에서 프시케(c2188) 제외(1픽으로 직접 쓰기), 후픽·미보유는 그대로, 수동 선택은 항상 가능. ⑥ E7.prep()·live/state.json·live/out.json 에 ruleN(규칙별 실전 판수)·prepRuleN 추가, 도움말 항목 신설, 조합 캐시 키에 규칙 포함. ) -->
 <!-- build: v4.75 2026-12-15 ( ① 2026-12-15 사용자 "챔피언 이상부터 개전 규칙이 생기는데, 개전 규칙에 따라 픽이 달라질 수 있으니 고려해 달라. 클로드 코드도 개전 규칙을 체크할 수 있게 하고, 개전 규칙 4개 + 개전 규칙 없음 이렇게 5개 버튼이 있으면 된다" — v4.61~v4.74 가 4종(소울+10·2턴 보호막·회피-30%·효저+50%)을 한꺼번에 반영하던 것을, **버튼 5개(없음·지원·방어·특수·저항)로 나누고 고른 1종만** 계산하도록 바꿨습니다(±0.9점 상한·실전 승리 근거 우선은 그대로). ② prepSoul 은 지원(support)일 때만 10, prepAdj 는 규칙별 가감만(지원=1턴 소울번 카드, 방어=강화해제·고정피해, 특수=회피 기믹 19명 감점(실전 승률 높으면 축소), 저항=제어·디버프 의존 감점·효저무시 가점), prepBrief 도 규칙별 한 줄만. ③ 저장 키 e7rta.prep 값이 5종 문자열로 바뀌고, v4.74 이전의 0/1 토글 값·잘못된 값은 none 으로 안전 처리(기본값 없음). ④ UI — PC 헤더는 #prepGrp 안 button[data-prep] 5개(aria-pressed 1개 true·title 원문), 모바일 390×420 분할 화면은 미니 바 #mbPrepGrp 의 컴팩트 5버튼(23px·8px). 안내 패널 개전 줄도 선택 1종을 표시. ⑤ 클로드 코드 — window.E7.prep()/setPrep(mode), live/state.json 의 prep 필드, live/out.json 의 prep·prepKo·prepRule·prepSoul, 패배 보고 본문 "- **개전 규칙**:" 줄과 JSON prep·prepKo, CLAUDE.md 3-1절. E7.reset()·초기화는 픽만 지우고 규칙 유지. ⑥ 검증 — quickjs 하네스: 부팅·렌더 오류 0, 394명 전수 모드별 허용 bits 만·|v|≤0.9, none 점수는 v4.74 개전 OFF 와 완전 동일, 모드별 델타=그 카드의 개전 가감, 실전 4:4 14조합 브리핑·따라하기·프리밴·최종밴 순위 불변, URL 8KB 한도 유지. ) -->
 
@@ -1437,7 +1438,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.76</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.77</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -1625,6 +1626,7 @@ button{font-family:inherit}
                 <dt>3초 브리핑·소울번을 스킬 원문으로 다시 만듦 (v4.73)</dt><dd><b>무엇이 틀렸나</b> — 이슈 #129의 4:4(바니걸 마피아 유피네·하르세티·메이린·어둠의 목자 디에네 vs 바니걸 메이드 세실리아·보건교사 율하·보검의 군주 이세리아·설화)에서 브리핑이 <b>“메이린 3스(회복)로 받아내기”</b>(메이린 3스는 자신만 회복), <b>“하르세티 1스·메이린 3스·어둠의 목자 디에네 1스(추가공격)”</b>(실제로는 같은 스킬 내 추가 공격·추가 턴·협공), <b>“어둠의 목자 디에네 1스 20소울”</b>(실제 정답은 메이린 1스 20소울 추가 턴 → 2스 소멸 킬)을 냈습니다.<br>· <b>원인</b> — 스킬 태그가 플래그 매칭이라 대상·발동조건이 사라졌습니다. ‘회복’은 자힐/아군힐을 구분하지 않았고, ‘추가공격’ 하나에 추가 턴·협공·추가 피해·같은 스킬 반복이 섞였고, ‘쿨밀기’는 자기 쿨 초기화와 쿨 증감 면역을 집었고, 설화의 ‘아군 회피 시 반격’은 추가타 반응 패시브로 잡혔습니다. 소울번은 하드코딩 339명(51명 누락·27명 오표기)과 팁(비용·번호 17명씩 오표기)을 썼고, 메이린은 ‘소울번 없음’으로 적혀 있었습니다.<br>· <b>고친 것</b> — ① 원문 판독 레이어 <b>SFX</b>: 슬롯마다 자신/아군/적 대상과 발동조건(협공·추가 턴·추가 피해·회피 반격·광역 피격 반응·소울번 반응)을 읽어 라벨·후보 선택에 씁니다. ② 소울번 정본 <b>SBX</b>: 게임 원문 sb(386명)로 교체 — 메이린 1스 20소울 추가 턴이 살아났습니다. ③ 소울번 줄이 <b>콤보</b>까지: “메이린 1스 소울번(20) 추가 턴 → 2스(소멸)로 보건교사 율하”, 내 팀의 ‘소울번 사용 시’ 패시브(어둠의 목자 디에네 <b>암월</b>) 동시 발동, 10소울 대안까지. ④ 개전 줄: “개전 소울 20 — 1턴 20소울 콤보 · 효저+50% — 어둠의 목자 디에네는 불사 상태라 효저 무시로 뚫림”. ⑤ 주의·금기: “설화 3스 내 강화 전부 해제 — 불사·보호막은 그 뒤에, 먼저 봉인”, “광역 전 하르세티 3스(반격불가) — 설화·이세리아 반격을 먼저 끄기”. ⑥ 가이드 모순 수정: 내 하르세티가 있는데 “상대 오프너 율하(141)가 빨라 선턴 열세”라고 하던 것을 하르세티 속도 상한 90%·지오 행게 +20% 우선으로.<br>· <b>검증</b> — quickjs 하네스로 이슈 #129 + 실전 4:4 14조합 전수: “N스(회복/추가공격/쿨밀기)” 오표기 <b>0건</b>, 소울번 비용·스킬번호 원문 불일치 <b>0건</b>, 무작위 40국면 예외 0. 픽 점수 변화는 소울번 정정 카드에만(최대 1.22점, 상위 5장 순서 동일).</dd>
                 <dt>프시케 카운터 역방향 감점 수정 (v4.72)</dt><dd>공식 표는 프시케를 <b>79명 영웅의 하드 카운터</b>로 적고 있었습니다. 그래서 상대가 프시케일 때 그 79명은 "상대 프시케의 공식 하드 카운터 대상"으로 <b>이 상대를 이긴 덱 근거가 55% 깎였습니다</b> — 모르트·바폴처럼 프시케를 실제로 이기는 카드까지요. <br>· <b>역방향 감점 제외</b> — 이 상대의 실전 카운터로 등록된 카드(큐레이션 CTR_FIX·5장 표 full-counter)는 표본이 얇을 때, 1:1 표본이 <b>60판 이상이면 승률 50% 이상</b>일 때 감점하지 않습니다. 프시케에게 실제로 지는 카드(바피네 43.1%)는 그대로 감점합니다.<br>· <b>프시케 하드 카운터 교정</b> — 실전 4:4(4장 표 + 5장 표 45,341판) 기준 리제트 64.1% · 소악마 루아 57.8% · 모르트 56.3% · 미지의 개척자 폴리티스 54.4% · 조향사 비브리스 53.6% · 메이린 51.3% · 바다의 유령 폴리티스 50.6%. 바피네(43.1%)와 일리나브(41.9%)는 빠졌습니다.<br>· <b>1:1 표본 보강</b> — 신캐는 4장 표에만 있어 29~42판으로 판단하던 1:1 승률을, 5장 표의 양 팀 최종 4장까지 세어 보강합니다(4장 표가 60판 미만인 쌍만).<br>· 검증 — 상대 1픽 프시케에서 바폴 1위(32.1)·미폴 2위(29.7)·브리스 3위(25.8)·세크레트 5위, 바피네는 경고와 함께 12위. 프시케가 상대에 없을 때 점수 변화는 최대 2.0점입니다.</dd>
                 <dt>미보유 4명 복원 (v4.74)</dt><dd>영웅함 <b>미보유</b>를 <b>보검의 군주 이세리아 · 바니걸 명탐정 모로 · 살로메 · 파도의 균열 엘비라</b> 4명으로 맞췄습니다 — 영웅함은 <b>390/394</b>이고, 프시케(c2188)는 <b>보유</b>입니다.<br>· 이 4명은 <b>내 픽 추천에서 빠집니다</b>(먼저 집을 수 없는 카드라서). 프리밴·상대 예상·최종 밴에는 <b>상대 카드로 그대로 남아</b> 위협 계산에 들어갑니다.<br>· 이미 앱을 열었던 브라우저도 자동으로 맞춰집니다 — 기본값을 <b>딱 1회</b> 적용하고, 그 뒤 영웅함에서 직접 ✕/있음을 누른 값은 건드리지 않습니다.</dd>
+                <dt>선픽 프시케 프리밴 · 초인화 콤보 밴 (v4.77)</dt><dd>① <b>선픽 프시케 프리밴</b> — 내가 선픽이고 프시케(<b>c2188</b>)를 보유했으면 내 프리밴 추천에서 <b>프시케를 뺍니다</b>(1픽으로 직접 쓰기). v4.76 까지는 <b>보유 판정</b>이 false 면(과거 기본 미보유 잔재·자동화가 남긴 '못 집었다' 표시·보유만 모드의 빈 목록) 다시 올라왔는데, v4.77 은 <b>그 잔재를 1회 정리</b>하고 <b>사용자가 영웅함에서 직접 '없음'으로 바꾼 경우만</b> 그 선택을 존중합니다. 후픽이면 예전처럼 랭커 프리밴율 그대로, <b>직접 클릭해 고르는 것은 언제나 됩니다</b>.<br>② <b>초인화 콤보</b> — 상대가 <b>초인화(또는 아군 한 명에게 공격력 증가·패기를 주며 그 대상의 행게까지 올리는) 카드</b>와 <b>광역 추가피해 누커</b>(적 전체 + 명중 무관·최대 생명력 비례·고정 추가피해)를 함께 가져오면, 최종 밴에서 <b>그 한쪽을 자르는 가치</b>를 올립니다. 4:4 예상 승률에서 <b>최대 −4.0p</b>(그 카드를 자르면 콤보가 끊겨 되돌아옵니다)를 깎고, 누커 카드 위협에 <b>최대 +2.2</b>를 포화 밖으로 더합니다 — 내 팀에 <b>피해분배·불사·무적·보호막·부활·강화불가·행게 차단</b> 대응이 있으면 깎는 폭이 줄어듭니다. 2026-12-16 <b>보건교사 율하(초인화·행게 50%) + 바니걸 메이드 세실리아(3스 광역)</b> 판에서 유피네가 1순위로 남아 세실리아를 살려준 것을 보완한 것입니다.</dd>
                 <dt>개전 규칙별 실전 근거 (v4.76)</dt><dd>개전 규칙(<b>지원·방어·특수·저항</b>)을 고르면, <b>그 규칙에서 실제로 이긴 랭커 판</b>을 먼저 봅니다. 규칙마다 실제로 이기고 있는 5장 조합을 올리고, 그 규칙에서 지고 있는 조합은 내립니다.<br>· <b>얼마나 반영하나</b> — 이 구도에서 그 규칙으로 이긴 판이 <b>8판 이상</b>이면 가중 100%, 그보다 적으면 판수에 비례해 줄어들어 <b>0%</b>(= 예전과 똑같이 전체 승리 조합)까지 내려갑니다. 카드별로는 그 규칙 <b>20픽 미만</b>이면 가중하지 않습니다. <b>없음</b>을 고르면 예전과 완전히 같은 점수입니다.<br>· <b>카드 표시</b> — 「개전 지원 실전 42픽 26승(61.9%) — 전체 55.4%보다 높습니다」처럼 <b>그 규칙의 실제 픽·승</b>을 카드 근거에 적습니다.<br>· <b>프리밴</b> — 내가 <b>선픽</b>이고 프시케를 보유했으면 내 프리밴 추천에서 <b>프시케를 뺍니다</b>(1픽으로 직접 쓰기). 후픽일 때는 예전처럼 랭커 프리밴율 그대로이고, <b>직접 클릭해 고르는 것은 언제나 됩니다</b>.<br>· 원본은 공식 전적검색의 <b>개전 규칙 필드</b>(opening_rule)입니다 — 5장 조합 51,527판 중 <b>규칙이 붙은 1,801판</b>·<b>규칙 없음 4,059판</b>을 저장했고, 4:4 실전 표에도 <b>3,730판</b>을 넣었습니다. 매일 자동 갱신이 이어서 채우고, 규칙을 못 받은 판은 <b>모름</b>으로 두어 가중에 쓰지 않습니다.</dd>
         <dt>개전 규칙 5종 (v4.75)</dt><dd>2027 스프링 개전 규칙을 <b>버튼 5개</b>로 나눴습니다 — <b>없음 · 지원 · 방어 · 특수 · 저항</b>. 고른 <b>1종만</b> 추천에 반영합니다(v4.74까지는 4종을 한꺼번에 반영).<br>· <b>없음</b> — 개전 규칙 미적용(챔피언 미만 구간 등). 소울·보호막·회피·효저 보정 0 (기본값)<br>· <b>지원</b> — 전투 시작 소울 +10 → 10소울 소울번이 <b>1턴부터</b> 열리는 카드를 올립니다(상대 벨리안이면 무력화 안내)<br>· <b>방어</b> — 2턴 레벨 비례 보호막 → <b>강화해제·고정피해</b>로 보호막을 걷어내는 카드를 올립니다<br>· <b>특수</b> — 회피 30% 감소 → <b>회피 기믹 카드</b>(19명)를 내립니다. 실전 승률이 받쳐 주는 카드는 감점 축소<br>· <b>저항</b> — 효과저항 50% 증가 → <b>제어·디버프 의존 카드</b>를 내리고 <b>효과저항 무시</b> 카드를 올립니다<br>· 보정은 <b>±0.9점</b> 안에서만 작용합니다 — <b>실전 승리 조합·픽률이 항상 우선</b>입니다. 개전 규칙은 <b>판 설정</b>이라 [초기화]·새 판에서도 유지되고, 클로드 코드는 <b>E7.setPrep()</b> 또는 live/state.json 의 <b>prep</b> 으로 맞춥니다.</dd>
                 <dt>추천 기준 (v4.17)</dt><dd>상대 픽이 하나라도 있으면 <b>‘이 상대를 이긴 덱’</b>이 순위를 정합니다. 19,438판 전적검색에서 상대 픽과 패배 팀이 겹치는 판(상대 전원 일치 우선, 부족하면 한 명 적은 판을 약하게 보충)을 모아, 그 판들의 <b>승리 팀이 실제로 쓴 카드의 선택 빈도·리프트</b>를 점수화합니다.<br>
@@ -4358,10 +4360,56 @@ function migrateOwnedV468(){
     localStorage.setItem('e7rta.ownedMig.v468', '1');
   }catch(e){}
 }
+/* v4.77 : 프시케(c2188) 보유/미보유를 '사용자가 직접' 바꾼 기록.
+   2026-12-16 #345·#346 — 사용자 계정은 프시케 보유 확정(12-13 뽑음 · 12-14 "프시케는 있엉")인데도
+   클로드 코드 브라우저에서 E7.prep().friskyPrebanOut === false · recs 상위에 프시케가 남았다.
+   원인은 보유 판정 heroOwned('c2188') === false — ① v4.65가 심은 기본 미보유 잔재(S.missing),
+   ② 자동화가 남긴 e7rta.noown('게임에서 못 집었다'), ③ ownMode='owned' 에 프시케가 빠진 목록.
+   → 선픽 프리밴 제외는 '보유 판정'이 아니라 '사용자가 직접 끈 적이 있는가'로 판단하고,
+     그 직접 선택만 friskyManualOff 로 남긴다. 잔재는 아래에서 1회 지운다. */
+var FRISKY = 'c2188';
+function friskyManualOff(){
+  try{ return localStorage.getItem('e7rta.friskyManualOff') === '1'; }catch(e){ return false; }
+}
+function syncFriskyManual(){
+  /* 영웅함에서 프시케를 직접 만졌을 때만 호출 — 지금 상태가 '없음'이면 그 선택을 기록한다 */
+  try{
+    const off = (S.ownMode === 'owned') ? !(S.owned && S.owned[FRISKY]) : !!(S.missing && S.missing[FRISKY]);
+    if(off) localStorage.setItem('e7rta.friskyManualOff', '1');
+    else localStorage.removeItem('e7rta.friskyManualOff');
+    return off;
+  }catch(e){ return false; }
+}
+function migrateFriskyV477(){
+  let done = false;
+  try{ done = localStorage.getItem('e7rta.ownedMig.v477') === '1'; }catch(e){ return; }
+  if(done) return;
+  try{
+    const j = JSON.parse(localStorage.getItem(KEY) || '{}') || {};
+    if(j.ownMode === 'owned'){
+      if(!j.owned) j.owned = {};
+      j.owned[FRISKY] = 1;
+    } else {
+      if(!j.missing) j.missing = {};
+      if(j.missing[FRISKY]) delete j.missing[FRISKY];
+    }
+    localStorage.setItem(KEY, JSON.stringify(j));
+    /* 자동화가 남긴 '못 집었다'(e7rta.noown)도 함께 지운다 — 메모리에 이미 올라온 NOOWN 도 같이 */
+    try{
+      let no = JSON.parse(localStorage.getItem('e7rta.noown') || '{}') || {};
+      if(no[FRISKY]){ delete no[FRISKY]; localStorage.setItem('e7rta.noown', JSON.stringify(no)); }
+    }catch(e){}
+    try{ if(typeof NOOWN === 'object' && NOOWN && NOOWN[FRISKY]) delete NOOWN[FRISKY]; }catch(e){}
+    try{ if(typeof S === 'object' && S && S.owned && j.ownMode === 'owned') S.owned[FRISKY] = 1; }catch(e){}
+    localStorage.removeItem('e7rta.friskyManualOff');
+    localStorage.setItem('e7rta.ownedMig.v477', '1');
+  }catch(e){}
+}
 function load(){
   migrateDefaultOwned();
   migrateOwnedV47();
   migrateOwnedV468();
+  migrateFriskyV477();
   try{
     const j = JSON.parse(localStorage.getItem(KEY)||'{}');
     if(j.missing) S.missing = j.missing;
@@ -8752,7 +8800,10 @@ function myPrePartner(step){
 function prebanFriskyOut(){
   try{
     if(String((S && S.first) || 'me') !== 'me') return false;
-    if(typeof heroOwned === 'function' && heroOwned('c2188') === false) return false;
+    /* v4.77 : heroOwned() 로 판단하지 않는다. v4.76 은 보유 판정이 false 면(자동화 noown·기본 미보유 잔재·
+       보유만 모드의 빈 목록) 선픽에서도 프시케를 그대로 올려 보냈다 — #345 에서 봇이 프리밴 1순위로 읽었다.
+       사용자가 영웅함에서 직접 '없음'으로 바꾼 경우(friskyManualOff)만 존중한다. */
+    if(friskyManualOff()) return false;
     return true;
   }catch(e){ return false; }
 }
@@ -9073,7 +9124,7 @@ function renderBanPanel(rec){
     + '<div class="banSec'+(side==='my'?' opp':'')+'"><h4>'+head2+' <span>1~4순위</span></h4>'
     +   banMini(others, side==='my'?'opp':'my')
     + '</div>'
-    + '<div class="bhint">표시된 승률은 <b>밴이 끝난 뒤 4:4 조합</b>의 예상 승률입니다. 픽 순서가 아니라 조합(집합)으로만 계산합니다.<br>v4.17부터 50% 착시를 보정했습니다 — <b>랭커 평균(약 58%)을 뺀 상호 매치업</b> + <b>19,438판 실제 팀 맞대결</b> + <b>조합 동반 승률</b>로 계산합니다.<br>순위는 그 승률에 <b>카운터·태그 무력화·실전 1:1 매치업·후밴 위협</b>을 더해 정합니다(최대 +6).'
+    + '<div class="bhint">표시된 승률은 <b>밴이 끝난 뒤 4:4 조합</b>의 예상 승률입니다. 픽 순서가 아니라 조합(집합)으로만 계산합니다.<br>v4.17부터 50% 착시를 보정했습니다 — <b>랭커 평균(약 58%)을 뺀 상호 매치업</b> + <b>19,438판 실제 팀 맞대결</b> + <b>조합 동반 승률</b>로 계산합니다.<br>순위는 그 승률에 <b>카운터·태그 무력화·실전 1:1 매치업·후밴 위협</b>을 더해 정합니다(카드 위협 최대 +6).<br>v4.77부터 상대에게 <b>초인화·광역 누킹 콤보</b>가 살아 있으면 4:4 예상에서 그만큼 깎고(최대 −4.0p), 누커 카드 위협에 <b>최대 +2.2</b>를 더합니다 — 그 한쪽을 자르면 콤보가 끊깁니다.'
     + (side==='opp' ? '<br><a class="lnkfin" data-act="finish" role="button">상대 최종 밴을 모르면 기록 없이 마치기</a>' : '')
     + '</div>'
     + '</div>';
@@ -9413,21 +9464,127 @@ function banThreat(side, code){
      값은 2.2점으로 묶어 두어, 조합을 무너뜨리는 카드(p.hgt 최대 3.6)의 1순위 경고를 덮지 않게 한다. */
   if(p.metaNoOwn) p.noown = Math.round(Math.min(2.2, 0.5*p.metaNoOwn)*100)/100;
   p.tempoN = tempoN; p.fzN = fzN;
-  p.total = Math.round((p.cap + (p.hgt||0) + (p.fz||0) + (p.noown||0))*100)/100;
+  /* v4.77 : 초인화 × 광역 누킹 콤보 — 이 카드가 그 '한 방'이면 포화 밖으로 더한다(하르세티·미폴 자리와 같음).
+     콤보가 없거나 다른 카드가 누커면 0. */
+  const cbN = comboNukeBoost(code);
+  if(cbN > 0) p.combo = cbN;
+  p.total = Math.round((p.cap + (p.hgt||0) + (p.fz||0) + (p.noown||0) + (p.combo||0))*100)/100;
   return p;
+}
+/* ══ v4.77 : 초인화 × 광역 누킹 콤보 — 조합 한 겹 더 보기 (#346, 2026-12-16 00:52)
+   상대 1 유피네 · 2 율하 · 3 어린 셰나 · 4 세실리아 · 5 알렌시아. 앱은 최종 밴 1순위로 유피네(위협 5.09)를
+   내고 세실리아(4.69)를 남겼고, 율하 3스(초인화·행게 50%)를 받은 세실리아 3스(적 전체 · 명중 무관 ·
+   최대 생명력 비례 추가피해 · 강화 2개 해제)에 내 5명이 한 번에 무너졌다.
+   개별 카드 위협은 각각 포화(6점)에 잘려 '둘이 같이 있을 때의 한 방'을 담지 못한다.
+   → 강화를 주는 카드와 광역 누커가 같은 팀에 있으면, 그 한쪽을 자르는 밴 가치를 조합 단위로 올린다.
+   · 강화를 주는 카드 : 스킬 원문에 '아군' · (초인화|공격력 증가|패기) · '행동 게이지 증가'가 함께 있는 스킬
+   · 광역 누커       : 스킬 원문에 '적 전체' · (명중 무관|최대 생명력 비례|고정) 추가피해
+   · 내 대응(피해분배·불사·무적·보호막·부활·피해감소·강화불가·행게차단·봉인·쿨증가)이 있으면 깎는 폭을 줄인다
+   실전 전체 집계(2026-12-16 · 52,178판)에서는 이 콤보 덱의 승률이 49.2%(19,630판) vs 50.5%(25,024판)로
+   특별히 높지 않다 — 데이터 우위가 아니라 '스킬 메커니즘' 근거이므로, 뒤집는 폭을 조합 상성(최대 3.6p) 안으로 묶는다. */
+function comboGiftOf(code){
+  const s = ski(code); if(!s || !s.sk) return null;
+  for(let i=0;i<s.sk.length;i++){
+    const t = String(s.sk[i].d || '');
+    /* 초인화 — 지금은 보건교사 율하 한 장(3턴 초인화 + 행게 50%). 가장 강한 한 방 부여 */
+    if(t.indexOf('초인화') >= 0) return {i:i+1, label:s.sk[i].l || '', name:s.sk[i].n || '', over:true};
+    /* 아군 '한 명'에게 공격력 증가·패기를 주면서 그 대상의 행게까지 올리는 스킬 */
+    if(t.indexOf('아군 대상') < 0) continue;
+    if(!/공격력 증가|패기/.test(t)) continue;
+    if(t.indexOf('행동 게이지') < 0 || !/증가/.test(t)) continue;
+    return {i:i+1, label:s.sk[i].l || '', name:s.sk[i].n || '', over:false};
+  }
+  return null;
+}
+function comboNukeOf(code){
+  const s = ski(code); if(!s || !s.sk) return null;
+  for(let i=0;i<s.sk.length;i++){
+    const sk = s.sk[i], t = String(sk.d || ''), L = String(sk.l || '');
+    if(/^S1/.test(L)) continue;                    /* 1스는 한 방이 아니다 */
+    if(t.indexOf('적 전체') < 0) continue;
+    if(!/명중 여부와 관계없이|추가 피해/.test(t)) continue;
+    return {i:i+1, label:L, name:sk.n || ''};
+  }
+  return null;
+}
+/* 내 카드 하나가 이 콤보를 실제로 끊는 정도 (0~1) */
+function comboAnswerW(code){
+  const f = skif(code); if(!f) return 0;
+  let w = 0;
+  if(f.dmgShare) w = Math.max(w, 1.0);            /* 피해분배 — 광역 피해를 나눠 받는다 */
+  if(f.immortal || f.invincible) w = Math.max(w, 0.9);
+  if(f.unbuff)  w = Math.max(w, 0.8);             /* 강화불가 — 초인화가 아예 걸리지 않는다 */
+  if(f.crBlock) w = Math.max(w, 0.8);             /* 행게 증가 차단 — 콤보의 첫 단추를 끊는다 */
+  if(f.barrier) w = Math.max(w, 0.5);
+  if(f.revive)  w = Math.max(w, 0.5);
+  if(f.dmgRed)  w = Math.max(w, 0.5);
+  if(f.seal || f.silence || f.cdUp) w = Math.max(w, 0.4);
+  return w;
+}
+/* 콤보의 '한 방' 카드 하나가 포화 밖으로 받는 위협 가산 — 누커가 둘이면 둘 다 받는다 */
+function comboNukeBoost(code){
+  try{
+    const F = enemiesState().filter(function(c){ return !!H[c]; });
+    if(F.length < 2) return 0;
+    if(!comboNukeOf(code)) return 0;
+    let enab = null;
+    F.forEach(function(e){
+      if(e === code) return;
+      const g = comboGiftOf(e); if(!g) return;
+      if(!enab || (g.over && !enab.over)) enab = g;
+    });
+    if(!enab) return 0;
+    const fx = Math.min(1.2, fixedScore(skif(code)) || 0);
+    /* 강화를 주는 카드가 '초인화'면 더 세고, 명중 무관·최대 생명력 비례 추가피해가 큰 카드일수록 크다 */
+    return Math.round(Math.min(2.2, 0.6 + 1.0*fx + (enab.over ? 0.4 : 0.15))*100)/100;
+  }catch(e){ return 0; }
+}
+/* 그 조합에서 가장 센 초인화 콤보 — 4:4 예상에서 깎을 값(pen)과 근거를 돌려준다.
+   누커가 둘이면 한 장을 잘라도 콤보가 남으므로, 남은 누커 기준으로 다시 계산된다. */
+function comboWipe(mine, foe){
+  const F = (foe || []).filter(function(c){ return !!H[c]; });
+  const M = (mine || []).filter(function(c){ return !!H[c]; });
+  if(F.length < 2 || !M.length) return null;
+  let ansW = 0; const ansNames = [];
+  M.forEach(function(c){ const w = comboAnswerW(c); if(w){ ansW += w; if(ansNames.length<3) ansNames.push(c); } });
+  ansW = Math.round(ansW*10)/10;
+  let best = null;
+  F.forEach(function(c){
+    const n = comboNukeOf(c); if(!n) return;
+    let enab = null;
+    F.forEach(function(e){
+      if(e === c) return;
+      const g = comboGiftOf(e); if(!g) return;
+      if(!enab || (g.over && !enab.skill.over)) enab = {code:e, skill:g};
+    });
+    if(!enab) return;
+    const fx = Math.min(1.2, fixedScore(skif(c)) || 0);
+    let pen = 1.0 + (enab.skill.over ? 0.9 : 0.5) + 2.4*fx - 0.25*ansW;
+    pen = Math.max(0.8, Math.min(4.0, pen));
+    const rec = {pen:Math.round(pen*100)/100, enab:enab, nuke:{code:c, skill:n},
+                 fx:Math.round(fx*100)/100, ansW:ansW, ansNames:ansNames};
+    if(!best || rec.pen > best.pen) best = rec;
+  });
+  return best;
 }
 function banCandidates(side){
   const mine=sortedSet(S.my), foe=sortedSet(S.opp);
   if(mine.length<5 || foe.length<5) return [];
-  const base=setEstimate(mine,foe).est;
+  /* v4.77 : 상대에게 초인화·광역 누킹 콤보가 살아 있으면 그 콤보가 내 4:4 승률을 깎는다.
+     그 한쪽(강화를 주는 카드 또는 광역 누커)을 자르면 콤보가 끊겨 깎인 몫이 그대로 돌아온다 —
+     그래서 '콤보를 끊는 밴'의 가치가 오른다. est2(원값)는 표시 보정에 그대로 쓴다. */
+  const cwBase = (side==='my') ? (function(){ try{ return comboWipe(mine,foe); }catch(e){ return null; } })() : null;
+  const base=setEstimate(mine,foe).est - (cwBase ? cwBase.pen : 0);
   const out=banTargets(side).map(function(c){
     const m2 = side==='my' ? mine : mine.filter(x=>x!==c);
     const f2 = side==='my' ? foe.filter(x=>x!==c) : foe;
     const e = setEstimate(m2,f2);
+    const cw = (side==='my') ? (function(){ try{ return comboWipe(m2,f2); }catch(x){ return null; } })() : null;
+    const est = e.est - (cw ? cw.pen : 0);
     const th = banThreat(side, c);
-    return {code:c, est:e.est, base:base, delta:e.est-base, est2:e, side:side,
-            threat:th.total, thParts:th,
-            sortSc: side==='my' ? e.est+th.total : e.est-th.total};
+    return {code:c, est:est, base:base, delta:est-base, est2:e, side:side,
+            threat:th.total, thParts:th, combo:cw,
+            sortSc: side==='my' ? est+th.total : e.est-th.total};
   });
   out.sort(function(a,b){
     const d = side==='my' ? (b.sortSc-a.sortSc) : (a.sortSc-b.sortSc);
@@ -9453,6 +9610,23 @@ function banToRec(x){
     // 내가 이 카드를 밴하면 좋은 이유 = 이 카드가 내 팀을 위협하는 정도
     const s=scoreBan(x.code, {sorted:true});
     s.why.slice(0,3).forEach(function(w){ why.push(w); });
+    /* v4.77 : 초인화 콤보의 한 방(누커) 또는 시동(강화 카드)이면 맨 앞에 근거를 세운다.
+       x.combo 는 '이 카드를 자른 뒤' 남은 콤보라서, 근거는 지금 보드 기준으로 다시 센다. */
+    const cwNow = (function(){ try{ return comboWipe(mineState(), enemiesState()); }catch(e){ return null; } })();
+    if(cwNow && cwNow.pen > 0){
+      const cw = cwNow, E1 = H[cw.enab.code], N1 = H[cw.nuke.code];
+      const ansTxt = cw.ansNames.length ? cw.ansNames.map(function(c){ return esc(H[c].name); }).join('·') : '없음';
+      if(N1 && E1 && cw.nuke.code === x.code){
+        why.push({w:6.2, hot:1, m:1, t:'초인화 콤보의 한 방 — 상대 <b>'+esc(E1.name)+'</b>'
+          +josa(E1.name,'이','가').slice(E1.name.length)+' '+(cw.enab.skill.over?'초인화':'공격력 증가')+'·행게를 얹으면 '
+          +'이 카드 '+cw.nuke.skill.i+'스(적 전체·명중 무관 추가피해)가 내 5명을 한 번에 무너뜨립니다 '
+          +'(콤보 4:4 −'+fmt(cw.pen)+'p · 내 대응 '+ansTxt+')'});
+      } else if(N1 && E1 && cw.enab.code === x.code){
+        why.push({w:6.0, hot:1, m:1, t:'콤보의 시동 — 이 카드가 붙여 주는 '+(cw.enab.skill.over?'초인화':'공격력 증가')+'·행게로 '
+          +'상대 <b>'+esc(N1.name)+'</b> '+cw.nuke.skill.i+'스(적 전체 누킹)가 먼저 들어옵니다 '
+          +'(콤보 4:4 −'+fmt(cw.pen)+'p)'});
+      }
+    }
   } else {
     // 상대가 이 카드를 밴할 이유 = 이 카드가 상대를 잡아먹는 정도
     let best=null, bw=0;
@@ -13630,7 +13804,7 @@ document.addEventListener('click', function(ev){
   if(miss){
     const c=miss.dataset.miss;
     if(S.ownMode==='owned') delete S.owned[c]; else S.missing[c]=1;
-    rebuildMissing(); save(); renderAll(); renderOwn(); toast(H[c].name+' — 내가 없는 영웅으로 표시(추천에서 제외)');
+    rebuildMissing(); syncFriskyManual(); save(); renderAll(); renderOwn(); toast(H[c].name+' — 내가 없는 영웅으로 표시(추천에서 제외)');
     return;
   }
   /* v4.54 : 🛠 안 키움 토글 — 미보유(NOOWN·missing)와 별개로 보유·미육성을 표시 */
@@ -13708,11 +13882,11 @@ $('ownClose').addEventListener('click', function(){ $('ownOv').classList.remove(
 $('ownOv').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('show'); });
 $('ownAll').addEventListener('click', function(){
   if(S.ownMode==='owned'){ S.owned={}; LIST.forEach(h=>S.owned[h.code]=1); } else { S.missing={}; }
-  rebuildMissing(); save(); renderAll(); renderOwn(); toast('전체 있음으로 설정 — 추천에 모두 나올 수 있습니다');
+  rebuildMissing(); syncFriskyManual(); save(); renderAll(); renderOwn(); toast('전체 있음으로 설정 — 추천에 모두 나올 수 있습니다');
 });
 $('ownNone').addEventListener('click', function(){
   if(S.ownMode==='owned'){ S.owned={}; } else { S.missing={}; LIST.forEach(h=>S.missing[h.code]=1); }
-  rebuildMissing(); save(); renderAll(); renderOwn(); toast('전체 없음으로 설정');
+  rebuildMissing(); syncFriskyManual(); save(); renderAll(); renderOwn(); toast('전체 없음으로 설정');
 });
 $('oq').addEventListener('input', renderOwn);
 $('ownMode').addEventListener('click', function(ev){
@@ -13733,7 +13907,7 @@ function setOwnMode(mode){
       S.missing=m;
     }
     S.ownMode=mode;
-    rebuildMissing(); save(); renderAll();
+    rebuildMissing(); syncFriskyManual(); save(); renderAll();
   }
   renderOwn();
 }
@@ -13784,7 +13958,7 @@ document.addEventListener('click', function(ev){
     const c=b.dataset.own;
     if(S.ownMode==='owned'){ if(S.owned[c]) delete S.owned[c]; else S.owned[c]=1; }
     else { if(S.missing[c]) delete S.missing[c]; else S.missing[c]=1; }
-    rebuildMissing(); save(); renderOwn(); renderGrid(); renderAll();
+    rebuildMissing(); syncFriskyManual(); save(); renderOwn(); renderGrid(); renderAll();
   }
 });
 document.addEventListener('keydown', function(e){
@@ -15735,7 +15909,10 @@ window.__RTA_DECK5 = {
 try{ if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(ddLoad, 60); });
      else setTimeout(ddLoad, 60); }catch(e){}
 
-window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot, pickOrderFit:pickOrderFit, myMode:myMode, oppMode:oppMode, prebanEffect:prebanEffect, prebanCtx:prebanCtx, oppPlan:oppPlan, oppNext:oppNext, oppThreats:oppThreats, myDoublePos:myDoublePos, dpPartnerBest:dpPartnerBest, slotRank:slotRank, get recs(){return RECS;}, H:H, LIST:LIST, get total(){return LIST.length;}, applyCode:applyCode, renderAll:renderAll, get step(){return activeStep();}, clearSlot:clearSlot, setActive:setActive, get hist(){return HIST.length;}, muGate:muGate, muGateTag:muGateTag, markUnbuilt:markUnbuilt, isUnbuilt:isUnbuilt, unbuiltCount:unbuiltCount, toggleUnbuilt:toggleUnbuilt, skillMatch:skillMatch, skillThreat:skillThreat, ski:ski, skif:skif, fixedScore:fixedScore, carryScore:carryScore, carryBits:carryBits, carryAnswer:carryAnswer, lateCarryOf:lateCarryOf, mechTags:mechTags, burstPoint:burstPoint, caseThinness:caseThinness, banCandidates:banCandidates, setEstimate:setEstimate, get MS(){return MS;},
+window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot, pickOrderFit:pickOrderFit, myMode:myMode, oppMode:oppMode, prebanEffect:prebanEffect, prebanCtx:prebanCtx, oppPlan:oppPlan, oppNext:oppNext, oppThreats:oppThreats, myDoublePos:myDoublePos, dpPartnerBest:dpPartnerBest, slotRank:slotRank, /* v4.77 : 자동화(클로드 코드)는 __app.recs.arr 를 읽는다. RECS 는 마지막 renderAll 시점 값이라
+       S.first 를 바꾼 직후에는 옛 보드(후픽) 기준이 그대로 보였다 — #345 의 '프시케가 상위' 도 이 경로다.
+       읽을 때 다시 계산해 항상 지금 보드 기준(선픽 프시케 제외 포함)을 돌려준다. */
+    get recs(){ try{ return computeRecs(); }catch(e){ return RECS; } }, H:H, LIST:LIST, get total(){return LIST.length;}, applyCode:applyCode, renderAll:renderAll, get step(){return activeStep();}, clearSlot:clearSlot, setActive:setActive, get hist(){return HIST.length;}, muGate:muGate, muGateTag:muGateTag, markUnbuilt:markUnbuilt, isUnbuilt:isUnbuilt, unbuiltCount:unbuiltCount, toggleUnbuilt:toggleUnbuilt, skillMatch:skillMatch, skillThreat:skillThreat, ski:ski, skif:skif, fixedScore:fixedScore, carryScore:carryScore, carryBits:carryBits, carryAnswer:carryAnswer, lateCarryOf:lateCarryOf, mechTags:mechTags, burstPoint:burstPoint, caseThinness:caseThinness, banCandidates:banCandidates, setEstimate:setEstimate, comboWipe:comboWipe, comboNukeBoost:comboNukeBoost, comboGiftOf:comboGiftOf, comboNukeOf:comboNukeOf, comboAnswerW:comboAnswerW, prebanFriskyOut:prebanFriskyOut, friskyManualOff:friskyManualOff, syncFriskyManual:syncFriskyManual, migrateFriskyV477:migrateFriskyV477, heroOwned:heroOwned, get MS(){return MS;},
   /* v4.28 : 장비·아티팩트 데이터/헬퍼 노출(검증 하네스용) */
   get EQD(){return EQD;}, get EQB(){return EQB;}, get EQS(){return EQS;}, get EQA(){return EQA;},
   eqCardRows:eqCardRows, eqWarnLine:eqWarnLine, eqFxOf:eqFxOf, eqComboTxt:eqComboTxt, eqArtKo:eqArtKo,
@@ -15827,7 +16004,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.76';
+var APP_VERSION = '4.77';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
