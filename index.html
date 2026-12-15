@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.74 · 394명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
+<title>에픽세븐 실레나 밴픽 v4.75 · 394명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -50,10 +50,14 @@ button{font-family:inherit}
 .chip.warn{color:#ffd9a1;border-color:#5b4420;background:#221a0d}
 .chip.bad{color:#ffc3cd;border-color:#5c2431;background:#240f15}
 .chip b{color:var(--txt)}
-.chip.prep{cursor:pointer;border-color:#3b5a8f;background:#0d1c33;color:#bcd4ff}
-.chip.prep b{color:#dbe8ff}
-.chip.prep.off{color:#8a94a8;border-color:#2b3448;background:#0e1220}
-.chip.prep.off b{color:#a9b3c6}
+/* v4.75 : 개전 규칙 5종(없음·지원·방어·특수·저항) — 고른 1종만 켜진다 */
+.prepGrp{display:inline-flex;align-items:center;gap:3px}
+.prepGrp .lbl{font-size:10px;font-weight:900;color:#8ea3c6;white-space:nowrap;letter-spacing:-.2px}
+.prepGrp .chip{padding:0 6px}
+.chip.prep{cursor:pointer;border-color:#2b3448;background:#0e1220;color:#8a94a8}
+.chip.prep b{color:#a9b3c6}
+.chip.prep.on{color:#dbe8ff;border-color:#3b5a8f;background:#0d1c33;box-shadow:0 0 0 1px rgba(91,155,255,.28) inset}
+.chip.prep.on b{color:#dbe8ff}
 .btn{height:29px;padding:0 10px;border-radius:9px;border:1px solid var(--line2);background:#0d1728;
   color:var(--sub);font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .btn:hover{color:#fff;border-color:#3b5a8f;background:#132039}
@@ -837,6 +841,7 @@ button{font-family:inherit}
   .top #subTitle{display:none}
   .top .brand .vtag{display:inline-block!important;font-size:7.5px;padding:1px 4px;border-radius:4px;vertical-align:2px;margin-left:3px}
   .top .chip{display:none!important}
+  .top .prepGrp{display:none!important}   /* v4.75 : 모바일은 미니 바 안의 5버튼을 쓴다 */
   .top .spacer{display:none}
   .top .div{display:none}
   .top .topAct{display:flex;flex:0 0 100%;gap:6px;align-items:center;min-width:0}
@@ -1079,12 +1084,15 @@ button{font-family:inherit}
   .mbTurn.ban{color:#ffe6a3;border-color:#6d571d;background:linear-gradient(135deg,#3a2f0d,#241d07)}
   .mbTurn.done{color:#c8f7dc;border-color:#1e5b40;background:linear-gradient(135deg,#0f2b20,#0c1d16)}
   .mbTurn.edit{outline:1px solid rgba(255,212,92,.75);outline-offset:-1px}
-  .mbProg{flex:none;font-size:9px;font-weight:900;color:#93a4c4;white-space:nowrap;letter-spacing:-.2px}
+  /* v4.75 : 개전 5버튼이 한 줄에 들어가도록 진행 표기는 필요할 때만 줄어든다 */
+  .mbProg{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:9px;font-weight:900;color:#93a4c4;white-space:nowrap;letter-spacing:-.2px}
   .mbProg b{color:#cfe0ff}
-  .mbPrep{display:inline-flex;align-items:center;gap:1px;height:20px;padding:0 5px;border-radius:5px;flex:none;
-    border:1px solid #3b5a8f;background:#0d1c33;color:#cfe0ff;font-size:8.5px;font-weight:900;cursor:pointer;white-space:nowrap}
-  .mbPrep span{font-size:9px;line-height:1}
-  .mbPrep.off{color:#8a94a8;border-color:#2b3448;background:#0e1220}
+  /* v4.75 : 개전 규칙 5종 — 390px 폭에서도 한 줄을 지키는 컴팩트 세그먼트 */
+  .mbPrepGrp{display:inline-flex;align-items:center;gap:2px;flex:none}
+  .mbPrep{display:inline-flex;align-items:center;justify-content:center;height:20px;min-width:25px;padding:0 2px;border-radius:5px;flex:none;
+    border:1px solid #2b3448;background:#0e1220;color:#8a94a8;font-size:8.5px;font-weight:900;cursor:pointer;
+    white-space:nowrap;letter-spacing:-.3px;line-height:1}
+  .mbPrep.on{color:#eaf2ff;border-color:#3b5a8f;background:#123055;box-shadow:0 0 0 1px rgba(91,155,255,.35) inset}
   .mbNav{display:flex;gap:3px;flex:none;margin-left:auto}
   .mbArrow{width:26px;height:24px;border-radius:7px;border:1px solid #2b4470;background:#0c1626;color:#a9c2ff;
     font-size:9px;font-weight:900;display:grid;place-items:center;padding:0;cursor:pointer;line-height:1}
@@ -1129,6 +1137,8 @@ button{font-family:inherit}
   .mbTurn .ic{font-size:10.5px}
   .mbTurn b{font-size:10.5px}
   .mbProg{font-size:8.5px}
+  .mbPrep{height:18px;min-width:23px;font-size:8px;padding:0 1px;border-radius:4px}
+  .mbPrepGrp{gap:1px}
   .mbArrow{width:24px;height:20px;font-size:8px;border-radius:6px}
   /* 하단 탭 */
   .mobTabs{padding:2px 4px calc(2px + env(safe-area-inset-bottom,0px));gap:4px}
@@ -1417,7 +1427,8 @@ button{font-family:inherit}
 </style>
 </head>
 <body data-tab="board">
-<!-- build: v4.74 2026-12-14 ( ① 2026-12-14 20:59 사용자 "미보유함에 넣어줘 프시케는 있엉 ㅇㅇ" — DEFAULT_UNOWNED 를 보검의 군주 이세리아(c6024)·바니걸 명탐정 모로(c2187)·살로메(c2184)·파도의 균열 엘비라(c2148) 4명으로 되돌렸습니다(390/394). 프시케(c2188)는 v4.68 그대로 보유입니다. ② 내 픽 추천에서만 빠지고, 프리밴·상대 예상·최종 밴에는 상대 카드로 남아 미보유 고위협 가산(v4.65) 대상이 됩니다. ③ migrateOwnedV47() 은 이제 DEFAULT_UNOWNED 에 들어 있는 카드를 "옛 기본값 찌꺼기"로 지우지 않습니다 — 호출 순서와 무관하게 안전하고, 이미 e7rta.ownedMig.v47='1' 인 브라우저에서도 v4.7 때 e7rta.unownedApplied 에서 빠졌던 4명을 applyDefaultUnowned() 가 정확히 1회 다시 넣습니다. ④ migrateOwnedV468()(프시케 보유)은 그대로 — 프시케를 다시 미보유로 되돌리지 않습니다. ) -->
+<!-- build: v4.75 2026-12-15 ( ① 2026-12-15 사용자 "챔피언 이상부터 개전 규칙이 생기는데, 개전 규칙에 따라 픽이 달라질 수 있으니 고려해 달라. 클로드 코드도 개전 규칙을 체크할 수 있게 하고, 개전 규칙 4개 + 개전 규칙 없음 이렇게 5개 버튼이 있으면 된다" — v4.61~v4.74 가 4종(소울+10·2턴 보호막·회피-30%·효저+50%)을 한꺼번에 반영하던 것을, **버튼 5개(없음·지원·방어·특수·저항)로 나누고 고른 1종만** 계산하도록 바꿨습니다(±0.9점 상한·실전 승리 근거 우선은 그대로). ② prepSoul 은 지원(support)일 때만 10, prepAdj 는 규칙별 가감만(지원=1턴 소울번 카드, 방어=강화해제·고정피해, 특수=회피 기믹 19명 감점(실전 승률 높으면 축소), 저항=제어·디버프 의존 감점·효저무시 가점), prepBrief 도 규칙별 한 줄만. ③ 저장 키 e7rta.prep 값이 5종 문자열로 바뀌고, v4.74 이전의 0/1 토글 값·잘못된 값은 none 으로 안전 처리(기본값 없음). ④ UI — PC 헤더는 #prepGrp 안 button[data-prep] 5개(aria-pressed 1개 true·title 원문), 모바일 390×420 분할 화면은 미니 바 #mbPrepGrp 의 컴팩트 5버튼(23px·8px). 안내 패널 개전 줄도 선택 1종을 표시. ⑤ 클로드 코드 — window.E7.prep()/setPrep(mode), live/state.json 의 prep 필드, live/out.json 의 prep·prepKo·prepRule·prepSoul, 패배 보고 본문 "- **개전 규칙**:" 줄과 JSON prep·prepKo, CLAUDE.md 3-1절. E7.reset()·초기화는 픽만 지우고 규칙 유지. ⑥ 검증 — quickjs 하네스: 부팅·렌더 오류 0, 394명 전수 모드별 허용 bits 만·|v|≤0.9, none 점수는 v4.74 개전 OFF 와 완전 동일, 모드별 델타=그 카드의 개전 가감, 실전 4:4 14조합 브리핑·따라하기·프리밴·최종밴 순위 불변, URL 8KB 한도 유지. ) -->
+
 
 
 <div class="app" id="app">
@@ -1425,11 +1436,18 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.74</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.75</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
-    <button class="chip prep" id="prepChip" aria-pressed="true" title="2027 스프링 개전 규칙 — 눌러서 켜기/끄기" style="cursor:pointer">⚡ 개전 <b>2027봄 ON</b></button>
+    <div class="prepGrp" id="prepGrp" role="group" data-cur="none" aria-label="개전 규칙 — 5종 중 고른 1종만 추천에 반영">
+      <span class="lbl">⚡ 개전</span>
+      <button class="chip prep on" type="button" data-prep="none" aria-pressed="true" title="없음 — 개전 규칙 미적용(챔피언 미만 구간 등). 소울·보호막·회피·효저 보정을 넣지 않습니다">없음</button>
+      <button class="chip prep" type="button" data-prep="support" aria-pressed="false" title="지원 — 전투 시작 소울 +10 · 1턴 소울번이 바로 열립니다 (상대 벨리안은 소울 획득 차단)">지원</button>
+      <button class="chip prep" type="button" data-prep="defense" aria-pressed="false" title="방어 — 전투 시작 2턴간 레벨 비례 보호막 · 강화해제·고정피해로 걷어냅니다">방어</button>
+      <button class="chip prep" type="button" data-prep="special" aria-pressed="false" title="특수 — 회피 30% 감소 · 회피 기믹·패시브에 기대는 카드가 약해집니다">특수</button>
+      <button class="chip prep" type="button" data-prep="resist" aria-pressed="false" title="저항 — 효과저항 50% 증가 · 제어·디버프 적중이 떨어집니다 (효저 무시는 그대로 통함)">저항</button>
+    </div>
     <button class="chip" id="syncChip" title="공식 데이터 실시간 동기화 상태 — 눌러서 지금 최신화" style="cursor:pointer;border-style:solid">동기화 확인 중…</button>
     <button class="chip log" id="btnLog" title="내 밴픽 기록 — 나와 피클만 보는 비공개 저장소">🔐 기록<span class="lb" id="logBadge"></span></button>
     <button class="btn fit off" id="btnFit" title="내 계정(VLSI) 실제 승률을 추천에 반영 — 기본 OFF, 눌러서 켜고 끄기"><span class="lg">👤 내 전적 맞춤 (VLSI)</span><span class="sm">👤 VLSI</span><span class="xs">👤</span><span class="st" id="fitSt">OFF</span></button>
@@ -1606,6 +1624,7 @@ button{font-family:inherit}
                 <dt>3초 브리핑·소울번을 스킬 원문으로 다시 만듦 (v4.73)</dt><dd><b>무엇이 틀렸나</b> — 이슈 #129의 4:4(바니걸 마피아 유피네·하르세티·메이린·어둠의 목자 디에네 vs 바니걸 메이드 세실리아·보건교사 율하·보검의 군주 이세리아·설화)에서 브리핑이 <b>“메이린 3스(회복)로 받아내기”</b>(메이린 3스는 자신만 회복), <b>“하르세티 1스·메이린 3스·어둠의 목자 디에네 1스(추가공격)”</b>(실제로는 같은 스킬 내 추가 공격·추가 턴·협공), <b>“어둠의 목자 디에네 1스 20소울”</b>(실제 정답은 메이린 1스 20소울 추가 턴 → 2스 소멸 킬)을 냈습니다.<br>· <b>원인</b> — 스킬 태그가 플래그 매칭이라 대상·발동조건이 사라졌습니다. ‘회복’은 자힐/아군힐을 구분하지 않았고, ‘추가공격’ 하나에 추가 턴·협공·추가 피해·같은 스킬 반복이 섞였고, ‘쿨밀기’는 자기 쿨 초기화와 쿨 증감 면역을 집었고, 설화의 ‘아군 회피 시 반격’은 추가타 반응 패시브로 잡혔습니다. 소울번은 하드코딩 339명(51명 누락·27명 오표기)과 팁(비용·번호 17명씩 오표기)을 썼고, 메이린은 ‘소울번 없음’으로 적혀 있었습니다.<br>· <b>고친 것</b> — ① 원문 판독 레이어 <b>SFX</b>: 슬롯마다 자신/아군/적 대상과 발동조건(협공·추가 턴·추가 피해·회피 반격·광역 피격 반응·소울번 반응)을 읽어 라벨·후보 선택에 씁니다. ② 소울번 정본 <b>SBX</b>: 게임 원문 sb(386명)로 교체 — 메이린 1스 20소울 추가 턴이 살아났습니다. ③ 소울번 줄이 <b>콤보</b>까지: “메이린 1스 소울번(20) 추가 턴 → 2스(소멸)로 보건교사 율하”, 내 팀의 ‘소울번 사용 시’ 패시브(어둠의 목자 디에네 <b>암월</b>) 동시 발동, 10소울 대안까지. ④ 개전 줄: “개전 소울 20 — 1턴 20소울 콤보 · 효저+50% — 어둠의 목자 디에네는 불사 상태라 효저 무시로 뚫림”. ⑤ 주의·금기: “설화 3스 내 강화 전부 해제 — 불사·보호막은 그 뒤에, 먼저 봉인”, “광역 전 하르세티 3스(반격불가) — 설화·이세리아 반격을 먼저 끄기”. ⑥ 가이드 모순 수정: 내 하르세티가 있는데 “상대 오프너 율하(141)가 빨라 선턴 열세”라고 하던 것을 하르세티 속도 상한 90%·지오 행게 +20% 우선으로.<br>· <b>검증</b> — quickjs 하네스로 이슈 #129 + 실전 4:4 14조합 전수: “N스(회복/추가공격/쿨밀기)” 오표기 <b>0건</b>, 소울번 비용·스킬번호 원문 불일치 <b>0건</b>, 무작위 40국면 예외 0. 픽 점수 변화는 소울번 정정 카드에만(최대 1.22점, 상위 5장 순서 동일).</dd>
                 <dt>프시케 카운터 역방향 감점 수정 (v4.72)</dt><dd>공식 표는 프시케를 <b>79명 영웅의 하드 카운터</b>로 적고 있었습니다. 그래서 상대가 프시케일 때 그 79명은 "상대 프시케의 공식 하드 카운터 대상"으로 <b>이 상대를 이긴 덱 근거가 55% 깎였습니다</b> — 모르트·바폴처럼 프시케를 실제로 이기는 카드까지요. <br>· <b>역방향 감점 제외</b> — 이 상대의 실전 카운터로 등록된 카드(큐레이션 CTR_FIX·5장 표 full-counter)는 표본이 얇을 때, 1:1 표본이 <b>60판 이상이면 승률 50% 이상</b>일 때 감점하지 않습니다. 프시케에게 실제로 지는 카드(바피네 43.1%)는 그대로 감점합니다.<br>· <b>프시케 하드 카운터 교정</b> — 실전 4:4(4장 표 + 5장 표 45,341판) 기준 리제트 64.1% · 소악마 루아 57.8% · 모르트 56.3% · 미지의 개척자 폴리티스 54.4% · 조향사 비브리스 53.6% · 메이린 51.3% · 바다의 유령 폴리티스 50.6%. 바피네(43.1%)와 일리나브(41.9%)는 빠졌습니다.<br>· <b>1:1 표본 보강</b> — 신캐는 4장 표에만 있어 29~42판으로 판단하던 1:1 승률을, 5장 표의 양 팀 최종 4장까지 세어 보강합니다(4장 표가 60판 미만인 쌍만).<br>· 검증 — 상대 1픽 프시케에서 바폴 1위(32.1)·미폴 2위(29.7)·브리스 3위(25.8)·세크레트 5위, 바피네는 경고와 함께 12위. 프시케가 상대에 없을 때 점수 변화는 최대 2.0점입니다.</dd>
                 <dt>미보유 4명 복원 (v4.74)</dt><dd>영웅함 <b>미보유</b>를 <b>보검의 군주 이세리아 · 바니걸 명탐정 모로 · 살로메 · 파도의 균열 엘비라</b> 4명으로 맞췄습니다 — 영웅함은 <b>390/394</b>이고, 프시케(c2188)는 <b>보유</b>입니다.<br>· 이 4명은 <b>내 픽 추천에서 빠집니다</b>(먼저 집을 수 없는 카드라서). 프리밴·상대 예상·최종 밴에는 <b>상대 카드로 그대로 남아</b> 위협 계산에 들어갑니다.<br>· 이미 앱을 열었던 브라우저도 자동으로 맞춰집니다 — 기본값을 <b>딱 1회</b> 적용하고, 그 뒤 영웅함에서 직접 ✕/있음을 누른 값은 건드리지 않습니다.</dd>
+                <dt>개전 규칙 5종 (v4.75)</dt><dd>2027 스프링 개전 규칙을 <b>버튼 5개</b>로 나눴습니다 — <b>없음 · 지원 · 방어 · 특수 · 저항</b>. 고른 <b>1종만</b> 추천에 반영합니다(v4.74까지는 4종을 한꺼번에 반영).<br>· <b>없음</b> — 개전 규칙 미적용(챔피언 미만 구간 등). 소울·보호막·회피·효저 보정 0 (기본값)<br>· <b>지원</b> — 전투 시작 소울 +10 → 10소울 소울번이 <b>1턴부터</b> 열리는 카드를 올립니다(상대 벨리안이면 무력화 안내)<br>· <b>방어</b> — 2턴 레벨 비례 보호막 → <b>강화해제·고정피해</b>로 보호막을 걷어내는 카드를 올립니다<br>· <b>특수</b> — 회피 30% 감소 → <b>회피 기믹 카드</b>(19명)를 내립니다. 실전 승률이 받쳐 주는 카드는 감점 축소<br>· <b>저항</b> — 효과저항 50% 증가 → <b>제어·디버프 의존 카드</b>를 내리고 <b>효과저항 무시</b> 카드를 올립니다<br>· 보정은 <b>±0.9점</b> 안에서만 작용합니다 — <b>실전 승리 조합·픽률이 항상 우선</b>입니다. 개전 규칙은 <b>판 설정</b>이라 [초기화]·새 판에서도 유지되고, 클로드 코드는 <b>E7.setPrep()</b> 또는 live/state.json 의 <b>prep</b> 으로 맞춥니다.</dd>
                 <dt>추천 기준 (v4.17)</dt><dd>상대 픽이 하나라도 있으면 <b>‘이 상대를 이긴 덱’</b>이 순위를 정합니다. 19,438판 전적검색에서 상대 픽과 패배 팀이 겹치는 판(상대 전원 일치 우선, 부족하면 한 명 적은 판을 약하게 보충)을 모아, 그 판들의 <b>승리 팀이 실제로 쓴 카드의 선택 빈도·리프트</b>를 점수화합니다.<br>
         · <b>이 판의 프리밴 환경</b>: 내 프리밴·상대 프리밴 영웅이 승리 팀이나 패배 팀에 있는 과거 판은 <b>빼고</b> 셉니다. 프리밴된 영웅이 활약한 판의 덱은 지금 만들 수 없기 때문입니다(프리밴을 지킨 표본이 3판 미만일 때만 최소 폴백, 신뢰도 감점).<br>
         · <b>내 조합 + 상대 조합 동시</b>: <b>내가 이미 뽑은 픽까지 같이 쓴 승리 덱</b>은 1명당 가중(+0.9, 내 픽 전원이면 +1.2)하고, 내 픽 전원이 승리 팀에 있는 판의 점유율을 따로 섞습니다. 내 픽이 패배 팀에 섞인 판은 감점합니다.<br>
@@ -1803,46 +1822,78 @@ function migrateDefaultOwned(){
 const EL = {fire:['화염','#ff6b4a'],ice:['냉기','#57c8ff'],wind:['자연','#3ee08a'],light:['빛','#ffd75e'],dark:['어둠','#b98cff'],aether:['에테르','#dce9ff']};
 const JOB = {warrior:'전사',knight:'기사',assassin:'도적',ranger:'사수',mage:'마법사',manauser:'정령사'};
 
-/* ══ v4.61 : 2027 스프링 시즌 개전(전투 시작) 규칙 ══════════════════════════════
-   사용자 요청(2026-12-11) : "새 개전 규칙으로 바꾸고 개전 규칙에 따라 조합도 다를 수 있으니
-     이런 것도 고려해서 사람들이 어떤 픽 했는지 추천 잘해줘 승리한 것으로만"
-   공식 8.8 업데이트 공지 기준 — 2027 스프링(2026-12-12 14:00 개막) :
-     ① 전투 시작 소울 10 획득   ② 전투 시작 2턴간 레벨 비례 보호막
-     ③ 회피 30% 감소            ④ 효과저항 50% 증가
+/* ══ v4.75 : 개전(전투 시작) 규칙 5종 — 고른 1종만 계산한다 ══════════════════
+   사용자 요청(2026-12-15) : "챔피언 이상부터 개전 규칙이 생기는데, 개전 규칙에 따라 픽이
+     달라질 수 있으니 고려해 달라. 클로드 코드도 개전 규칙을 체크할 수 있게 하고,
+     개전 규칙 4개 + 개전 규칙 없음 이렇게 5개 버튼이 있으면 된다"
+   · 2027 스프링 시즌 규칙 4종 + 없음. v4.61~v4.74 는 4종을 한꺼번에 모두 반영했지만
+     실제 그 판에는 1종만 걸리므로, 버튼 5개로 나누고 **고른 1종만** 계산한다.
+       none    없음 : 개전 규칙 미적용(챔피언 미만 구간 등) — 보정 0
+       support 지원 : 전투 시작 소울 +10 → 1턴 소울번이 바로 열린다
+       defense 방어 : 전투 시작 2턴간 레벨 비례 보호막 → 강화해제·고정피해로 걷어낸다
+       special 특수 : 회피 30% 감소 → 회피 기믹·패시브에 기대는 카드가 약해진다
+       resist  저항 : 효과저항 50% 증가 → 제어·디버프 적중이 떨어진다
    · 실전 승리 근거(이긴 팀의 조합·실전 픽률)가 항상 우선이고, 개전은 ±0.9점 안의 가감과
      주의 문구로만 작용한다(비주류 카드를 이론만으로 주력 승리 조합 위에 올리지 않는다).
-   · v4.29 의 '개전 4세트(전투 시작 스킬 쿨타임 초기화)'는 장비 세트 이름이다 — 이 시즌 개전과 다른 것.
-   · 기본 ON. 헤더의 ⚡ 개전 칩을 누르면 구 규칙(2026 폴) 기준으로 끌 수 있다. */
-const PREP = {
-  on: true,
-  code: 'ss22',
-  name: '2027 스프링 개전',
-  startTxt: '2026-12-12 14:00',
-  rules: ['소울 +10', '2턴 보호막', '회피 -30%', '효저 +50%']
-};
+   · 기본값 'none'. 저장 키 e7rta.prep — 'none'|'support'|'defense'|'special'|'resist'
+     (v4.74 이전의 '0'/'1' 토글 값과 잘못된 값은 'none' 으로 안전 처리).
+   · v4.29 의 '개전 4세트(전투 시작 스킬 쿨타임 초기화)'는 장비 세트 이름이다 — 다른 것. */
+const PREP_MODES = [
+  {k:'none',    ko:'없음', soul:0,  rule:'개전 규칙 미적용',
+   title:'없음 — 개전 규칙 미적용(챔피언 미만 구간 등). 소울·보호막·회피·효저 보정을 넣지 않습니다'},
+  {k:'support', ko:'지원', soul:10, rule:'전투 시작 소울 +10',
+   title:'지원 — 전투 시작 소울 +10 · 1턴 소울번이 바로 열립니다 (상대 벨리안은 소울 획득 차단)'},
+  {k:'defense', ko:'방어', soul:0,  rule:'전투 시작 2턴간 레벨 비례 보호막',
+   title:'방어 — 전투 시작 2턴간 레벨 비례 보호막 · 강화해제·고정피해로 걷어냅니다'},
+  {k:'special', ko:'특수', soul:0,  rule:'회피 30% 감소',
+   title:'특수 — 회피 30% 감소 · 회피 기믹·패시브에 기대는 카드가 약해집니다'},
+  {k:'resist',  ko:'저항', soul:0,  rule:'효과저항 50% 증가',
+   title:'저항 — 효과저항 50% 증가 · 제어·디버프 적중이 떨어집니다 (효저 무시는 그대로 통함)'}
+];
+const PREP = {mode:'none', season:'2027 스프링'};
 const PREP_KEY = 'e7rta.prep';
 /* 적에게 거는(효과저항 판정을 받는) 제어만 센다 — '해제'(아군 정화)는 저항 판정이 없어 뺀다 */
 const PREP_CTRL = ['기절','봉인','수면','도발','침묵','게이지감소','강화해제','회복불가'];
-function prepLoad(){
-  try{ const v = localStorage.getItem(PREP_KEY); if(v === '0') PREP.on = false; else if(v === '1') PREP.on = true; }catch(e){}
-  return PREP.on;
+function prepModeOf(k){
+  for(let i=0;i<PREP_MODES.length;i++){ if(PREP_MODES[i].k === k) return PREP_MODES[i]; }
+  return PREP_MODES[0];
 }
-function prepOn(){ return !!PREP.on; }
-function prepSet(on){
-  PREP.on = !!on;
-  try{ localStorage.setItem(PREP_KEY, PREP.on ? '1' : '0'); }catch(e){}
+/* 저장값·외부 입력 정규화 — 잘못된 값은 null(호출부가 안전 처리) */
+function prepValid(x){
+  const s = String(x == null ? '' : x).trim().toLowerCase();
+  for(let i=0;i<PREP_MODES.length;i++){ if(PREP_MODES[i].k === s) return s; }
+  if(s === '0' || s === '1') return 'none';          /* v4.61~v4.74 의 ON/OFF 토글 값 */
+  return null;
+}
+function prepLoad(){
+  let k = null;
+  try{ k = prepValid(localStorage.getItem(PREP_KEY)); }catch(e){ k = null; }
+  PREP.mode = k || 'none';
+  return PREP.mode;
+}
+function prepOn(){ return PREP.mode !== 'none'; }    /* 규칙 1종이라도 골랐는가 */
+function prepSet(mode){
+  const k = prepValid(mode);
+  if(!k) return PREP.mode;                           /* 잘못된 값은 상태를 바꾸지 않는다 */
+  PREP.mode = k;
+  try{ localStorage.setItem(PREP_KEY, k); }catch(e){}
   try{ if(typeof DECK_CACHE === 'object'){ DECK_CACHE.k = ''; DECK_CACHE.d = null; } }catch(e){}
   try{ renderPrepChip(); }catch(e){}
   try{ renderAll(); }catch(e){}
-  return PREP.on;
+  return PREP.mode;
 }
 function prepRuleTxt(long){
+  const p = prepModeOf(PREP.mode);
+  if(PREP.mode === 'none')
+    return long
+      ? '개전 규칙 없음 — 2027 스프링 4종(지원·방어·특수·저항) 중 고른 규칙이 없어 개전 보정을 넣지 않습니다'
+      : '개전: 없음';
   return long
-    ? '2027 스프링 개전(2026-12-12 14:00~) — 소울 +10 · 2턴 레벨 비례 보호막 · 회피 -30% · 효과저항 +50%'
-    : '개전: 소울+10 · 2턴 보호막 · 회피-30% · 효저+50%';
+    ? '2027 스프링 개전 — 선택: '+p.ko+' ('+p.rule+') · 고른 1종만 ±0.9점 안에서 반영합니다'
+    : '개전: '+p.ko+' — '+p.rule;
 }
-/* 전투 시작 소울 — 개전 규칙 ON 이면 10 */
-function prepSoul(){ return prepOn() ? 10 : 0; }
+/* 전투 시작 소울 — 지원(소울 +10)일 때만 10 */
+function prepSoul(){ return prepModeOf(PREP.mode).soul || 0; }
 /* 새 시즌(2027 스프링) 첫날 — DD 레코드의 day 는 1970-01-01 기준 절대 epoch day(20799) */
 function prepNewDay(){ return Math.round(Date.UTC(2026, 11, 12) / 86400000); }   /* 20799 (절대 epoch day) */
 /* 디버프·제어 태그 수 — 효저 의존도 */
@@ -1852,68 +1903,77 @@ function prepCtrN(code){
   for(let i=0;i<PREP_CTRL.length;i++){ if(tagHas(h, PREP_CTRL[i])) n++; }
   return n;
 }
-/* 카드 하나의 개전 가감 — 실전 승리 근거가 받쳐 주면 감점을 줄인다 */
+/* 카드 하나의 개전 가감 — 고른 1종 규칙만. 실전 승리 근거가 받쳐 주면 감점을 줄인다 */
 function prepAdj(code, foe){
-  const out = {v: 0, bits: [], why: []};
-  if(!prepOn()) return out;
+  const out = {v:0, bits:[], why:[]};
+  const md = PREP.mode;
+  if(md === 'none') return out;
   const h = H[code]; if(!h) return out;
   const nm = esc(h.name);
   const dw = (typeof dstWin === 'function') ? dstWin(code) : null;
-  const strong = !!(dw && dw.n >= 25 && dw.pct >= 53);   /* 실전 승률이 받쳐 주는 카드 */
+  const strong = !!(dw && dw.n >= 25 && dw.pct >= 53);    /* 실전 승률이 받쳐 주는 카드 */
   const s = (typeof soulOf === 'function') ? soulOf(code) : null;
   const sbNow = !!(s && !s.none && Math.abs(s.cost || 10) <= 10);
-  const sbRes = !!(sbNow && s.eff === '효저 무시');     /* 소울번으로 효과저항을 무시하는 카드 */
-  /* ③ 회피 -30% — 회피 기믹·패시브 의존 카드 */
-  const dodgeHit = tagHas(h,'회피');
-  if(dodgeHit){
-    out.v += strong ? -0.25 : -0.85;
-    out.bits.push('회피');
-    out.why.push({w: strong?2.4:4.2, warn:1, prep:1,
-      t:'<b>개전 회피 -30%</b> — '+nm+'은(는) 회피에 기대는 카드입니다'
-        + (strong ? ' <small>(실전 승률 '+pc(dw.pct)+'%·'+dw.n+'픽으로 버티는 카드라 감점 축소)</small>' : '')});
-  }
-  /* ④ 효과저항 +50% — 디버프·제어 의존 카드 */
-  const cn = prepCtrN(code);
-  const resIgn = tagHas(h,'효저무시');
-  let ctrlHit = 0;
-  if(cn >= 2){
-    if(resIgn){
-      out.v += 0.55;
-      out.bits.push('효저무시');
-      out.why.push({w:3.0, hot:1, prep:1,
-        t:'<b>개전 효저 +50%</b> 를 <b>효과저항 무시</b>로 뚫는 카드 — 디버프 적중이 유지됩니다'});
-    } else if(sbRes){
-      out.v -= 0.15;
-      out.bits.push('디버프');
-      out.why.push({w:2.2, prep:1,
-        t:'<b>개전 효저 +50%</b> — 제어 '+cn+'종을 거는 카드지만 <b>소울번(효과저항 무시)</b>으로 핵심 제어는 그대로 넣습니다'});
-    } else {
-      ctrlHit = 1;
-      out.v -= 0.5;
-      out.bits.push('디버프');
-      out.why.push({w:3.6, warn:1, prep:1,
-        t:'<b>개전 효저 +50%</b> — 제어 '+cn+'종을 거는 카드라 상대 저항이 올라 적중이 떨어집니다'
-          + (strong ? ' (실전 '+pc(dw.pct)+'%·'+dw.n+'픽으로 보완)' : '')});
+  const sbRes = !!(sbNow && s.eff === '효저 무시');       /* 소울번으로 효과저항을 무시하는 카드 */
+  let dodgeHit = 0, ctrlHit = 0;
+
+  if(md === 'special'){
+    /* 특수(회피 -30%) — 회피 기믹·패시브 의존 카드 감점. 실전 승률이 높으면 감점 축소
+       (앱 태그에만 '회피'가 붙은 4명이 아니라, 기믹 DB 의 회피 19명까지 함께 본다) */
+    const dodge = tagHas(h,'회피') || (typeof hasGimmick === 'function' && hasGimmick(code,'회피'));
+    if(dodge){
+      dodgeHit = 1;
+      out.v += strong ? -0.25 : -0.85;
+      out.bits.push('회피');
+      out.why.push({w: strong?2.4:4.2, warn:1, prep:1,
+        t:'<b>개전 특수 회피 -30%</b> — '+nm+'은(는) 회피에 기대는 카드입니다'
+          + (strong ? ' <small>(실전 승률 '+pc(dw.pct)+'%·'+dw.n+'픽으로 버티는 카드라 감점 축소)</small>' : '')});
     }
-  } else if(resIgn){
-    out.v += 0.3;
-    out.bits.push('효저무시');
-    out.why.push({w:2.0, prep:1, t:'<b>개전 효저 +50%</b> — 효과저항 무시로 그대로 통합니다'});
-  }
-  /* ① 소울 +10 — 1턴 소울번이 바로 열리는 카드 */
-  if(sbNow){
-    const blocked = (foe||[]).indexOf('c1117') >= 0;   /* 벨리안 = 소울 획득 차단 */
-    out.v += blocked ? 0.1 : 0.45;
-    out.bits.push('소울번');
-    out.why.push({w: blocked?1.6:3.2, hot: blocked?0:1, prep:1, warn: blocked?1:0,
-      t:'<b>개전 소울 +10</b> — '+nm+' '+s.i+'스 소울번('+Math.abs(s.cost||10)+'소울)이 <b>1턴부터</b> 열립니다'
-        + (blocked ? ' <b>· 단 상대 벨리안(소울 차단)이 있으면 무력화</b>' : '')});
-  }
-  /* ② 2턴 레벨 비례 보호막 — 강화해제·고정피해가 초반 보호막을 걷어낸다 */
-  if(tagHas(h,'강화해제') || tagHas(h,'고정피해')){
-    out.v += 0.2;
-    out.bits.push('보호막');
-    out.why.push({w:1.8, prep:1, t:'<b>개전 2턴 보호막</b> — 강화해제·고정피해로 초반 보호막을 걷어냅니다'});
+  } else if(md === 'resist'){
+    /* 저항(효저 +50%) — 디버프·제어 의존 카드 감점, 효저무시 카드 가점 */
+    const cn = prepCtrN(code);
+    const resIgn = tagHas(h,'효저무시');
+    if(cn >= 2){
+      if(resIgn){
+        out.v += 0.55;
+        out.bits.push('효저무시');
+        out.why.push({w:3.0, hot:1, prep:1,
+          t:'<b>개전 저항 효저 +50%</b> 를 <b>효과저항 무시</b>로 뚫는 카드 — 디버프 적중이 유지됩니다'});
+      } else if(sbRes){
+        out.v -= 0.15;
+        out.bits.push('디버프');
+        out.why.push({w:2.2, prep:1,
+          t:'<b>개전 저항 효저 +50%</b> — 제어 '+cn+'종을 거는 카드지만 <b>소울번(효과저항 무시)</b>으로 핵심 제어는 그대로 넣습니다'});
+      } else {
+        ctrlHit = 1;
+        out.v -= 0.5;
+        out.bits.push('디버프');
+        out.why.push({w:3.6, warn:1, prep:1,
+          t:'<b>개전 저항 효저 +50%</b> — 제어 '+cn+'종을 거는 카드라 상대 저항이 올라 적중이 떨어집니다'
+            + (strong ? ' (실전 '+pc(dw.pct)+'%·'+dw.n+'픽으로 보완)' : '')});
+      }
+    } else if(resIgn){
+      out.v += 0.3;
+      out.bits.push('효저무시');
+      out.why.push({w:2.0, prep:1, t:'<b>개전 저항 효저 +50%</b> — 효과저항 무시로 그대로 통합니다'});
+    }
+  } else if(md === 'support'){
+    /* 지원(소울 +10) — 1턴 소울번이 바로 열리는 카드 가점 */
+    if(sbNow){
+      const blocked = (foe || []).indexOf('c1117') >= 0;  /* 벨리안 = 소울 획득 차단 */
+      out.v += blocked ? 0.1 : 0.45;
+      out.bits.push('소울번');
+      out.why.push({w: blocked?1.6:3.2, hot: blocked?0:1, prep:1, warn: blocked?1:0,
+        t:'<b>개전 지원 소울 +10</b> — '+nm+' '+s.i+'스 소울번('+Math.abs(s.cost||10)+'소울)이 <b>1턴부터</b> 열립니다'
+          + (blocked ? ' <b>· 단 상대 벨리안(소울 차단)이 있으면 무력화</b>' : '')});
+    }
+  } else if(md === 'defense'){
+    /* 방어(2턴 보호막) — 강화해제·고정피해로 초반 보호막을 걷어내는 카드 가점 */
+    if(tagHas(h,'강화해제') || tagHas(h,'고정피해')){
+      out.v += 0.2;
+      out.bits.push('보호막');
+      out.why.push({w:1.8, prep:1, t:'<b>개전 방어 2턴 보호막</b> — 강화해제·고정피해로 초반 보호막을 걷어냅니다'});
+    }
   }
   /* 감점은 다른 가점에 묻히지 않게 하한을 둔다 — 개전에서 실제로 불리한 축은 순위에 남긴다 */
   if(dodgeHit && !strong) out.v = Math.min(out.v, -0.45);
@@ -1921,18 +1981,35 @@ function prepAdj(code, foe){
   out.v = Math.max(-0.9, Math.min(0.9, out.v));
   return out;
 }
-/* 3초 브리핑 '개전' 한 줄 — 내 조합에 실제로 걸리는 것만 (v4.73 : 원문 근거로 재작성)
-   이전: '소울 10 → 1턴 소울번'·'제어 X 효저+50%로 약화' 같은 일반 문구만 나왔다.
-   지금: 개전 소울로 실제 열리는 소울번 · 효저 +50%를 내가 뚫는지 · 상대 회피 패시브가 깎이는지. */
+/* 3초 브리핑 '개전' 한 줄 — 고른 1종 규칙이 이 판에 실제로 거는 것만
+   (v4.73 : 원문 근거로 재작성 · v4.75 : 규칙별로 한 줄씩 분리) */
 function prepBrief(mine, foe){
-  if(!prepOn()) return '';
+  const md = PREP.mode;
+  if(md === 'none') return '';
   const ms = (mine||[]).filter(function(c){ return !!H[c]; });
   if(!ms.length) return '';
-  const bits = [];
-  /* ① 개전 소울 — 이 판에서 실제로 닿는 소울번 */
-  const sp = soulPlan(ms, foe || [], null);
-  if(sp) bits.push('개전 소울 ' + sp.startSoul + (sp.startSoul >= 20 ? ' — 1턴 20소울 콤보' : ' — 1턴 소울번 1회'));
-  /* ② 효저 +50% — 내 제어·봉인이 뚫리는지(불사 상태 효저 무시 포함) */
+  if(md === 'support'){
+    /* 개전 소울 — 이 판에서 실제로 닿는 소울번 */
+    const sp = soulPlan(ms, foe || [], null);
+    if(sp && sp.startSoul) return '개전 소울 ' + sp.startSoul + (sp.startSoul >= 20 ? ' — 1턴 20소울 콤보' : ' — 1턴 소울번 1회');
+    return '개전 소울 +10 — 이 조합에 1턴 소울번 카드 없음';
+  }
+  if(md === 'defense'){
+    const strip = ms.filter(function(c){
+      return sfx(c).slots.some(function(f){ return !f.pas && (f.stripAll || /고정피해|관통/.test(f.d)); });
+    })[0];
+    return strip ? ('2턴 보호막 — ' + nmOf(strip) + ' 강화해제·고정피해로 걷어냄')
+                 : '2턴 보호막 — 걷어낼 강화해제·고정피해 없음, 1턴 원펀 대신 2턴 이후';
+  }
+  if(md === 'special'){
+    /* 특수 — 상대 회피 패시브가 깎인다(내 쪽에 유리하게 작동) */
+    const ev = (foe||[]).filter(function(c){
+      return H[c] && (sfx(c).note.evadeCounter || tagHas(H[c],'회피') || hasGimmick(c,'회피'));
+    })[0];
+    return ev ? (nmOf(ev) + ' 회피 -30% → 회피 반격 약화')
+              : '회피 -30% — 상대 회피 기믹 없음(영향 적음)';
+  }
+  /* resist — 내 제어·봉인이 뚫리는지(불사 상태 효저 무시 포함) */
   const ctrl = ms.filter(function(c){
     return sfx(c).slots.some(function(f){ return !f.pas && (f.seal || f.unbuff || /기절|도발|침묵|공포/.test(f.d)); });
   });
@@ -1943,32 +2020,47 @@ function prepBrief(mine, foe){
   })[0];
   if(pierce){
     const imm = sfx(pierce).slots.some(function(f){ return !f.pas && f.resIgnore && f.immortal; });
-    bits.push(imm ? ('효저+50% — ' + josa(nmOf(pierce), '은', '는') + ' 불사 상태라 효저 무시로 뚫림')
-                  : ('효저+50% — ' + nmOf(pierce) + ' 효저 무시로 뚫림'));
-  } else if(ctrl.length){
-    bits.push('제어 ' + ctrl.slice(0, 2).map(nmOf).join('·') + ' 효저+50%로 확률 하락');
+    return imm ? ('효저+50% — ' + josa(nmOf(pierce), '은', '는') + ' 불사 상태라 효저 무시로 뚫림')
+               : ('효저+50% — ' + nmOf(pierce) + ' 효저 무시로 뚫림');
   }
-  /* ③ 상대 회피 패시브 — 개전 '회피 -30%'는 내 쪽에 유리하게 작동 */
-  const ev = (foe||[]).filter(function(c){ return H[c] && sfx(c).note.evadeCounter; })[0];
-  if(ev) bits.push(nmOf(ev) + ' 회피 -30% → 회피 반격 약화');
-  /* ④ 2턴 보호막 — 내가 강화해제·고정피해·관통이 없으면 1턴 원펀은 어렵다 */
-  const strip = ms.some(function(c){
-    return sfx(c).slots.some(function(f){ return !f.pas && (f.stripAll || f.resIgnore || /고정피해|관통/.test(f.d)); });
-  });
-  if(!strip) bits.push('2턴 보호막 — 1턴 원펀 대신 강화해제·고정피해로');
-  const t = bits.length ? bits.join(' · ') : '소울+10·2턴 보호막·회피-30%·효저+50%';
-  return t.length > 84 ? bits.slice(0, 2).join(' · ') : t;
+  if(ctrl.length) return '제어 ' + ctrl.slice(0, 2).map(nmOf).join('·') + ' 효저+50%로 확률 하락';
+  return '효저+50% — 내 제어 없음(영향 적음)';
 }
-/* 헤더 칩 */
+/* 헤더(PC)·모바일 미니 바 — 5버튼 중 고른 1종만 켜진다 */
 function renderPrepChip(){
-  const el = document.getElementById('prepChip'); if(!el) return;
-  const on = prepOn();
-  el.classList.toggle('off', !on);
-  el.innerHTML = '⚡ 개전 <b>'+(on ? '2027봄 ON' : 'OFF')+'</b>';
-  el.title = (on ? prepRuleTxt(true) : '개전 규칙 반영 OFF — 2026 폴(구) 규칙 기준으로 계산합니다')
-    + ' · 장비 세트 「개전 4세트(전투 시작 스킬 쿨 초기화)」와는 다른 시즌 규칙입니다'
-    + ' · 눌러서 켜기/끄기';
-  el.setAttribute('aria-pressed', on ? 'true' : 'false');
+  const md = PREP.mode;
+  const grp = document.getElementById('prepGrp');
+  if(grp){
+    grp.setAttribute('data-cur', md);
+    grp.title = prepRuleTxt(true)
+      + ' · 장비 세트 「개전 4세트(전투 시작 스킬 쿨 초기화)」와는 다른 시즌 규칙입니다';
+    const bs = grp.querySelectorAll('button[data-prep]');
+    for(let i=0;i<bs.length;i++){
+      const on = bs[i].getAttribute('data-prep') === md;
+      bs[i].classList.toggle('on', on);
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  const mb = document.getElementById('mbPrepGrp');
+  if(mb){
+    mb.title = prepRuleTxt(true);
+    const mbs = mb.querySelectorAll('button[data-prep]');
+    for(let i=0;i<mbs.length;i++){
+      const on = mbs[i].getAttribute('data-prep') === md;
+      mbs[i].classList.toggle('on', on);
+      mbs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+}
+/* 모바일 미니 바의 개전 5버튼 HTML */
+function prepMobHTML(){
+  const md = PREP.mode;
+  return '<div class="mbPrepGrp" id="mbPrepGrp" role="group" aria-label="'+esc(prepRuleTxt(false))+'">'
+    + PREP_MODES.map(function(p){
+        return '<button type="button" class="mbPrep'+(p.k===md?' on':'')+'" data-prep="'+p.k+'"'
+          + ' aria-pressed="'+(p.k===md?'true':'false')+'" title="'+esc(p.title)+'">'+p.ko+'</button>';
+      }).join('')
+    + '</div>';
 }
 try{ prepLoad(); }catch(e){}
 
@@ -9329,11 +9421,20 @@ function renderAnalysis(){
     }).filter(Boolean);
     if(sTips.length) html+='<div class="anRow"><b>랭커 세팅</b><div class="v"><div class="setChips">'+sTips.join('')+'</div></div></div>';
   }
-  /* v4.61 : 지금 적용 중인 개전 규칙 — 픽이 없어도 항상 보인다 */
-  if(prepOn()){
+  /* v4.75 : 5종 중 지금 고른 개전 규칙 1종 — 픽이 없어도 항상 보인다 */
+  {
+    const pm = prepModeOf(PREP.mode);
+    const others = PREP_MODES.filter(function(x){ return x.k !== 'none'; }).map(function(x){
+      return x.k === PREP.mode
+        ? '<b style="color:#bcd4ff">▶'+x.ko+'</b>'
+        : '<span style="color:#5f7091">'+x.ko+'</span>';
+    }).join(' <span style="color:#2b3448">|</span> ');
     html += '<div class="anRow"><b>개전 규칙</b><div class="v">'
-      + '<b>2027 스프링</b> — 소울 +10 · 2턴 보호막 · 회피 -30% · 효저 +50%'
-      + '<div style="margin-top:2px;color:#7d8ba3;font-size:9.5px">승리한 팀의 픽·조합이 항상 우선. 개전은 <b>±0.9점</b> 안의 보정과 주의 문구로만 반영합니다. 장비 세트 <b>개전 4세트</b>(전투 시작 쿨 초기화)와는 다른 시즌 규칙입니다.</div>'
+      + (PREP.mode === 'none'
+          ? '<b>없음</b> — 개전 보정을 넣지 않습니다 <span style="color:#5f7091;font-size:9.5px">(헤더 ⚡ 개전 버튼으로 이 판의 규칙을 고르세요)</span>'
+          : '<b>2027 스프링 · '+pm.ko+'</b> — '+esc(pm.rule))
+      + '<div style="margin-top:2px;font-size:9.5px">'+others+'</div>'
+      + '<div style="margin-top:2px;color:#7d8ba3;font-size:9.5px">승리한 팀의 픽·조합이 항상 우선. 개전은 <b>±0.9점</b> 안의 보정과 주의 문구로만 반영하고, 고른 <b>1종</b>만 계산합니다. 장비 세트 <b>개전 4세트</b>(전투 시작 쿨 초기화)와는 다른 시즌 규칙입니다.</div>'
       + '</div></div>';
   }
   const a=activeStep();
@@ -9599,7 +9700,7 @@ function recCard(r, idx, rec){
           /* v4.61 : 개전 규칙이 이 카드에 준 가감(±0.9) — 근거를 칩으로 남긴다 */
           if(r.parts && r.parts.prep){
             const _pv = r.parts.prep;
-            tg.push('<span class="pb '+(_pv<0?'bad':'case')+'" title="개전 규칙 보정 '+(_pv>0?'+':'')+_pv+'점 — 소울+10·2턴 보호막·회피-30%·효저+50%">⚡ 개전 '+(_pv>0?'+':'')+_pv+'</span>');
+            tg.push('<span class="pb '+(_pv<0?'bad':'case')+'" title="개전 '+esc(prepModeOf(PREP.mode).ko)+' 보정 '+(_pv>0?'+':'')+_pv+'점 — '+esc(prepModeOf(PREP.mode).rule)+'">⚡ 개전 '+(_pv>0?'+':'')+_pv+'</span>');
           }
           if(r.searchShort && (idx < 3 || r.owned === false)){
             tg.push('<span class="pb srch" title="게임 영웅함 검색어: '+esc((r.aliases||[]).join(' / '))+(r.searchAmbiguous?(' — \''+esc(r.searchShort)+'\'는 '+esc((r.searchHits||[]).slice(0,2).join('·'))+'와 겹칩니다. 원래 이름으로 검색'):'')+'">🔎 '+esc(r.searchShort)+(r.searchAmbiguous?' ⚠':'')+'</span>');
@@ -13254,7 +13355,7 @@ function renderMobBar(){
   bar.innerHTML =
       '<div class="mbRow1">'
     +   '<div class="mbTurn '+b.cls+(editing?' edit':'')+'" title="'+esc(b.note)+'"><span class="ic">'+b.ic+'</span><b>'+esc(b.txt)+'</b></div>'
-    +   '<button class="mbPrep'+(prepOn()?'':' off')+'" id="mbPrep" title="'+esc(prepRuleTxt(prepOn()))+' · 눌러서 켜기/끄기"><span>⚡</span>'+(prepOn()?'2027봄':'OFF')+'</button>'
+    +   prepMobHTML()
     +   '<div class="mbProg">내 <b>'+myN+'</b>/5 · 상대 <b>'+opN+'</b>/5</div>'
     +   '<div class="mbNav">'
     +     '<button class="mbArrow" id="mbPrev" aria-label="이전 칸" '+(curIdx<=0?'disabled':'')+'>◀</button>'
@@ -13336,10 +13437,9 @@ function renderAll(){
 /* ---------------- events ---------------- */
 document.addEventListener('click', function(ev){
   const t=ev.target;
-  const pchip = (t && t.closest) ? t.closest('#prepChip') : null;
-  if(pchip){ ev.preventDefault(); prepSet(!prepOn()); return; }
-  const mprep = (t && t.closest) ? t.closest('#mbPrep') : null;
-  if(mprep){ ev.preventDefault(); ev.stopPropagation(); prepSet(!prepOn()); renderMobBar(); return; }
+  /* v4.75 : 개전 규칙 5버튼 — PC 헤더·모바일 미니 바 공통 (data-prep) */
+  const pbtn = (t && t.closest) ? t.closest('[data-prep]') : null;
+  if(pbtn){ ev.preventDefault(); ev.stopPropagation(); prepSet(pbtn.getAttribute('data-prep')); return; }
   if(t.closest('[data-skview],[data-skslot],[data-skpanel],[data-eqedit]')) return;
   const clearBtn = t.closest('[data-clear]');
   if(clearBtn){
@@ -14433,6 +14533,8 @@ function e7State(){
     v: e7Version(),
     mode: (S.first==='me') ? 'first' : 'second',
     modeKo: (S.first==='me') ? '선픽' : '후픽',
+    /* v4.75 : 지금 걸린 개전 규칙 — 5종 중 1종(또는 none) */
+    prep: {mode:PREP.mode, ko:prepModeOf(PREP.mode).ko, soul:prepSoul(), rule:prepRuleTxt(false)},
     step: e7StepInfo(),
     finished: !e7StepInfo(),
     prebans: {my:S.myPre.map(e7Pair), opp:S.oppPre.map(e7Pair)},
@@ -14456,7 +14558,7 @@ function e7Emit(){
   if(!E7_READY) return;
   var st;
   try{ st = e7State(); }catch(e){ return; }
-  var sig = JSON.stringify([st.mode, st.step, st.myPicks, st.oppPicks, st.prebans, st.bans, st.seq]);
+  var sig = JSON.stringify([st.mode, st.prep, st.step, st.myPicks, st.oppPicks, st.prebans, st.bans, st.seq]);
   if(sig === E7_LAST_SIG) return;
   E7_LAST_SIG = sig;
   E7_SUBS.slice().forEach(function(cb){ try{ cb(st); }catch(e){} });
@@ -14523,6 +14625,13 @@ function e7Commit(obj, strict){
     else if(obj.mode === 'second' || obj.mode === '후픽' || obj.mode === 'opp') first = 'opp';
     else if(strict) return {ok:false, error:'mode must be "first" or "second": '+obj.mode};
   }
+  /* v4.75 : live/state.json·applyState 의 prep 필드 — 5종 중 1종(또는 none) */
+  var prepPick = null;
+  if(obj.prep != null && obj.prep !== ''){
+    var pk2 = prepValid(obj.prep);
+    if(!pk2) bad.push('prep must be none|support|defense|special|resist: '+obj.prep);
+    else prepPick = pk2;
+  }
   var src = {
     myPre: (obj.prebans && obj.prebans.my),
     oppPre: (obj.prebans && obj.prebans.opp),
@@ -14585,6 +14694,13 @@ function e7Commit(obj, strict){
     S.my = out.my;       S.opp = out.opp;
     S.myBan = myBan;     S.oppBan = oppBan;
     S.noOppBan = (noOppBan && !oppBan);
+    /* v4.75 : 개전 규칙이 바뀌면 계산 캐시를 비우고 버튼 상태를 먼저 맞춘다(뒤의 renderAll 이 다시 그린다) */
+    if(prepPick && prepPick !== PREP.mode){
+      PREP.mode = prepPick;
+      try{ localStorage.setItem(PREP_KEY, prepPick); }catch(e){}
+      try{ if(typeof DECK_CACHE === 'object'){ DECK_CACHE.k = ''; DECK_CACHE.d = null; } }catch(e){}
+      try{ renderPrepChip(); }catch(e){}
+    }
     ACTIVE = null; e7CloseHist();
     try{ save(); }catch(e){}
     /* v4.46 : 자동화가 '이 카드는 내가 못 집었다(미보유·검색 불일치)'를 알려 오면 학습한다
@@ -14740,6 +14856,11 @@ function e7OutPayload(){
     appVersion: e7Version(),
     publishedAt: new Date().toISOString(),
     mode: (S.first==='me') ? 'first' : 'second',
+    /* v4.75 : 이 추천을 낸 개전 규칙 — 클로드 코드가 페이지를 열지 않고도 확인 */
+    prep: PREP.mode,
+    prepKo: prepModeOf(PREP.mode).ko,
+    prepRule: prepRuleTxt(false),
+    prepSoul: prepSoul(),
     state: E7S.lastInput || null,
     board: e7State(),
     step: e7StepInfo(),
@@ -14938,6 +15059,18 @@ var E7 = {
     return {ok:true, state:e7State()};
   },
   applyState: function(obj){ return e7Commit(obj, true); },
+  /* v4.75 : 개전 규칙 5종 — 조회·설정. 클로드 코드는 이걸로 그 판의 규칙을 맞춘다 */
+  prep: function(){
+    return {mode:PREP.mode, ko:prepModeOf(PREP.mode).ko, soul:prepSoul(),
+            rule:prepRuleTxt(true), modes:PREP_MODES.map(function(p){ return p.k; }),
+            labels:PREP_MODES.map(function(p){ return p.ko; })};
+  },
+  setPrep: function(mode){
+    var k = prepValid(mode);
+    if(!k) return {ok:false, error:'prep must be one of '+PREP_MODES.map(function(p){ return p.k; }).join('|')+': '+String(mode)};
+    prepSet(k);
+    return {ok:true, prep:e7State().prep, state:e7State()};
+  },
   setSync: function(on){ e7SetSync(on); return e7Active(); },
   syncInfo: function(){
     return {on:!!E7S.on, active:e7Active(), hasToken:e7HasToken(), repo:E7S.repo,
@@ -15442,6 +15575,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
     /* v4.61 검증용 노출 — 개전 규칙·승리 팀 픽률·5장 조합 원시 결과 */
     prepOn:prepOn, prepSet:prepSet, prepAdj:prepAdj, prepBrief:prepBrief, prepRuleTxt:prepRuleTxt,
     prepSoul:prepSoul, prepCtrN:prepCtrN, prepNewDay:prepNewDay, prepLoad:prepLoad, get PREP(){return PREP;},
+    prepModeOf:prepModeOf, prepValid:prepValid, prepMobHTML:prepMobHTML, PREP_MODES:PREP_MODES,
     dstWinPick:dstWinPick, ddBuildOut:(typeof ddBuildOut==='function'?ddBuildOut:null), get DD(){return DD;},
     ddFiveRec:(typeof ddFiveRec==='function'?ddFiveRec:null),
     deckHist:function(i){ return DECK_HIST[i] || null; }, get DECKHIST(){ return DECK_HIST; },
@@ -15501,7 +15635,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.74';
+var APP_VERSION = '4.75';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
@@ -15569,6 +15703,17 @@ function boardEmpty(){
          !s.my.some(Boolean) && !s.opp.some(Boolean) && !s.myBan && !s.oppBan;
 }
 function modeOf(s){ return s.first === 'me' ? 'first' : 'second'; }   /* first=선픽 · second=후픽 */
+/* v4.75 : 그 판의 개전 규칙 — 5종 중 1종(또는 없음) */
+function prepCode(m){
+  var k = (m && m.prep) || (API.PREP && API.PREP.mode) || 'none';
+  return String(k);
+}
+function prepLine(m){
+  var k = prepCode(m), p = null;
+  try{ p = API.prepModeOf ? API.prepModeOf(k) : null; }catch(e){ p = null; }
+  if(!p) return k;
+  return p.ko + (k === 'none' ? ' — 개전 보정 없음' : ' — ' + p.rule);
+}
 function modeKo(m){ return m && m.mode === 'second' ? '후픽' : '선픽'; }
 function newMatch(){
   var s = API.S;
@@ -15583,6 +15728,8 @@ function newMatch(){
     oppPicks: [null, null, null, null, null],
     steps: [],
     result: 'loss',
+    /* v4.75 : 그 판에 걸린 개전 규칙 5종 중 1종(또는 none) — 이슈 본문·JSON 에 함께 남긴다 */
+    prep: (API.PREP ? API.PREP.mode : 'none'),
     sent: false
   };
 }
@@ -15594,6 +15741,7 @@ function syncBoard(){
   cur.bans = {my: s.myBan ? codeName(s.myBan) : null, opp: s.oppBan ? codeName(s.oppBan) : null};
   cur.myPicks = s.my.map(function(c){ return c || null; });
   cur.oppPicks = s.opp.map(function(c){ return c || null; });
+  if(API.PREP) cur.prep = API.PREP.mode;
 }
 /* 그 픽 차례 '직전'까지 상대가 이미 낸 픽 수 (선픽/후픽 순서표에서 센다) */
 function oppPicksBefore(index){
@@ -15923,6 +16071,9 @@ function issueJSON(m, memo, compact, jsonMemo, opts){
     startedAt: m.startedAt,
     appVersion: m.appVersion,
     mode: m.mode,
+    /* v4.75 : 개전 규칙 5종 중 그 판에 걸린 1종(또는 none). 압축 판에서도 짧게 남긴다 */
+    prep: prepCode(m),
+    prepKo: (function(){ try{ return API.prepModeOf(prepCode(m)).ko; }catch(e){ return null; } })(),
     prebans: compact ? undefined : preList(m.prebans),
     /* v4.44 : 프리밴을 진영별로도 남긴다 — 예전 평면 배열만으로는 내/상대 구분이 사라져
        판을 그대로 재현할 수 없었다(이슈 #3 재현 때 확인). */
@@ -15993,6 +16144,8 @@ function bodyOf(m, memo, opts){
   L.push('- **상대 픽**: ' + picksLine(m.oppPicks));
   L.push('- **프리밴**: 내 ' + preLine(m.prebans.my) + ' / 상대 ' + preLine(m.prebans.opp));
   L.push('- **최종 밴**: 내→' + (m.bans.my ? m.bans.my.name : '—') + ' / 상대→' + (m.bans.opp ? m.bans.opp.name : '—'));
+  /* v4.75 : 그 판에 걸린 개전 규칙 — 규칙에 따라 픽이 달라지므로 함께 남긴다 */
+  L.push('- **개전 규칙**: ' + prepLine(m));
   /* v4.51 : 관찰 가능한 장비 정보 + 원인 추정(조합/세팅 구분). 값이 없으면 '미상'으로만 적는다.
      본문은 짧게 — 전체 목록·근거는 아래 JSON(myEquip·cause)에 그대로 담는다. */
   L.push('- **내 세팅**: ' + equipLineShort(m, condensed));
@@ -16624,6 +16777,7 @@ window.__RTA_TRACE = {
   get store(){ return readStore(); },
   get lastIssue(){ return window.__RTA_LAST_ISSUE || null; },
   titleOf: titleOf, bodyOf: bodyOf, makeIssue: makeIssue, issueJSON: issueJSON, condOf: condOf,
+  prepLine: prepLine, prepCode: prepCode,
   summaries: summaryHTML, refresh: sync, checkBuild: checkBuild,
   clearStore: function(){ try{ localStorage.removeItem(TRACE_KEY); }catch(e){} },
   badge: function(){ var b = document.getElementById('updBadge'); return b ? {shown: b.classList.contains('show'), blink: b.classList.contains('blink'), text: b.textContent} : null; },

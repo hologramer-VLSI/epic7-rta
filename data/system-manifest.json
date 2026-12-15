@@ -3,12 +3,12 @@
  "app": "epic7-rta 밴픽 도우미",
  "site": "https://hologramer-vlsi.github.io/epic7-rta/",
  "repo": "hologramer-VLSI/epic7-rta",
- "writtenAt": "2026-12-15T16:17:29+09:00",
- "version": "4.74",
- "seq": 80,
- "kind": "data",
- "built": "2026-12-15T16:17:28+09:00",
- "notes": "야간 실전 데이터 갱신",
+ "writtenAt": "2026-12-15T21:45:03+09:00",
+ "version": "4.75",
+ "seq": 81,
+ "kind": "logic",
+ "built": "2026-12-15T21:45:02+09:00",
+ "notes": "개전 규칙 5종 버튼(없음·지원·방어·특수·저항) — 고른 1종만 ±0.9점 안에서 반영, E7.prep/setPrep·live 전 채널·패배 보고 연동",
  "schemas": {
   "deckDetail": 1,
   "heroes": 1,
@@ -154,6 +154,10 @@
     "seq",
     "appVersion",
     "mode",
+    "prep",
+    "prepKo",
+    "prepRule",
+    "prepSoul",
     "state",
     "board",
     "step",
@@ -172,13 +176,14 @@
     "seq",
     "updatedAt",
     "mode",
+    "prep",
     "prebans{my[2],opp[2]}",
     "bans{my,opp}",
     "myPicks[5]",
     "oppPicks[5]",
     "note"
    ],
-   "note": "페이지가 3초마다 폴링(ETag). seq 가 지난번보다 클 때만 적용. 사람이 손으로 픽을 바꾸면 자동 입력이 꺼진다"
+   "note": "페이지가 3초마다 폴링(ETag). seq 가 지난번보다 클 때만 적용. 사람이 손으로 픽을 바꾸면 자동 입력이 꺼진다. prep(v4.75, 선택): none|support|defense|special|resist — 그 판의 개전 규칙"
   },
   "in_page_hook": {
    "global": "window.E7",
@@ -190,7 +195,9 @@
     "setBan",
     "applyState",
     "reset",
-    "onChange"
+    "onChange",
+    "prep",
+    "setPrep"
    ],
    "note": "같은 브라우저·같은 탭이면 이것. 픽·밴 검증은 앱이 한다(잘못된 입력은 상태를 바꾸지 않음)"
   },

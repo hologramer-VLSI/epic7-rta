@@ -1,4 +1,4 @@
-# CLAUDE.md — epic7-rta 연동 명세 (v4.71)
+# CLAUDE.md — epic7-rta 연동 명세 (v4.75)
 
 이 저장소는 **에픽세븐 실레나 밴픽 도우미**입니다. 이 문서는 앱과 다른 자동화(클로드 코드 등)가
 **같은 파일을 서로 덮지 않고** 붙기 위한 연결 명세서입니다. 앱을 고치기 전에 1·2절을 먼저 읽으세요.
@@ -75,6 +75,12 @@
   결과: 1픽(선픽) 프시케 **9위 26.9 → 3위 67.7**, 리제트·천칭 1·2위 유지, 상대 프시케 카운터(리제트·메이린·바폴·모르트·비브리스) 순위 유지.
   데이터 `d` 는 `work/build_daily_trend.py` 가 만들고 `epic7_rta_recent_update.py` 가 매일 3회 함께 씁니다(최근 21일, 약 22KB).
   `d` 가 없는 옛 데이터에서는 `TREND=null` 로 떨어져 v4.70 계산 그대로 동작합니다(가중 변경은 5장 조합에만 남음).
+
+- **v4.75**: **개전 규칙 5종(없음·지원·방어·특수·저항)** — 2027 스프링 개전 규칙이 그 판마다 1종 걸리는데
+  v4.61~v4.74 는 4종을 한꺼번에 반영했습니다. 이제 **고른 1종만** 계산합니다(±0.9점 상한 유지).
+  헤더·모바일 미니 바의 5버튼이 `[data-prep="none|support|defense|special|resist"]` 이고, 저장은 `localStorage['e7rta.prep']`
+  (v4.74 이전 `'0'`/`'1'` 값과 잘못된 값은 `none`). **자동화는 3-1절의 `E7.setPrep` 또는 `live/state.json` 의 `prep` 로 맞추고,
+  결과는 `live/out.json` 의 `prep`·`prepKo`·`prepSoul` 로 확인하세요.** 기본값은 `none` 이므로, 그 판의 규칙을 모르면 그대로 두면 됩니다.
 
 ## 1. 역할 (2026-12-10 사용자 지시)
 
@@ -156,6 +162,7 @@ E7.applyState({mode:'second', prebans:{my:['리제트'], opp:['헤카테']},
 ```json
 // live/state.json (비공개 저장소). seq 는 반드시 +1 — 같거나 작으면 무시됩니다.
 {"seq": 14, "updatedAt": "2026-12-10T03:10:00+09:00", "mode": "second",
+ "prep": "support",
  "prebans": {"my": ["리제트", "천칭의 주인"], "opp": ["헤카테"]},
  "bans": {"my": [], "opp": []},
  "myPicks": ["바니걸 마피아 유피네", null, null, null, null],
@@ -163,9 +170,43 @@ E7.applyState({mode:'second', prebans:{my:['리제트'], opp:['헤카테']},
 ```
 
 - `mode`: `"first"`(선픽) / `"second"`(후픽) · 빈 칸은 `null`/`""`
+- `prep`(v4.75, 선택): `"none"`·`"support"`·`"defense"`·`"special"`·`"resist"` — 그 판의 개전 규칙. 없거나 모르면 빼세요(기본 `none`).
+  잘못된 값은 적용되지 않고 경고만 돌아옵니다(`{ok:true, warnings:[…]}`).
 - 페이지가 `live/state.json` 을 폴링하려면 주소에 `?sync=1` 이 붙어 있거나 헤더 🤖 토글이 켜져 있어야 합니다
   (`localStorage['e7rta.sync.on']`). **사람이 손으로 픽을 바꾸면 자동 입력이 저절로 꺼집니다.**
 - 잘못된 입력(없는 영웅·중복 픽·3픽 밴가드 밴)은 **상태를 바꾸지 않고** `{ok:false,error}` 만 돌려줍니다.
+
+## 3-1. 개전 규칙 체크 (v4.75) — 게임 시작 화면에서 본 규칙을 그대로 맞춘다
+
+2027 스프링 시즌은 **챔피언 이상 구간에서 개전 규칙이 걸립니다**(아래 4종 + 없음). 규칙에 따라 소울·보호막·회피·효저가
+달라져 추천이 조금 바뀌므로, 게임이 시작되면 **그 판에 걸린 규칙 1종을 먼저 넣으세요**. 우선순위는 **① `E7.setPrep` ② `live/state.json` 의 `prep`
+③ 화면 버튼 클릭**입니다.
+
+| 규칙 | 키 | 뜻 | 앱이 하는 일 |
+|---|---|---|---|
+| 없음 | `none` | 개전 규칙 미적용(챔피언 미만 등) | 보정 0 — 기본값 |
+| 지원 | `support` | 전투 시작 소울 +10 | `prepSoul()`=10, 1턴에 열리는 소울번 카드 가점(+0.45) |
+| 방어 | `defense` | 전투 시작 2턴간 레벨 비례 보호막 | 강화해제·고정피해 카드 가점(+0.2) |
+| 특수 | `special` | 회피 30% 감소 | 회피 기믹 카드 감점(-0.85, 실전 승률 높은 카드는 -0.25) |
+| 저항 | `resist` | 효과저항 50% 증가 | 제어·디버프 의존 카드 감점(-0.5), 효저무시 카드 가점(+0.3~0.55) |
+
+```js
+E7.prep();                     // {mode:'support', ko:'지원', soul:10, rule:'개전: 지원 — …', modes:[…], labels:[…]}
+E7.setPrep('support');         // {ok:true, prep:{…}, state:{…}} · 잘못된 값은 {ok:false,error}
+E7.applyState({prep:'resist'});                          // 상태와 함께 한 번에
+E7.getState().prep;            // {mode, ko, soul, rule}
+```
+
+- **화면 버튼으로도 확인할 수 있습니다** — 헤더 그룹 `#prepGrp` 안의 `button[data-prep]` 5개, 모바일은 미니 바 `#mbPrepGrp`.
+  지금 걸린 규칙은 **`aria-pressed="true"` 인 버튼 1개**와 그룹의 `data-cur`(= `none|support|…`)로 읽습니다.
+  ```js
+  document.querySelector('#prepGrp button[aria-pressed="true"]').dataset.prep   // 'support'
+  document.getElementById('prepGrp').dataset.cur                                 // 'support'
+  ```
+- 이 규칙은 **판 설정**입니다 — `E7.reset()`(새 판)과 `초기화` 버튼은 픽만 지우고 규칙은 유지합니다.
+- `live/out.json` 에 무엇으로 계산했는지 남습니다 — `prep`(키)·`prepKo`(한글)·`prepRule`(문구)·`prepSoul`(0/10), 그리고 `board.prep`.
+  앱이 낸 추천과 그 판의 규칙이 어긋나지 않았는지 이 값으로 확인하세요.
+- `📤 패배 보고` 이슈에도 `prep`·`prepKo` 와 본문 `- **개전 규칙**: …` 줄이 함께 들어갑니다.
 
 ## 4. 추천 읽기 — `live/out.json`
 
@@ -174,6 +215,7 @@ E7.applyState({mode:'second', prebans:{my:['리제트'], opp:['헤카테']},
 | 필드 | 뜻 |
 |---|---|
 | `recs[0..4]` | 그 차례 추천 1~5순위 (`hero`·`code`·`score`·`winrate`·`sample`·`basis`·`owned`·`search`·`slotFit`·`gated`·`unbuilt`) |
+| `prep` / `prepKo` / `prepRule` / `prepSoul` | **v4.75** 그 추천을 낸 개전 규칙 (`none|support|defense|special|resist` · 한글 이름 · 문구 · 전투 시작 소울 0/10) |
 | `unbuiltCount` | **v4.54** 보유했지만 '안 키움'으로 표시해 추천 후보에서 뺀 영웅 수 (`recs[].unbuilt` 는 남은 경우의 표시) |
 | `brief[]` | 3:3 이후 3초 브리핑(배치·오프닝·소울번·킬 순서·주의) |
 | `deck.level` | **`"5"` = 5장 조합**, **`"4"` = 4장 조합(기록 한계)** |
