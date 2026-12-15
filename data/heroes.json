@@ -1,7 +1,7 @@
 {
- "v": "4.74",
- "appVersion": "4.74",
- "generatedAt": "2026-12-14T21:04:48+09:00",
+ "v": "4.76",
+ "appVersion": "4.76",
+ "generatedAt": "2026-12-15T22:41:01+09:00",
  "source": "index.html#meta-data",
  "count": 394,
  "element": {
@@ -158,29 +158,6 @@
    "owned": true
   },
   {
-   "code": "c6024",
-   "name": "보검의 군주 이세리아",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 5,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "보검의 군주 이세리아",
-   "searchShort": "이세리아",
-   "aliases": [
-    "보검의 군주 이세리아",
-    "보검의군주이세리아",
-    "이세리아",
-    "군주 이세리아"
-   ],
-   "searchAmbiguous": true,
-   "owned": false
-  },
-  {
    "code": "c6005",
    "name": "천칭의 주인",
    "element": "light",
@@ -225,6 +202,29 @@
    ],
    "searchAmbiguous": false,
    "owned": true
+  },
+  {
+   "code": "c6024",
+   "name": "보검의 군주 이세리아",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "보검의 군주 이세리아",
+   "searchShort": "이세리아",
+   "aliases": [
+    "보검의 군주 이세리아",
+    "보검의군주이세리아",
+    "이세리아",
+    "군주 이세리아"
+   ],
+   "searchAmbiguous": true,
+   "owned": false
   },
   {
    "code": "c2112",
@@ -294,6 +294,27 @@
    "owned": true
   },
   {
+   "code": "c1153",
+   "name": "하르세티",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 5,
+   "role": "누커·디버프",
+   "tags": [
+    "nuker",
+    "control"
+   ],
+   "search": "하르세티",
+   "searchShort": "하르세티",
+   "aliases": [
+    "하르세티"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
    "code": "c5147",
    "name": "심해의 눈 후미르",
    "element": "wind",
@@ -313,29 +334,6 @@
     "심해의눈후미르",
     "후미르",
     "눈 후미르"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2007",
-   "name": "집행관 빌트레드",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 5,
-   "role": "암살 누커",
-   "tags": [
-    "nuker",
-    "speed"
-   ],
-   "search": "집행관 빌트레드",
-   "searchShort": "빌트레드",
-   "aliases": [
-    "집행관 빌트레드",
-    "집행관빌트레드",
-    "빌트레드"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -364,6 +362,29 @@
    "owned": true
   },
   {
+   "code": "c2007",
+   "name": "집행관 빌트레드",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 5,
+   "role": "암살 누커",
+   "tags": [
+    "nuker",
+    "speed"
+   ],
+   "search": "집행관 빌트레드",
+   "searchShort": "빌트레드",
+   "aliases": [
+    "집행관 빌트레드",
+    "집행관빌트레드",
+    "빌트레드"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
    "code": "c1104",
    "name": "모르트",
    "element": "wind",
@@ -380,27 +401,6 @@
    "searchShort": "모르트",
    "aliases": [
     "모르트"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1153",
-   "name": "하르세티",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 5,
-   "role": "누커·디버프",
-   "tags": [
-    "nuker",
-    "control"
-   ],
-   "search": "하르세티",
-   "searchShort": "하르세티",
-   "aliases": [
-    "하르세티"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -449,24 +449,27 @@
    "owned": true
   },
   {
-   "code": "c2186",
-   "name": "리제트",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "manauser",
-   "jobKo": "정령사",
+   "code": "c5069",
+   "name": "여명의 서곡 루트비히",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "ranger",
+   "jobKo": "사수",
    "rarity": 5,
-   "role": "부활 서포터",
+   "role": "속도 오프너",
    "tags": [
-    "support",
-    "revive"
+    "opener",
+    "speed"
    ],
-   "search": "리제트",
-   "searchShort": "리제트",
+   "search": "여명의 서곡 루트비히",
+   "searchShort": "루트비히",
    "aliases": [
-    "리제트"
+    "여명의 서곡 루트비히",
+    "여명의서곡루트비히",
+    "루트비히",
+    "서곡 루트비히"
    ],
-   "searchAmbiguous": false,
+   "searchAmbiguous": true,
    "owned": true
   },
   {
@@ -493,27 +496,24 @@
    "owned": true
   },
   {
-   "code": "c5069",
-   "name": "여명의 서곡 루트비히",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "ranger",
-   "jobKo": "사수",
+   "code": "c2186",
+   "name": "리제트",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "manauser",
+   "jobKo": "정령사",
    "rarity": 5,
-   "role": "속도 오프너",
+   "role": "부활 서포터",
    "tags": [
-    "opener",
-    "speed"
+    "support",
+    "revive"
    ],
-   "search": "여명의 서곡 루트비히",
-   "searchShort": "루트비히",
+   "search": "리제트",
+   "searchShort": "리제트",
    "aliases": [
-    "여명의 서곡 루트비히",
-    "여명의서곡루트비히",
-    "루트비히",
-    "서곡 루트비히"
+    "리제트"
    ],
-   "searchAmbiguous": true,
+   "searchAmbiguous": false,
    "owned": true
   },
   {
@@ -533,28 +533,6 @@
    "searchShort": "지오",
    "aliases": [
     "지오"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2066",
-   "name": "신월의 루나",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 5,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "신월의 루나",
-   "searchShort": "루나",
-   "aliases": [
-    "신월의 루나",
-    "신월의루나",
-    "루나"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -582,6 +560,49 @@
    "owned": true
   },
   {
+   "code": "c2066",
+   "name": "신월의 루나",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 5,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "신월의 루나",
+   "searchShort": "루나",
+   "aliases": [
+    "신월의 루나",
+    "신월의루나",
+    "루나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1073",
+   "name": "카웨릭",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 5,
+   "role": "선턴 딜러",
+   "tags": [
+    "opener",
+    "nuker"
+   ],
+   "search": "카웨릭",
+   "searchShort": "카웨릭",
+   "aliases": [
+    "카웨릭"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
    "code": "c1168",
    "name": "리나크",
    "element": "wind",
@@ -603,27 +624,6 @@
    "owned": true
   },
   {
-   "code": "c1117",
-   "name": "벨리안",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 5,
-   "role": "반격 탱커",
-   "tags": [
-    "counter",
-    "tank"
-   ],
-   "search": "벨리안",
-   "searchShort": "벨리안",
-   "aliases": [
-    "벨리안"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
    "code": "c1172",
    "name": "프리렌",
    "element": "wind",
@@ -639,47 +639,6 @@
    "searchShort": "프리렌",
    "aliases": [
     "프리렌"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2184",
-   "name": "살로메",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "살로메",
-   "searchShort": "살로메",
-   "aliases": [
-    "살로메"
-   ],
-   "searchAmbiguous": false,
-   "owned": false
-  },
-  {
-   "code": "c1073",
-   "name": "카웨릭",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 5,
-   "role": "선턴 딜러",
-   "tags": [
-    "opener",
-    "nuker"
-   ],
-   "search": "카웨릭",
-   "searchShort": "카웨릭",
-   "aliases": [
-    "카웨릭"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -727,24 +686,42 @@
    "owned": true
   },
   {
-   "code": "c2148",
-   "name": "파도의 균열 엘비라",
+   "code": "c1117",
+   "name": "벨리안",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 5,
+   "role": "반격 탱커",
+   "tags": [
+    "counter",
+    "tank"
+   ],
+   "search": "벨리안",
+   "searchShort": "벨리안",
+   "aliases": [
+    "벨리안"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2184",
+   "name": "살로메",
    "element": "dark",
    "elementKo": "어둠",
-   "job": "mage",
-   "jobKo": "마법사",
+   "job": "warrior",
+   "jobKo": "전사",
    "rarity": 5,
-   "role": "마법 누커",
+   "role": "브루저",
    "tags": [
-    "nuker"
+    "bruiser"
    ],
-   "search": "파도의 균열 엘비라",
-   "searchShort": "엘비라",
+   "search": "살로메",
+   "searchShort": "살로메",
    "aliases": [
-    "파도의 균열 엘비라",
-    "파도의균열엘비라",
-    "엘비라",
-    "균열 엘비라"
+    "살로메"
    ],
    "searchAmbiguous": false,
    "owned": false
@@ -770,24 +747,27 @@
    "owned": true
   },
   {
-   "code": "c1182",
-   "name": "이바나",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "manauser",
-   "jobKo": "정령사",
+   "code": "c2148",
+   "name": "파도의 균열 엘비라",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "mage",
+   "jobKo": "마법사",
    "rarity": 5,
-   "role": "서포터",
+   "role": "마법 누커",
    "tags": [
-    "support"
+    "nuker"
    ],
-   "search": "이바나",
-   "searchShort": "이바나",
+   "search": "파도의 균열 엘비라",
+   "searchShort": "엘비라",
    "aliases": [
-    "이바나"
+    "파도의 균열 엘비라",
+    "파도의균열엘비라",
+    "엘비라",
+    "균열 엘비라"
    ],
    "searchAmbiguous": false,
-   "owned": true
+   "owned": false
   },
   {
    "code": "c2001",
@@ -810,6 +790,47 @@
     "라스"
    ],
    "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c1182",
+   "name": "이바나",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "manauser",
+   "jobKo": "정령사",
+   "rarity": 5,
+   "role": "서포터",
+   "tags": [
+    "support"
+   ],
+   "search": "이바나",
+   "searchShort": "이바나",
+   "aliases": [
+    "이바나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1060",
+   "name": "슈니엘",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "manauser",
+   "jobKo": "정령사",
+   "rarity": 5,
+   "role": "서포터·보호막",
+   "tags": [
+    "support",
+    "protect"
+   ],
+   "search": "슈니엘",
+   "searchShort": "슈니엘",
+   "aliases": [
+    "슈니엘"
+   ],
+   "searchAmbiguous": false,
    "owned": true
   },
   {
@@ -859,27 +880,6 @@
    "owned": true
   },
   {
-   "code": "c1060",
-   "name": "슈니엘",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "manauser",
-   "jobKo": "정령사",
-   "rarity": 5,
-   "role": "서포터·보호막",
-   "tags": [
-    "support",
-    "protect"
-   ],
-   "search": "슈니엘",
-   "searchShort": "슈니엘",
-   "aliases": [
-    "슈니엘"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
    "code": "c1178",
    "name": "헤카테",
    "element": "wind",
@@ -923,6 +923,28 @@
    "owned": true
   },
   {
+   "code": "c2128",
+   "name": "방관자 화영",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "방관자 화영",
+   "searchShort": "화영",
+   "aliases": [
+    "방관자 화영",
+    "방관자화영",
+    "화영"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
    "code": "c1055",
    "name": "제뉴아",
    "element": "fire",
@@ -938,27 +960,6 @@
    "searchShort": "제뉴아",
    "aliases": [
     "제뉴아"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c5190",
-   "name": "오브",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "ranger",
-   "jobKo": "사수",
-   "rarity": 5,
-   "role": "오프너·서포터",
-   "tags": [
-    "opener",
-    "support"
-   ],
-   "search": "오브",
-   "searchShort": "오브",
-   "aliases": [
-    "오브"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -987,23 +988,24 @@
    "owned": true
   },
   {
-   "code": "c2128",
-   "name": "방관자 화영",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
+   "code": "c6037",
+   "name": "달토끼 도미니엘",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "manauser",
+   "jobKo": "정령사",
+   "rarity": 4,
+   "role": "서포터·힐",
    "tags": [
-    "bruiser"
+    "support",
+    "heal"
    ],
-   "search": "방관자 화영",
-   "searchShort": "화영",
+   "search": "달토끼 도미니엘",
+   "searchShort": "도미니엘",
    "aliases": [
-    "방관자 화영",
-    "방관자화영",
-    "화영"
+    "달토끼 도미니엘",
+    "달토끼도미니엘",
+    "도미니엘"
    ],
    "searchAmbiguous": true,
    "owned": true
@@ -1033,26 +1035,24 @@
    "owned": true
   },
   {
-   "code": "c6037",
-   "name": "달토끼 도미니엘",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "manauser",
-   "jobKo": "정령사",
-   "rarity": 4,
-   "role": "서포터·힐",
+   "code": "c5190",
+   "name": "오브",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "ranger",
+   "jobKo": "사수",
+   "rarity": 5,
+   "role": "오프너·서포터",
    "tags": [
-    "support",
-    "heal"
+    "opener",
+    "support"
    ],
-   "search": "달토끼 도미니엘",
-   "searchShort": "도미니엘",
+   "search": "오브",
+   "searchShort": "오브",
    "aliases": [
-    "달토끼 도미니엘",
-    "달토끼도미니엘",
-    "도미니엘"
+    "오브"
    ],
-   "searchAmbiguous": true,
+   "searchAmbiguous": false,
    "owned": true
   },
   {
@@ -1077,23 +1077,44 @@
    "owned": true
   },
   {
-   "code": "c2126",
-   "name": "소악마 루아",
+   "code": "c2129",
+   "name": "풍기위원 아리아",
    "element": "dark",
    "elementKo": "어둠",
-   "job": "ranger",
-   "jobKo": "사수",
+   "job": "warrior",
+   "jobKo": "전사",
    "rarity": 5,
-   "role": "원거리 딜러",
+   "role": "브루저",
    "tags": [
-    "nuker"
+    "bruiser"
    ],
-   "search": "소악마 루아",
-   "searchShort": "루아",
+   "search": "풍기위원 아리아",
+   "searchShort": "아리아",
    "aliases": [
-    "소악마 루아",
-    "소악마루아",
-    "루아"
+    "풍기위원 아리아",
+    "풍기위원아리아",
+    "아리아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1007",
+   "name": "빌트레드",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 5,
+   "role": "누커",
+   "tags": [
+    "nuker",
+    "speed"
+   ],
+   "search": "빌트레드",
+   "searchShort": "빌트레드",
+   "aliases": [
+    "빌트레드"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -1121,46 +1142,23 @@
    "owned": true
   },
   {
-   "code": "c6050",
-   "name": "호반의 마녀 테네브리아",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 5,
-   "role": "디버퍼",
-   "tags": [
-    "control"
-   ],
-   "search": "호반의 마녀 테네브리아",
-   "searchShort": "테네브리아",
-   "aliases": [
-    "호반의 마녀 테네브리아",
-    "호반의마녀테네브리아",
-    "테네브리아",
-    "마녀 테네브리아"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c2129",
-   "name": "풍기위원 아리아",
+   "code": "c2126",
+   "name": "소악마 루아",
    "element": "dark",
    "elementKo": "어둠",
-   "job": "warrior",
-   "jobKo": "전사",
+   "job": "ranger",
+   "jobKo": "사수",
    "rarity": 5,
-   "role": "브루저",
+   "role": "원거리 딜러",
    "tags": [
-    "bruiser"
+    "nuker"
    ],
-   "search": "풍기위원 아리아",
-   "searchShort": "아리아",
+   "search": "소악마 루아",
+   "searchShort": "루아",
    "aliases": [
-    "풍기위원 아리아",
-    "풍기위원아리아",
-    "아리아"
+    "소악마 루아",
+    "소악마루아",
+    "루아"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -1186,42 +1184,21 @@
    "owned": true
   },
   {
-   "code": "c1007",
-   "name": "빌트레드",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 5,
-   "role": "누커",
-   "tags": [
-    "nuker",
-    "speed"
-   ],
-   "search": "빌트레드",
-   "searchShort": "빌트레드",
-   "aliases": [
-    "빌트레드"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1180",
-   "name": "루이자",
-   "element": "fire",
-   "elementKo": "화염",
+   "code": "c1193",
+   "name": "레노아",
+   "element": "dark",
+   "elementKo": "어둠",
    "job": "ranger",
    "jobKo": "사수",
    "rarity": 5,
-   "role": "원거리 딜러",
+   "role": "누커",
    "tags": [
     "nuker"
    ],
-   "search": "루이자",
-   "searchShort": "루이자",
+   "search": "레노아",
+   "searchShort": "레노아",
    "aliases": [
-    "루이자"
+    "레노아"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -1249,30 +1226,6 @@
    "owned": true
   },
   {
-   "code": "c5072",
-   "name": "쾌속의 기수 세크레트",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 5,
-   "role": "속도 오프너",
-   "tags": [
-    "opener",
-    "speed"
-   ],
-   "search": "쾌속의 기수 세크레트",
-   "searchShort": "세크레트",
-   "aliases": [
-    "쾌속의 기수 세크레트",
-    "쾌속의기수세크레트",
-    "세크레트",
-    "기수 세크레트"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
    "code": "c2002",
    "name": "나락의 세실리아",
    "element": "dark",
@@ -1295,23 +1248,26 @@
    "owned": true
   },
   {
-   "code": "c1193",
-   "name": "레노아",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "ranger",
-   "jobKo": "사수",
+   "code": "c6050",
+   "name": "호반의 마녀 테네브리아",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "mage",
+   "jobKo": "마법사",
    "rarity": 5,
-   "role": "누커",
+   "role": "디버퍼",
    "tags": [
-    "nuker"
+    "control"
    ],
-   "search": "레노아",
-   "searchShort": "레노아",
+   "search": "호반의 마녀 테네브리아",
+   "searchShort": "테네브리아",
    "aliases": [
-    "레노아"
+    "호반의 마녀 테네브리아",
+    "호반의마녀테네브리아",
+    "테네브리아",
+    "마녀 테네브리아"
    ],
-   "searchAmbiguous": false,
+   "searchAmbiguous": true,
    "owned": true
   },
   {
@@ -1333,72 +1289,6 @@
     "빛의 루엘",
     "빛의루엘",
     "루엘"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2101",
-   "name": "도시의 그림자 슈",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "도시의 그림자 슈",
-   "searchShort": "슈",
-   "aliases": [
-    "도시의 그림자 슈",
-    "도시의그림자슈",
-    "슈",
-    "그림자 슈"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2012",
-   "name": "어둠의 코르부스",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저·누커",
-   "tags": [
-    "bruiser",
-    "nuker"
-   ],
-   "search": "어둠의 코르부스",
-   "searchShort": "코르부스",
-   "aliases": [
-    "어둠의 코르부스",
-    "어둠의코르부스",
-    "코르부스"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1163",
-   "name": "프리다",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "manauser",
-   "jobKo": "정령사",
-   "rarity": 5,
-   "role": "서포터",
-   "tags": [
-    "support"
-   ],
-   "search": "프리다",
-   "searchShort": "프리다",
-   "aliases": [
-    "프리다"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -1427,10 +1317,30 @@
    "owned": true
   },
   {
-   "code": "c2127",
-   "name": "후계자 태유",
-   "element": "light",
-   "elementKo": "빛",
+   "code": "c1180",
+   "name": "루이자",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "ranger",
+   "jobKo": "사수",
+   "rarity": 5,
+   "role": "원거리 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "루이자",
+   "searchShort": "루이자",
+   "aliases": [
+    "루이자"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2012",
+   "name": "어둠의 코르부스",
+   "element": "dark",
+   "elementKo": "어둠",
    "job": "warrior",
    "jobKo": "전사",
    "rarity": 5,
@@ -1439,12 +1349,77 @@
     "bruiser",
     "nuker"
    ],
-   "search": "후계자 태유",
-   "searchShort": "태유",
+   "search": "어둠의 코르부스",
+   "searchShort": "코르부스",
    "aliases": [
-    "후계자 태유",
-    "후계자태유",
-    "태유"
+    "어둠의 코르부스",
+    "어둠의코르부스",
+    "코르부스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2101",
+   "name": "도시의 그림자 슈",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "도시의 그림자 슈",
+   "searchShort": "슈",
+   "aliases": [
+    "도시의 그림자 슈",
+    "도시의그림자슈",
+    "슈",
+    "그림자 슈"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2103",
+   "name": "영안의 셀린",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 5,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "영안의 셀린",
+   "searchShort": "셀린",
+   "aliases": [
+    "영안의 셀린",
+    "영안의셀린",
+    "셀린"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1163",
+   "name": "프리다",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "manauser",
+   "jobKo": "정령사",
+   "rarity": 5,
+   "role": "서포터",
+   "tags": [
+    "support"
+   ],
+   "search": "프리다",
+   "searchShort": "프리다",
+   "aliases": [
+    "프리다"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -1474,44 +1449,48 @@
    "owned": true
   },
   {
-   "code": "c2187",
-   "name": "바니걸 명탐정 모로",
-   "element": "light",
-   "elementKo": "빛",
+   "code": "c5072",
+   "name": "쾌속의 기수 세크레트",
+   "element": "fire",
+   "elementKo": "화염",
    "job": "assassin",
    "jobKo": "도적",
    "rarity": 5,
-   "role": "누커",
+   "role": "속도 오프너",
    "tags": [
-    "nuker"
+    "opener",
+    "speed"
    ],
-   "search": "바니걸 명탐정 모로",
-   "searchShort": "모로",
+   "search": "쾌속의 기수 세크레트",
+   "searchShort": "세크레트",
    "aliases": [
-    "바니걸 명탐정 모로",
-    "바니걸명탐정모로",
-    "모로",
-    "명탐정 모로"
+    "쾌속의 기수 세크레트",
+    "쾌속의기수세크레트",
+    "세크레트",
+    "기수 세크레트"
    ],
-   "searchAmbiguous": false,
-   "owned": false
+   "searchAmbiguous": true,
+   "owned": true
   },
   {
-   "code": "c5149",
-   "name": "레테",
-   "element": "ice",
-   "elementKo": "냉기",
+   "code": "c2127",
+   "name": "후계자 태유",
+   "element": "light",
+   "elementKo": "빛",
    "job": "warrior",
    "jobKo": "전사",
    "rarity": 5,
-   "role": "브루저",
+   "role": "브루저·누커",
    "tags": [
-    "bruiser"
+    "bruiser",
+    "nuker"
    ],
-   "search": "레테",
-   "searchShort": "레테",
+   "search": "후계자 태유",
+   "searchShort": "태유",
    "aliases": [
-    "레테"
+    "후계자 태유",
+    "후계자태유",
+    "태유"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -1537,25 +1516,27 @@
    "owned": true
   },
   {
-   "code": "c1171",
-   "name": "토라미",
-   "element": "fire",
-   "elementKo": "화염",
+   "code": "c2187",
+   "name": "바니걸 명탐정 모로",
+   "element": "light",
+   "elementKo": "빛",
    "job": "assassin",
    "jobKo": "도적",
    "rarity": 5,
-   "role": "누커·눕덱",
+   "role": "누커",
    "tags": [
-    "nuker",
-    "counter"
+    "nuker"
    ],
-   "search": "토라미",
-   "searchShort": "토라미",
+   "search": "바니걸 명탐정 모로",
+   "searchShort": "모로",
    "aliases": [
-    "토라미"
+    "바니걸 명탐정 모로",
+    "바니걸명탐정모로",
+    "모로",
+    "명탐정 모로"
    ],
    "searchAmbiguous": false,
-   "owned": true
+   "owned": false
   },
   {
    "code": "c5110",
@@ -1581,23 +1562,22 @@
    "owned": true
   },
   {
-   "code": "c2103",
-   "name": "영안의 셀린",
-   "element": "light",
-   "elementKo": "빛",
+   "code": "c1171",
+   "name": "토라미",
+   "element": "fire",
+   "elementKo": "화염",
    "job": "assassin",
    "jobKo": "도적",
    "rarity": 5,
-   "role": "누커",
+   "role": "누커·눕덱",
    "tags": [
-    "nuker"
+    "nuker",
+    "counter"
    ],
-   "search": "영안의 셀린",
-   "searchShort": "셀린",
+   "search": "토라미",
+   "searchShort": "토라미",
    "aliases": [
-    "영안의 셀린",
-    "영안의셀린",
-    "셀린"
+    "토라미"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -1625,6 +1605,26 @@
    "owned": true
   },
   {
+   "code": "c1103",
+   "name": "셀린",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 5,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "셀린",
+   "searchShort": "셀린",
+   "aliases": [
+    "셀린"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
    "code": "c1177",
    "name": "사르미아",
    "element": "wind",
@@ -1645,10 +1645,10 @@
    "owned": true
   },
   {
-   "code": "c1103",
-   "name": "셀린",
-   "element": "wind",
-   "elementKo": "자연",
+   "code": "c5128",
+   "name": "은빛 해일 화영",
+   "element": "ice",
+   "elementKo": "냉기",
    "job": "assassin",
    "jobKo": "도적",
    "rarity": 5,
@@ -1656,12 +1656,15 @@
    "tags": [
     "nuker"
    ],
-   "search": "셀린",
-   "searchShort": "셀린",
+   "search": "은빛 해일 화영",
+   "searchShort": "화영",
    "aliases": [
-    "셀린"
+    "은빛 해일 화영",
+    "은빛해일화영",
+    "화영",
+    "해일 화영"
    ],
-   "searchAmbiguous": false,
+   "searchAmbiguous": true,
    "owned": true
   },
   {
@@ -1710,6 +1713,93 @@
    "owned": true
   },
   {
+   "code": "c2079",
+   "name": "사자왕 체르미아",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "반격 브루저",
+   "tags": [
+    "counter",
+    "bruiser"
+   ],
+   "search": "사자왕 체르미아",
+   "searchShort": "체르미아",
+   "aliases": [
+    "사자왕 체르미아",
+    "사자왕체르미아",
+    "체르미아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c5149",
+   "name": "레테",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "레테",
+   "searchShort": "레테",
+   "aliases": [
+    "레테"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1112",
+   "name": "폴리티스",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 5,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "폴리티스",
+   "searchShort": "폴리티스",
+   "aliases": [
+    "폴리티스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c6017",
+   "name": "미지의 가능성 아카테스",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "manauser",
+   "jobKo": "정령사",
+   "rarity": 4,
+   "role": "정령사·서포터",
+   "tags": [
+    "support",
+    "heal"
+   ],
+   "search": "미지의 가능성 아카테스",
+   "searchShort": "아카테스",
+   "aliases": [
+    "미지의 가능성 아카테스",
+    "미지의가능성아카테스",
+    "아카테스",
+    "가능성 아카테스"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
    "code": "c5111",
    "name": "축제의 에다",
    "element": "fire",
@@ -1732,21 +1822,21 @@
    "owned": true
   },
   {
-   "code": "c1112",
-   "name": "폴리티스",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "mage",
-   "jobKo": "마법사",
+   "code": "c1034",
+   "name": "스트라제스",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "warrior",
+   "jobKo": "전사",
    "rarity": 5,
-   "role": "마법 딜러",
+   "role": "브루저",
    "tags": [
-    "nuker"
+    "bruiser"
    ],
-   "search": "폴리티스",
-   "searchShort": "폴리티스",
+   "search": "스트라제스",
+   "searchShort": "스트라제스",
    "aliases": [
-    "폴리티스"
+    "스트라제스"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -1776,114 +1866,22 @@
    "owned": true
   },
   {
-   "code": "c6017",
-   "name": "미지의 가능성 아카테스",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "manauser",
-   "jobKo": "정령사",
-   "rarity": 4,
-   "role": "정령사·서포터",
-   "tags": [
-    "support",
-    "heal"
-   ],
-   "search": "미지의 가능성 아카테스",
-   "searchShort": "아카테스",
-   "aliases": [
-    "미지의 가능성 아카테스",
-    "미지의가능성아카테스",
-    "아카테스",
-    "가능성 아카테스"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c2079",
-   "name": "사자왕 체르미아",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "반격 브루저",
-   "tags": [
-    "counter",
-    "bruiser"
-   ],
-   "search": "사자왕 체르미아",
-   "searchShort": "체르미아",
-   "aliases": [
-    "사자왕 체르미아",
-    "사자왕체르미아",
-    "체르미아"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c5128",
-   "name": "은빛 해일 화영",
+   "code": "c1091",
+   "name": "엘레나",
    "element": "ice",
    "elementKo": "냉기",
-   "job": "assassin",
-   "jobKo": "도적",
+   "job": "manauser",
+   "jobKo": "정령사",
    "rarity": 5,
-   "role": "누커",
+   "role": "힐·서포터",
    "tags": [
-    "nuker"
+    "heal",
+    "support"
    ],
-   "search": "은빛 해일 화영",
-   "searchShort": "화영",
+   "search": "엘레나",
+   "searchShort": "엘레나",
    "aliases": [
-    "은빛 해일 화영",
-    "은빛해일화영",
-    "화영",
-    "해일 화영"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c1034",
-   "name": "스트라제스",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "스트라제스",
-   "searchShort": "스트라제스",
-   "aliases": [
-    "스트라제스"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2125",
-   "name": "고독한 늑대 페이라",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "고독한 늑대 페이라",
-   "searchShort": "페이라",
-   "aliases": [
-    "고독한 늑대 페이라",
-    "고독한늑대페이라",
-    "페이라",
-    "늑대 페이라"
+    "엘레나"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -1909,21 +1907,21 @@
    "owned": true
   },
   {
-   "code": "c1154",
-   "name": "비브리스",
+   "code": "c1118",
+   "name": "란",
    "element": "ice",
    "elementKo": "냉기",
-   "job": "ranger",
-   "jobKo": "사수",
+   "job": "assassin",
+   "jobKo": "도적",
    "rarity": 5,
-   "role": "원거리 딜러",
+   "role": "누커",
    "tags": [
     "nuker"
    ],
-   "search": "비브리스",
-   "searchShort": "비브리스",
+   "search": "란",
+   "searchShort": "란",
    "aliases": [
-    "비브리스"
+    "란"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -1951,47 +1949,23 @@
    "owned": true
   },
   {
-   "code": "c2048",
-   "name": "백은칼날의 아라민타",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "mage",
-   "jobKo": "마법사",
+   "code": "c1076",
+   "name": "디에네",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "manauser",
+   "jobKo": "정령사",
    "rarity": 5,
    "role": "마법 딜러",
    "tags": [
     "nuker"
    ],
-   "search": "백은칼날의 아라민타",
-   "searchShort": "아라민타",
+   "search": "디에네",
+   "searchShort": "디에네",
    "aliases": [
-    "백은칼날의 아라민타",
-    "백은칼날의아라민타",
-    "아라민타"
+    "디에네"
    ],
    "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c5046",
-   "name": "화원의 리디카",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 5,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "화원의 리디카",
-   "searchShort": "리디카",
-   "aliases": [
-    "화원의 리디카",
-    "화원의리디카",
-    "리디카"
-   ],
-   "searchAmbiguous": true,
    "owned": true
   },
   {
@@ -2018,23 +1992,25 @@
    "owned": true
   },
   {
-   "code": "c1020",
-   "name": "슈리",
+   "code": "c5016",
+   "name": "바캉스 유피네",
    "element": "fire",
    "elementKo": "화염",
-   "job": "ranger",
-   "jobKo": "사수",
-   "rarity": 4,
-   "role": "원거리 딜러",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
    "tags": [
-    "nuker"
+    "bruiser"
    ],
-   "search": "슈리",
-   "searchShort": "슈리",
+   "search": "바캉스 유피네",
+   "searchShort": "유피네",
    "aliases": [
-    "슈리"
+    "바캉스 유피네",
+    "바캉스유피네",
+    "유피네"
    ],
-   "searchAmbiguous": false,
+   "searchAmbiguous": true,
    "owned": true
   },
   {
@@ -2060,132 +2036,6 @@
    "owned": true
   },
   {
-   "code": "c1118",
-   "name": "란",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 5,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "란",
-   "searchShort": "란",
-   "aliases": [
-    "란"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2016",
-   "name": "심연의 유피네",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 5,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "심연의 유피네",
-   "searchShort": "유피네",
-   "aliases": [
-    "심연의 유피네",
-    "심연의유피네",
-    "유피네"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c1091",
-   "name": "엘레나",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "manauser",
-   "jobKo": "정령사",
-   "rarity": 5,
-   "role": "힐·서포터",
-   "tags": [
-    "heal",
-    "support"
-   ],
-   "search": "엘레나",
-   "searchShort": "엘레나",
-   "aliases": [
-    "엘레나"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1150",
-   "name": "베로니카",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "ranger",
-   "jobKo": "사수",
-   "rarity": 4,
-   "role": "원거리 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "베로니카",
-   "searchShort": "베로니카",
-   "aliases": [
-    "베로니카"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1151",
-   "name": "낙월",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "ranger",
-   "jobKo": "사수",
-   "rarity": 5,
-   "role": "원거리 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "낙월",
-   "searchShort": "낙월",
-   "aliases": [
-    "낙월"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2082",
-   "name": "최강 모델 루루카",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 5,
-   "role": "마법 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "최강 모델 루루카",
-   "searchShort": "루루카",
-   "aliases": [
-    "최강 모델 루루카",
-    "최강모델루루카",
-    "루루카",
-    "모델 루루카"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
    "code": "c2069",
    "name": "영겁의 표류자 루트비히",
    "element": "dark",
@@ -2204,71 +2054,6 @@
     "영겁의표류자루트비히",
     "루트비히",
     "표류자 루트비히"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c2070",
-   "name": "라스트 라이더 크라우",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 5,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "라스트 라이더 크라우",
-   "searchShort": "크라우",
-   "aliases": [
-    "라스트 라이더 크라우",
-    "라스트라이더크라우",
-    "크라우",
-    "라이더 크라우"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c1019",
-   "name": "라비",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "라비",
-   "searchShort": "라비",
-   "aliases": [
-    "라비"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2062",
-   "name": "죄악의 안젤리카",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "manauser",
-   "jobKo": "정령사",
-   "rarity": 4,
-   "role": "서포터",
-   "tags": [
-    "support"
-   ],
-   "search": "죄악의 안젤리카",
-   "searchShort": "안젤리카",
-   "aliases": [
-    "죄악의 안젤리카",
-    "죄악의안젤리카",
-    "안젤리카"
    ],
    "searchAmbiguous": true,
    "owned": true
@@ -2297,50 +2082,75 @@
    "owned": true
   },
   {
-   "code": "c1076",
-   "name": "디에네",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "manauser",
-   "jobKo": "정령사",
+   "code": "c5046",
+   "name": "화원의 리디카",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "assassin",
+   "jobKo": "도적",
    "rarity": 5,
-   "role": "마법 딜러",
+   "role": "누커",
    "tags": [
     "nuker"
    ],
-   "search": "디에네",
-   "searchShort": "디에네",
+   "search": "화원의 리디카",
+   "searchShort": "리디카",
    "aliases": [
-    "디에네"
+    "화원의 리디카",
+    "화원의리디카",
+    "리디카"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c2125",
+   "name": "고독한 늑대 페이라",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "고독한 늑대 페이라",
+   "searchShort": "페이라",
+   "aliases": [
+    "고독한 늑대 페이라",
+    "고독한늑대페이라",
+    "페이라",
+    "늑대 페이라"
    ],
    "searchAmbiguous": false,
    "owned": true
   },
   {
-   "code": "c1158",
-   "name": "펜리스",
-   "element": "wind",
-   "elementKo": "자연",
+   "code": "c1020",
+   "name": "슈리",
+   "element": "fire",
+   "elementKo": "화염",
    "job": "ranger",
    "jobKo": "사수",
-   "rarity": 5,
+   "rarity": 4,
    "role": "원거리 딜러",
    "tags": [
     "nuker"
    ],
-   "search": "펜리스",
-   "searchShort": "펜리스",
+   "search": "슈리",
+   "searchShort": "슈리",
    "aliases": [
-    "펜리스"
+    "슈리"
    ],
    "searchAmbiguous": false,
    "owned": true
   },
   {
-   "code": "c1083",
-   "name": "제노",
-   "element": "ice",
-   "elementKo": "냉기",
+   "code": "c2048",
+   "name": "백은칼날의 아라민타",
+   "element": "light",
+   "elementKo": "빛",
    "job": "mage",
    "jobKo": "마법사",
    "rarity": 5,
@@ -2348,61 +2158,86 @@
    "tags": [
     "nuker"
    ],
-   "search": "제노",
-   "searchShort": "제노",
+   "search": "백은칼날의 아라민타",
+   "searchShort": "아라민타",
    "aliases": [
-    "제노"
+    "백은칼날의 아라민타",
+    "백은칼날의아라민타",
+    "아라민타"
    ],
    "searchAmbiguous": false,
    "owned": true
   },
   {
-   "code": "c5016",
-   "name": "바캉스 유피네",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "warrior",
-   "jobKo": "전사",
+   "code": "c2082",
+   "name": "최강 모델 루루카",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "mage",
+   "jobKo": "마법사",
    "rarity": 5,
-   "role": "브루저",
+   "role": "마법 딜러",
    "tags": [
-    "bruiser"
+    "nuker"
    ],
-   "search": "바캉스 유피네",
-   "searchShort": "유피네",
+   "search": "최강 모델 루루카",
+   "searchShort": "루루카",
    "aliases": [
-    "바캉스 유피네",
-    "바캉스유피네",
-    "유피네"
+    "최강 모델 루루카",
+    "최강모델루루카",
+    "루루카",
+    "모델 루루카"
    ],
    "searchAmbiguous": true,
    "owned": true
   },
   {
-   "code": "c1128",
-   "name": "화영",
+   "code": "c1150",
+   "name": "베로니카",
    "element": "fire",
    "elementKo": "화염",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
+   "job": "ranger",
+   "jobKo": "사수",
+   "rarity": 4,
+   "role": "원거리 딜러",
    "tags": [
-    "bruiser"
+    "nuker"
    ],
-   "search": "화영",
-   "searchShort": "화영",
+   "search": "베로니카",
+   "searchShort": "베로니카",
    "aliases": [
-    "화영"
+    "베로니카"
    ],
    "searchAmbiguous": false,
    "owned": true
   },
   {
-   "code": "c5070",
-   "name": "호위대장 크라우",
-   "element": "fire",
-   "elementKo": "화염",
+   "code": "c2062",
+   "name": "죄악의 안젤리카",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "manauser",
+   "jobKo": "정령사",
+   "rarity": 4,
+   "role": "서포터",
+   "tags": [
+    "support"
+   ],
+   "search": "죄악의 안젤리카",
+   "searchShort": "안젤리카",
+   "aliases": [
+    "죄악의 안젤리카",
+    "죄악의안젤리카",
+    "안젤리카"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c1100",
+   "name": "알렌시아",
+   "element": "wind",
+   "elementKo": "자연",
    "job": "warrior",
    "jobKo": "전사",
    "rarity": 5,
@@ -2410,12 +2245,52 @@
    "tags": [
     "bruiser"
    ],
-   "search": "호위대장 크라우",
-   "searchShort": "크라우",
+   "search": "알렌시아",
+   "searchShort": "알렌시아",
    "aliases": [
-    "호위대장 크라우",
-    "호위대장크라우",
-    "크라우"
+    "알렌시아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1151",
+   "name": "낙월",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "ranger",
+   "jobKo": "사수",
+   "rarity": 5,
+   "role": "원거리 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "낙월",
+   "searchShort": "낙월",
+   "aliases": [
+    "낙월"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2016",
+   "name": "심연의 유피네",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 5,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "심연의 유피네",
+   "searchShort": "유피네",
+   "aliases": [
+    "심연의 유피네",
+    "심연의유피네",
+    "유피네"
    ],
    "searchAmbiguous": true,
    "owned": true
@@ -2441,10 +2316,75 @@
    "owned": true
   },
   {
-   "code": "c2110",
-   "name": "해적 선장 플랑",
-   "element": "dark",
-   "elementKo": "어둠",
+   "code": "c1083",
+   "name": "제노",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 5,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "제노",
+   "searchShort": "제노",
+   "aliases": [
+    "제노"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2070",
+   "name": "라스트 라이더 크라우",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 5,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "라스트 라이더 크라우",
+   "searchShort": "크라우",
+   "aliases": [
+    "라스트 라이더 크라우",
+    "라스트라이더크라우",
+    "크라우",
+    "라이더 크라우"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c4004",
+   "name": "자유기사 아로웰",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 3,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "자유기사 아로웰",
+   "searchShort": "아로웰",
+   "aliases": [
+    "자유기사 아로웰",
+    "자유기사아로웰",
+    "아로웰"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1158",
+   "name": "펜리스",
+   "element": "wind",
+   "elementKo": "자연",
    "job": "ranger",
    "jobKo": "사수",
    "rarity": 5,
@@ -2452,13 +2392,32 @@
    "tags": [
     "nuker"
    ],
-   "search": "해적 선장 플랑",
-   "searchShort": "플랑",
+   "search": "펜리스",
+   "searchShort": "펜리스",
    "aliases": [
-    "해적 선장 플랑",
-    "해적선장플랑",
-    "플랑",
-    "선장 플랑"
+    "펜리스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c5070",
+   "name": "호위대장 크라우",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "호위대장 크라우",
+   "searchShort": "크라우",
+   "aliases": [
+    "호위대장 크라우",
+    "호위대장크라우",
+    "크라우"
    ],
    "searchAmbiguous": true,
    "owned": true
@@ -2487,6 +2446,71 @@
    "owned": true
   },
   {
+   "code": "c2110",
+   "name": "해적 선장 플랑",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "ranger",
+   "jobKo": "사수",
+   "rarity": 5,
+   "role": "원거리 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "해적 선장 플랑",
+   "searchShort": "플랑",
+   "aliases": [
+    "해적 선장 플랑",
+    "해적선장플랑",
+    "플랑",
+    "선장 플랑"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c5004",
+   "name": "마신의 그림자",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 5,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "마신의 그림자",
+   "searchShort": "그림자",
+   "aliases": [
+    "마신의 그림자",
+    "마신의그림자",
+    "그림자"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1142",
+   "name": "엘리고스",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "ranger",
+   "jobKo": "사수",
+   "rarity": 5,
+   "role": "원거리 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "엘리고스",
+   "searchShort": "엘리고스",
+   "aliases": [
+    "엘리고스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
    "code": "c5071",
    "name": "해변의 벨로나",
    "element": "ice",
@@ -2509,32 +2533,10 @@
    "owned": true
   },
   {
-   "code": "c4004",
-   "name": "자유기사 아로웰",
+   "code": "c2099",
+   "name": "설계자 라이카",
    "element": "light",
    "elementKo": "빛",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 3,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "자유기사 아로웰",
-   "searchShort": "아로웰",
-   "aliases": [
-    "자유기사 아로웰",
-    "자유기사아로웰",
-    "아로웰"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c5004",
-   "name": "마신의 그림자",
-   "element": "dark",
-   "elementKo": "어둠",
    "job": "mage",
    "jobKo": "마법사",
    "rarity": 5,
@@ -2542,12 +2544,176 @@
    "tags": [
     "nuker"
    ],
-   "search": "마신의 그림자",
-   "searchShort": "그림자",
+   "search": "설계자 라이카",
+   "searchShort": "라이카",
    "aliases": [
-    "마신의 그림자",
-    "마신의그림자",
-    "그림자"
+    "설계자 라이카",
+    "설계자라이카",
+    "라이카"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c1019",
+   "name": "라비",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "라비",
+   "searchShort": "라비",
+   "aliases": [
+    "라비"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1102",
+   "name": "로앤나",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "manauser",
+   "jobKo": "정령사",
+   "rarity": 5,
+   "role": "정령사·서포터",
+   "tags": [
+    "support",
+    "heal"
+   ],
+   "search": "로앤나",
+   "searchShort": "로앤나",
+   "aliases": [
+    "로앤나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1128",
+   "name": "화영",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "화영",
+   "searchShort": "화영",
+   "aliases": [
+    "화영"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2089",
+   "name": "지배자 릴리아스",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "지배자 릴리아스",
+   "searchShort": "릴리아스",
+   "aliases": [
+    "지배자 릴리아스",
+    "지배자릴리아스",
+    "릴리아스"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c1143",
+   "name": "아미드",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "manauser",
+   "jobKo": "정령사",
+   "rarity": 5,
+   "role": "서포터",
+   "tags": [
+    "support"
+   ],
+   "search": "아미드",
+   "searchShort": "아미드",
+   "aliases": [
+    "아미드"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1170",
+   "name": "페네",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "manauser",
+   "jobKo": "정령사",
+   "rarity": 5,
+   "role": "정령사·서포터",
+   "tags": [
+    "support",
+    "heal"
+   ],
+   "search": "페네",
+   "searchShort": "페네",
+   "aliases": [
+    "페네"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1009",
+   "name": "샬롯",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 5,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "샬롯",
+   "searchShort": "샬롯",
+   "aliases": [
+    "샬롯"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1038",
+   "name": "세즈",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 5,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "세즈",
+   "searchShort": "세즈",
+   "aliases": [
+    "세즈"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -2575,8 +2741,8 @@
    "owned": true
   },
   {
-   "code": "c1009",
-   "name": "샬롯",
+   "code": "c1089",
+   "name": "릴리아스",
    "element": "fire",
    "elementKo": "화염",
    "job": "knight",
@@ -2586,17 +2752,40 @@
    "tags": [
     "tank"
    ],
-   "search": "샬롯",
-   "searchShort": "샬롯",
+   "search": "릴리아스",
+   "searchShort": "릴리아스",
    "aliases": [
-    "샬롯"
+    "릴리아스"
    ],
    "searchAmbiguous": false,
    "owned": true
   },
   {
-   "code": "c2099",
-   "name": "설계자 라이카",
+   "code": "c2023",
+   "name": "뒤틀린 망령 카일론",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 5,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "뒤틀린 망령 카일론",
+   "searchShort": "카일론",
+   "aliases": [
+    "뒤틀린 망령 카일론",
+    "뒤틀린망령카일론",
+    "카일론",
+    "망령 카일론"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2015",
+   "name": "현자 바알&세잔",
    "element": "light",
    "elementKo": "빛",
    "job": "mage",
@@ -2606,14 +2795,14 @@
    "tags": [
     "nuker"
    ],
-   "search": "설계자 라이카",
-   "searchShort": "라이카",
+   "search": "현자 바알&세잔",
+   "searchShort": "바알&세잔",
    "aliases": [
-    "설계자 라이카",
-    "설계자라이카",
-    "라이카"
+    "현자 바알&세잔",
+    "현자바알&세잔",
+    "바알&세잔"
    ],
-   "searchAmbiguous": true,
+   "searchAmbiguous": false,
    "owned": true
   },
   {
@@ -2635,6 +2824,28 @@
     "숲의현자비비안",
     "비비안",
     "현자 비비안"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2019",
+   "name": "화란의 라비",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "화란의 라비",
+   "searchShort": "라비",
+   "aliases": [
+    "화란의 라비",
+    "화란의라비",
+    "라비"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -2682,132 +2893,6 @@
    "owned": true
   },
   {
-   "code": "c1089",
-   "name": "릴리아스",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 5,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "릴리아스",
-   "searchShort": "릴리아스",
-   "aliases": [
-    "릴리아스"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2019",
-   "name": "화란의 라비",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "화란의 라비",
-   "searchShort": "라비",
-   "aliases": [
-    "화란의 라비",
-    "화란의라비",
-    "라비"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1170",
-   "name": "페네",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "manauser",
-   "jobKo": "정령사",
-   "rarity": 5,
-   "role": "정령사·서포터",
-   "tags": [
-    "support",
-    "heal"
-   ],
-   "search": "페네",
-   "searchShort": "페네",
-   "aliases": [
-    "페네"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1014",
-   "name": "시더",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 4,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "시더",
-   "searchShort": "시더",
-   "aliases": [
-    "시더"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1143",
-   "name": "아미드",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "manauser",
-   "jobKo": "정령사",
-   "rarity": 5,
-   "role": "서포터",
-   "tags": [
-    "support"
-   ],
-   "search": "아미드",
-   "searchShort": "아미드",
-   "aliases": [
-    "아미드"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2023",
-   "name": "뒤틀린 망령 카일론",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 5,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "뒤틀린 망령 카일론",
-   "searchShort": "카일론",
-   "aliases": [
-    "뒤틀린 망령 카일론",
-    "뒤틀린망령카일론",
-    "카일론",
-    "망령 카일론"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
    "code": "c1109",
    "name": "랑디",
    "element": "wind",
@@ -2823,68 +2908,6 @@
    "searchShort": "랑디",
    "aliases": [
     "랑디"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1142",
-   "name": "엘리고스",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "ranger",
-   "jobKo": "사수",
-   "rarity": 5,
-   "role": "원거리 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "엘리고스",
-   "searchShort": "엘리고스",
-   "aliases": [
-    "엘리고스"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1095",
-   "name": "릴리벳",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "릴리벳",
-   "searchShort": "릴리벳",
-   "aliases": [
-    "릴리벳"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2111",
-   "name": "설국의 솔리타리아",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 5,
-   "role": "마법 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "설국의 솔리타리아",
-   "searchShort": "솔리타리아",
-   "aliases": [
-    "설국의 솔리타리아",
-    "설국의솔리타리아",
-    "솔리타리아"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -2913,10 +2936,72 @@
    "owned": true
   },
   {
-   "code": "c1146",
-   "name": "베니마루",
-   "element": "fire",
-   "elementKo": "화염",
+   "code": "c1154",
+   "name": "비브리스",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "ranger",
+   "jobKo": "사수",
+   "rarity": 5,
+   "role": "원거리 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "비브리스",
+   "searchShort": "비브리스",
+   "aliases": [
+    "비브리스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2111",
+   "name": "설국의 솔리타리아",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 5,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "설국의 솔리타리아",
+   "searchShort": "솔리타리아",
+   "aliases": [
+    "설국의 솔리타리아",
+    "설국의솔리타리아",
+    "솔리타리아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1014",
+   "name": "시더",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 4,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "시더",
+   "searchShort": "시더",
+   "aliases": [
+    "시더"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1119",
+   "name": "자하크",
+   "element": "wind",
+   "elementKo": "자연",
    "job": "warrior",
    "jobKo": "전사",
    "rarity": 5,
@@ -2924,95 +3009,10 @@
    "tags": [
     "bruiser"
    ],
-   "search": "베니마루",
-   "searchShort": "베니마루",
+   "search": "자하크",
+   "searchShort": "자하크",
    "aliases": [
-    "베니마루"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2015",
-   "name": "현자 바알&세잔",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 5,
-   "role": "마법 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "현자 바알&세잔",
-   "searchShort": "바알&세잔",
-   "aliases": [
-    "현자 바알&세잔",
-    "현자바알&세잔",
-    "바알&세잔"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2109",
-   "name": "해군 대령 랑디",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 5,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "해군 대령 랑디",
-   "searchShort": "랑디",
-   "aliases": [
-    "해군 대령 랑디",
-    "해군대령랑디",
-    "랑디",
-    "대령 랑디"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1147",
-   "name": "후미르",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 5,
-   "role": "마법 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "후미르",
-   "searchShort": "후미르",
-   "aliases": [
-    "후미르"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c3135",
-   "name": "하솔",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 3,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "하솔",
-   "searchShort": "하솔",
-   "aliases": [
-    "하솔"
+    "자하크"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -3040,10 +3040,32 @@
    "owned": true
   },
   {
-   "code": "c1119",
-   "name": "자하크",
-   "element": "wind",
-   "elementKo": "자연",
+   "code": "c6065",
+   "name": "봉안의 수린",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 4,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "봉안의 수린",
+   "searchShort": "수린",
+   "aliases": [
+    "봉안의 수린",
+    "봉안의수린",
+    "수린"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c1146",
+   "name": "베니마루",
+   "element": "fire",
+   "elementKo": "화염",
    "job": "warrior",
    "jobKo": "전사",
    "rarity": 5,
@@ -3051,10 +3073,179 @@
    "tags": [
     "bruiser"
    ],
-   "search": "자하크",
-   "searchShort": "자하크",
+   "search": "베니마루",
+   "searchShort": "베니마루",
    "aliases": [
-    "자하크"
+    "베니마루"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2008",
+   "name": "홍염의 아밍",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 4,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "홍염의 아밍",
+   "searchShort": "아밍",
+   "aliases": [
+    "홍염의 아밍",
+    "홍염의아밍",
+    "아밍"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c2109",
+   "name": "해군 대령 랑디",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 5,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "해군 대령 랑디",
+   "searchShort": "랑디",
+   "aliases": [
+    "해군 대령 랑디",
+    "해군대령랑디",
+    "랑디",
+    "대령 랑디"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1065",
+   "name": "수린",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 4,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "수린",
+   "searchShort": "수린",
+   "aliases": [
+    "수린"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1074",
+   "name": "비올레토",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 5,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "비올레토",
+   "searchShort": "비올레토",
+   "aliases": [
+    "비올레토"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c3135",
+   "name": "하솔",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 3,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "하솔",
+   "searchShort": "하솔",
+   "aliases": [
+    "하솔"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1023",
+   "name": "카일론",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 5,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "카일론",
+   "searchShort": "카일론",
+   "aliases": [
+    "카일론"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c5024",
+   "name": "남국의 이세리아",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "ranger",
+   "jobKo": "사수",
+   "rarity": 5,
+   "role": "원거리 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "남국의 이세리아",
+   "searchShort": "이세리아",
+   "aliases": [
+    "남국의 이세리아",
+    "남국의이세리아",
+    "이세리아"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c2031",
+   "name": "보조형 랏츠",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 4,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "보조형 랏츠",
+   "searchShort": "랏츠",
+   "aliases": [
+    "보조형 랏츠",
+    "보조형랏츠",
+    "랏츠"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -3083,6 +3274,48 @@
    "owned": true
   },
   {
+   "code": "c1147",
+   "name": "후미르",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 5,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "후미르",
+   "searchShort": "후미르",
+   "aliases": [
+    "후미르"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c5001",
+   "name": "모험가 라스",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 3,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "모험가 라스",
+   "searchShort": "라스",
+   "aliases": [
+    "모험가 라스",
+    "모험가라스",
+    "라스"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
    "code": "c1121",
    "name": "리무루",
    "element": "wind",
@@ -3103,10 +3336,10 @@
    "owned": true
   },
   {
-   "code": "c2089",
-   "name": "지배자 릴리아스",
-   "element": "light",
-   "elementKo": "빛",
+   "code": "c1095",
+   "name": "릴리벳",
+   "element": "wind",
+   "elementKo": "자연",
    "job": "warrior",
    "jobKo": "전사",
    "rarity": 5,
@@ -3114,32 +3347,10 @@
    "tags": [
     "bruiser"
    ],
-   "search": "지배자 릴리아스",
-   "searchShort": "릴리아스",
+   "search": "릴리벳",
+   "searchShort": "릴리벳",
    "aliases": [
-    "지배자 릴리아스",
-    "지배자릴리아스",
-    "릴리아스"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c1038",
-   "name": "세즈",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 5,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "세즈",
-   "searchShort": "세즈",
-   "aliases": [
-    "세즈"
+    "릴리벳"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -3167,23 +3378,25 @@
    "owned": true
   },
   {
-   "code": "c1159",
-   "name": "라이아",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
+   "code": "c2165",
+   "name": "전학생 아딘",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 4,
+   "role": "누커",
    "tags": [
-    "bruiser"
+    "nuker"
    ],
-   "search": "라이아",
-   "searchShort": "라이아",
+   "search": "전학생 아딘",
+   "searchShort": "아딘",
    "aliases": [
-    "라이아"
+    "전학생 아딘",
+    "전학생아딘",
+    "아딘"
    ],
-   "searchAmbiguous": false,
+   "searchAmbiguous": true,
    "owned": true
   },
   {
@@ -3209,266 +3422,10 @@
    "owned": true
   },
   {
-   "code": "c1067",
-   "name": "타마린느",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "manauser",
-   "jobKo": "정령사",
-   "rarity": 5,
-   "role": "정령사·서포터",
-   "tags": [
-    "support",
-    "heal"
-   ],
-   "search": "타마린느",
-   "searchShort": "타마린느",
-   "aliases": [
-    "타마린느"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1141",
-   "name": "비후",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "ranger",
-   "jobKo": "사수",
-   "rarity": 5,
-   "role": "원거리 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "비후",
-   "searchShort": "비후",
-   "aliases": [
-    "비후"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2008",
-   "name": "홍염의 아밍",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 4,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "홍염의 아밍",
-   "searchShort": "아밍",
-   "aliases": [
-    "홍염의 아밍",
-    "홍염의아밍",
-    "아밍"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c1074",
-   "name": "비올레토",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 5,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "비올레토",
-   "searchShort": "비올레토",
-   "aliases": [
-    "비올레토"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2072",
-   "name": "오퍼레이터 세크레트",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "ranger",
-   "jobKo": "사수",
-   "rarity": 5,
-   "role": "원거리 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "오퍼레이터 세크레트",
-   "searchShort": "세크레트",
-   "aliases": [
-    "오퍼레이터 세크레트",
-    "오퍼레이터세크레트",
-    "세크레트"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c5001",
-   "name": "모험가 라스",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 3,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "모험가 라스",
-   "searchShort": "라스",
-   "aliases": [
-    "모험가 라스",
-    "모험가라스",
-    "라스"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c2039",
-   "name": "적월의 귀족 헤이스트",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "manauser",
-   "jobKo": "정령사",
-   "rarity": 5,
-   "role": "정령사·서포터",
-   "tags": [
-    "support",
-    "heal"
-   ],
-   "search": "적월의 귀족 헤이스트",
-   "searchShort": "헤이스트",
-   "aliases": [
-    "적월의 귀족 헤이스트",
-    "적월의귀족헤이스트",
-    "헤이스트",
-    "귀족 헤이스트"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1023",
-   "name": "카일론",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 5,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "카일론",
-   "searchShort": "카일론",
-   "aliases": [
-    "카일론"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1065",
-   "name": "수린",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 4,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "수린",
-   "searchShort": "수린",
-   "aliases": [
-    "수린"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2165",
-   "name": "전학생 아딘",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 4,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "전학생 아딘",
-   "searchShort": "아딘",
-   "aliases": [
-    "전학생 아딘",
-    "전학생아딘",
-    "아딘"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c1102",
-   "name": "로앤나",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "manauser",
-   "jobKo": "정령사",
-   "rarity": 5,
-   "role": "정령사·서포터",
-   "tags": [
-    "support",
-    "heal"
-   ],
-   "search": "로앤나",
-   "searchShort": "로앤나",
-   "aliases": [
-    "로앤나"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c4003",
-   "name": "매사냥꾼 쿠루리",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 3,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "매사냥꾼 쿠루리",
-   "searchShort": "쿠루리",
-   "aliases": [
-    "매사냥꾼 쿠루리",
-    "매사냥꾼쿠루리",
-    "쿠루리"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1100",
-   "name": "알렌시아",
-   "element": "wind",
-   "elementKo": "자연",
+   "code": "c1101",
+   "name": "슈",
+   "element": "ice",
+   "elementKo": "냉기",
    "job": "warrior",
    "jobKo": "전사",
    "rarity": 5,
@@ -3476,10 +3433,10 @@
    "tags": [
     "bruiser"
    ],
-   "search": "알렌시아",
-   "searchShort": "알렌시아",
+   "search": "슈",
+   "searchShort": "슈",
    "aliases": [
-    "알렌시아"
+    "슈"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -3506,10 +3463,10 @@
    "owned": true
   },
   {
-   "code": "c2073",
-   "name": "조율자 카웨릭",
-   "element": "dark",
-   "elementKo": "어둠",
+   "code": "c1159",
+   "name": "라이아",
+   "element": "wind",
+   "elementKo": "자연",
    "job": "warrior",
    "jobKo": "전사",
    "rarity": 5,
@@ -3517,169 +3474,17 @@
    "tags": [
     "bruiser"
    ],
-   "search": "조율자 카웨릭",
-   "searchShort": "카웨릭",
+   "search": "라이아",
+   "searchShort": "라이아",
    "aliases": [
-    "조율자 카웨릭",
-    "조율자카웨릭",
-    "카웨릭"
+    "라이아"
    ],
    "searchAmbiguous": false,
    "owned": true
   },
   {
-   "code": "c1114",
-   "name": "렘",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "렘",
-   "searchShort": "렘",
-   "aliases": [
-    "렘"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c4144",
-   "name": "구원자 아딘",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 3,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "구원자 아딘",
-   "searchShort": "아딘",
-   "aliases": [
-    "구원자 아딘",
-    "구원자아딘",
-    "아딘"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c5024",
-   "name": "남국의 이세리아",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "ranger",
-   "jobKo": "사수",
-   "rarity": 5,
-   "role": "원거리 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "남국의 이세리아",
-   "searchShort": "이세리아",
-   "aliases": [
-    "남국의 이세리아",
-    "남국의이세리아",
-    "이세리아"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c1126",
-   "name": "루아",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "ranger",
-   "jobKo": "사수",
-   "rarity": 5,
-   "role": "원거리 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "루아",
-   "searchShort": "루아",
-   "aliases": [
-    "루아"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1135",
-   "name": "로이 머스탱",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 5,
-   "role": "마법 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "로이 머스탱",
-   "searchShort": "머스탱",
-   "aliases": [
-    "로이 머스탱",
-    "로이머스탱",
-    "머스탱"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2020",
-   "name": "주시자 슈리",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "ranger",
-   "jobKo": "사수",
-   "rarity": 4,
-   "role": "원거리 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "주시자 슈리",
-   "searchShort": "슈리",
-   "aliases": [
-    "주시자 슈리",
-    "주시자슈리",
-    "슈리"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c2065",
-   "name": "풍운의 수린",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 4,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "풍운의 수린",
-   "searchShort": "수린",
-   "aliases": [
-    "풍운의 수린",
-    "풍운의수린",
-    "수린"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c1130",
-   "name": "잭 오",
+   "code": "c1134",
+   "name": "에드워드 엘릭",
    "element": "fire",
    "elementKo": "화염",
    "job": "warrior",
@@ -3689,12 +3494,32 @@
    "tags": [
     "bruiser"
    ],
-   "search": "잭 오",
-   "searchShort": "오",
+   "search": "에드워드 엘릭",
+   "searchShort": "엘릭",
    "aliases": [
-    "잭 오",
-    "잭오",
-    "오"
+    "에드워드 엘릭",
+    "에드워드엘릭",
+    "엘릭"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1141",
+   "name": "비후",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "ranger",
+   "jobKo": "사수",
+   "rarity": 5,
+   "role": "원거리 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "비후",
+   "searchShort": "비후",
+   "aliases": [
+    "비후"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -3723,32 +3548,54 @@
    "owned": true
   },
   {
-   "code": "c2028",
-   "name": "고양이 클라릿사",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "warrior",
-   "jobKo": "전사",
+   "code": "c2020",
+   "name": "주시자 슈리",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "ranger",
+   "jobKo": "사수",
    "rarity": 4,
-   "role": "브루저",
+   "role": "원거리 딜러",
    "tags": [
-    "bruiser"
+    "nuker"
    ],
-   "search": "고양이 클라릿사",
-   "searchShort": "클라릿사",
+   "search": "주시자 슈리",
+   "searchShort": "슈리",
    "aliases": [
-    "고양이 클라릿사",
-    "고양이클라릿사",
-    "클라릿사"
+    "주시자 슈리",
+    "주시자슈리",
+    "슈리"
    ],
-   "searchAmbiguous": false,
+   "searchAmbiguous": true,
    "owned": true
   },
   {
-   "code": "c1115",
-   "name": "람",
-   "element": "wind",
-   "elementKo": "자연",
+   "code": "c2072",
+   "name": "오퍼레이터 세크레트",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "ranger",
+   "jobKo": "사수",
+   "rarity": 5,
+   "role": "원거리 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "오퍼레이터 세크레트",
+   "searchShort": "세크레트",
+   "aliases": [
+    "오퍼레이터 세크레트",
+    "오퍼레이터세크레트",
+    "세크레트"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c1129",
+   "name": "아리아",
+   "element": "ice",
+   "elementKo": "냉기",
    "job": "mage",
    "jobKo": "마법사",
    "rarity": 5,
@@ -3756,34 +3603,34 @@
    "tags": [
     "nuker"
    ],
-   "search": "람",
-   "searchShort": "람",
+   "search": "아리아",
+   "searchShort": "아리아",
    "aliases": [
-    "람"
+    "아리아"
    ],
    "searchAmbiguous": false,
    "owned": true
   },
   {
-   "code": "c4052",
-   "name": "인도자 제나",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "mage",
-   "jobKo": "마법사",
+   "code": "c4144",
+   "name": "구원자 아딘",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "assassin",
+   "jobKo": "도적",
    "rarity": 3,
-   "role": "마법 딜러",
+   "role": "누커",
    "tags": [
     "nuker"
    ],
-   "search": "인도자 제나",
-   "searchShort": "제나",
+   "search": "구원자 아딘",
+   "searchShort": "아딘",
    "aliases": [
-    "인도자 제나",
-    "인도자제나",
-    "제나"
+    "구원자 아딘",
+    "구원자아딘",
+    "아딘"
    ],
-   "searchAmbiguous": false,
+   "searchAmbiguous": true,
    "owned": true
   },
   {
@@ -3809,50 +3656,8 @@
    "owned": true
   },
   {
-   "code": "c1129",
-   "name": "아리아",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 5,
-   "role": "마법 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "아리아",
-   "searchShort": "아리아",
-   "aliases": [
-    "아리아"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2050",
-   "name": "환영의 테네브리아",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 5,
-   "role": "마법 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "환영의 테네브리아",
-   "searchShort": "테네브리아",
-   "aliases": [
-    "환영의 테네브리아",
-    "환영의테네브리아",
-    "테네브리아"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c3123",
-   "name": "크리스티",
+   "code": "c4003",
+   "name": "매사냥꾼 쿠루리",
    "element": "wind",
    "elementKo": "자연",
    "job": "knight",
@@ -3862,10 +3667,251 @@
    "tags": [
     "tank"
    ],
-   "search": "크리스티",
-   "searchShort": "크리스티",
+   "search": "매사냥꾼 쿠루리",
+   "searchShort": "쿠루리",
    "aliases": [
-    "크리스티"
+    "매사냥꾼 쿠루리",
+    "매사냥꾼쿠루리",
+    "쿠루리"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2038",
+   "name": "실험체 세즈",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 5,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "실험체 세즈",
+   "searchShort": "세즈",
+   "aliases": [
+    "실험체 세즈",
+    "실험체세즈",
+    "세즈"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1067",
+   "name": "타마린느",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "manauser",
+   "jobKo": "정령사",
+   "rarity": 5,
+   "role": "정령사·서포터",
+   "tags": [
+    "support",
+    "heal"
+   ],
+   "search": "타마린느",
+   "searchShort": "타마린느",
+   "aliases": [
+    "타마린느"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c6003",
+   "name": "비탄의 로제",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "manauser",
+   "jobKo": "정령사",
+   "rarity": 4,
+   "role": "정령사·서포터",
+   "tags": [
+    "support",
+    "heal"
+   ],
+   "search": "비탄의 로제",
+   "searchShort": "로제",
+   "aliases": [
+    "비탄의 로제",
+    "비탄의로제",
+    "로제"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c2073",
+   "name": "조율자 카웨릭",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "조율자 카웨릭",
+   "searchShort": "카웨릭",
+   "aliases": [
+    "조율자 카웨릭",
+    "조율자카웨릭",
+    "카웨릭"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c6062",
+   "name": "빛의 천사 안젤리카",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 4,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "빛의 천사 안젤리카",
+   "searchShort": "안젤리카",
+   "aliases": [
+    "빛의 천사 안젤리카",
+    "빛의천사안젤리카",
+    "안젤리카",
+    "천사 안젤리카"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c1114",
+   "name": "렘",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "렘",
+   "searchShort": "렘",
+   "aliases": [
+    "렘"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1006",
+   "name": "키세",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 5,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "키세",
+   "searchShort": "키세",
+   "aliases": [
+    "키세"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1135",
+   "name": "로이 머스탱",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 5,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "로이 머스탱",
+   "searchShort": "머스탱",
+   "aliases": [
+    "로이 머스탱",
+    "로이머스탱",
+    "머스탱"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2065",
+   "name": "풍운의 수린",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 4,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "풍운의 수린",
+   "searchShort": "수린",
+   "aliases": [
+    "풍운의 수린",
+    "풍운의수린",
+    "수린"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c4035",
+   "name": "지휘관 로리나",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 3,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "지휘관 로리나",
+   "searchShort": "로리나",
+   "aliases": [
+    "지휘관 로리나",
+    "지휘관로리나",
+    "로리나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2036",
+   "name": "무법자 크로제",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 4,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "무법자 크로제",
+   "searchShort": "크로제",
+   "aliases": [
+    "무법자 크로제",
+    "무법자크로제",
+    "크로제"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -3895,608 +3941,45 @@
    "owned": true
   },
   {
-   "code": "c4005",
-   "name": "흑기사 필리스",
+   "code": "c2039",
+   "name": "적월의 귀족 헤이스트",
    "element": "dark",
    "elementKo": "어둠",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 3,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "흑기사 필리스",
-   "searchShort": "필리스",
-   "aliases": [
-    "흑기사 필리스",
-    "흑기사필리스",
-    "필리스"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1101",
-   "name": "슈",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "슈",
-   "searchShort": "슈",
-   "aliases": [
-    "슈"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1008",
-   "name": "아밍",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 4,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "아밍",
-   "searchShort": "아밍",
-   "aliases": [
-    "아밍"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c3160",
-   "name": "레브나",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 3,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "레브나",
-   "searchShort": "레브나",
-   "aliases": [
-    "레브나"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2003",
-   "name": "그림자 로제",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 4,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "그림자 로제",
-   "searchShort": "로제",
-   "aliases": [
-    "그림자 로제",
-    "그림자로제",
-    "로제"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c6065",
-   "name": "봉안의 수린",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 4,
-   "role": "마법 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "봉안의 수린",
-   "searchShort": "수린",
-   "aliases": [
-    "봉안의 수린",
-    "봉안의수린",
-    "수린"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c1125",
-   "name": "페이라",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 5,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "페이라",
-   "searchShort": "페이라",
-   "aliases": [
-    "페이라"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1016",
-   "name": "유피네",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "유피네",
-   "searchShort": "유피네",
-   "aliases": [
-    "유피네"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c6008",
-   "name": "배드캣 아밍",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 4,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "배드캣 아밍",
-   "searchShort": "아밍",
-   "aliases": [
-    "배드캣 아밍",
-    "배드캣아밍",
-    "아밍"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c6003",
-   "name": "비탄의 로제",
-   "element": "light",
-   "elementKo": "빛",
    "job": "manauser",
    "jobKo": "정령사",
-   "rarity": 4,
+   "rarity": 5,
    "role": "정령사·서포터",
    "tags": [
     "support",
     "heal"
    ],
-   "search": "비탄의 로제",
-   "searchShort": "로제",
+   "search": "적월의 귀족 헤이스트",
+   "searchShort": "헤이스트",
    "aliases": [
-    "비탄의 로제",
-    "비탄의로제",
-    "로제"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c3104",
-   "name": "소니아",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "manauser",
-   "jobKo": "정령사",
-   "rarity": 3,
-   "role": "정령사·서포터",
-   "tags": [
-    "support",
-    "heal"
-   ],
-   "search": "소니아",
-   "searchShort": "소니아",
-   "aliases": [
-    "소니아"
+    "적월의 귀족 헤이스트",
+    "적월의귀족헤이스트",
+    "헤이스트",
+    "귀족 헤이스트"
    ],
    "searchAmbiguous": false,
    "owned": true
   },
   {
-   "code": "c3015",
-   "name": "스벤",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 3,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "스벤",
-   "searchShort": "스벤",
-   "aliases": [
-    "스벤"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2087",
-   "name": "균형의 퓨리우스",
-   "element": "dark",
-   "elementKo": "어둠",
+   "code": "c1126",
+   "name": "루아",
+   "element": "ice",
+   "elementKo": "냉기",
    "job": "ranger",
    "jobKo": "사수",
-   "rarity": 4,
+   "rarity": 5,
    "role": "원거리 딜러",
    "tags": [
     "nuker"
    ],
-   "search": "균형의 퓨리우스",
-   "searchShort": "퓨리우스",
+   "search": "루아",
+   "searchShort": "루아",
    "aliases": [
-    "균형의 퓨리우스",
-    "균형의퓨리우스",
-    "퓨리우스"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2038",
-   "name": "실험체 세즈",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 5,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "실험체 세즈",
-   "searchShort": "세즈",
-   "aliases": [
-    "실험체 세즈",
-    "실험체세즈",
-    "세즈"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1161",
-   "name": "불사형 오공",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "불사형 오공",
-   "searchShort": "오공",
-   "aliases": [
-    "불사형 오공",
-    "불사형오공",
-    "오공"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c5050",
-   "name": "메르헨 테네브리아",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 5,
-   "role": "마법 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "메르헨 테네브리아",
-   "searchShort": "테네브리아",
-   "aliases": [
-    "메르헨 테네브리아",
-    "메르헨테네브리아",
-    "테네브리아"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c1144",
-   "name": "아비게일",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "아비게일",
-   "searchShort": "아비게일",
-   "aliases": [
-    "아비게일"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1134",
-   "name": "에드워드 엘릭",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "에드워드 엘릭",
-   "searchShort": "엘릭",
-   "aliases": [
-    "에드워드 엘릭",
-    "에드워드엘릭",
-    "엘릭"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1113",
-   "name": "일리나브",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 5,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "일리나브",
-   "searchShort": "일리나브",
-   "aliases": [
-    "일리나브"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1108",
-   "name": "에르발렌",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 5,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "에르발렌",
-   "searchShort": "에르발렌",
-   "aliases": [
-    "에르발렌"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1096",
-   "name": "멜리사",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 5,
-   "role": "마법 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "멜리사",
-   "searchShort": "멜리사",
-   "aliases": [
-    "멜리사"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1070",
-   "name": "크라우",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 5,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "크라우",
-   "searchShort": "크라우",
-   "aliases": [
-    "크라우"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1050",
-   "name": "테네브리아",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 5,
-   "role": "마법 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "테네브리아",
-   "searchShort": "테네브리아",
-   "aliases": [
-    "테네브리아"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c6062",
-   "name": "빛의 천사 안젤리카",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 4,
-   "role": "마법 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "빛의 천사 안젤리카",
-   "searchShort": "안젤리카",
-   "aliases": [
-    "빛의 천사 안젤리카",
-    "빛의천사안젤리카",
-    "안젤리카",
-    "천사 안젤리카"
-   ],
-   "searchAmbiguous": true,
-   "owned": true
-  },
-  {
-   "code": "c1156",
-   "name": "알베도",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 5,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "알베도",
-   "searchShort": "알베도",
-   "aliases": [
-    "알베도"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2031",
-   "name": "보조형 랏츠",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 4,
-   "role": "마법 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "보조형 랏츠",
-   "searchShort": "랏츠",
-   "aliases": [
-    "보조형 랏츠",
-    "보조형랏츠",
-    "랏츠"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c3024",
-   "name": "군터",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 3,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "군터",
-   "searchShort": "군터",
-   "aliases": [
-    "군터"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c3132",
-   "name": "무위",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 3,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "무위",
-   "searchShort": "무위",
-   "aliases": [
-    "무위"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c3134",
-   "name": "윤령",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 3,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "윤령",
-   "searchShort": "윤령",
-   "aliases": [
-    "윤령"
+    "루아"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -4524,6 +4007,407 @@
    "owned": true
   },
   {
+   "code": "c3123",
+   "name": "크리스티",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 3,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "크리스티",
+   "searchShort": "크리스티",
+   "aliases": [
+    "크리스티"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1050",
+   "name": "테네브리아",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 5,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "테네브리아",
+   "searchShort": "테네브리아",
+   "aliases": [
+    "테네브리아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c4052",
+   "name": "인도자 제나",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 3,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "인도자 제나",
+   "searchShort": "제나",
+   "aliases": [
+    "인도자 제나",
+    "인도자제나",
+    "제나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1144",
+   "name": "아비게일",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "아비게일",
+   "searchShort": "아비게일",
+   "aliases": [
+    "아비게일"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2028",
+   "name": "고양이 클라릿사",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 4,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "고양이 클라릿사",
+   "searchShort": "클라릿사",
+   "aliases": [
+    "고양이 클라릿사",
+    "고양이클라릿사",
+    "클라릿사"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2010",
+   "name": "승부의 제라토",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 4,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "승부의 제라토",
+   "searchShort": "제라토",
+   "aliases": [
+    "승부의 제라토",
+    "승부의제라토",
+    "제라토"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1156",
+   "name": "알베도",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 5,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "알베도",
+   "searchShort": "알베도",
+   "aliases": [
+    "알베도"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1008",
+   "name": "아밍",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 4,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "아밍",
+   "searchShort": "아밍",
+   "aliases": [
+    "아밍"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1130",
+   "name": "잭 오",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "잭 오",
+   "searchShort": "오",
+   "aliases": [
+    "잭 오",
+    "잭오",
+    "오"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1096",
+   "name": "멜리사",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 5,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "멜리사",
+   "searchShort": "멜리사",
+   "aliases": [
+    "멜리사"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1115",
+   "name": "람",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 5,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "람",
+   "searchShort": "람",
+   "aliases": [
+    "람"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1016",
+   "name": "유피네",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "유피네",
+   "searchShort": "유피네",
+   "aliases": [
+    "유피네"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1132",
+   "name": "샤룬",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "manauser",
+   "jobKo": "정령사",
+   "rarity": 5,
+   "role": "정령사·서포터",
+   "tags": [
+    "support",
+    "heal"
+   ],
+   "search": "샤룬",
+   "searchShort": "샤룬",
+   "aliases": [
+    "샤룬"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2050",
+   "name": "환영의 테네브리아",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 5,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "환영의 테네브리아",
+   "searchShort": "테네브리아",
+   "aliases": [
+    "환영의 테네브리아",
+    "환영의테네브리아",
+    "테네브리아"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c4005",
+   "name": "흑기사 필리스",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 3,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "흑기사 필리스",
+   "searchShort": "필리스",
+   "aliases": [
+    "흑기사 필리스",
+    "흑기사필리스",
+    "필리스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c5050",
+   "name": "메르헨 테네브리아",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 5,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "메르헨 테네브리아",
+   "searchShort": "테네브리아",
+   "aliases": [
+    "메르헨 테네브리아",
+    "메르헨테네브리아",
+    "테네브리아"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c1160",
+   "name": "비르기타",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "manauser",
+   "jobKo": "정령사",
+   "rarity": 5,
+   "role": "정령사·서포터",
+   "tags": [
+    "support",
+    "heal"
+   ],
+   "search": "비르기타",
+   "searchShort": "비르기타",
+   "aliases": [
+    "비르기타"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c4065",
+   "name": "만능 해결사 완다",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "ranger",
+   "jobKo": "사수",
+   "rarity": 3,
+   "role": "원거리 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "만능 해결사 완다",
+   "searchShort": "완다",
+   "aliases": [
+    "만능 해결사 완다",
+    "만능해결사완다",
+    "완다",
+    "해결사 완다"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2037",
+   "name": "도전자 도미니엘",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 4,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "도전자 도미니엘",
+   "searchShort": "도미니엘",
+   "aliases": [
+    "도전자 도미니엘",
+    "도전자도미니엘",
+    "도미니엘"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
    "code": "c0002",
    "name": "메르세데스",
    "element": "fire",
@@ -4539,26 +4423,6 @@
    "searchShort": "메르세데스",
    "aliases": [
     "메르세데스"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1006",
-   "name": "키세",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 5,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "키세",
-   "searchShort": "키세",
-   "aliases": [
-    "키세"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -4624,27 +4488,6 @@
    "owned": true
   },
   {
-   "code": "c1160",
-   "name": "비르기타",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "manauser",
-   "jobKo": "정령사",
-   "rarity": 5,
-   "role": "정령사·서포터",
-   "tags": [
-    "support",
-    "heal"
-   ],
-   "search": "비르기타",
-   "searchShort": "비르기타",
-   "aliases": [
-    "비르기타"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
    "code": "c2006",
    "name": "심판자 키세",
    "element": "light",
@@ -4686,28 +4529,6 @@
     "퍼지스"
    ],
    "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2037",
-   "name": "도전자 도미니엘",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 4,
-   "role": "마법 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "도전자 도미니엘",
-   "searchShort": "도미니엘",
-   "aliases": [
-    "도전자 도미니엘",
-    "도전자도미니엘",
-    "도미니엘"
-   ],
-   "searchAmbiguous": true,
    "owned": true
   },
   {
@@ -4815,24 +4636,453 @@
    "owned": true
   },
   {
-   "code": "c4065",
-   "name": "만능 해결사 완다",
+   "code": "c6011",
+   "name": "라스트 피스 카린",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 4,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "라스트 피스 카린",
+   "searchShort": "카린",
+   "aliases": [
+    "라스트 피스 카린",
+    "라스트피스카린",
+    "카린",
+    "피스 카린"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c2003",
+   "name": "그림자 로제",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 4,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "그림자 로제",
+   "searchShort": "로제",
+   "aliases": [
+    "그림자 로제",
+    "그림자로제",
+    "로제"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c1125",
+   "name": "페이라",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 5,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "페이라",
+   "searchShort": "페이라",
+   "aliases": [
+    "페이라"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1122",
+   "name": "밀림",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "mage",
+   "jobKo": "마법사",
+   "rarity": 5,
+   "role": "마법 딜러",
+   "tags": [
+    "nuker"
+   ],
+   "search": "밀림",
+   "searchShort": "밀림",
+   "aliases": [
+    "밀림"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c3160",
+   "name": "레브나",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 3,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "레브나",
+   "searchShort": "레브나",
+   "aliases": [
+    "레브나"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1070",
+   "name": "크라우",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 5,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "크라우",
+   "searchShort": "크라우",
+   "aliases": [
+    "크라우"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c6008",
+   "name": "배드캣 아밍",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 4,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "배드캣 아밍",
+   "searchShort": "아밍",
+   "aliases": [
+    "배드캣 아밍",
+    "배드캣아밍",
+    "아밍"
+   ],
+   "searchAmbiguous": true,
+   "owned": true
+  },
+  {
+   "code": "c3024",
+   "name": "군터",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 3,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "군터",
+   "searchShort": "군터",
+   "aliases": [
+    "군터"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c3132",
+   "name": "무위",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 3,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "무위",
+   "searchShort": "무위",
+   "aliases": [
+    "무위"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c3134",
+   "name": "윤령",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 3,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "윤령",
+   "searchShort": "윤령",
+   "aliases": [
+    "윤령"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c3124",
+   "name": "카밀라",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 3,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "카밀라",
+   "searchShort": "카밀라",
+   "aliases": [
+    "카밀라"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c3104",
+   "name": "소니아",
+   "element": "light",
+   "elementKo": "빛",
+   "job": "manauser",
+   "jobKo": "정령사",
+   "rarity": 3,
+   "role": "정령사·서포터",
+   "tags": [
+    "support",
+    "heal"
+   ],
+   "search": "소니아",
+   "searchShort": "소니아",
+   "aliases": [
+    "소니아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c3015",
+   "name": "스벤",
+   "element": "dark",
+   "elementKo": "어둠",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 3,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "스벤",
+   "searchShort": "스벤",
+   "aliases": [
+    "스벤"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c2087",
+   "name": "균형의 퓨리우스",
    "element": "dark",
    "elementKo": "어둠",
    "job": "ranger",
    "jobKo": "사수",
-   "rarity": 3,
+   "rarity": 4,
    "role": "원거리 딜러",
    "tags": [
     "nuker"
    ],
-   "search": "만능 해결사 완다",
-   "searchShort": "완다",
+   "search": "균형의 퓨리우스",
+   "searchShort": "퓨리우스",
    "aliases": [
-    "만능 해결사 완다",
-    "만능해결사완다",
-    "완다",
-    "해결사 완다"
+    "균형의 퓨리우스",
+    "균형의퓨리우스",
+    "퓨리우스"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1161",
+   "name": "불사형 오공",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "불사형 오공",
+   "searchShort": "오공",
+   "aliases": [
+    "불사형 오공",
+    "불사형오공",
+    "오공"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1157",
+   "name": "샤르티아",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "샤르티아",
+   "searchShort": "샤르티아",
+   "aliases": [
+    "샤르티아"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1152",
+   "name": "케인",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "warrior",
+   "jobKo": "전사",
+   "rarity": 5,
+   "role": "브루저",
+   "tags": [
+    "bruiser"
+   ],
+   "search": "케인",
+   "searchShort": "케인",
+   "aliases": [
+    "케인"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1139",
+   "name": "ae-윈터",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 5,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "ae-윈터",
+   "searchShort": "ae-윈터",
+   "aliases": [
+    "ae-윈터"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1113",
+   "name": "일리나브",
+   "element": "fire",
+   "elementKo": "화염",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 5,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "일리나브",
+   "searchShort": "일리나브",
+   "aliases": [
+    "일리나브"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1108",
+   "name": "에르발렌",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "assassin",
+   "jobKo": "도적",
+   "rarity": 5,
+   "role": "누커",
+   "tags": [
+    "nuker"
+   ],
+   "search": "에르발렌",
+   "searchShort": "에르발렌",
+   "aliases": [
+    "에르발렌"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1145",
+   "name": "브리그",
+   "element": "ice",
+   "elementKo": "냉기",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 5,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "브리그",
+   "searchShort": "브리그",
+   "aliases": [
+    "브리그"
+   ],
+   "searchAmbiguous": false,
+   "owned": true
+  },
+  {
+   "code": "c1106",
+   "name": "셰나",
+   "element": "wind",
+   "elementKo": "자연",
+   "job": "knight",
+   "jobKo": "기사",
+   "rarity": 5,
+   "role": "기사·탱커",
+   "tags": [
+    "tank"
+   ],
+   "search": "셰나",
+   "searchShort": "셰나",
+   "aliases": [
+    "셰나"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -4898,26 +5148,6 @@
     "무투가 켄",
     "무투가켄",
     "켄"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1157",
-   "name": "샤르티아",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "샤르티아",
-   "searchShort": "샤르티아",
-   "aliases": [
-    "샤르티아"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -5438,26 +5668,6 @@
    "owned": true
   },
   {
-   "code": "c1122",
-   "name": "밀림",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 5,
-   "role": "마법 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "밀림",
-   "searchShort": "밀림",
-   "aliases": [
-    "밀림"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
    "code": "c1069",
    "name": "루트비히",
    "element": "wind",
@@ -5537,69 +5747,6 @@
     "아이테르"
    ],
    "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1152",
-   "name": "케인",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 5,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "케인",
-   "searchShort": "케인",
-   "aliases": [
-    "케인"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c1106",
-   "name": "셰나",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 5,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "셰나",
-   "searchShort": "셰나",
-   "aliases": [
-    "셰나"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c6011",
-   "name": "라스트 피스 카린",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 4,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "라스트 피스 카린",
-   "searchShort": "카린",
-   "aliases": [
-    "라스트 피스 카린",
-    "라스트피스카린",
-    "카린",
-    "피스 카린"
-   ],
-   "searchAmbiguous": true,
    "owned": true
   },
   {
@@ -5703,28 +5850,6 @@
    "searchShort": "체르미아",
    "aliases": [
     "체르미아"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2010",
-   "name": "승부의 제라토",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "mage",
-   "jobKo": "마법사",
-   "rarity": 4,
-   "role": "마법 딜러",
-   "tags": [
-    "nuker"
-   ],
-   "search": "승부의 제라토",
-   "searchShort": "제라토",
-   "aliases": [
-    "승부의 제라토",
-    "승부의제라토",
-    "제라토"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -6373,26 +6498,6 @@
    "owned": true
   },
   {
-   "code": "c1139",
-   "name": "ae-윈터",
-   "element": "fire",
-   "elementKo": "화염",
-   "job": "assassin",
-   "jobKo": "도적",
-   "rarity": 5,
-   "role": "누커",
-   "tags": [
-    "nuker"
-   ],
-   "search": "ae-윈터",
-   "searchShort": "ae-윈터",
-   "aliases": [
-    "ae-윈터"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
    "code": "c4034",
    "name": "선봉대장 리코리스",
    "element": "light",
@@ -6945,27 +7050,6 @@
    "owned": true
   },
   {
-   "code": "c1132",
-   "name": "샤룬",
-   "element": "wind",
-   "elementKo": "자연",
-   "job": "manauser",
-   "jobKo": "정령사",
-   "rarity": 5,
-   "role": "정령사·서포터",
-   "tags": [
-    "support",
-    "heal"
-   ],
-   "search": "샤룬",
-   "searchShort": "샤룬",
-   "aliases": [
-    "샤룬"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
    "code": "c1090",
    "name": "레이",
    "element": "wind",
@@ -7105,28 +7189,6 @@
    "searchShort": "버나드",
    "aliases": [
     "버나드"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c2036",
-   "name": "무법자 크로제",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 4,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "무법자 크로제",
-   "searchShort": "크로제",
-   "aliases": [
-    "무법자 크로제",
-    "무법자크로제",
-    "크로제"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -7737,26 +7799,6 @@
    "owned": true
   },
   {
-   "code": "c1145",
-   "name": "브리그",
-   "element": "ice",
-   "elementKo": "냉기",
-   "job": "knight",
-   "jobKo": "기사",
-   "rarity": 5,
-   "role": "기사·탱커",
-   "tags": [
-    "tank"
-   ],
-   "search": "브리그",
-   "searchShort": "브리그",
-   "aliases": [
-    "브리그"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
    "code": "c3157",
    "name": "에즈라",
    "element": "wind",
@@ -7978,26 +8020,6 @@
    "searchShort": "코르부스",
    "aliases": [
     "코르부스"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
-   "code": "c3124",
-   "name": "카밀라",
-   "element": "light",
-   "elementKo": "빛",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 3,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "카밀라",
-   "searchShort": "카밀라",
-   "aliases": [
-    "카밀라"
    ],
    "searchAmbiguous": false,
    "owned": true
@@ -8292,28 +8314,6 @@
    "owned": true
   },
   {
-   "code": "c4035",
-   "name": "지휘관 로리나",
-   "element": "dark",
-   "elementKo": "어둠",
-   "job": "warrior",
-   "jobKo": "전사",
-   "rarity": 3,
-   "role": "브루저",
-   "tags": [
-    "bruiser"
-   ],
-   "search": "지휘관 로리나",
-   "searchShort": "로리나",
-   "aliases": [
-    "지휘관 로리나",
-    "지휘관로리나",
-    "로리나"
-   ],
-   "searchAmbiguous": false,
-   "owned": true
-  },
-  {
    "code": "c1072",
    "name": "세크레트",
    "element": "ice",
@@ -8361,228 +8361,239 @@
   "바니걸 메이드 세실리아": "c5002",
   "에스텔": "c1183",
   "리안나 루시엘라": "c2185",
-  "보검의 군주 이세리아": "c6024",
   "천칭의 주인": "c6005",
   "어둠의 목자 디에네": "c2076",
+  "보검의 군주 이세리아": "c6024",
   "바다의 유령 폴리티스": "c2112",
   "노토스": "c2181",
   "미지의 개척자 폴리티스": "c5112",
-  "심해의 눈 후미르": "c5147",
-  "집행관 빌트레드": "c2007",
-  "조향사 비브리스": "c5154",
-  "모르트": "c1104",
   "하르세티": "c1153",
+  "심해의 눈 후미르": "c5147",
+  "조향사 비브리스": "c5154",
+  "집행관 빌트레드": "c2007",
+  "모르트": "c1104",
   "조장 아룬카": "c2124",
   "메이린": "c1191",
-  "리제트": "c2186",
-  "밤의 연회 릴리아스": "c5089",
   "여명의 서곡 루트비히": "c5069",
+  "밤의 연회 릴리아스": "c5089",
+  "리제트": "c2186",
   "지오": "c1133",
-  "신월의 루나": "c2066",
   "일편고월 벨로나": "c2071",
-  "리나크": "c1168",
-  "벨리안": "c1117",
-  "프리렌": "c1172",
-  "살로메": "c2184",
+  "신월의 루나": "c2066",
   "카웨릭": "c1073",
+  "리나크": "c1168",
+  "프리렌": "c1172",
   "하루": "c1192",
   "설화": "c1176",
-  "파도의 균열 엘비라": "c2148",
+  "벨리안": "c1117",
+  "살로메": "c2184",
   "엘비라": "c1148",
-  "이바나": "c1182",
+  "파도의 균열 엘비라": "c2148",
   "기원의 라스": "c2001",
+  "이바나": "c1182",
+  "슈니엘": "c1060",
   "메이드 클로에": "c2049",
   "전술형 콜리": "c5033",
-  "슈니엘": "c1060",
   "헤카테": "c1178",
   "창공의 일리나브": "c2113",
-  "제뉴아": "c1055",
-  "오브": "c5190",
-  "어린 셰나": "c1162",
   "방관자 화영": "c2128",
-  "사막의 보석 바사르": "c2053",
+  "제뉴아": "c1055",
+  "어린 셰나": "c1162",
   "달토끼 도미니엘": "c6037",
+  "사막의 보석 바사르": "c2053",
+  "오브": "c5190",
   "아람": "c5175",
-  "소악마 루아": "c2126",
-  "은결의 크리스티": "c4123",
-  "호반의 마녀 테네브리아": "c6050",
   "풍기위원 아리아": "c2129",
-  "아키": "c1179",
   "빌트레드": "c1007",
-  "루이자": "c1180",
-  "진혼의 로앤나": "c2102",
-  "쾌속의 기수 세크레트": "c5072",
-  "나락의 세실리아": "c2002",
+  "은결의 크리스티": "c4123",
+  "소악마 루아": "c2126",
+  "아키": "c1179",
   "레노아": "c1193",
+  "진혼의 로앤나": "c2102",
+  "나락의 세실리아": "c2002",
+  "호반의 마녀 테네브리아": "c6050",
   "빛의 루엘": "c1022",
-  "도시의 그림자 슈": "c2101",
-  "어둠의 코르부스": "c2012",
-  "프리다": "c1163",
   "잿빛 숲의 이세리아": "c2024",
-  "후계자 태유": "c2127",
-  "죽음의 탐구자 레이": "c2090",
-  "바니걸 명탐정 모로": "c2187",
-  "레테": "c5149",
-  "리디카": "c1046",
-  "토라미": "c1171",
-  "한낮의 유영 플랑": "c5110",
+  "루이자": "c1180",
+  "어둠의 코르부스": "c2012",
+  "도시의 그림자 슈": "c2101",
   "영안의 셀린": "c2103",
+  "프리다": "c1163",
+  "죽음의 탐구자 레이": "c2090",
+  "쾌속의 기수 세크레트": "c5072",
+  "후계자 태유": "c2127",
+  "리디카": "c1046",
+  "바니걸 명탐정 모로": "c2187",
+  "한낮의 유영 플랑": "c5110",
+  "토라미": "c1171",
   "사령관 파벨": "c2080",
-  "사르미아": "c1177",
   "셀린": "c1103",
+  "사르미아": "c1177",
+  "은빛 해일 화영": "c5128",
   "카오스교 도끼 대장군": "c4025",
   "불신자 리디카": "c2046",
-  "축제의 에다": "c5111",
-  "폴리티스": "c1112",
-  "어린 여왕 샬롯": "c2009",
-  "미지의 가능성 아카테스": "c6017",
   "사자왕 체르미아": "c2079",
-  "은빛 해일 화영": "c5128",
+  "레테": "c5149",
+  "폴리티스": "c1112",
+  "미지의 가능성 아카테스": "c6017",
+  "축제의 에다": "c5111",
   "스트라제스": "c1034",
-  "고독한 늑대 페이라": "c2125",
-  "페른": "c1173",
-  "비브리스": "c1154",
-  "방랑자 실크": "c2004",
-  "백은칼날의 아라민타": "c2048",
-  "화원의 리디카": "c5046",
-  "별의 신탁 엘레나": "c2091",
-  "슈리": "c1020",
-  "전승의 아미키": "c4158",
-  "란": "c1118",
-  "심연의 유피네": "c2016",
+  "어린 여왕 샬롯": "c2009",
   "엘레나": "c1091",
-  "베로니카": "c1150",
-  "낙월": "c1151",
-  "최강 모델 루루카": "c2082",
-  "영겁의 표류자 루트비히": "c2069",
-  "라스트 라이더 크라우": "c2070",
-  "라비": "c1019",
-  "죄악의 안젤리카": "c2062",
-  "여름 방학 샬롯": "c5009",
+  "페른": "c1173",
+  "란": "c1118",
+  "방랑자 실크": "c2004",
   "디에네": "c1076",
-  "펜리스": "c1158",
-  "제노": "c1083",
+  "별의 신탁 엘레나": "c2091",
   "바캉스 유피네": "c5016",
-  "화영": "c1128",
-  "호위대장 크라우": "c5070",
+  "전승의 아미키": "c4158",
+  "영겁의 표류자 루트비히": "c2069",
+  "여름 방학 샬롯": "c5009",
+  "화원의 리디카": "c5046",
+  "고독한 늑대 페이라": "c2125",
+  "슈리": "c1020",
+  "백은칼날의 아라민타": "c2048",
+  "최강 모델 루루카": "c2082",
+  "베로니카": "c1150",
+  "죄악의 안젤리카": "c2062",
+  "알렌시아": "c1100",
+  "낙월": "c1151",
+  "심연의 유피네": "c2016",
   "율하": "c1131",
-  "해적 선장 플랑": "c2110",
-  "용왕 샤룬": "c2132",
-  "해변의 벨로나": "c5071",
+  "제노": "c1083",
+  "라스트 라이더 크라우": "c2070",
   "자유기사 아로웰": "c4004",
+  "펜리스": "c1158",
+  "호위대장 크라우": "c5070",
+  "용왕 샤룬": "c2132",
+  "해적 선장 플랑": "c2110",
   "마신의 그림자": "c5004",
-  "디자이너 릴리벳": "c2095",
-  "샬롯": "c1009",
+  "엘리고스": "c1142",
+  "해변의 벨로나": "c5071",
   "설계자 라이카": "c2099",
+  "라비": "c1019",
+  "로앤나": "c1102",
+  "화영": "c1128",
+  "지배자 릴리아스": "c2089",
+  "아미드": "c1143",
+  "페네": "c1170",
+  "샬롯": "c1009",
+  "세즈": "c1038",
+  "디자이너 릴리벳": "c2095",
+  "릴리아스": "c1089",
+  "뒤틀린 망령 카일론": "c2023",
+  "현자 바알&세잔": "c2015",
   "숲의 현자 비비안": "c2088",
+  "화란의 라비": "c2019",
   "혈검 카린": "c2011",
   "태유": "c1127",
-  "릴리아스": "c1089",
-  "화란의 라비": "c2019",
-  "페네": "c1170",
-  "시더": "c1014",
-  "아미드": "c1143",
-  "뒤틀린 망령 카일론": "c2023",
   "랑디": "c1109",
-  "엘리고스": "c1142",
-  "릴리벳": "c1095",
-  "설국의 솔리타리아": "c2111",
   "용의 반려 셰나": "c2106",
-  "베니마루": "c1146",
-  "현자 바알&세잔": "c2015",
-  "해군 대령 랑디": "c2109",
-  "후미르": "c1147",
-  "하솔": "c3135",
-  "야심가 타이윈": "c2042",
+  "비브리스": "c1154",
+  "설국의 솔리타리아": "c2111",
+  "시더": "c1014",
   "자하크": "c1119",
-  "서풍의 처형자 슈리": "c6020",
-  "리무루": "c1121",
-  "지배자 릴리아스": "c2089",
-  "세즈": "c1038",
-  "종결자 찰스": "c2027",
-  "라이아": "c1159",
-  "잔영의 비올레토": "c2074",
-  "타마린느": "c1067",
-  "비후": "c1141",
-  "홍염의 아밍": "c2008",
-  "비올레토": "c1074",
-  "오퍼레이터 세크레트": "c2072",
-  "모험가 라스": "c5001",
-  "적월의 귀족 헤이스트": "c2039",
-  "카일론": "c1023",
-  "수린": "c1065",
-  "전학생 아딘": "c2165",
-  "로앤나": "c1102",
-  "매사냥꾼 쿠루리": "c4003",
-  "알렌시아": "c1100",
-  "데스티나": "c2022",
-  "조율자 카웨릭": "c2073",
-  "렘": "c1114",
-  "구원자 아딘": "c4144",
-  "남국의 이세리아": "c5024",
-  "루아": "c1126",
-  "로이 머스탱": "c1135",
-  "주시자 슈리": "c2020",
-  "풍운의 수린": "c2065",
-  "잭 오": "c1130",
-  "아인즈 울 고운": "c1155",
-  "고양이 클라릿사": "c2028",
-  "람": "c1115",
-  "인도자 제나": "c4052",
-  "암살자 카르투하": "c2013",
-  "아리아": "c1129",
-  "환영의 테네브리아": "c2050",
-  "크리스티": "c3123",
-  "바다 향기 루루카": "c5082",
-  "흑기사 필리스": "c4005",
-  "슈": "c1101",
-  "아밍": "c1008",
-  "레브나": "c3160",
-  "그림자 로제": "c2003",
+  "야심가 타이윈": "c2042",
   "봉안의 수린": "c6065",
-  "페이라": "c1125",
-  "유피네": "c1016",
-  "배드캣 아밍": "c6008",
-  "비탄의 로제": "c6003",
-  "소니아": "c3104",
-  "스벤": "c3015",
-  "균형의 퓨리우스": "c2087",
-  "실험체 세즈": "c2038",
-  "불사형 오공": "c1161",
-  "메르헨 테네브리아": "c5050",
-  "아비게일": "c1144",
-  "에드워드 엘릭": "c1134",
-  "일리나브": "c1113",
-  "에르발렌": "c1108",
-  "멜리사": "c1096",
-  "크라우": "c1070",
-  "테네브리아": "c1050",
-  "빛의 천사 안젤리카": "c6062",
-  "알베도": "c1156",
+  "베니마루": "c1146",
+  "홍염의 아밍": "c2008",
+  "해군 대령 랑디": "c2109",
+  "수린": "c1065",
+  "비올레토": "c1074",
+  "하솔": "c3135",
+  "카일론": "c1023",
+  "남국의 이세리아": "c5024",
   "보조형 랏츠": "c2031",
-  "군터": "c3024",
-  "무위": "c3132",
-  "윤령": "c3134",
-  "자경단장 글렌": "c4103",
-  "메르세데스": "c0002",
+  "서풍의 처형자 슈리": "c6020",
+  "후미르": "c1147",
+  "모험가 라스": "c5001",
+  "리무루": "c1121",
+  "릴리벳": "c1095",
+  "종결자 찰스": "c2027",
+  "전학생 아딘": "c2165",
+  "잔영의 비올레토": "c2074",
+  "슈": "c1101",
+  "데스티나": "c2022",
+  "라이아": "c1159",
+  "에드워드 엘릭": "c1134",
+  "비후": "c1141",
+  "아인즈 울 고운": "c1155",
+  "주시자 슈리": "c2020",
+  "오퍼레이터 세크레트": "c2072",
+  "아리아": "c1129",
+  "구원자 아딘": "c4144",
+  "암살자 카르투하": "c2013",
+  "매사냥꾼 쿠루리": "c4003",
+  "실험체 세즈": "c2038",
+  "타마린느": "c1067",
+  "비탄의 로제": "c6003",
+  "조율자 카웨릭": "c2073",
+  "빛의 천사 안젤리카": "c6062",
+  "렘": "c1114",
   "키세": "c1006",
+  "로이 머스탱": "c1135",
+  "풍운의 수린": "c2065",
+  "지휘관 로리나": "c4035",
+  "무법자 크로제": "c2036",
+  "바다 향기 루루카": "c5082",
+  "적월의 귀족 헤이스트": "c2039",
+  "루아": "c1126",
+  "자경단장 글렌": "c4103",
+  "크리스티": "c3123",
+  "테네브리아": "c1050",
+  "인도자 제나": "c4052",
+  "아비게일": "c1144",
+  "고양이 클라릿사": "c2028",
+  "승부의 제라토": "c2010",
+  "알베도": "c1156",
+  "아밍": "c1008",
+  "잭 오": "c1130",
+  "멜리사": "c1096",
+  "람": "c1115",
+  "유피네": "c1016",
+  "샤룬": "c1132",
+  "환영의 테네브리아": "c2050",
+  "흑기사 필리스": "c4005",
+  "메르헨 테네브리아": "c5050",
+  "비르기타": "c1160",
+  "만능 해결사 완다": "c4065",
+  "도전자 도미니엘": "c2037",
+  "메르세데스": "c0002",
   "비비안": "c1088",
   "디지": "c1094",
   "ae-카리나": "c1137",
-  "비르기타": "c1160",
   "심판자 키세": "c2006",
   "대장 퍼지스": "c2035",
-  "도전자 도미니엘": "c2037",
   "자애의 로만": "c2043",
   "타라노르 왕궁병사": "c3002",
   "셀레스트": "c3064",
   "바터스": "c3095",
   "페넬로페": "c3125",
-  "만능 해결사 완다": "c4065",
+  "라스트 피스 카린": "c6011",
+  "그림자 로제": "c2003",
+  "페이라": "c1125",
+  "밀림": "c1122",
+  "레브나": "c3160",
+  "크라우": "c1070",
+  "배드캣 아밍": "c6008",
+  "군터": "c3024",
+  "무위": "c3132",
+  "윤령": "c3134",
+  "카밀라": "c3124",
+  "소니아": "c3104",
+  "스벤": "c3015",
+  "균형의 퓨리우스": "c2087",
+  "불사형 오공": "c1161",
+  "샤르티아": "c1157",
+  "케인": "c1152",
+  "ae-윈터": "c1139",
+  "일리나브": "c1113",
+  "에르발렌": "c1108",
+  "브리그": "c1145",
+  "셰나": "c1106",
   "수호천사 몽모랑시": "c4042",
   "글루미레인": "c3074",
   "무투가 켄": "c2047",
-  "샤르티아": "c1157",
   "켄": "c1047",
   "벨로나": "c1071",
   "아들라이": "c3043",
@@ -8608,20 +8619,15 @@
   "무카차": "c3033",
   "레퀴엠로어": "c3075",
   "마야": "c1032",
-  "밀림": "c1122",
   "루트비히": "c1069",
   "쿠루리": "c3003",
   "몽모랑시": "c3042",
   "아이테르": "c1018",
-  "케인": "c1152",
-  "셰나": "c1106",
-  "라스트 피스 카린": "c6011",
   "탈리아": "c3154",
   "인형 제작가 펄호라이즌": "c4073",
   "레아": "c3163",
   "광염의 카와주": "c2085",
   "체르미아": "c1079",
-  "승부의 제라토": "c2010",
   "여름의 제자 알렉사": "c4012",
   "페닐라": "c3165",
   "대족장 카와나": "c2086",
@@ -8653,7 +8659,6 @@
   "신록의 아딘": "c4143",
   "아카테스": "c1017",
   "카와나": "c1086",
-  "ae-윈터": "c1139",
   "선봉대장 리코리스": "c4034",
   "열화의 딩고": "c2021",
   "찰스": "c1027",
@@ -8681,7 +8686,6 @@
   "방랑 용사 레오": "c2029",
   "헤이스트": "c1039",
   "라스": "c1001",
-  "샤룬": "c1132",
   "레이": "c1090",
   "퓨리우스": "c1087",
   "랑발드": "c3164",
@@ -8689,7 +8693,6 @@
   "세릴라": "c1040",
   "네무나스": "c3061",
   "버나드": "c3162",
-  "무법자 크로제": "c2036",
   "디에리아": "c3021",
   "자유로운 용병 헬가": "c4023",
   "전투형 마야": "c2032",
@@ -8719,7 +8722,6 @@
   "엘페르트": "c1105",
   "에밀리아": "c1116",
   "알렉사": "c3012",
-  "브리그": "c1145",
   "에즈라": "c3157",
   "ae-닝닝": "c1140",
   "카린": "c1011",
@@ -8731,7 +8733,6 @@
   "니르": "c1189",
   "아딘": "c3143",
   "코르부스": "c1012",
-  "카밀라": "c3124",
   "제나": "c3052",
   "로제": "c1003",
   "바스크": "c3006",
@@ -8746,7 +8747,6 @@
   "카마인로즈": "c3071",
   "세리스": "c1081",
   "글렌": "c3103",
-  "지휘관 로리나": "c4035",
   "세크레트": "c1072",
   "헬렌": "c3122"
  }

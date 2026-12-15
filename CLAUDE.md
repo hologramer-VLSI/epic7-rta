@@ -76,6 +76,15 @@
   데이터 `d` 는 `work/build_daily_trend.py` 가 만들고 `epic7_rta_recent_update.py` 가 매일 3회 함께 씁니다(최근 21일, 약 22KB).
   `d` 가 없는 옛 데이터에서는 `TREND=null` 로 떨어져 v4.70 계산 그대로 동작합니다(가중 변경은 5장 조합에만 남음).
 
+- **v4.76**: **개전 규칙별 랭커 승리 덱 반영** — 각 판의 개전 규칙(`opening_rule_title`/`opening_rule_desc_tid`)을
+  수집·저장하고, 규칙을 고르면 **그 규칙에서 실제로 이긴 랭커 판**을 우대합니다. 5장 조합·4:4 실전 표 판마다 규칙 1글자
+  (5장 조합 `data/decks-*.json` 판당 38글자·`reclen:38`, 4:4 `recent-db` 판당 17글자·`reclen:17`, 옛 37/16글자도 읽음).
+  가중은 5장 조합·4장 폴백 배수(이긴 규칙 1+0.9k · 다른 규칙 1-0.5k, k=min(1, 그 구도·그 규칙 판수/8))와
+  카드 점수 `ruleAdj`(규칙별 실전 픽·승·픽비중, ±0.5~1.4 표본 비례)입니다. **`none` 이면 모든 배수가 1 — v4.75 와 점수 동일.**
+  `E7.prep().ruleN`(규칙별 실전 판수)·`live/out.json` 의 `prepRuleN` 으로 표본을 확인하고, 표본이 얇으면 앱이 알아서
+  가중을 줄입니다(그 규칙 판 < 8 · 카드 < 20픽). **선픽이면 내 프리밴 추천에서 프시케(`c2188`)를 뺍니다**(보유 시, 1픽으로 쓰기 —
+  수동 선택은 그대로 · 후픽은 기존 프리밴율 유지, `rec.friskyOut`·`E7.prep().friskyPrebanOut`).
+
 - **v4.75**: **개전 규칙 5종(없음·지원·방어·특수·저항)** — 2027 스프링 개전 규칙이 그 판마다 1종 걸리는데
   v4.61~v4.74 는 4종을 한꺼번에 반영했습니다. 이제 **고른 1종만** 계산합니다(±0.9점 상한 유지).
   헤더·모바일 미니 바의 5버튼이 `[data-prep="none|support|defense|special|resist"]` 이고, 저장은 `localStorage['e7rta.prep']`
@@ -176,11 +185,11 @@ E7.applyState({mode:'second', prebans:{my:['리제트'], opp:['헤카테']},
   (`localStorage['e7rta.sync.on']`). **사람이 손으로 픽을 바꾸면 자동 입력이 저절로 꺼집니다.**
 - 잘못된 입력(없는 영웅·중복 픽·3픽 밴가드 밴)은 **상태를 바꾸지 않고** `{ok:false,error}` 만 돌려줍니다.
 
-## 3-1. 개전 규칙 체크 (v4.75) — 게임 시작 화면에서 본 규칙을 그대로 맞춘다
+## 3-1. 개전 규칙 체크 (v4.76) — 게임 시작 화면에서 본 규칙을 그대로 맞춘다
 
 2027 스프링 시즌은 **챔피언 이상 구간에서 개전 규칙이 걸립니다**(아래 4종 + 없음). 규칙에 따라 소울·보호막·회피·효저가
-달라져 추천이 조금 바뀌므로, 게임이 시작되면 **그 판에 걸린 규칙 1종을 먼저 넣으세요**. 우선순위는 **① `E7.setPrep` ② `live/state.json` 의 `prep`
-③ 화면 버튼 클릭**입니다.
+달라지고 **그 규칙에서 실제로 이긴 덱도 다르므로**, 게임이 시작되면 **그 판에 걸린 규칙 1종을 먼저 넣으세요**. 우선순위는
+**① `E7.setPrep` ② `live/state.json` 의 `prep` ③ 화면 버튼 클릭**입니다.
 
 | 규칙 | 키 | 뜻 | 앱이 하는 일 |
 |---|---|---|---|
@@ -190,11 +199,22 @@ E7.applyState({mode:'second', prebans:{my:['리제트'], opp:['헤카테']},
 | 특수 | `special` | 회피 30% 감소 | 회피 기믹 카드 감점(-0.85, 실전 승률 높은 카드는 -0.25) |
 | 저항 | `resist` | 효과저항 50% 증가 | 제어·디버프 의존 카드 감점(-0.5), 효저무시 카드 가점(+0.3~0.55) |
 
+**v4.76 — 규칙별 실전 근거(위 기믹 보정과 별개로 더해집니다)**
+
+| 규칙 | 그 규칙 실제 판수(2026-12-15) | 앱이 더 보는 것 |
+|---|---|---|
+| 지원 | 863판 | 그 규칙에서 이긴 5장 조합·카드(규칙 배수·`ruleAdj`) |
+| 방어 | 870판 | 〃 |
+| 특수 | 856판 | 〃 |
+| 저항 | 804판 | 〃 |
+
 ```js
-E7.prep();                     // {mode:'support', ko:'지원', soul:10, rule:'개전: 지원 — …', modes:[…], labels:[…]}
+E7.prep();                     // {mode:'support', ko:'지원', soul:10, rule:'개전: 지원 — …',
+                               //  ruleN:{support:863, defense:870, special:856, resist:804}, withRule:3393,
+                               //  friskyPrebanOut:true, modes:[…], labels:[…]}
 E7.setPrep('support');         // {ok:true, prep:{…}, state:{…}} · 잘못된 값은 {ok:false,error}
 E7.applyState({prep:'resist'});                          // 상태와 함께 한 번에
-E7.getState().prep;            // {mode, ko, soul, rule}
+E7.getState().prep;            // {mode, ko, soul, rule, ruleN}
 ```
 
 - **화면 버튼으로도 확인할 수 있습니다** — 헤더 그룹 `#prepGrp` 안의 `button[data-prep]` 5개, 모바일은 미니 바 `#mbPrepGrp`.
@@ -204,7 +224,11 @@ E7.getState().prep;            // {mode, ko, soul, rule}
   document.getElementById('prepGrp').dataset.cur                                 // 'support'
   ```
 - 이 규칙은 **판 설정**입니다 — `E7.reset()`(새 판)과 `초기화` 버튼은 픽만 지우고 규칙은 유지합니다.
-- `live/out.json` 에 무엇으로 계산했는지 남습니다 — `prep`(키)·`prepKo`(한글)·`prepRule`(문구)·`prepSoul`(0/10), 그리고 `board.prep`.
+- **선픽 프리밴(v4.76)** — 내가 선픽이고 프시케(`c2188`)를 보유했으면 **내 프리밴 추천에서 프시케가 빠집니다**(1픽으로 직접 쓰기).
+  1픽 프리밴 추천은 천칭의 주인·리안나 루시엘라·노토스 순이고, 수동 클릭(`E7.setPreban('my',1,'프시케')`)은 그대로 됩니다.
+  후픽이면 예전처럼 프시케가 프리밴 추천 3위(리제트·천칭의 주인 다음)에 남습니다.
+- `live/out.json` 에 무엇으로 계산했는지 남습니다 — `prep`(키)·`prepKo`(한글)·`prepRule`(문구)·`prepSoul`(0/10)·
+  `prepRuleN`(그 규칙 실제 판수·withRule), 그리고 `board.prep`.
   앱이 낸 추천과 그 판의 규칙이 어긋나지 않았는지 이 값으로 확인하세요.
 - `📤 패배 보고` 이슈에도 `prep`·`prepKo` 와 본문 `- **개전 규칙**: …` 줄이 함께 들어갑니다.
 
@@ -216,6 +240,7 @@ E7.getState().prep;            // {mode, ko, soul, rule}
 |---|---|
 | `recs[0..4]` | 그 차례 추천 1~5순위 (`hero`·`code`·`score`·`winrate`·`sample`·`basis`·`owned`·`search`·`slotFit`·`gated`·`unbuilt`) |
 | `prep` / `prepKo` / `prepRule` / `prepSoul` | **v4.75** 그 추천을 낸 개전 규칙 (`none|support|defense|special|resist` · 한글 이름 · 문구 · 전투 시작 소울 0/10) |
+| `prepRuleN` | **v4.76** 그 규칙의 실제 표본 `{rule, n, withRule}` — n 이 작으면 규칙 가중이 줄어든 상태 |
 | `unbuiltCount` | **v4.54** 보유했지만 '안 키움'으로 표시해 추천 후보에서 뺀 영웅 수 (`recs[].unbuilt` 는 남은 경우의 표시) |
 | `brief[]` | 3:3 이후 3초 브리핑(배치·오프닝·소울번·킬 순서·주의) |
 | `deck.level` | **`"5"` = 5장 조합**, **`"4"` = 4장 조합(기록 한계)** |
@@ -321,6 +346,10 @@ gh issue create -R hologramer-VLSI/epic7-rta --label loss-report \
 - 데이터 블록 16종(`meta-data`·`daily-data`·`skill-data`·`full-counter`·`skill-prof`·`skill-ko`·`formation-data`·
   `equip-data`·`player-data`·`patch-data`·`order-data`·`opp-preplan`·`match-data`·`match-db`·`recent-data`·`recent-db`)과
   v4.50 색인 블록 `deck-detail-index` 는 **자동 갱신 스크립트만** 만집니다. 손으로 덮어쓰지 않습니다.
+- **판 문자열 길이(v4.76)** — `recent-db` 1판 = **17글자**(16 + 개전 규칙 1글자, `reclen:17`), `data/decks-YYYY-MM.json`
+  1판 = **38글자**(37 + 개전 규칙 1글자, `reclen:38`). 규칙 글자는 `0` 모름 · `1` 없음 · `2` 지원 · `3` 방어 · `4` 특수 · `5` 저항.
+  옛 블록(16/37글자)도 앱이 그대로 읽습니다(규칙 모름으로 처리). 두 파일을 직접 만들지 말고
+  `epic7_rta_recent_update.py`·`build_deck_detail.py` 로만 다시 쓰세요.
 - `index.html` 의 `meta-data`(영웅 표)가 바뀌면 `python3 tools/build_heroes_json.py` 로 `data/heroes.json` 도 갱신.
 - 배포 뒤 확인: 라이브 HTTP 200 · `vtag` · md5 3자 일치(`work/`·`downloads/`·라이브).
 
