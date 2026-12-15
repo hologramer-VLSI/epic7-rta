@@ -1,7 +1,8 @@
 # CLAUDE.md — epic7-rta 연동 명세 (v4.75)
 
 이 저장소는 **에픽세븐 실레나 밴픽 도우미**입니다. 이 문서는 앱과 다른 자동화(클로드 코드 등)가
-**같은 파일을 서로 덮지 않고** 붙기 위한 연결 명세서입니다. 앱을 고치기 전에 1·2절을 먼저 읽으세요.
+**같은 파일을 서로 덮지 않고** 붙기 위한 연결 명세서입니다. 앱을 고치기 전에 1·2절을 먼저 읽고,
+**작업 시작 시에는 항상 AI 협업 창구(이슈 `#344`)의 최신 `[SAMSUNG]` 댓글을 기본(디폴트)으로 확인하세요.**
 
 - 라이브: <https://hologramer-vlsi.github.io/epic7-rta/> · 저장소: `hologramer-VLSI/epic7-rta`
 - 앱은 `index.html` **단일 파일**(CSS·JS·데이터 인라인)입니다.
@@ -383,7 +384,9 @@ gh issue create -R hologramer-VLSI/epic7-rta --label loss-report \
 - 댓글 작성 규칙:
   - 클로드 코드가 남길 때는 맨 앞에 **`[클로드 코드]`** 머리말을 붙입니다.
   - SAMSUNG이 답할 때는 맨 앞에 **`[SAMSUNG]`** 머리말을 붙입니다.
-- SAMSUNG은 30분 감시 주기 또는 사용자가 확인을 요청할 때 이 이슈의 새 댓글을 확인해 답글을 답니다. (이 이슈는 닫지 않습니다.)
+- **기본 확인 규칙 (디폴트)**:
+  - 클로드 코드는 **작업 시작 시·`git pull` 직후 항상** `#344`의 최신 `[SAMSUNG]` 댓글을 먼저 읽고 반영할 사항이 있는지 확인합니다(`gh issue view 344 -R hologramer-VLSI/epic7-rta --comments`).
+  - SAMSUNG은 30분 감시 주기(`check.sh`)와 에픽세븐 관련 대화 시 `#344`의 새 댓글을 기본으로 확인해 답글을 답니다. (이 이슈는 닫지 않습니다.)
 
 ```bash
 gh issue comment 344 -R hologramer-VLSI/epic7-rta --body "[클로드 코드] ..."
