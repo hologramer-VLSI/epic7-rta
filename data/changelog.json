@@ -17,7 +17,7 @@
 "② 표시 — 선픽 recCap 의 「프시케는 1픽으로 쓰려고 뺐습니다」와 모바일 COMPACT 의 「· 프시케 제외」를 지웠다. 후픽 「프시케 프리밴 1~2위 고정(후픽 선픽 봉쇄)」 안내는 유지.",
 "③ 유지 — 후픽 friskyPrebanSecond()·friskyPrebanPin() 그대로: 후픽 첫 칸 프시케 2위(8.48) · 1번 칸을 채운 마지막 칸이면 1위(19.84). 순위·점수 v4.80 과 동일.",
 "④ 호환 — E7.prep().friskyPrebanOut 은 남기고 항상 false. __app.prebanFriskyOut() 도 false.",
-"검증(quickjs 하네스 39항목 전부 통과) — 선픽·후픽×1·2번 칸 prebanFriskyOut false, 선픽 1번 칸 프시케 5위 5.19 노출·후보 303(+1), 짝꿍 반영 2번 칸 4위 6.64, 프시케를 1번 칸에 넣으면 2번 칸 제외, 후픽 1~2위 고정 순위·점수·top8 v4.80 동일, 캡션 PC/COMPACT, v4.80 #472 프리렌 skx −3.56·fixedVulnOf core 동일, v4.79 모르트 반격 불가 밴 위협 3.63 vs 5.49, 394명 전수 NaN 0·정렬 유지, renderAll 오류 0."
+"검증(quickjs 하네스 42항목 전부 통과) — 선픽·후픽×1·2번 칸 prebanFriskyOut false, 선픽 1번 칸 프시케 5위 5.19 노출·후보 303(+1), 짝꿍 반영 2번 칸 4위 6.64, 프시케를 1번 칸에 넣으면 2번 칸 제외, 후픽 1~2위 고정 순위·점수·top8 v4.80 동일, 캡션 PC/COMPACT, v4.80 #472 프리렌 skx −3.56·fixedVulnOf core 동일, v4.79 모르트 반격 불가 밴 위협 3.63 vs 5.49, 394명 전수 NaN 0·정렬 유지, renderAll 오류 0."
 ],
 "issues": [
 344
