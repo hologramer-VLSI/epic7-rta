@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070a12">
-<title>에픽세븐 실레나 밴픽 v4.79 · 394명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
+<title>에픽세븐 실레나 밴픽 v4.80 · 394명 · 5장 조합·판별 프리밴 픽 추천 · 내 세팅 진단 · 매일 갱신</title>
 <style>
 :root{
   --bg:#070a12; --bg2:#0b1020; --panel:#0f1729; --panel2:#131f36;
@@ -1427,6 +1427,7 @@ button{font-family:inherit}
 </style>
 </head>
 <body data-tab="board">
+<!-- build: v4.80 2026-12-17 ( 사용자 지적 2026-12-17 10:18 #472 "전적검색 기반을 할 때도 3번째면 순서상 밴가드인거 알잖아" · "밴도 마찬가지고" — ① 재현: 내 5픽 자리(1 프시케 · 2 바니걸 마피아 유피네 · 3 메이린 · 4 어둠의 목자 디에네 · 5 [여기]) vs 상대 1 보건교사 율하 · 2 하루 · 3 슈니엘(밴가드) · 4 조향사 비브리스에서 앱이 프리렌(c1172)을 2위(20.69 · skx +1.34 → 픽 반영 +1.90)로 추천했습니다. 원인: skillMatch '0) 명중 무관 추가피해' 블록이 f.pen>=50(burstPoint)만 보고 '상대 슈니엘 명중 무관 추가피해 5000 → 내 프리렌 방어 50% 관통 단기 점사로 먼저 끊습니다'라며 +2.0×0.3×0.25=+0.15, '0-b) 1:1 후반 캐리' 블록도 +0.10을 줬습니다. 그런데 프리렌의 패시브 방어마법(소울 4 이상이면 발생 — 피격 시 소울 4 소모해 스킬로 인한 피해를 무효화)은 '명중 여부와 관계없이 추가 피해'에 뚫리고, 슈니엘은 상대 3픽(밴가드=S.opp[2])이라 최종 밴으로 지울 수도 없습니다. ② 수정: fixedVulnOf(code) — 스킬 원문의 방어마법·'스킬로 인한 피해를 무효화'(0.90) / '스킬 대미지 무효 1회'(0.45)로 고정 추가피해에 뚫리는 생존 구조를 전 영웅 공통 판정(현재 core=프리렌 1명, 1회성 18명). skillMatch 고정 추가피해·1:1 캐리 블록에서 core 취약 카드는 관통 단기 점사(burstPoint) 답을 인정하지 않고 감점(기본 0.9×1.3=1.17 → 취약 ×(1+0.9×share)=−2.01, 캐리 −1.46)으로 바꾸고, 상대 주체가 상대 3픽 밴가드면 1.30배(−2.61 / −1.90)로 더 무겁게 봅니다. 같은 1.30배를 상대 3픽에게서 오는 다른 skillMatch 감점(제어·폭딜 유리몸·쿨밀·해제)에도 적용. ③ 전적 기반 밴가드 가중(scorePick): mu 블록에서 상대 3픽(밴가드)에게의 실전 1:1 열세는 CK 조건부 감쇠(2번째~ 상대 50%)를 풀고(1번째 상대와 같은 100%) 1.30배 감점(우위도 100% 가중, '3픽 밴가드(확정 잔류)' 표시), counter 블록의 약한 상성·태그 무력화 감점도 kNeg=1.30배(기존 0.59 → 1.30). 내 3픽(밴가드)에서는 밴률 기반 최종 밴 내성(banResilience) 감점을 끕니다(최종 밴 면제 확정 — 3픽에서 81건 걸리던 감점 0건, 4·5픽은 그대로 81건). ④ 밴 계산(banCandidates·banTargets·banThreat): banCandidates 가 이미 성립한 내 최종 밴(S.myBan)을 상대 4인에서 빼고(상대 최종 밴 예상이 내가 밴한 카드를 5인에 다시 넣어 4:5 로 계산하던 것 → 4:4 로 수정), banTargets 는 3픽 밴가드와 이미 성립한 밴을 후보에서 빼며, banThreat('opp')는 S.myBan 을 상대 팀에서 뺍니다. 밴가드 3픽은 어느 4인에도 남습니다. ⑤ 결과(#472): 프리렌 2위 20.69 → 5위 13.36 (skx +1.34 → −3.56, 픽 반영 +1.90 → −5.01; why 맨 앞 '명중 무관 추가피해에 뚫립니다 · 상대 3픽 밴가드라 최종 밴으로 지울 수 없어 위험 1.30배'). 1위 신월의 루나 23.02 · 2위 기원의 라스 18.76 · 3위 불신자 리디카 18.28 · 4위 카웨릭 15.10 · 5위 프리렌 13.36 · 6위 현자 바알&세잔 13.32. 슈니엘을 4픽으로 옮기면 프리렌 skx −2.48(밴가드 3픽일 때 −3.56). v4.79 하네스 전 항목 통과(픽 2·4픽 상위 8 v4.78 동일 포함), v4.71 하네스는 기존 드리프트 4건 외 동일. ) -->
 <!-- build: v4.79 2026-12-17 ( 사용자 지적 2026-12-17 08:00 #459 "3픽에 반격 불가 애(모르트)를 박아놓고 프시케를 밴하는 건 좀 아니지 않나 싶어" — ① 원인: 내 덱 1 제뉴아·2 메이린·3 모르트·4 헤카테·5 밤릴 vs 상대 1 프시케·2 에스텔·3 일리나브(밴가드)·4 벨로나·5 루엘에서 최종 밴 1위가 프시케(위협 4.40 · sortSc 56.61)였습니다. 모르트(c1104) 패시브 "자신을 제외한 모든 영웅 반격 불가"가 프시케 3스 초월자의 "피격 시 반격"(프시케 대응책 4종 중 하나가 반격봉쇄)을 꺼 두는데도, 픽 추천(antiSynergy)에만 있던 반격 불가 감점이 최종 밴 정렬(banThreat)에는 없었습니다. ② 수정: counterReliance(스킬 원문 "피격 시 반격"·반격 패시브/조건 DB·기믹·태그·실전 반격 세트 35%↑)로 상대 카드의 반격 의존도를 읽고, counterSealOf 가 내 팀 반격 불가 필드가 살아 있을 때만 포화 밖에서 위협을 깎습니다 — 내 3픽(밴가드 = 상대 최종 밴 면제)이면 반격 불가가 100% 확정이므로 최대폭(가중 1.0 → 0.6+1.0×의존도, 프시케 1.25), 그 외 자리(1·2·4·5픽)는 상대가 그 카드를 밴으로 지울 수 있어 상대 최종 밴 후보에서의 순위로 가중을 줄입니다 — 상대 1순위 0.22(최소) · 2순위 0.40(위쪽이 1.5점↑ 앞서면 0.50) · 3순위 이하 0.60(1.5점↑ 앞서면 0.70). 상대가 이미 그 카드를 밴했으면 0. 위협의 60%까지만 깎아 명중 무관 추가피해·조합 기여는 남깁니다. ③ 밴 사유 맨 앞에 "아군 모르트 반격 불가로 프시케의 반격 봉인 (피격 시 반격) — 위협 −1.25 · 3픽 밴가드라 상대가 지울 수 없습니다". ④ 결과(#459): 1위 프시케(4.40/56.61) → 1위 일편고월 벨로나(4.17/56.04) · 2위 빛의 루엘(4.01/55.93) · 3위 프시케(3.15/55.36) · 4위 에스텔(0.50/52.15). 모르트가 없는 보드는 v4.78과 완전히 동일(120보드 전수 비교), 픽 점수·scoreBan(상대 위협 패널)·상대 최종 밴 예상은 그대로입니다. ) -->
 <!-- build: v4.78 2026-12-16 ( 사용자 지시 2026-12-16 02:31 "아 후픽으로는 프시케 막아야지 왜 안막았어???" · "선픽은 프시케 열어두지만" · "Pc인데 확인해봐 pc든 모바일이든 일치시켜줘 앞으론 여하튼" — ① v4.77 후픽 프리밴 추천이 1위 리제트·2위 천칭의 주인·3위 프시케라 2장만 자르면 프시케가 열렸습니다. v4.78 은 후픽이면 friskyPrebanPin() 이 프시케를 '남은 프리밴 칸' 안(첫 칸 1~2위 · 마지막 칸 1위)으로 끌어올리고, 옮길 때 점수를 그 자리 카드 +0.01 로 맞춰 표시 점수와 순위를 일치시킵니다. 카드 근거 첫 줄에 「후픽 프시케 선픽 봉쇄」+ 실전 수치(상대 1픽 프시케 4,498판 22.7% · 그때 후픽 44.3% vs 프리밴 시 48.1%). ② 선픽 프시케 제외(friskyPrebanOut)·초인화 콤보 최종 밴은 v4.77 그대로. ③ 프시케를 1번 칸에 직접 넣으면 2번 칸 후보에서 제외(myPrePartner·blockedForStep 그대로). ④ PC·모바일 일치 — 추천 로직에 화면 분기 없음(양쪽 32장·후보 수 동일) 확인, 모바일 390×420 분할 화면 캡션에 「· 프시케 1~2위」(선픽은 「· 프시케 제외」)를 남김. ⑤ E7.prep().friskyPrebanSecond · __app.friskyPrebanPin 노출. ⑥ 검증 — quickjs 하네스 59항목(후픽 1번 칸·리제트/천칭 넣은 2번 칸·프시케 먼저 넣은 경우·394명 전수·E7/live out·선픽 유지·v4.77 잔재·콤보 밴·무관 패널·PC vs 모바일 코드·점수·카드 수·문구 동일). ) -->
 <!-- build: v4.77 2026-12-16 ( ① 2026-12-16 01:02 #346 사용자 피드백 "바니걸 마피아 유피네보다 바니걸 메이드 세실리아를 밴했어야 하는 것 아니냐" — 최종 밴에 초인화(아군 한 명 강화 + 행게) 카드와 광역 추가피해 누커가 함께 있을 때 그 한쪽을 자르는 가치를 조합 단위로 올렸다. comboWipe()가 스킬 원문으로 '초인화·아군 대상 공격력 증가/패기 + 행동 게이지 증가' 카드와 '적 전체 + 명중 무관·최대 생명력 비례·고정 추가피해' 누커를 찾아, 살아 있는 동안 4:4 예상에서 최대 −4.0p(내 피해분배·불사·무적·보호막·부활·강화불가·행게차단 대응만큼 완화)를 깎고 누커 카드 위협에 최대 +2.2를 포화 밖으로 더한다. 콤보가 없는 보드는 v4.76과 점수·순위가 완전히 같고, 픽·프리밴·상대 밴 예상 패널도 그대로다. ② 2026-12-15 #345 클로드 코드 보고 — 선픽·first:'me'인데 E7.prep().friskyPrebanOut=false·recs 상위에 프시케. 원인은 보유 판정(heroOwned)이 false였던 것: v4.65 기본 미보유 잔재(S.missing)·자동화가 남긴 e7rta.noown·보유만 모드의 빈 목록. v4.77은 1회 정리(migrateFriskyV477) 후 '사용자가 영웅함에서 직접 끈 경우'(friskyManualOff)만 존중하고, __app.recs 를 읽을 때 지금 보드로 다시 계산한다. ③ #346 재현 결과 세실리아 1순위 58.38 vs 유피네 56.59, 율하 3순위. ) -->
@@ -1440,7 +1441,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.79</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.80</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -1628,7 +1629,8 @@ button{font-family:inherit}
                 <dt>3초 브리핑·소울번을 스킬 원문으로 다시 만듦 (v4.73)</dt><dd><b>무엇이 틀렸나</b> — 이슈 #129의 4:4(바니걸 마피아 유피네·하르세티·메이린·어둠의 목자 디에네 vs 바니걸 메이드 세실리아·보건교사 율하·보검의 군주 이세리아·설화)에서 브리핑이 <b>“메이린 3스(회복)로 받아내기”</b>(메이린 3스는 자신만 회복), <b>“하르세티 1스·메이린 3스·어둠의 목자 디에네 1스(추가공격)”</b>(실제로는 같은 스킬 내 추가 공격·추가 턴·협공), <b>“어둠의 목자 디에네 1스 20소울”</b>(실제 정답은 메이린 1스 20소울 추가 턴 → 2스 소멸 킬)을 냈습니다.<br>· <b>원인</b> — 스킬 태그가 플래그 매칭이라 대상·발동조건이 사라졌습니다. ‘회복’은 자힐/아군힐을 구분하지 않았고, ‘추가공격’ 하나에 추가 턴·협공·추가 피해·같은 스킬 반복이 섞였고, ‘쿨밀기’는 자기 쿨 초기화와 쿨 증감 면역을 집었고, 설화의 ‘아군 회피 시 반격’은 추가타 반응 패시브로 잡혔습니다. 소울번은 하드코딩 339명(51명 누락·27명 오표기)과 팁(비용·번호 17명씩 오표기)을 썼고, 메이린은 ‘소울번 없음’으로 적혀 있었습니다.<br>· <b>고친 것</b> — ① 원문 판독 레이어 <b>SFX</b>: 슬롯마다 자신/아군/적 대상과 발동조건(협공·추가 턴·추가 피해·회피 반격·광역 피격 반응·소울번 반응)을 읽어 라벨·후보 선택에 씁니다. ② 소울번 정본 <b>SBX</b>: 게임 원문 sb(386명)로 교체 — 메이린 1스 20소울 추가 턴이 살아났습니다. ③ 소울번 줄이 <b>콤보</b>까지: “메이린 1스 소울번(20) 추가 턴 → 2스(소멸)로 보건교사 율하”, 내 팀의 ‘소울번 사용 시’ 패시브(어둠의 목자 디에네 <b>암월</b>) 동시 발동, 10소울 대안까지. ④ 개전 줄: “개전 소울 20 — 1턴 20소울 콤보 · 효저+50% — 어둠의 목자 디에네는 불사 상태라 효저 무시로 뚫림”. ⑤ 주의·금기: “설화 3스 내 강화 전부 해제 — 불사·보호막은 그 뒤에, 먼저 봉인”, “광역 전 하르세티 3스(반격불가) — 설화·이세리아 반격을 먼저 끄기”. ⑥ 가이드 모순 수정: 내 하르세티가 있는데 “상대 오프너 율하(141)가 빨라 선턴 열세”라고 하던 것을 하르세티 속도 상한 90%·지오 행게 +20% 우선으로.<br>· <b>검증</b> — quickjs 하네스로 이슈 #129 + 실전 4:4 14조합 전수: “N스(회복/추가공격/쿨밀기)” 오표기 <b>0건</b>, 소울번 비용·스킬번호 원문 불일치 <b>0건</b>, 무작위 40국면 예외 0. 픽 점수 변화는 소울번 정정 카드에만(최대 1.22점, 상위 5장 순서 동일).</dd>
                 <dt>프시케 카운터 역방향 감점 수정 (v4.72)</dt><dd>공식 표는 프시케를 <b>79명 영웅의 하드 카운터</b>로 적고 있었습니다. 그래서 상대가 프시케일 때 그 79명은 "상대 프시케의 공식 하드 카운터 대상"으로 <b>이 상대를 이긴 덱 근거가 55% 깎였습니다</b> — 모르트·바폴처럼 프시케를 실제로 이기는 카드까지요. <br>· <b>역방향 감점 제외</b> — 이 상대의 실전 카운터로 등록된 카드(큐레이션 CTR_FIX·5장 표 full-counter)는 표본이 얇을 때, 1:1 표본이 <b>60판 이상이면 승률 50% 이상</b>일 때 감점하지 않습니다. 프시케에게 실제로 지는 카드(바피네 43.1%)는 그대로 감점합니다.<br>· <b>프시케 하드 카운터 교정</b> — 실전 4:4(4장 표 + 5장 표 45,341판) 기준 리제트 64.1% · 소악마 루아 57.8% · 모르트 56.3% · 미지의 개척자 폴리티스 54.4% · 조향사 비브리스 53.6% · 메이린 51.3% · 바다의 유령 폴리티스 50.6%. 바피네(43.1%)와 일리나브(41.9%)는 빠졌습니다.<br>· <b>1:1 표본 보강</b> — 신캐는 4장 표에만 있어 29~42판으로 판단하던 1:1 승률을, 5장 표의 양 팀 최종 4장까지 세어 보강합니다(4장 표가 60판 미만인 쌍만).<br>· 검증 — 상대 1픽 프시케에서 바폴 1위(32.1)·미폴 2위(29.7)·브리스 3위(25.8)·세크레트 5위, 바피네는 경고와 함께 12위. 프시케가 상대에 없을 때 점수 변화는 최대 2.0점입니다.</dd>
                 <dt>미보유 4명 복원 (v4.74)</dt><dd>영웅함 <b>미보유</b>를 <b>보검의 군주 이세리아 · 바니걸 명탐정 모로 · 살로메 · 파도의 균열 엘비라</b> 4명으로 맞췄습니다 — 영웅함은 <b>390/394</b>이고, 프시케(c2188)는 <b>보유</b>입니다.<br>· 이 4명은 <b>내 픽 추천에서 빠집니다</b>(먼저 집을 수 없는 카드라서). 프리밴·상대 예상·최종 밴에는 <b>상대 카드로 그대로 남아</b> 위협 계산에 들어갑니다.<br>· 이미 앱을 열었던 브라우저도 자동으로 맞춰집니다 — 기본값을 <b>딱 1회</b> 적용하고, 그 뒤 영웅함에서 직접 ✕/있음을 누른 값은 건드리지 않습니다.</dd>
-                <dt>아군 반격 불가 · 최종 밴 보정 (v4.79)</dt><dd>내 팀에 <b>반격 불가</b>를 거는 카드(<b>모르트 c1104</b> — 패시브 <b>자신을 제외한 모든 영웅 반격 불가</b>)가 살아 있으면, 상대의 <b>반격 의존 카드</b>는 최종 밴 위협(<b>banThreat</b>)에서 그만큼 깎입니다. 프시케(c2188)의 3스 <b>종말의 시간</b>이 거는 4턴 <b>초월자</b>(치명확률·치명피해 최대 · <b>피격 시 반격</b>)처럼 반격이 딜·유지력의 축인 카드는 반격 봉쇄가 그 축을 끄기 때문입니다(프시케의 실전 대응책도 회복불가·면역·<b>반격봉쇄</b>·상처).<br>· <b>의존도</b>는 스킬 원문의 <b>피격 시 반격</b>·반격 패시브·조건 DB·기믹·태그와 <b>실전 표준 반격 세트 35%↑</b>(에스텔 88.3% 등)로 읽습니다. <b>빛의 루엘</b>처럼 반격에 기대지 않는 카드, 반격 세트가 21.6%뿐인 <b>일편고월 벨로나</b>는 그대로입니다.<br>· <b>균형</b> — 내 <b>3픽</b>(밴가드 = 상대 최종 밴 면제)이면 상대가 지울 수 없어 반격 불가가 <b>100% 확정</b>이므로 <b>최대폭</b>(0.6 + 1.0×의존도)으로 깎습니다. 그 외 자리(1·2·4·5픽)면 상대 최종 밴으로 지울 수 있으므로 상대 최종 밴 후보 안에서의 <b>순위</b>로 줄입니다 — 상대 <b>1순위</b> 0.22(최소) · <b>2순위</b> 0.40(위쪽 카드가 1.5점↑ 앞서면 0.50) · <b>3순위 이하</b> 0.60(1.5점↑ 앞서면 0.70). 상대가 이미 그 카드를 밴했다면 <b>0</b>입니다. 위협의 <b>60%까지만</b> 깎아 명중 무관 추가피해·조합 기여 같은 다른 위협은 남깁니다.<br>· <b>표시</b> — 밴 카드 사유 맨 앞에 <b>“아군 모르트 반격 불가로 프시케의 반격 봉인 (피격 시 반격) — 위협 −1.25 · 3픽 밴가드라 상대가 지울 수 없습니다(확정)”</b>처럼 근거·감점 폭과 확정 여부(또는 “상대 최종 밴 2순위라 지워질 수 있어 감점을 줄였습니다”)를 적습니다.<br>· <b>2026-12-17 08:00 #459</b> — 내 덱 1 제뉴아·2 메이린·<b>3 모르트</b>·4 헤카테·5 밤릴 vs 상대 1 <b>프시케</b>·2 에스텔·3 창공의 일리나브(밴가드)·4 일편고월 벨로나·5 빛의 루엘에서 <b>1위 프시케(위협 4.40 · 정렬 56.61) → 3위 프시케(3.15 · 55.36)</b>, <b>1위 일편고월 벨로나 · 2위 빛의 루엘</b>로 바뀌었습니다.</dd>
+                                <dt>고정 추가피해 × 피해 무효 취약 · 상대 3픽 밴가드 가중 (v4.80)</dt><dd>상대 3픽(밴가드) <b>슈니엘(c1060)</b>의 3스는 <b>명중 여부와 관계없이 5000의 추가 피해</b>입니다. <b>프리렌(c1172)</b>의 패시브 <b>방어마법</b>(소울 4 이상이면 발생 — 피격 시 소울을 4 소모해 스킬로 인한 피해를 무효화)은 이런 <b>추가 피해 형식에는 통하지 않습니다</b> — 그런데 v4.79까지 skillMatch 의 고정 추가피해 블록이 <b>방어 50% 관통 단기 점사로 먼저 끊습니다</b>라며 오히려 가점(+)을 주었습니다. v4.80부터 <b>피해 무효로 버티는 카드</b>는 관통 단기 점사 답을 인정하지 않고 <b>감점</b>하며, 그 상대가 <b>상대 3픽(밴가드 =최종 밴 면제)</b>이면 최종 밴으로 지울 수 없어 <b>위험을 1.30배</b>로 더 무겁게 봅니다. 같은 원리로 ① 상대 3픽에게 받는 <b>실전 1:1 열세(mu)·약한 상성·태그 무력화(counter)·스킬 위협</b> 감점도 조건부 가중을 풀고 <b>1.30배</b>(예: 상대 3픽에게 1:1 40%대면 일반 자리보다 무겁게), ② 내 <b>3픽(밴가드)</b>에는 밴률 기반 <b>최종 밴 내성</b> 감점을 걸지 않으며(최종 밴 면제), ③ 최종 밴 계산은 <b>상대 3픽·내 3픽이 확정으로 남는다는 전제</b>로 — 내가 이미 밴한 카드는 상대 4인에서 빼고 — 4:4 예상 승률을 계산합니다. <b>#472 결과</b>: 프리렌 2위 20.69 → 5위 13.36 (스킬 상성 +1.34 → −3.56).</dd>
+<dt>아군 반격 불가 · 최종 밴 보정 (v4.79)</dt><dd>내 팀에 <b>반격 불가</b>를 거는 카드(<b>모르트 c1104</b> — 패시브 <b>자신을 제외한 모든 영웅 반격 불가</b>)가 살아 있으면, 상대의 <b>반격 의존 카드</b>는 최종 밴 위협(<b>banThreat</b>)에서 그만큼 깎입니다. 프시케(c2188)의 3스 <b>종말의 시간</b>이 거는 4턴 <b>초월자</b>(치명확률·치명피해 최대 · <b>피격 시 반격</b>)처럼 반격이 딜·유지력의 축인 카드는 반격 봉쇄가 그 축을 끄기 때문입니다(프시케의 실전 대응책도 회복불가·면역·<b>반격봉쇄</b>·상처).<br>· <b>의존도</b>는 스킬 원문의 <b>피격 시 반격</b>·반격 패시브·조건 DB·기믹·태그와 <b>실전 표준 반격 세트 35%↑</b>(에스텔 88.3% 등)로 읽습니다. <b>빛의 루엘</b>처럼 반격에 기대지 않는 카드, 반격 세트가 21.6%뿐인 <b>일편고월 벨로나</b>는 그대로입니다.<br>· <b>균형</b> — 내 <b>3픽</b>(밴가드 = 상대 최종 밴 면제)이면 상대가 지울 수 없어 반격 불가가 <b>100% 확정</b>이므로 <b>최대폭</b>(0.6 + 1.0×의존도)으로 깎습니다. 그 외 자리(1·2·4·5픽)면 상대 최종 밴으로 지울 수 있으므로 상대 최종 밴 후보 안에서의 <b>순위</b>로 줄입니다 — 상대 <b>1순위</b> 0.22(최소) · <b>2순위</b> 0.40(위쪽 카드가 1.5점↑ 앞서면 0.50) · <b>3순위 이하</b> 0.60(1.5점↑ 앞서면 0.70). 상대가 이미 그 카드를 밴했다면 <b>0</b>입니다. 위협의 <b>60%까지만</b> 깎아 명중 무관 추가피해·조합 기여 같은 다른 위협은 남깁니다.<br>· <b>표시</b> — 밴 카드 사유 맨 앞에 <b>“아군 모르트 반격 불가로 프시케의 반격 봉인 (피격 시 반격) — 위협 −1.25 · 3픽 밴가드라 상대가 지울 수 없습니다(확정)”</b>처럼 근거·감점 폭과 확정 여부(또는 “상대 최종 밴 2순위라 지워질 수 있어 감점을 줄였습니다”)를 적습니다.<br>· <b>2026-12-17 08:00 #459</b> — 내 덱 1 제뉴아·2 메이린·<b>3 모르트</b>·4 헤카테·5 밤릴 vs 상대 1 <b>프시케</b>·2 에스텔·3 창공의 일리나브(밴가드)·4 일편고월 벨로나·5 빛의 루엘에서 <b>1위 프시케(위협 4.40 · 정렬 56.61) → 3위 프시케(3.15 · 55.36)</b>, <b>1위 일편고월 벨로나 · 2위 빛의 루엘</b>로 바뀌었습니다.</dd>
                 <dt>후픽 프시케 프리밴 1~2위 고정 (v4.78)</dt><dd>내가 <b>후픽</b>이면 상대가 <b>1픽으로 프시케(c2188)</b>를 가져갈 수 있어, 내 프리밴 추천에서 <b>프시케를 남은 칸 안</b>(첫 칸이면 <b>1~2위</b>, 마지막 칸이면 <b>1위</b>)으로 끌어올립니다 — 2장을 자를 때 프시케가 3위로 밀려 열리는 일이 없습니다. 실전 5장 조합(2026-12 <b>19,827판</b>)에서 프시케가 열린 채 상대 1픽으로 나온 <b>4,498판(22.7%)</b>의 후픽 승률은 <b>44.3%</b>(전체 후픽 48.2%)이고, 후픽이 프시케로 프리밴을 쓴 <b>1,934판</b>은 <b>48.1%</b>입니다. <b>선픽</b>일 때는 v4.76·v4.77 그대로 프시케를 빼 두어(1픽으로 직접 쓰기) <b>건드리지 않고</b>, 이미 프시케를 1번 칸에 넣었으면 2번 칸 추천에서는 빠지며, <b>직접 클릭해 다른 카드를 고르는 것은 언제나 됩니다</b>. PC·모바일(390×420) 어느 화면에서도 같은 순위·같은 안내가 나옵니다.</dd>
                 <dt>선픽 프시케 프리밴 · 초인화 콤보 밴 (v4.77)</dt><dd>① <b>선픽 프시케 프리밴</b> — 내가 선픽이고 프시케(<b>c2188</b>)를 보유했으면 내 프리밴 추천에서 <b>프시케를 뺍니다</b>(1픽으로 직접 쓰기). v4.76 까지는 <b>보유 판정</b>이 false 면(과거 기본 미보유 잔재·자동화가 남긴 '못 집었다' 표시·보유만 모드의 빈 목록) 다시 올라왔는데, v4.77 은 <b>그 잔재를 1회 정리</b>하고 <b>사용자가 영웅함에서 직접 '없음'으로 바꾼 경우만</b> 그 선택을 존중합니다. 후픽이면 예전처럼 랭커 프리밴율 그대로, <b>직접 클릭해 고르는 것은 언제나 됩니다</b>.<br>② <b>초인화 콤보</b> — 상대가 <b>초인화(또는 아군 한 명에게 공격력 증가·패기를 주며 그 대상의 행게까지 올리는) 카드</b>와 <b>광역 추가피해 누커</b>(적 전체 + 명중 무관·최대 생명력 비례·고정 추가피해)를 함께 가져오면, 최종 밴에서 <b>그 한쪽을 자르는 가치</b>를 올립니다. 4:4 예상 승률에서 <b>최대 −4.0p</b>(그 카드를 자르면 콤보가 끊겨 되돌아옵니다)를 깎고, 누커 카드 위협에 <b>최대 +2.2</b>를 포화 밖으로 더합니다 — 내 팀에 <b>피해분배·불사·무적·보호막·부활·강화불가·행게 차단</b> 대응이 있으면 깎는 폭이 줄어듭니다. 2026-12-16 <b>보건교사 율하(초인화·행게 50%) + 바니걸 메이드 세실리아(3스 광역)</b> 판에서 유피네가 1순위로 남아 세실리아를 살려준 것을 보완한 것입니다.</dd>
                 <dt>개전 규칙별 실전 근거 (v4.76)</dt><dd>개전 규칙(<b>지원·방어·특수·저항</b>)을 고르면, <b>그 규칙에서 실제로 이긴 랭커 판</b>을 먼저 봅니다. 규칙마다 실제로 이기고 있는 5장 조합을 올리고, 그 규칙에서 지고 있는 조합은 내립니다.<br>· <b>얼마나 반영하나</b> — 이 구도에서 그 규칙으로 이긴 판이 <b>8판 이상</b>이면 가중 100%, 그보다 적으면 판수에 비례해 줄어들어 <b>0%</b>(= 예전과 똑같이 전체 승리 조합)까지 내려갑니다. 카드별로는 그 규칙 <b>20픽 미만</b>이면 가중하지 않습니다. <b>없음</b>을 고르면 예전과 완전히 같은 점수입니다.<br>· <b>카드 표시</b> — 「개전 지원 실전 42픽 26승(61.9%) — 전체 55.4%보다 높습니다」처럼 <b>그 규칙의 실제 픽·승</b>을 카드 근거에 적습니다.<br>· <b>프리밴</b> — 내가 <b>선픽</b>이고 프시케를 보유했으면 내 프리밴 추천에서 <b>프시케를 뺍니다</b>(1픽으로 직접 쓰기). 후픽일 때는 예전처럼 랭커 프리밴율 그대로이고, <b>직접 클릭해 고르는 것은 언제나 됩니다</b>.<br>· 원본은 공식 전적검색의 <b>개전 규칙 필드</b>(opening_rule)입니다 — 5장 조합 51,527판 중 <b>규칙이 붙은 1,801판</b>·<b>규칙 없음 4,059판</b>을 저장했고, 4:4 실전 표에도 <b>3,730판</b>을 넣었습니다. 매일 자동 갱신이 이어서 채우고, 규칙을 못 받은 판은 <b>모름</b>으로 두어 가중에 쓰지 않습니다.</dd>
@@ -6967,6 +6969,10 @@ function scorePick(code, opts){
        3픽(밴가드)은 최종 밴으로 지울 수 없어 더 무겁게, 4·5픽은 내 조합을 보고 꺼낸 대응 카드라 매치업을 조금 더 본다. */
     const slotK = (fi===2) ? 1.18 : (fi>=3 ? 1.06 : 1);
     const k = (REACT ? (CK[fi]!==undefined?CK[fi]:0.5) : 1) * slotK;
+    /* v4.80 : 상대 3픽(밴가드)에게 받는 1:1 열세·태그 무력화 감점은 조건부 감쇠(CK)를 풀고
+       (1번째 상대와 같은 100%) 1.30배로 — 최종 밴으로 지울 수 없는 상대다. */
+    const kNeg = (fi===2) ? Math.max(k, 1) * 1.30 : k;
+    const gTag = (fi===2) ? ' · 상대 3픽 <b>밴가드</b>(최종 밴 불가)' : '';
     let w=0, txt='';
     /* v4.10 : 8명 카운터를 순위별로 — 1순위는 그대로 6.5, 8순위는 2.3 */
     const cwRaw = ctrWA(E, code);
@@ -7002,11 +7008,11 @@ function scorePick(code, opts){
     else if(w>0 && why.length<9){ why.push({w:1.5, ctr:1, t:txt}); }
     add('counter', w*k);
     const hw = ctrWA(h, e);
-    if(hw > 0){ add('counter', -5.5*hw*k); why.push({w:-1.8, t:'상대 <b>'+E.name+'</b>에게 약한 상성('+(ctrOffHit(h, e) ? '공식 지표 하드 카운터' : '카운터 '+(h.ctr.indexOf(e)+1)+'순위')+')'}); }
+    if(hw > 0){ add('counter', -5.5*hw*kNeg); why.push({w:-1.8, t:'상대 <b>'+E.name+'</b>에게 약한 상성('+(ctrOffHit(h, e) ? '공식 지표 하드 카운터' : '카운터 '+(h.ctr.indexOf(e)+1)+'순위')+')'+gTag}); }
     const te2=tagEdges(E,h);
     if(te2.v>0){
-      add('counter', -Math.min(5.0, te2.v*1.7)*k);
-      if(!te.v) why.push({w:-1.2, t:'상대 <b>'+E.name+'</b>이 내 <b>'+josa(te2.msgs[0].def,'을','를')+'</b> 무력화'});
+      add('counter', -Math.min(5.0, te2.v*1.7)*kNeg);
+      if(!te.v) why.push({w:-1.2, t:'상대 <b>'+E.name+'</b>이 내 <b>'+josa(te2.msgs[0].def,'을','를')+'</b> 무력화'+gTag});
     }
   });
   /* v4.26 : 상대 세실리아 — 최근 실전에서 실제로 이긴 카드에 가산 */
@@ -7312,19 +7318,27 @@ function scorePick(code, opts){
      더해져, 상대를 이긴 덱·픽률 근거를 제치고 1위를 만들던 경로를 막는다(이슈 #9 방랑자 실크
      — 루나 상대 24판 75%로 mu +5.6). */
   const muVals = [];
+  const GUARD_MU_PEN = 1.30;                 /* v4.80 : 상대 3픽(밴가드)에게 1:1 실전 열세 — 일반 자리보다 1.30배 */
   foe.forEach(function(e){
     const q = muWR(code, e);
     if(!q || q.n<20) return;
     const d=q.wr-50;
-    muVals.push({v:Math.max(-4.2, Math.min(4.2, d*0.32*Math.min(1, q.n/120))), d:d, q:q, e:e});
+    /* v4.80 : 상대 3픽(밴가드, S.opp[2])은 최종 밴으로 지울 수 없다 — 그 상대에게의
+       실전 1:1 열세·우위를 조건부 감쇠(CK 2번째~ 상대 50%)로 깎지 않고 1번째 상대와
+       같은 100% 가중으로 보되, 열세는 1.30배로 더 무겁게 감점한다. */
+    muVals.push({v:Math.max(-4.2, Math.min(4.2, d*0.32*Math.min(1, q.n/120))), d:d, q:q, e:e,
+                 guard:!!(S.opp && S.opp[2] && S.opp[2] === e)});
   });
   muVals.sort(function(a,b){ return Math.abs(b.v)-Math.abs(a.v); });   // 강한 상성부터 100%·75%·50%
   let muSum=0;
   muVals.forEach(function(x, xi){
-    muSum += x.v * (REACT ? (CK[xi]!==undefined?CK[xi]:0.5) : 1);
+    let w = REACT ? (CK[xi]!==undefined?CK[xi]:0.5) : 1;
+    if(x.guard) w = Math.max(w, 1) * (x.v < 0 ? GUARD_MU_PEN : 1);
+    muSum += x.v * w;
     if(Math.abs(x.d)>=3){
-      if(x.d>0) why.push({w:5.9, hot:1, m:1, mu:1, t:'상대 <b>'+esc(H[x.e].name)+'</b> 상대 <b>실전 '+pc(x.q.wr)+'%</b> ('+x.q.n+'판) — 실제 매치업 우위'});
-      else why.push({w:-0.9, m:1, mu:1, t:'상대 <b>'+esc(H[x.e].name)+'</b> 상대 실전 '+pc(x.q.wr)+'% ('+x.q.n+'판) — 실제로 밀림'});
+      const gTag = x.guard ? ' · 상대 3픽 <b>밴가드</b>라 최종 밴으로 못 지워 1.30배 감점' : '';
+      if(x.d>0) why.push({w:5.9, hot:1, m:1, mu:1, t:'상대 <b>'+esc(H[x.e].name)+'</b> 상대 <b>실전 '+pc(x.q.wr)+'%</b> ('+x.q.n+'판) — 실제 매치업 우위'+(x.guard?' · 3픽 밴가드(확정 잔류)':'' )});
+      else why.push({w:-0.9, m:1, mu:1, t:'상대 <b>'+esc(H[x.e].name)+'</b> 상대 실전 '+pc(x.q.wr)+'% ('+x.q.n+'판) — 실제로 밀림'+gTag});
     }
   });
   add('mu', Math.max(-6.5, Math.min(6.5, muSum)));
@@ -8148,7 +8162,9 @@ function scorePick(code, opts){
             + ' <b>· 단, 이 구도에서 이긴 조합의 이번 카드라 1순위 유지</b>'}
         : {w:6.6, warn:1, slotfit:1, t:sf.t});
     }
-    const br = banResilience(code);
+    /* v4.80 : 3픽(밴가드)은 상대 최종 밴 면제 확정 — 밴률 기반 '최종 밴 내성' 감점을 걸지 않는다.
+       (같은 카드라도 1·2·4·5픽에서만 밴으로 지워질 수 있다.) */
+    const br = (idx === 2) ? null : banResilience(code);
     if(br){ add('bres', br.v); why.push({w:5.8, warn:1, bres:1, t:br.t}); }
   }
   /* v4.54 : 이 카드에 적용된 '실전 1:1 게이트' 요약 — 카드 칩으로 보여 준다(어느 상대에게 이기고/지는지).
@@ -9399,7 +9415,9 @@ function setEstimate(mineArr, foeArr){
 function banTargets(side){
   const slot = side==='my' ? S.opp : S.my;          // 내가 밴할 대상 = 상대 팀
   const guard = side==='my' ? S.opp[2] : S.my[2];   // 상대(또는 내) 3픽 = 밴가드
-  return slot.filter(function(c){ return c && c!==guard; });
+  /* v4.80 : 3픽(밴가드)은 최종 밴 면제 확정 — 후보에서 빼고, 이미 성립한 그 쪽 밴도 뺀다. */
+  const doneBan = side==='my' ? S.myBan : S.oppBan;
+  return slot.filter(function(c){ return c && c!==guard && c!==doneBan; });
 }
 /* ══ v4.79 : 아군 '반격 불가' 필드가 상대 반격 의존 카드를 끄면 위협을 깎는다 (#459, 2026-12-17 08:00)
    내 덱 1 제뉴아 · 2 메이린 · 3 모르트 · 4 헤카테 · 5 밤의 연회 릴리아스
@@ -9560,7 +9578,8 @@ function banThreat(side, code){
     /* v4.65 : 내가 미보유한 고위협 카드 — 포화 밖 가산은 아래 공통 꼬리에서 더한다(변수 범위). */
     if(T.metaNoOwn) p.metaNoOwn = T.metaNoOwn;
   } else {
-    const h=H[code], foes=enemiesState();
+    /* v4.80 : 내가 이미 밴한 카드(S.myBan)는 상대 팀에 없다 — 상대가 밴할 이유(위협) 계산에서 뺀다. */
+    const h=H[code], foes=enemiesState().filter(function(c){ return c !== S.myBan; });
     let ctr=0, tagMax=0, extra=0, muBest=0, muWith=null;
     foes.forEach(function(f){
       const F=H[f]; if(!F) return;
@@ -9719,8 +9738,13 @@ function comboWipe(mine, foe){
   return best;
 }
 function banCandidates(side){
-  const mine=sortedSet(S.my), foe=sortedSet(S.opp);
-  if(mine.length<5 || foe.length<5) return [];
+  /* v4.80 : 이미 성립한 최종 밴을 계산에 반영 — 내가 밴한 카드(S.myBan)는 상대 4인에 없다.
+     상대 최종 밴 예상(side='opp')은 내 밴이 끝난 뒤이므로 '내 5인 vs 상대 4인'에서 시작해,
+     그 카드를 잘랐을 때의 4:4 를 본다(밴한 카드를 5인에 다시 넣어 계산하지 않는다).
+     밴가드(3픽 S.opp[2]·S.my[2])는 최종 밴 면제 확정 — 어느 4인에도 그대로 남는다. */
+  const mine=sortedSet(S.my), foe=sortedSet(S.opp.filter(function(c){ return c && c!==S.myBan; }));
+  if(side==='my'){ if(mine.length<5 || foe.length<5) return []; }
+  else { if(mine.length<5 || foe.length<4) return []; }
   /* v4.77 : 상대에게 초인화·광역 누킹 콤보가 살아 있으면 그 콤보가 내 4:4 승률을 깎는다.
      그 한쪽(강화를 주는 카드 또는 광역 누커)을 자르면 콤보가 끊겨 깎인 몫이 그대로 돌아온다 —
      그래서 '콤보를 끊는 밴'의 가치가 오른다. est2(원값)는 표시 보정에 그대로 쓴다. */
@@ -14216,6 +14240,34 @@ function burstPoint(code){
   if(f.critAlways && mainFire(code)) return true;
   return false;
 }
+/* ══ v4.80 : 고정·명중 무관 추가피해에 뚫리는 생존 구조 (전 영웅 공통) ═══════════════════
+   #472 (2026-12-17 10:18) : 내 5픽 자리에서 앱이 프리렌(c1172)을 2위(23.7점)로 추천했다.
+   상대 3픽(밴가드) 슈니엘(c1060) 3스는 '명중 여부와 관계없이 5000의 추가 피해'이고,
+   프리렌의 패시브 방어마법('전투 중 소울이 4 이상이라면 방어마법이 발생합니다' —
+   피격 시 소울을 4 소모해 스킬로 인한 피해를 무효화)은 추가 피해 형식의 피해를 막지 못한다.
+   그런데 skillMatch 의 고정 추가피해 블록은 f.pen >= 50(burstPoint)만 보고
+   '방어 50% 관통 단기 점사로 먼저 끊습니다' +가점을 주고 있었다 — 방어가 뚫리는 쪽이
+   먼저 끊는 쪽이 되어버린 것. 상대 3픽(밴가드)이라 최종 밴으로 지울 수도 없었다.
+   → 스킬 피해 무효(방어마법·스킬 대미지 무효)로 버티는 카드는 고정 추가피해 앞에서
+     '먼저 끊는다'는 답(burstPoint)을 인정하지 않고, 의존도만큼 감점한다.
+   ※ '명중 여부와 관계없이' 추가 피해는 피해 무효 계열 방어를 뚫는다.
+     1회성 '스킬 대미지 무효 1회'는 생존의 축은 아니므로 의존도를 낮게(0.45) 둔다.
+     (회피 의존 카드는 이번 범위에서 뺀다 — v4.79 이전 점수·순위를 건드리지 않기 위해.) */
+function fixedVulnOf(code){
+  const h = H[code], f = skif(code); if(!h || !f) return null;
+  const s = ski(code);
+  let txt = '';
+  if(s && s.sk) s.sk.forEach(function(x){ txt += ' ' + (x.d||'') + ' ' + ((x.sb && x.sb.d) || ''); });
+  const bits = []; let share = 0;
+  /* 핵심 지속 nullify — 방어마법(프리렌) · 스킬로 인한 피해를 무효화 */
+  if(/방어\s*마법|스킬로\s*인한\s*(?:피해|대미지)를?\s*무효/.test(txt)){
+    share = Math.max(share, 0.90); bits.push('방어마법 — 스킬 피해 무효');
+  } else if(/스킬\s*(?:대미지|피해)\s*무효|피해를?\s*무효화/.test(txt)){
+    share = Math.max(share, 0.45); bits.push('스킬 피해 무효 1회');
+  }
+  if(share <= 0) return null;
+  return {share:share, bits:bits, core:(share >= 0.60)};
+}
 /* 내 카드가 이 압박을 실제로 끊는 수단 — 봉인·상처·회복불가·소멸·쿨밀기·자원차단 */
 function carryAnswer(code){
   const f = skif(code), out = [];
@@ -14360,6 +14412,13 @@ function skillMatch(code, foe, opt){
   const fwhat = function(k){ const x=top(k); return x ? foeWhat(x.c, k) : ''; };
   const cite = function(pats){ return skCite(code, pats); };
   const gate = [];
+  /* v4.80 : 상대 3픽(밴가드, S.opp[2])은 최종 밴으로 지울 수 없다 — 그 상대에게서 오는
+     스킬 위협·열세 감점은 일반 자리보다 무겁게(1.30배) 반영한다. */
+  const GUARD_PEN_K = 1.30;
+  const isGuardFoe = function(c){
+    try{ return !!(S && S.opp && S.opp[2] && S.opp[2] === c); }catch(e){ return false; }
+  };
+  const guardK = function(c){ return isGuardFoe(c) ? GUARD_PEN_K : 1; };
   const push = function(dim, parts, verb, weight){
     const w = Math.min(1, weight);
     const t0 = top(dim);
@@ -14392,23 +14451,40 @@ function skillMatch(code, foe, opt){
     if(f.unhealable){ P.push(cite([/회복\s*불가/]) + ' <b>회복 불가</b>'); w += 0.5; }
     if(f.seal){ P.push(cite([/봉인/]) + ' <b>봉인</b>'); w += 0.5; }
     if(f.antiRevive){ P.push('<b>소멸</b>'); w += 0.35; }
-    if(!P.length && burstPoint(code)){
+    /* v4.80 : 방어마법·피해 무효로 버티는 카드는 '명중 여부와 관계없이 추가 피해'에 그 방어가
+       뚫린다 — 관통 단기 점사(burstPoint)로 '먼저 끊는다' 가점을 주지 않는다 (#472 프리렌).
+       상대 주체가 3픽 밴가드면 최종 밴으로 지울 수 없어 감점을 1.30배로 더 무겁게 본다. */
+    const _fv = fixedVulnOf(code);
+    const _fxTop = top('fixed');
+    const _fxGuard = !!(_fxTop && isGuardFoe(_fxTop.c));
+    if(!P.length && burstPoint(code) && !(_fv && _fv.core)){
       P.push(f.pen ? '<b>방어 '+f.pen+'% 관통 단기 점사</b>' : '<b>단기 고화력 점사</b>'); w += 0.3;
     }
     if(P.length){
-      const _g = muGate(code, top('fixed').c);
+      const _g = muGate(code, _fxTop.c);
       if(_g.k <= 0){
-        if(gate.length < 2) gate.push('상대 <b>'+esc(fname('fixed'))+'</b> 명중 무관 추가피해 — 스킬상 받아치는 조건이지만'+muGateTag(code, top('fixed').c, _g));
+        if(gate.length < 2) gate.push('상대 <b>'+esc(fname('fixed'))+'</b> 명중 무관 추가피해 — 스킬상 받아치는 조건이지만'+muGateTag(code, _fxTop.c, _g));
       } else {
         v += Math.min(2.0, A_('fixed')*1.7) * Math.min(1, w) * _g.k;
         msgs.push('상대 <b>'+esc(fname('fixed'))+'</b> '+fwhat('fixed')+' → 내 <b>'+esc(h.name)+'</b> '
-          + P.join('·') + '로 먼저 끊습니다' + (_g.k < 1 ? muGateTag(code, top('fixed').c, _g) : ''));
+          + P.join('·') + '로 먼저 끊습니다' + (_g.k < 1 ? muGateTag(code, _fxTop.c, _g) : ''));
       }
     } else {
       const eb = elBadTo('fixed');
-      v -= 0.9 * Math.min(1.3, A_('fixed')*1.2);
-      msgs.push('상대 <b>'+esc(fname('fixed'))+'</b> 명중 무관 추가피해 — 내 <b>'+esc(h.name)+'</b>는 봉인·상처·회복불가가 없어 받아칠 수단이 없습니다'
-        + (eb ? ' <b>역속성('+elKo(h.el)+'→'+elKo(H[eb.c].el)+')</b>이라 디버프·강화해제도 절반은 빗나갑니다' : ''));
+      let pen = 0.9 * Math.min(1.3, A_('fixed')*1.2);
+      if(_fv) pen *= (1 + 0.9*_fv.share);
+      if(_fxGuard) pen *= GUARD_PEN_K;
+      v -= pen;
+      if(_fv){
+        msgs.push('상대 <b>'+esc(fname('fixed'))+'</b> '+fwhat('fixed')+' — 내 <b>'+esc(h.name)+'</b>는 '
+          + _fv.bits.slice(0,2).join('·') + '로 버티는데 이 방어는 <b>명중 무관 추가피해에 뚫립니다</b>'
+          + (_fxGuard ? ' · 상대 3픽 <b>밴가드</b>라 최종 밴으로 지울 수 없어 위험 1.30배' : '')
+          + (eb ? ' <b>역속성('+elKo(h.el)+'→'+elKo(H[eb.c].el)+')</b>이라 디버프·강화해제도 절반은 빗나갑니다' : ''));
+      } else {
+        msgs.push('상대 <b>'+esc(fname('fixed'))+'</b> 명중 무관 추가피해 — 내 <b>'+esc(h.name)+'</b>는 봉인·상처·회복불가가 없어 받아칠 수단이 없습니다'
+          + (_fxGuard ? ' · 상대 3픽 <b>밴가드</b>라 최종 밴으로 못 지웁니다' : '')
+          + (eb ? ' <b>역속성('+elKo(h.el)+'→'+elKo(H[eb.c].el)+')</b>이라 디버프·강화해제도 절반은 빗나갑니다' : ''));
+      }
     }
   }
   /* 0-b) v4.25 : 1:1 후반 캐리 — 투지·집중 회복 + 쿨초기화 + 명중 무관 추가피해 */
@@ -14419,22 +14495,33 @@ function skillMatch(code, foe, opt){
     if(f.unhealable){ P.push('<b>회복 불가</b>'); w += 0.5; }
     if(f.injury){ P.push('<b>상처 '+f.injury+'%</b>'); w += 0.5; }
     if(f.antiRevive){ P.push('<b>소멸</b>'); w += 0.3; }
-    if(!P.length && burstPoint(code)){
+    /* v4.80 : 고정 추가피해 캐리(슈니엘 등) 앞에서는 피해 무효 카드의 '관통 단기 점사' 답도 무효 +
+       밴가드 캐리면 감점 1.30배 (#472 프리렌 vs 슈니엘 5000). */
+    const _cv = fixedVulnOf(code);
+    const _cyTop = top('carry');
+    const _cyGuard = !!(_cyTop && isGuardFoe(_cyTop.c));
+    const _cyFix = !!(_cyTop && fixedScore(skif(_cyTop.c)) >= 0.35);
+    if(!P.length && burstPoint(code) && !(_cv && _cv.core && _cyFix)){
       P.push(f.pen ? '<b>관통 '+f.pen+'% 단기 점사</b>' : '<b>단기 고화력 점사</b>'); w += 0.3;
     }
     if(P.length){
-      const _g = muGate(code, top('carry').c);
+      const _g = muGate(code, _cyTop.c);
       if(_g.k <= 0){
-        if(gate.length < 2) gate.push('상대 <b>'+esc(fname('carry'))+'</b> '+fwhat('carry')+' — 스킬상 끊는 조건이지만'+muGateTag(code, top('carry').c, _g));
+        if(gate.length < 2) gate.push('상대 <b>'+esc(fname('carry'))+'</b> '+fwhat('carry')+' — 스킬상 끊는 조건이지만'+muGateTag(code, _cyTop.c, _g));
       } else {
         v += Math.min(2.4, A_('carry')*1.9) * Math.min(1, w) * _g.k;
         msgs.push('상대 <b>'+esc(fname('carry'))+'</b> '+fwhat('carry')+' → 내 <b>'+esc(h.name)+'</b> '
-          + P.join('·') + '로 1:1 전에 끊습니다' + (_g.k < 1 ? muGateTag(code, top('carry').c, _g) : ''));
+          + P.join('·') + '로 1:1 전에 끊습니다' + (_g.k < 1 ? muGateTag(code, _cyTop.c, _g) : ''));
       }
     } else {
       const eb = elBadTo('carry');
-      v -= 1.2 * Math.min(1.3, A_('carry')*1.2);
+      let pen = 1.2 * Math.min(1.3, A_('carry')*1.2);
+      if(_cv && _cyFix) pen *= (1 + 0.5*_cv.share);
+      if(_cyGuard) pen *= GUARD_PEN_K;
+      v -= pen;
       msgs.push('상대 <b>'+esc(fname('carry'))+'</b> '+fwhat('carry')+' — 내 <b>'+esc(h.name)+'</b>는 봉인·쿨밀기·회복불가가 없어 1:1로 남으면 회복·쿨초기화에 밀립니다'
+        + (_cv && _cyFix ? ' · <b>'+_cv.bits.slice(0,2).join('·')+'</b>는 고정 추가피해 캐리에 뚫립니다' : '')
+        + (_cyGuard ? ' · 상대 3픽 <b>밴가드</b> 감점 1.30배' : '')
         + (eb ? ' <b>역속성('+elKo(h.el)+'→'+elKo(H[eb.c].el)+')</b>이라 디버프로는 못 잡습니다' : ''));
     }
   }
@@ -14456,7 +14543,7 @@ function skillMatch(code, foe, opt){
     if(!P.length && f.evasion){ P.push('<b>회피</b>'); w += 0.3; }
     push('ctrl', P, '로 제어를 씻어냅니다', w);
     if(!P.length && roleOf(h)==='딜러' && !isDurableFront(code)){
-      v -= 0.9 * Math.min(1.6, A_('ctrl')*1.6);
+      v -= 0.9 * Math.min(1.6, A_('ctrl')*1.6) * guardK(top('ctrl').c);
       msgs.push('상대 제어가 두꺼운데 <b>정화·면역이 없습니다</b> — '+(f.passive?'패시브 의존 카드는':'이 카드는')+' 묶이면 턴을 잃습니다');
     }
   }
@@ -14492,7 +14579,7 @@ function skillMatch(code, foe, opt){
     if(!P.length && f.evasion){ P.push('<b>회피</b>'); w += 0.25; }
     push('burst', P, '로 받아냅니다', w);
     if(!P.length && isFragileCore(code)){
-      v -= 1.0 * Math.min(1.6, A_('burst')*1.6);
+      v -= 1.0 * Math.min(1.6, A_('burst')*1.6) * guardK(top('burst').c);
       msgs.push('상대 관통·폭딜에 <b>받아낼 수단이 없는 유리몸</b> — 후픽·최종 밴 주의');
     }
   }
@@ -14514,10 +14601,10 @@ function skillMatch(code, foe, opt){
   /* 8) 상대 쿨밀·해제 — 내가 버프·부활 의존이면 위험 */
   if(A_('cdlock') >= 0.5){
     if(f.cdDown || f.passive){ v += 0.3; }
-    if(f.immortal || f.revive){ v -= 0.7; msgs.push('상대 <b>'+esc(fname('cdlock'))+'</b> 쿨타임 최대 증가 — 부활·불사 의존은 각이 늦습니다'); }
+    if(f.immortal || f.revive){ v -= 0.7 * guardK(top('cdlock').c); msgs.push('상대 <b>'+esc(fname('cdlock'))+'</b> 쿨타임 최대 증가 — 부활·불사 의존은 각이 늦습니다'); }
   }
   if(A_('dispel') >= 0.6 && (f.barrier || f.immortal)){
-    v -= 0.6; msgs.push('상대 <b>'+esc(fname('dispel'))+'</b> 강화효과 해제 — 보호막·불사가 먼저 벗겨집니다');
+    v -= 0.6 * guardK(top('dispel').c); msgs.push('상대 <b>'+esc(fname('dispel'))+'</b> 강화효과 해제 — 보호막·불사가 먼저 벗겨집니다');
   }
   /* 9) 소멸 대응 */
   if(A_('revive') >= 0.5 && f.antiRevive){
@@ -16085,7 +16172,7 @@ try{ if(document.readyState === 'loading') document.addEventListener('DOMContent
 window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot, pickOrderFit:pickOrderFit, myMode:myMode, oppMode:oppMode, prebanEffect:prebanEffect, prebanCtx:prebanCtx, oppPlan:oppPlan, oppNext:oppNext, oppThreats:oppThreats, myDoublePos:myDoublePos, dpPartnerBest:dpPartnerBest, slotRank:slotRank, /* v4.77 : 자동화(클로드 코드)는 __app.recs.arr 를 읽는다. RECS 는 마지막 renderAll 시점 값이라
        S.first 를 바꾼 직후에는 옛 보드(후픽) 기준이 그대로 보였다 — #345 의 '프시케가 상위' 도 이 경로다.
        읽을 때 다시 계산해 항상 지금 보드 기준(선픽 프시케 제외 포함)을 돌려준다. */
-    get recs(){ try{ return computeRecs(); }catch(e){ return RECS; } }, H:H, LIST:LIST, get total(){return LIST.length;}, applyCode:applyCode, renderAll:renderAll, get step(){return activeStep();}, clearSlot:clearSlot, setActive:setActive, get hist(){return HIST.length;}, muGate:muGate, muGateTag:muGateTag, markUnbuilt:markUnbuilt, isUnbuilt:isUnbuilt, unbuiltCount:unbuiltCount, toggleUnbuilt:toggleUnbuilt, skillMatch:skillMatch, skillThreat:skillThreat, ski:ski, skif:skif, fixedScore:fixedScore, carryScore:carryScore, carryBits:carryBits, carryAnswer:carryAnswer, lateCarryOf:lateCarryOf, mechTags:mechTags, burstPoint:burstPoint, caseThinness:caseThinness, banCandidates:banCandidates, setEstimate:setEstimate, comboWipe:comboWipe, comboNukeBoost:comboNukeBoost, comboGiftOf:comboGiftOf, comboNukeOf:comboNukeOf, comboAnswerW:comboAnswerW, prebanFriskyOut:prebanFriskyOut, friskyManualOff:friskyManualOff, syncFriskyManual:syncFriskyManual, migrateFriskyV477:migrateFriskyV477,
+    get recs(){ try{ return computeRecs(); }catch(e){ return RECS; } }, H:H, LIST:LIST, get total(){return LIST.length;}, applyCode:applyCode, renderAll:renderAll, get step(){return activeStep();}, clearSlot:clearSlot, setActive:setActive, get hist(){return HIST.length;}, muGate:muGate, muGateTag:muGateTag, markUnbuilt:markUnbuilt, isUnbuilt:isUnbuilt, unbuiltCount:unbuiltCount, toggleUnbuilt:toggleUnbuilt, skillMatch:skillMatch, skillThreat:skillThreat, ski:ski, skif:skif, fixedScore:fixedScore, fixedVulnOf:fixedVulnOf, carryScore:carryScore, carryBits:carryBits, carryAnswer:carryAnswer, lateCarryOf:lateCarryOf, mechTags:mechTags, burstPoint:burstPoint, caseThinness:caseThinness, banCandidates:banCandidates, setEstimate:setEstimate, comboWipe:comboWipe, comboNukeBoost:comboNukeBoost, comboGiftOf:comboGiftOf, comboNukeOf:comboNukeOf, comboAnswerW:comboAnswerW, prebanFriskyOut:prebanFriskyOut, friskyManualOff:friskyManualOff, syncFriskyManual:syncFriskyManual, migrateFriskyV477:migrateFriskyV477,
     friskyPrebanSecond:friskyPrebanSecond, friskyPrebanPin:friskyPrebanPin, heroOwned:heroOwned, get MS(){return MS;},
   /* v4.28 : 장비·아티팩트 데이터/헬퍼 노출(검증 하네스용) */
   get EQD(){return EQD;}, get EQB(){return EQB;}, get EQS(){return EQS;}, get EQA(){return EQA;},
@@ -16178,7 +16265,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.79';
+var APP_VERSION = '4.80';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
