@@ -1446,7 +1446,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.85</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.90</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -6541,21 +6541,20 @@ function isMitigationCard(code){
   const h = H[code]; if(!h) return false;
   const r = roleOf(h);
   if(r !== '탱' && r !== '힐') return false;
-  const fx = fxOf(code);
-  if(!fx || !fx.slots || !fx.slots.length) return r === '힐';
-  return fx.slots.some(function(s){
-    const d = s.d || '';
-    return s.dmgShare || s.teamHeal || s.revive || /추가 피해 감소|인왕서기|아군 전체에게[^.]{0,16}(?:보호막|방어력 증가|무적|스킬 대미지 무효)|아군에게[^.]{0,16}(?:보호막|소생)/.test(d);
-  });
+  if(FIELD_FX[code] && FIELD_FX[code].deny === 'revive') return false;
+  if(r === '힐') return true;
+  if(skHas(code,'ds') || skHas(code,'dr') || skHas(code,'br') || skHas(code,'rv') || skHas(code,'iv')) return true;
+  const x = SKKO[code];
+  if(!x || !x.s) return false;
+  return /피해 ?분배|추가 피해 감소|인왕서기|아군 전체[^.]{0,16}(?:보호막|방어력 증가|무적|스킬 대미지 무효|회복)|아군에게[^.]{0,16}(?:보호막|소생|부활)/.test(x.s.join(' '));
 }
 function isAddDmgThreat(code){
   if(!code) return false;
   if(code === 'c5002' || code === 'c1060') return true;
-  const fx = fxOf(code);
-  if(!fx || !fx.slots) return false;
-  return fx.slots.some(function(s){
-    return s.addDmg || /중독|맹독/.test(s.d || '');
-  });
+  if(skHas(code,'fx')) return true;
+  const x = SKKO[code];
+  if(!x || !x.s) return false;
+  return /중독|맹독|추가 피해/.test(x.s.join(' '));
 }
 /* 4~5픽 시점: 상대 최종 밴 1명이 내 픽에 들어왔을 때 0명이 되는 축 */
 function myAxisRisk(){
@@ -16511,7 +16510,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.89';
+var APP_VERSION = '4.90';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
