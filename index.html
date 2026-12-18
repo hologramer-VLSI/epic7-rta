@@ -8377,11 +8377,11 @@ function scorePick(code, opts){
       why.push({w:7.2, hot:1, t:'<b>아미드 밴가드 연계</b> — 3픽 아미드가 전열 스트라제스를 당겨 저속 단점을 보완합니다 (전열 배치 필수)'});
     }
     if(code === 'c1143'){
-      const blk = foe.filter(function(c){ return c === 'c2131' || c === 'c6037'; });
+      const blk = foe.filter(function(c){ return c === 'c2131' || c === 'c6037' || c === 'c1103'; });
       if(blk.length){
         add('sk', -28.0);
         const bNames = blk.map(function(c){ return H[c] ? H[c].name : c; }).join('·');
-        why.push({w:9.6, warn:1, t:'<b>아미드 연계 봉쇄</b> — 상대에 <b>'+esc(bNames)+'</b>이(가) 있어 비급-뇌천일검/추가턴 차단으로 아미드를 쓸 수 없습니다'});
+        why.push({w:9.6, warn:1, t:'<b>아미드 연계 봉쇄</b> — 상대에 <b>'+esc(bNames)+'</b>이(가) 있어 비급-뇌천일검/추가턴 차단/비공격 반격(셀린)으로 아미드를 쓸 수 없습니다'});
       }
     }
   }
@@ -9012,7 +9012,7 @@ function blockedForStep(st){
 function amidStrazeOk(idx){
   if(idx < 3) return false;
   if(S.my[2] !== 'c1143') return false;
-  if(foeState().some(function(c){ return c === 'c2131' || c === 'c6037'; })) return false;
+  if(foeState().some(function(c){ return c === 'c2131' || c === 'c6037' || c === 'c1103'; })) return false;
   return true;
 }
 function candidates(kind){
@@ -16511,7 +16511,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.88';
+var APP_VERSION = '4.89';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
