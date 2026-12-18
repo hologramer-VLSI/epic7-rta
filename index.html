@@ -6509,6 +6509,29 @@ function isCareCard(h){
   if(roleOf(h)==='힐' && (tagHas(h,'heal') || tagHas(h,'회복'))) return true;
   return false;
 }
+/* v4.86 : 추가 피해·독 상대 내성 카드(피해 분배·추가피해 감소·인왕서기·아군 보호막/방증/소생/부활/팀 회복).
+   바니걸 마피아 유피네(c7016)는 기사·탱커 표기지만 아군 피해 분배·보호막·팀 회복이 없어 제외한다. */
+function isMitigationCard(code){
+  if(!code || code === 'c7016') return false;
+  const h = H[code]; if(!h) return false;
+  const r = roleOf(h);
+  if(r !== '탱' && r !== '힐') return false;
+  const fx = fxOf(code);
+  if(!fx || !fx.slots || !fx.slots.length) return r === '힐';
+  return fx.slots.some(function(s){
+    const d = s.d || '';
+    return s.dmgShare || s.teamHeal || s.revive || /추가 피해 감소|인왕서기|아군 전체에게[^.]{0,16}(?:보호막|방어력 증가|무적|스킬 대미지 무효)|아군에게[^.]{0,16}(?:보호막|소생)/.test(d);
+  });
+}
+function isAddDmgThreat(code){
+  if(!code) return false;
+  if(code === 'c5002' || code === 'c1060') return true;
+  const fx = fxOf(code);
+  if(!fx || !fx.slots) return false;
+  return fx.slots.some(function(s){
+    return s.addDmg || /중독|맹독/.test(s.d || '');
+  });
+}
 /* 4~5픽 시점: 상대 최종 밴 1명이 내 픽에 들어왔을 때 0명이 되는 축 */
 function myAxisRisk(){
   const picks = (S.my||[]).filter(Boolean).filter(function(c){ return c !== S.oppBan; });
@@ -8146,6 +8169,11 @@ function scorePick(code, opts){
   const fst = fireStatus();
   const lateSc = !!(st && st.t==='pick' && st.s==='my' && st.i>=3);
   const needCnt = lateSc ? fst.deficitWorst : fst.deficit;
+  /* v4.86 : 상대에 바메세·슈니엘 등 추가 피해·독 카드가 있고 내 조합에 실질 보호·유지력 내성이 비어 있을 때
+     (이미 딜러가 최소 기준 이상 확보된 4~5픽에서는) 공격 카드 3연속 편중 대신 내성 카드를 챙긴다. */
+  const _addDmgFoes = lateSc ? foe.filter(function(c){ return c !== S.oppBan && isAddDmgThreat(c); }) : [];
+  const _mitMine = lateSc ? mine.filter(function(c){ return c !== S.oppBan && isMitigationCard(c); }) : [];
+  const needMit = !!(lateSc && _addDmgFoes.length > 0 && _mitMine.length === 0 && (fst.pts + fst.guardPts >= (st.i >= 4 ? 1.5 : 1.0)));
   /* v4.55 : 이 카드의 역할·화력·밴가드 가점 감액 비율 (이슈 #21·#22 — 근거 없는 비주류가 1위가 되던 경로) */
   const _roleEv = roleEvidence(code, h, step, cs, ddV >= 0.6);
   if(_roleEv.k < 1) P.roleEv = _roleEv.k;
@@ -8182,13 +8210,17 @@ function scorePick(code, opts){
         if(_roleEv.k < 1) why.push({w:5.4, warn:1, roleev:1, t:roleEvLine(_roleEv)});
       }
     } else if(roleOf(h)==='탱' || roleOf(h)==='힐'){
-      /* 이미 탱·힐이 2명 이상인데 화력이 1명뿐이면 한 장 더 얹는 건 조합을 버리는 선택 */
-      const supN = mine.filter(function(c){ const r=roleOf(H[c]); return r==='탱'||r==='힐'; }).length;
-      add(FK, lateSc ? (-9.0 - 2.5*supN) : (REACT?-3.5:-6.0));
-      why.push({w: lateSc?3.2:0.6, warn: lateSc?1:0,
-        t: lateSc
-          ? '<b>탱·힐·서폿 추가는 손해</b> — 확실한 화력이 <b>'+fst.worst+'점</b>/2뿐입니다. 최종 밴 1명이 들어오면 캐리 딜 1명으로 말라붙습니다 (탱·힐 이미 '+supN+'명)'
-          : '지금은 탱·서폿보다 <b>딜러/브루저</b>가 급합니다'});
+      if(needMit && isMitigationCard(code)){
+        /* v4.86 : 추가 피해·독 공세에 내성 0명인 조합에서 실질 내성 카드는 -9 감점을 면제한다 */
+      } else {
+        /* 이미 탱·힐이 2명 이상인데 화력이 1명뿐이면 한 장 더 얹는 건 조합을 버리는 선택 */
+        const supN = mine.filter(function(c){ const r=roleOf(H[c]); return r==='탱'||r==='힐'; }).length;
+        add(FK, lateSc ? (-9.0 - 2.5*supN) : (REACT?-3.5:-6.0));
+        why.push({w: lateSc?3.2:0.6, warn: lateSc?1:0,
+          t: lateSc
+            ? '<b>탱·힐·서폿 추가는 손해</b> — 확실한 화력이 <b>'+fst.worst+'점</b>/2뿐입니다. 최종 밴 1명이 들어오면 캐리 딜 1명으로 말라붙습니다 (탱·힐 이미 '+supN+'명)'
+            : '지금은 탱·서폿보다 <b>딜러/브루저</b>가 급합니다'});
+      }
     } else {
       add(FK, lateSc ? -3.0 : (REACT?-1.5:-2.5));
       why.push({w:0.6, t:'지금은 탱·서폿보다 <b>딜러/브루저</b>가 급합니다'});
@@ -8210,6 +8242,11 @@ function scorePick(code, opts){
       } else if(roleOf(h)==='딜러' || roleOf(h)==='탱') {
         add('axis', -1.4);
       }
+    }
+    if(needMit && isMitigationCard(code)){
+      add('axis', 6.8 * _roleEv.k);
+      why.push({w:5.6, hot:1, axis:1,
+        t:'<b>추가 피해·독 내성 확보</b> — 상대 <b>'+esc(_addDmgFoes.map(function(c){return H[c]?H[c].name:c;}).slice(0,2).join('·'))+'</b>의 추가 피해·독 공세에 비해 내 조합의 피해 분배·보호·유지력 내성이 비어 있습니다'});
     }
   }
   /* ── v4.24 : 4·5픽 단독 선턴 카운터 — 상대 최종 밴이 지우면 오프너가 풀린다 ──
