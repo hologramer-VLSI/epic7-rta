@@ -1803,7 +1803,7 @@ const roleModel = (PLAYER && PLAYER.roleModel) ? PLAYER.roleModel : null;
    상대 카드로 그대로 남아 '미보유 고위협 카드' 가산(v4.65) 대상이 된다.
    이미 앱을 열었던 브라우저는 e7rta.unownedApplied 에서 이 4명이 v4.7 때 빠져 있으므로 applyDefaultUnowned()가
    정확히 1회 다시 넣는다(e7rta.ownedMig.v47 이 '1'인 브라우저도 마찬가지 — migrateOwnedV47 은 이제 이 4명을 건드리지 않는다). */
-const DEFAULT_UNOWNED = ['c6024','c2187','c2184','c2148'];   // v4.74 : 보검의 군주 이세리아·바니걸 명탐정 모로·살로메·파도의 균열 엘비라 미보유(390/394)
+const DEFAULT_UNOWNED = ['c6024','c2187','c2184','c2148','c1034'];   // v4.87 : 보검의 군주 이세리아·바니걸 명탐정 모로·살로메·파도의 균열 엘비라 미보유 + 스트라제스(저속 세팅) 추천 제외
 const LEGACY_UNOWNED = ['c6024','c2187','c2184','c2148'];   // v4.6.1까지의 기본 미보유
 /* v4.5.2 : 예전 기본값 때문에 이미 '없는 영웅'으로 저장된 카드를 1회 되돌린다.
    localStorage에는 예전 기본값이 그대로 남아 있으므로, 자동 적용 기록(e7rta.unownedApplied)에
@@ -16456,7 +16456,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.85';
+var APP_VERSION = '4.87';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
