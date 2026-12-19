@@ -1446,7 +1446,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.92</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.93</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -8381,6 +8381,19 @@ function scorePick(code, opts){
         add('sk', -28.0);
         const bNames = blk.map(function(c){ return H[c] ? H[c].name : c; }).join('·');
         why.push({w:9.6, warn:1, t:'<b>아미드 연계 봉쇄</b> — 상대에 <b>'+esc(bNames)+'</b>이(가) 있어 비급-뇌천일검/추가턴 차단/비공격 반격(셀린)으로 아미드를 쓸 수 없습니다'});
+      }
+      /* v4.93 : 상대에 고속 속덱 오프너가 있으면 아미드(기본 속도 111) 선턴 경쟁 열세로 대폭 감점 + 4·5픽(특히 막픽) 제한 */
+      const spdFoe = foe.filter(function(c){
+        return c==='c2185'||c==='c1168'||c==='c1118'||c==='c1133'||c==='c5112'||c==='c2112'||c==='c6050'||c==='c1126'||c==='c2126'||c==='c2125';
+      });
+      if(spdFoe.length){
+        add('sk', -18.0);
+        const sNames = spdFoe.map(function(c){ return H[c] ? H[c].name : c; }).join('·');
+        why.push({w:9.2, warn:1, t:'<b>속덱 오프너 열세</b> — 상대에 <b>'+esc(sNames)+'</b>이(가) 있어 기본 속도 111 아미드가 선턴 경쟁에서 밀립니다'});
+      }
+      if(idx >= 3){
+        add('sk', idx === 4 ? -16.0 : -8.0);
+        why.push({w:8.8, warn:1, t:'<b>아미드 3픽 밴가드 전용</b> — 실전 70% 이상이 3픽 연계용이라 '+(idx===4?'막픽(5픽)':'4픽')+'에서는 후순위입니다'});
       }
     }
   }
@@ -16496,7 +16509,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.92';
+var APP_VERSION = '4.93';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
