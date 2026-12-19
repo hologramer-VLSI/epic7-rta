@@ -1446,7 +1446,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.95</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.96</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -8234,9 +8234,10 @@ function scorePick(code, opts){
         if(_roleEv.k < 1) why.push({w:5.4, warn:1, roleev:1, t:roleEvLine(_roleEv)});
       }
     } else if(roleOf(h)==='탱' || roleOf(h)==='힐'){
-      const _hasAddRedTarget = (code==='c2002'||code==='c2049') && foe.some(function(c){ return c!==S.oppBan && (c==='c1060'||c==='c5002'||c==='c2023'||c==='c1168'||c==='c5069'); });
+      const _supNPre = mine.filter(function(c){ const r=roleOf(H[c]); return r==='탱'||r==='힐'; }).length;
+      const _hasAddRedTarget = (code==='c2002'||code==='c2049') && !(needCnt > 0 && _supNPre >= 2) && foe.some(function(c){ return c!==S.oppBan && (c==='c1060'||c==='c5002'||c==='c2023'||c==='c1168'||c==='c5069'); });
       if((needMit && isMitigationCard(code)) || _hasAddRedTarget){
-        /* v4.86 / v4.95 : 추가 피해·독 공세에 실질 내성 카드(특히 나세실·메클)는 -9 감점을 면제한다 */
+        /* v4.86 / v4.96 : 딜러가 2명 미만이고 앞선 픽에 탱·힐이 이미 2명 이상이면 -9 감점을 면제하지 않는다 */
       } else {
         /* 이미 탱·힐이 2명 이상인데 화력이 1명뿐이면 한 장 더 얹는 건 조합을 버리는 선택 */
         const supN = mine.filter(function(c){ const r=roleOf(H[c]); return r==='탱'||r==='힐'; }).length;
@@ -8281,8 +8282,9 @@ function scorePick(code, opts){
     const _hasAddRedMine = mine.some(function(c){ return c !== S.oppBan && (c==='c2002'||c==='c2049'); });
     if(_fixedFoes.length > 0 && !_hasAddRedMine){
       if(code === 'c2002' || code === 'c2049'){
+        const _supN2 = mine.filter(function(c){ const r=roleOf(H[c]); return r==='탱'||r==='힐'; }).length;
         const _myDot = mine.some(function(c){ return c==='c5154'||skHas(c,'ps')||skHas(c,'vn'); });
-        const _bonus = (_shnGuard ? 15.0 : 11.5) + (_myDot ? 3.0 : 0);
+        const _bonus = (needCnt > 0 && _supN2 >= 2) ? 5.0 : ((_shnGuard ? 15.0 : 11.5) + (_myDot ? 3.0 : 0));
         add('axis', _bonus);
         why.push({w:9.2, hot:1, axis:1,
           t:'<b>추가 피해 50% 감소 직접 대비</b> — 상대 '+(_shnGuard?'3픽 밴가드 <b>슈니엘</b>':'고정 추가피해 카드')
@@ -8787,6 +8789,14 @@ function scoreBan(code, opts){
       why.push({w:8.8, hot:1, warn:1, hgt:1,
         t:'내 <b>자원·선턴 전개 '+bpl.length+'명</b>('+nm+')에게 <b>바폴</b> 2스(적 자원 획득 50% 감소) + 3스(강화 2개 해제·속감·행게 20% 감소)로 첫 전개와 자원 순환이 같이 묶입니다'});
     }
+  }
+  /* v4.96 : 슈니엘(c1060) + 하루(c1192) 동시 출전 시 하루 밴 가치 상승 —
+     하루의 아군 전체 1턴 불굴이 끊기면 슈니엘 3스 불굴 추가피해 증폭까지 같이 사라진다 (실전 55.1% → 41.0%) */
+  if(code === 'c1192' && foeState().indexOf('c1060') >= 0){
+    T.shnHaruSyn = 1;
+    sc += 6.5;
+    why.push({w:9.6, hot:1, warn:1, syn:1,
+      t:'<b>슈니엘 불굴 증폭 차단</b> — <b>하루</b>를 밴하면 상대 아군 전체 1턴 <b>불굴</b>이 사라져 <b>슈니엘</b> 3스 불굴 추가피해 증폭까지 같이 끊깁니다 (실전 슈니엘+하루 55.1% → 슈니엘 단독 41.0%)'});
   }
   if(code === 'c1148'){
     const dep = mineState().filter(function(m){ return fzDep(m) > 0; });
@@ -9813,6 +9823,8 @@ function banThreat(side, code){
     if(T.compGain){ p.comp = Math.min(4.2, 2.6*T.compGain); b += p.comp; }
     /* v4.36 : c2148 — 내 열세 카드가 2명 이상이면 최종 밴 정렬에서 크게 올린다 */
     if((T.elvBan||0) >= 2){ p.elv = Math.min(3.4, 1.4*T.elvBan); b += p.elv; }
+    /* v4.96 : 슈니엘+하루 동시 출전 시 하루(불굴) 밴으로 슈니엘 추가피해 증폭 동시 차단 */
+    if(T.shnHaruSyn){ p.syn = 4.2; b += p.syn; }
     if(p.fix || p.lcarry){
       let elN = 0, ansN = 0;
       mineState().forEach(function(m){
@@ -16552,7 +16564,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.95';
+var APP_VERSION = '4.96';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
