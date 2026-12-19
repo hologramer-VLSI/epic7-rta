@@ -1446,7 +1446,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.96</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.97</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -8235,9 +8235,10 @@ function scorePick(code, opts){
       }
     } else if(roleOf(h)==='탱' || roleOf(h)==='힐'){
       const _supNPre = mine.filter(function(c){ const r=roleOf(H[c]); return r==='탱'||r==='힐'; }).length;
-      const _hasAddRedTarget = (code==='c2002'||code==='c2049') && !(needCnt > 0 && _supNPre >= 2) && foe.some(function(c){ return c!==S.oppBan && (c==='c1060'||c==='c5002'||c==='c2023'||c==='c1168'||c==='c5069'); });
+      const _fixedFoeCnt = foe.filter(function(c){ return c!==S.oppBan && (c==='c1060'||c==='c5002'||c==='c2023'||c==='c1168'||c==='c5069'); }).length;
+      const _hasAddRedTarget = (code==='c2002'||code==='c2049') && !(needCnt > 0 && _supNPre >= 2) && _fixedFoeCnt >= 2;
       if((needMit && isMitigationCard(code)) || _hasAddRedTarget){
-        /* v4.86 / v4.96 : 딜러가 2명 미만이고 앞선 픽에 탱·힐이 이미 2명 이상이면 -9 감점을 면제하지 않는다 */
+        /* v4.86 / v4.97 : 고정 추가피해 위협이 2명 이상 겹쳤을 때만 나세실·메클 -9 감점을 면제한다 (슈니엘 1명+하루 등은 최종 밴으로 하루를 자르고 딜러/속덱 압박) */
       } else {
         /* 이미 탱·힐이 2명 이상인데 화력이 1명뿐이면 한 장 더 얹는 건 조합을 버리는 선택 */
         const supN = mine.filter(function(c){ const r=roleOf(H[c]); return r==='탱'||r==='힐'; }).length;
@@ -8284,7 +8285,8 @@ function scorePick(code, opts){
       if(code === 'c2002' || code === 'c2049'){
         const _supN2 = mine.filter(function(c){ const r=roleOf(H[c]); return r==='탱'||r==='힐'; }).length;
         const _myDot = mine.some(function(c){ return c==='c5154'||skHas(c,'ps')||skHas(c,'vn'); });
-        const _bonus = (needCnt > 0 && _supN2 >= 2) ? 5.0 : ((_shnGuard ? 15.0 : 11.5) + (_myDot ? 3.0 : 0));
+        const _heavyFix = _fixedFoes.length >= 2;
+        const _bonus = (needCnt > 0 && _supN2 >= 2) ? 3.5 : (_heavyFix ? ((_shnGuard ? 13.5 : 11.0) + (_myDot ? 2.5 : 0)) : (4.5 + (_myDot ? 2.0 : 0)));
         add('axis', _bonus);
         why.push({w:9.2, hot:1, axis:1,
           t:'<b>추가 피해 50% 감소 직접 대비</b> — 상대 '+(_shnGuard?'3픽 밴가드 <b>슈니엘</b>':'고정 추가피해 카드')
@@ -16564,7 +16566,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.96';
+var APP_VERSION = '4.97';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
