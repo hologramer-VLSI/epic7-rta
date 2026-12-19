@@ -1446,7 +1446,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.97</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.98</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -8274,6 +8274,14 @@ function scorePick(code, opts){
       add('axis', 6.8 * _roleEv.k);
       why.push({w:5.6, hot:1, axis:1,
         t:'<b>추가 피해·독 내성 확보</b> — 상대 <b>'+esc(_addDmgFoes.map(function(c){return H[c]?H[c].name:c;}).slice(0,2).join('·'))+'</b>의 추가 피해·독 공세에 비해 내 조합의 피해 분배·보호·유지력 내성이 비어 있습니다'});
+    }
+    /* v4.98 : 상대에 추가 피해 50% 감소(나세실·메클)가 있으면 내 리나크·슈니엘 등 추가피해 핵심 카드 감점 */
+    const _foeAddRed = foe.filter(function(c){ return c !== S.oppBan && (c==='c2002'||c==='c2049'); });
+    if(_foeAddRed.length > 0 && (code==='c1168'||code==='c1060'||code==='c5002'||code==='c2023'||code==='c5069')){
+      const _penAddRed = (code==='c1168'||code==='c1060') ? -8.5 : -6.0;
+      add('weak', _penAddRed);
+      why.push({w:8.2, warn:1, weak:1,
+        t:'<b>추가 피해 50% 감소 카운터</b> — 상대 <b>'+esc(_foeAddRed.map(function(c){return H[c]?H[c].name:c;}).join('·'))+'</b> 패시브 때문에 추가 피해 핵심 화력이 반 토막 납니다'});
     }
     /* v4.95 : 슈니엘(c1060) 등 고정 추가피해 위협(특히 3픽 밴가드) 대비 —
        조향사 비브리스(힐)·에스텔(일반 피해분배)만 있어도 needMit이 꺼지던 구멍을 메우고,
@@ -16566,7 +16574,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.97';
+var APP_VERSION = '4.98';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
