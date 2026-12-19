@@ -1446,7 +1446,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.94</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.95</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -8234,8 +8234,9 @@ function scorePick(code, opts){
         if(_roleEv.k < 1) why.push({w:5.4, warn:1, roleev:1, t:roleEvLine(_roleEv)});
       }
     } else if(roleOf(h)==='탱' || roleOf(h)==='힐'){
-      if(needMit && isMitigationCard(code)){
-        /* v4.86 : 추가 피해·독 공세에 내성 0명인 조합에서 실질 내성 카드는 -9 감점을 면제한다 */
+      const _hasAddRedTarget = (code==='c2002'||code==='c2049') && foe.some(function(c){ return c!==S.oppBan && (c==='c1060'||c==='c5002'||c==='c2023'||c==='c1168'||c==='c5069'); });
+      if((needMit && isMitigationCard(code)) || _hasAddRedTarget){
+        /* v4.86 / v4.95 : 추가 피해·독 공세에 실질 내성 카드(특히 나세실·메클)는 -9 감점을 면제한다 */
       } else {
         /* 이미 탱·힐이 2명 이상인데 화력이 1명뿐이면 한 장 더 얹는 건 조합을 버리는 선택 */
         const supN = mine.filter(function(c){ const r=roleOf(H[c]); return r==='탱'||r==='힐'; }).length;
@@ -8271,6 +8272,46 @@ function scorePick(code, opts){
       add('axis', 6.8 * _roleEv.k);
       why.push({w:5.6, hot:1, axis:1,
         t:'<b>추가 피해·독 내성 확보</b> — 상대 <b>'+esc(_addDmgFoes.map(function(c){return H[c]?H[c].name:c;}).slice(0,2).join('·'))+'</b>의 추가 피해·독 공세에 비해 내 조합의 피해 분배·보호·유지력 내성이 비어 있습니다'});
+    }
+    /* v4.95 : 슈니엘(c1060) 등 고정 추가피해 위협(특히 3픽 밴가드) 대비 —
+       조향사 비브리스(힐)·에스텔(일반 피해분배)만 있어도 needMit이 꺼지던 구멍을 메우고,
+       '추가 피해 50% 감소' 패시브(나락의 세실리아·메이드 클로에)와 봉인·쿨밀기·강불을 4·5픽에서 직접 끌어올린다. */
+    const _fixedFoes = foe.filter(function(c){ return c !== S.oppBan && (c==='c1060'||c==='c5002'||c==='c2023'||c==='c1168'||c==='c5069'); });
+    const _shnGuard = foe[2] === 'c1060';
+    const _hasAddRedMine = mine.some(function(c){ return c !== S.oppBan && (c==='c2002'||c==='c2049'); });
+    if(_fixedFoes.length > 0 && !_hasAddRedMine){
+      if(code === 'c2002' || code === 'c2049'){
+        const _myDot = mine.some(function(c){ return c==='c5154'||skHas(c,'ps')||skHas(c,'vn'); });
+        const _bonus = (_shnGuard ? 15.0 : 11.5) + (_myDot ? 3.0 : 0);
+        add('axis', _bonus);
+        why.push({w:9.2, hot:1, axis:1,
+          t:'<b>추가 피해 50% 감소 직접 대비</b> — 상대 '+(_shnGuard?'3픽 밴가드 <b>슈니엘</b>':'고정 추가피해 카드')
+            +'의 명중 무관 고정 추가피해를 아군 전체 <b>추가 피해 50% 감소</b>로 직접 반감합니다'
+            +(_myDot?' (아군 중독·맹독으로 해독이 켜지는 판이라 필수)':'')});
+      } else if(_shnGuard && code !== 'c2076'){
+        const _sf = skif(code);
+        const _shnLock = _sf && (_sf.seal || _sf.cdUp || _sf.unbuff);
+        const _lockMine = mine.filter(function(c){ const f=skif(c); return c!==S.oppBan && f && (f.seal||f.cdUp||f.unbuff); }).length;
+        if(_shnLock && _lockMine <= 1){
+          add('axis', 6.5 * _roleEv.k);
+          why.push({w:7.4, hot:1, axis:1,
+            t:'<b>밴가드 슈니엘 잠금</b> — 상대 3픽 밴가드 <b>슈니엘</b>의 해독·불굴·3스를 봉인/쿨밀기/강화불가로 끊습니다 (단독 대응 시 최종 밴 대비 2중 확보)'});
+        }
+      }
+    }
+    /* v4.95 : 어둠의 목자 디에네(c2076) 매 판 과다 추천 완화 —
+       강화해제·불사 차단·봉인 압박 시 불사 의존 리스크를 제대로 반영하고, 이미 화력이 갖춰진 4·5픽 기본 과열을 누른다. */
+    if(code === 'c2076'){
+      const _stripCnt = foe.filter(function(c){ const f=skif(c); return c!==S.oppBan && f && f.strip; }).length;
+      const _dienaCtr = foe.filter(function(c){ return c!==S.oppBan && (c==='c1178'||c==='c2024'||c==='c2066'||c==='c2001'||c==='c6005'||c==='c5112'); }).length;
+      if(_stripCnt >= 2 || _dienaCtr >= 1){
+        const _dPen = -4.5 - Math.min(4.5, _stripCnt * 1.5 + _dienaCtr * 2.0);
+        add('weak', _dPen);
+        why.push({w:7.2, warn:1, weak:1,
+          t:'<b>어목디 불사·버프 견제</b> — 상대에 강화해제(' + _stripCnt + '명)·불사/봉인 견제(' + _dienaCtr + '명)가 있어 매 판 무난한 1순위 픽이 아닙니다'});
+      } else if(fst.worst >= 2){
+        add('weak', -3.5);
+      }
     }
   }
   /* ── v4.24 : 4·5픽 단독 선턴 카운터 — 상대 최종 밴이 지우면 오프너가 풀린다 ──
@@ -16511,7 +16552,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.94';
+var APP_VERSION = '4.95';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
