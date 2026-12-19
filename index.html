@@ -1446,7 +1446,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.90</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.91</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -9071,7 +9071,7 @@ function friskyPrebanSecond(){ return String((S && S.first) || 'me') !== 'me'; }
 function friskyPrebanPin(arr, remain){
   const out = {on:false, pinned:false, rank:0, was:0, remain:Math.max(1, Math.min(2, remain || 1)), bump:0};
   try{
-    if(!friskyPrebanSecond() || !arr || !arr.length) return out;
+    if(!arr || !arr.length) return out;
     out.on = true;
     let idx = -1;
     for(let i=0;i<arr.length;i++){ if(arr[i].code === FRISKY){ idx = i; break; } }
@@ -9087,9 +9087,13 @@ function friskyPrebanPin(arr, remain){
     arr.splice(n-1, 0, r);
     out.pinned = true; out.rank = n;
     if(r.why){
-      const t = '<b>후픽 프시케 선픽 봉쇄</b> — 내가 후픽이면 상대 1픽으로 프시케가 나옵니다(4,498판 22.7%)'
-        + '. 그 판 후픽 승률 <b>44.3%</b>인데 프시케로 프리밴을 쓰면 <b>48.1%</b> — '
-        + (n > 1 ? '프리밴 1~2번 칸 안에 반드시 넣습니다' : '마지막 프리밴 칸이니 여기에 넣습니다');
+      const isSecond = friskyPrebanSecond();
+      const t = isSecond
+        ? ('<b>후픽 프시케 선픽 봉쇄</b> — 내가 후픽이면 상대 1픽으로 프시케가 나옵니다(4,498판 22.7%)'
+          + '. 그 판 후픽 승률 <b>44.3%</b>인데 프시케로 프리밴을 쓰면 <b>48.1%</b> — '
+          + (n > 1 ? '프리밴 1~2번 칸 안에 반드시 넣습니다' : '마지막 프리밴 칸이니 여기에 넣습니다'))
+        : ('<b>선픽 프시케 프리밴 고정</b> — 사용자 결정(v4.91): 선픽에서도 프시케(c2188)를 열어 두지 않고 '
+          + (n > 1 ? '프리밴 1~2번 칸 안에 반드시 넣습니다' : '마지막 프리밴 칸이니 여기에 넣습니다'));
       r.why = [{w:12.0, hot:1, m:1, pin:1, t:t}].concat(r.why).slice(0, 8);
     }
     return out;
@@ -10350,7 +10354,7 @@ function renderRecs(){
             + (rec.prePartner && H[rec.prePartner]
                 ? ' · '+esc(H[rec.prePartner].name)+' 짝꿍 반영' : '')
             + (rec.friskyPin && rec.friskyPin.on
-                ? ' · 프시케 프리밴 '+(rec.friskyPin.remain > 1 ? '1~2' : '1')+'위 고정(후픽 선픽 봉쇄)' : '')
+                ? ' · 프시케 프리밴 '+(rec.friskyPin.remain > 1 ? '1~2' : '1')+'위 고정('+(friskyPrebanSecond() ? '후픽 선픽 봉쇄' : '선픽도 고정')+')' : '')
             + ' · 전체 '+LIST.length+'명')
         : '내 기준 · 보유 '+ownCount()+'명');
   /* v4.78 : 모바일 분할 화면(390×420)에서도 프시케 프리밴 안내가 사라지지 않게 짧게 남긴다
@@ -16510,7 +16514,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.90';
+var APP_VERSION = '4.91';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
