@@ -1446,7 +1446,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.98</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.99</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -8802,7 +8802,7 @@ function scoreBan(code, opts){
   }
   /* v4.96 : 슈니엘(c1060) + 하루(c1192) 동시 출전 시 하루 밴 가치 상승 —
      하루의 아군 전체 1턴 불굴이 끊기면 슈니엘 3스 불굴 추가피해 증폭까지 같이 사라진다 (실전 55.1% → 41.0%) */
-  if(code === 'c1192' && foeState().indexOf('c1060') >= 0){
+  if(code === 'c1192' && enemiesState().indexOf('c1060') >= 0){
     T.shnHaruSyn = 1;
     sc += 6.5;
     why.push({w:9.6, hot:1, warn:1, syn:1,
@@ -9087,7 +9087,7 @@ function blockedForStep(st){
 function amidStrazeOk(idx){
   if(idx < 3) return false;
   if(S.my[2] !== 'c1143') return false;
-  if(foeState().some(function(c){ return c === 'c2131' || c === 'c6037' || c === 'c1103'; })) return false;
+  if(enemiesState().some(function(c){ return c === 'c2131' || c === 'c6037' || c === 'c1103'; })) return false;
   return true;
 }
 function candidates(kind){
@@ -16574,7 +16574,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.98';
+var APP_VERSION = '4.99';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
