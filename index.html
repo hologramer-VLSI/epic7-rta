@@ -1446,7 +1446,7 @@ button{font-family:inherit}
   <div class="top">
     <div class="brand">
       <div class="mark">⚔️</div>
-      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v4.99</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
+      <div><b>에픽세븐 실레나 밴픽<span class="vtag">v5.00</span></b><span id="subTitle">5장 조합·판별 프리밴 44,461판 · 이기는 조합 기준 · 내 세팅 진단 · 따라하기 가이드</span></div>
     </div>
     <div class="spacer"></div>
     <span class="chip data" id="dataChip" title="실제 전적검색 전투 기록">🏆 실전 <b>—</b></span><span class="chip" id="seasonChip">2026 폴 · ss21</span>
@@ -3144,8 +3144,13 @@ function debuffWashOf(foe){
     if(fx && fx.kind === 'sanctuary') put(1.2, '<b>'+esc(nmOf(e))+'</b> 투쟁의 성역(강화·약화 면역)');
     else if(/강화\s*효과[^.]{0,8}약화\s*효과가?\s*발생하지|강화[·,\s]*약화\s*면역/.test(t))
       put(1.2, '<b>'+esc(nmOf(e))+'</b> 강화·약화 면역');
-    if(/아군\s*(전체|과\s*자신|모두)[^.]{0,24}약화\s*효과[^.]{0,14}해제/.test(t))
+    if(/아군[^.]{0,24}약화\s*효과[^.]{0,14}해제/.test(t))
       put(0.55, '<b>'+esc(nmOf(e))+'</b> 광역 정화');
+    /* v5.00 : 턴 시작 패시브로 아군의 약화효과를 해제하는 카드(보건교사 율하 S2·슈니엘·제크토 등)
+       — '자신의 약화효과'만 해제하는 카드(하루·심연의 유피네 등)는 문장에 '아군'이 없어 제외된다. */
+    if(String(t).split(/[.。]/).some(function(sn){
+      return /(?:매\s*)?턴\s*시작\s*시/.test(sn) && /아군/.test(sn) && /약화\s*효과[^.]{0,14}해제/.test(sn);
+    })) put(0.3, '<b>'+esc(nmOf(e))+'</b> 턴 시작 정화');
     if(/아군\s*전체에게[^.]{0,24}면역/.test(t))
       put(0.4, '<b>'+esc(nmOf(e))+'</b> 아군 면역');
     if(/스킬\s*(효과|대미지|피해)[^.]{0,8}무효/.test(t))
@@ -5968,7 +5973,11 @@ function caseScoreOf(code, cs){
   const nDamp = Math.min(1, 0.40 + cs.n/14);                 // n=4 → 0.69 · n=9 → 1
   const obsN = (cs.cntRaw[code]||0);
   const obsDamp = (cs.n >= 12 || obsN >= 3) ? 1 : (0.62 + 0.12*obsN);   // 1판 0.74 · 2판 0.86
-  let v = 30*cs.conf*nDamp*obsDamp*(0.62*freq + 0.38*lf*tiny);
+  /* v5.00 : 메타 범용 인기 카드(어둠의 목자 디에네·메이린·신월의 루나 등)가 단순 빈도(freq)로
+     매 판 1~2순위를 독식하지 않도록 freq 비중을 낮추고, 상대 조합을 이길 때 특화적으로
+     올라가는 리프트(lf) 비중을 키운다 — 0.62/0.38 → 0.35/0.65. freq·lf·tiny 곡선과 최대 34점
+     상한은 그대로다. */
+  let v = 30*cs.conf*nDamp*obsDamp*(0.35*freq + 0.65*lf*tiny);
   /* v4.32 : '이긴 조합이 아주 많이 있다면' 그 근거를 더 키운다 — 두 표 합산으로 표본이
      두꺼워진 카드(상대를 이긴 40판 이상 + 그 판들에서 6회 이상 채택)는 최대 +22%.
      반대로 1~2판짜리 소표본은 위 nDamp·obsDamp 가 그대로 깎는다. */
@@ -7477,23 +7486,47 @@ function scorePick(code, opts){
     add('weak', 1.4);
     why.push({w:1.6, weak:1, t:'상대에 내 의존축을 끊는 카드가 없습니다 — 막픽으로 각이 열린 카드'});
   }
-  /* ── v4.84 : 막픽(내 5픽) — 상대가 약화효과를 씻는 구도에서 '제어 디버프'의 한계효용 ──
+  /* ── v4.84 / v5.00 : 4·5픽 — 상대가 약화효과를 씻는 구도에서 '제어 디버프'의 한계효용 ──
      막픽은 조합을 완성하는 자리다. 이미 앞선 픽에 해제·봉인 카드가 있으면 같은 축을 한 장 더
      얹는 값이 급감하고, 상대가 성역(강화·약화 면역)·광역 정화·아군 면역으로 그 약화효과를
      씻거나 속도 상한으로 첫 턴 전제를 흔들면 봉인·강화불가의 값은 거의 사라진다.
      반대로 그 구도에서 디버프에 기대지 않고 상처·관통·고정피해로 이기는 카드는 막픽의 정답이다.
-     (근거·수치는 함수 정의부 주석 — 판·영웅 하드코딩 없음) */
-  if(idx === 4 && foe.length > 0){
+     v5.00 (#344 클로드 코드 보고 2026-12-20) : 바니걸 마피아 유피네(c7016)·보건교사 율하(c2131)
+     상대 전적이 13승 55패·7승 55패였고, 두 카드의 아군 약화효과 해제(바피네 3스 2개 해제 +
+     행게 30% / 율하 S2 패시브 턴 시작 1개 해제 + S3 전부 해제)로 첫 턴 디버프 오프너(어둠의 목자
+     디에네 등)가 씻기는데도 5픽 1순위로 반복 추천됐다. v4.84 lastdeb 는 wash>=0.8·5픽 전용이라
+     바피네 단독(0.55)·율하(0~0.55)에는 걸리지 않았다.
+     → 상대에 이 두 정화 오프너가 있으면 4·5픽에서 제어 약화효과 적재량(ctrlDebuffLoad)이 있는
+       카드를 '정화로 씻기는 순수 디버프 오프너'로 보고 압축 밖(lastdeb 버킷)에서 더 무겁게 감점한다.
+       감점 = (5.0 + 8.0×적재량) × (5픽 1.35) × (상대 둘 1.2) × (내 조합 같은 축 중복 0.75/0.85/1.0),
+       기존 v4.84 감점과 겹치면 큰 값 하나만 반영한다(최대 20). */
+  if(idx >= 3 && foe.length > 0){
     const cdLd = ctrlDebuffLoad(code);
     const wash = debuffWashOf(foe);
-    if(cdLd > 0.2 && wash.v >= 0.8){
+    const hardCleanse = foe.filter(function(e){ return e === 'c7016' || e === 'c2131'; });
+    if(cdLd > 0.2){
       const myEdge = mine.filter(function(c){ return c && c !== code && ctrlEdgeCard(c); });
-      const stack = myEdge.length >= 2 ? 1.0 : (myEdge.length === 1 ? 0.72 : 0.45);
-      const pen = Math.round(Math.min(3.2, cdLd * (0.8 + 0.85 * wash.v) * stack) * 100) / 100;
+      const stackOld = myEdge.length >= 2 ? 1.0 : (myEdge.length === 1 ? 0.72 : 0.45);
+      let pen = 0, tag = '';
+      if(idx === 4 && wash.v >= 0.8){
+        pen = Math.min(3.2, cdLd * (0.8 + 0.85 * wash.v) * stackOld);
+        tag = 'last84';
+      }
+      if(hardCleanse.length){
+        const stackNew = myEdge.length >= 2 ? 1.0 : (myEdge.length === 1 ? 0.85 : 0.75);
+        const pNew = (5.0 + 8.0 * cdLd) * (idx === 4 ? 1.35 : 1.0)
+                   * (hardCleanse.length >= 2 ? 1.20 : 1.0) * stackNew;
+        if(pNew > pen){ pen = pNew; tag = 'v500'; }
+      }
+      pen = Math.round(Math.min(20.0, pen) * 100) / 100;
       if(pen >= 0.3){
         add('lastdeb', -pen);
+        const hcNames = hardCleanse.map(nmOf).join('·');
         why.push({w:3.6 + pen, warn:1, lastdeb:1,
-          t:'<b>막픽 제어 디버프</b> — 상대가 약화효과를 씻습니다: '+wash.bits.slice(0,3).join(' · ')
+          t:(tag === 'v500'
+              ? '<b>정화 상대 디버프 오프너</b> — 상대 <b>'+esc(hcNames)+'</b>의 아군 약화효과 해제(정화)로 첫 턴 제어 디버프가 씻깁니다'
+                + (wash.v >= 0.8 ? ': '+wash.bits.slice(0,2).join(' · ') : '')
+              : '<b>막픽 제어 디버프</b> — 상대가 약화효과를 씻습니다: '+wash.bits.slice(0,3).join(' · '))
             + (myEdge.length ? ' · 이미 내 <b>'+myEdge.slice(0,2).map(nmOf).join('·')+'</b>가 같은 제어·해제 축' : '')
             + ' — 이 자리는 상처·관통처럼 디버프에 기대지 않는 카드가 낫습니다 (이 카드 점수 <b>−'
             + Math.abs(pen).toFixed(1) + '</b> 반영)'});
@@ -8474,7 +8507,7 @@ function scorePick(code, opts){
   const metaSc = REACT ? 16*Math.pow(Math.max(0, meta)/30, 0.55) : meta;
   /* ── v4.16 : '이긴 덱' 우선 집계 ──
      상대 픽이 있는 국면(CF)에서는 case 점수가 결론을 만들고, 나머지 지표는
-     가중치를 낮춰 합산한 뒤 tanh 로 압축한다(±8) — 1:1 매치업·카운터·픽순은
+     가중치를 낮춰 합산한 뒤 tanh 로 압축한다(±15, v5.00) — 1:1 매치업·카운터·픽순은
      동점·표본 부족을 가르는 보조 지표로만 작용한다.
      단, 4:4 밸런스(딜러/케어)와 안티 시너지처럼 '조합을 버리는' 감점은 압축 없이 그대로 둔다. */
   const CF = !!(cs && step && step.t==='pick' && step.s==='my');
@@ -8499,7 +8532,10 @@ function scorePick(code, opts){
       light += _w * v;
       if(theo) lightT += _w * v;
     });
-    const CAP = 8.0;
+    /* v5.00 : 카운터·1:1 매치업·아키타입·속성·스킬 상성 합산(light)의 tanh 상한을 8.0 → 15.0으로
+       완화한다. case(최대 34)에 비해 상성 축이 눌려 순위를 뒤집지 못하던 것을 14~16 수준으로
+       넓혀 실제 추천 순위에 힘을 쓰게 한다. */
+    const CAP = 15.0;
     const lightS = CAP*Math.tanh(light/CAP);
     sc = (P['case']||0) + lightS + hard;
     if(wpV) P['wp'] = Math.round(wpV*100)/100;   // v4.22 : 완성 승률 축(압축 밖)
@@ -16574,7 +16610,7 @@ window.__app = {get S(){return S;}, slotSplit:slotSplit, heroModeTot:heroModeTot
 (function(){
 "use strict";
 
-var APP_VERSION = '4.99';
+var APP_VERSION = '5.00';
 var TRACE_KEY = 'epic7_trace_v1';
 var TRACE_MAX = 20;
 var TRACE_BYTES = 200 * 1024;
